@@ -79,7 +79,7 @@ class CVPDFGenerator:
             textColor=MUTED, leading=14, spaceAfter=4,
         ))
         add(ParagraphStyle(
-            name="Contact", fontName=_FONT, fontSize=9,
+            name="Contact", fontName=_FONT, fontSize=8.5,
             textColor=MUTED, leading=12, spaceAfter=10,
         ))
         add(ParagraphStyle(
@@ -100,6 +100,10 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="Date", fontName=_FONT, fontSize=9,
+            textColor=INK, leading=12, alignment=TA_RIGHT,
+        ))
+        add(ParagraphStyle(
+            name="StageDate", fontName=_FONT_ITALIC, fontSize=8.6,
             textColor=MUTED, leading=12, alignment=TA_RIGHT,
         ))
         add(ParagraphStyle(
@@ -158,9 +162,7 @@ class CVPDFGenerator:
             doc.leftMargin, doc.bottomMargin, doc.width, doc.height,
             id="main", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0,
         )
-        doc.addPageTemplates([
-            PageTemplate(id="cv", frames=[frame], onPage=self._draw_footer)
-        ])
+        doc.addPageTemplates([PageTemplate(id="cv", frames=[frame])])
 
         elements = []
         elements += self._header(context_data)
@@ -172,24 +174,6 @@ class CVPDFGenerator:
         pdf_value = buffer.getvalue()
         buffer.close()
         return io.BytesIO(pdf_value)
-
-    def _draw_footer(self, canvas, doc):
-        canvas.saveState()
-        canvas.setStrokeColor(LINE)
-        canvas.setLineWidth(0.5)
-        y = 8 * mm
-        canvas.line(self.MARGIN, y + 4 * mm, self.PAGE_SIZE[0] - self.MARGIN, y + 4 * mm)
-        canvas.setFont(_FONT, 8)
-        canvas.setFillColor(MUTED)
-        canvas.drawString(
-            self.MARGIN, y,
-            "Vasile Ovidiu Ichim · Software engineer & technical leader",
-        )
-        canvas.drawRightString(
-            self.PAGE_SIZE[0] - self.MARGIN, y,
-            "github.com/zabbix-byte",
-        )
-        canvas.restoreState()
 
     def _header(self, ctx):
         name = ctx.get("name", "Vasile Ovidiu Ichim")
@@ -203,6 +187,7 @@ class CVPDFGenerator:
         contact = "&nbsp;&nbsp;·&nbsp;&nbsp;".join([
             location,
             link("https://www.linkedin.com/in/zabbix-byte/", "linkedin.com/in/zabbix-byte"),
+            link("https://github.com/zabbix-byte", "github.com/zabbix-byte"),
             link(f"mailto:{email}", email),
             link("https://ztrunk.space/", "ztrunk.space"),
         ])
@@ -226,7 +211,7 @@ class CVPDFGenerator:
         text = (
             "I'm a software engineer who leads teams and still writes code every day. "
             "I joined <b>Valerdat</b> as its founding engineer and became CTO, and along the way I've "
-            "worked on a bit of everything: the backend, the data pipelines, the ML forecasting models "
+            "owned the entire technical stack end-to-end: the backend, the data pipelines, the ML forecasting models "
             "and the purchase optimization algorithms. Before that I worked at <b>Inditex</b> and <b>IBM</b>."
         )
         text2 = (
@@ -250,10 +235,10 @@ class CVPDFGenerator:
             Spacer(1, 2),
         ]
 
-    def _dated_row(self, left, dates, style="Role", indent=0):
+    def _dated_row(self, left, dates, style="Role", indent=0, date_style="Date"):
         head = Table(
             [[Paragraph(left, self.styles[style]),
-              Paragraph(dates, self.styles["Date"])]],
+              Paragraph(dates, self.styles[date_style])]],
             colWidths=[self.content_width * 0.70, self.content_width * 0.30],
         )
         head.setStyle(TableStyle([
@@ -273,10 +258,15 @@ class CVPDFGenerator:
         flow.append(Spacer(1, 2))
         return KeepTogether(flow)
 
+    def _stage_row(self, title, dates, note=None):
+        if note:
+            title = f'{title} <font name="{_FONT}" color="#737373">({note})</font>'
+        return self._dated_row(title, dates, "Stage", 8, "StageDate")
+
     def _valerdat(self):
         flow = [
             self._dated_row("Valerdat", "Nov 2021 – Present"),
-            self._dated_row("Chief Technology Officer", "Oct 2025 – Present", "Stage", 8),
+            self._stage_row("Chief Technology Officer", "Oct 2025 – Present"),
             Paragraph(
                 "I've led the platform since my first day as technical lead, taking it from 2 companies "
                 "using it to more than 50 enterprise B2B clients.",
@@ -294,11 +284,16 @@ class CVPDFGenerator:
                 self.styles["StageBullet"],
                 bulletText="•",
             ),
-            self._dated_row(
+            self._stage_row(
                 "Technical Lead",
                 "Oct 2023 – Oct 2025",
-                "Stage",
-                8,
+                "Part-time until Sep 2024; Full-time thereafter",
+            ),
+            Paragraph(
+                "Transitioned full-time in Oct 2024 to resolve accumulated technical debt, stabilizing "
+                "an early-stage MVP into an enterprise-grade SaaS platform.",
+                self.styles["StageBullet"],
+                bulletText="•",
             ),
             Paragraph(
                 "Re-architected the platform end to end when I took over as technical lead, migrating the "
@@ -313,11 +308,10 @@ class CVPDFGenerator:
                 self.styles["StageBullet"],
                 bulletText="•",
             ),
-            self._dated_row(
+            self._stage_row(
                 "Founding Engineer",
                 "Nov 2021 – Oct 2023",
-                "Stage",
-                8,
+                "Part-time initially",
             ),
             Paragraph(
                 "Built the platform from the ground up: the Django backend, the Angular frontend, the "
@@ -362,16 +356,19 @@ class CVPDFGenerator:
         rows = [
             ("Languages", "Python, C/C++, JavaScript/TypeScript, SQL, Bash"),
             ("Backend &amp; Data", "Django, FastAPI, REST, Celery, Redis, PostgreSQL, Databricks, Spark, ETL"),
-            ("Frontend &amp; Cloud", "React, Angular · AWS, Azure, Docker, Kubernetes, Terraform, CI/CD, Linux"),
+            ("Frontend &amp; Cloud", "React, Angular, AWS, Azure, Docker, Kubernetes, Terraform, CI/CD, Linux"),
             ("AI &amp; Architecture", "Time-series forecasting (13+ models), LLM agents, distributed systems, multi-tenant SaaS, ERP integrations"),
             ("Leadership", "Architecture &amp; design reviews, technical direction, hiring, mentoring"),
         ]
-        data = []
-        for cat, val in rows:
-            data.append([
-                Paragraph(cat, self.styles["SkillCat"]),
-                Paragraph(val, self.styles["SkillVal"]),
-            ])
+        return self._section_header("Skills") + [self._label_table(rows)]
+
+    def _label_table(self, rows):
+        """Two-column table: bold label on the left, text on the right."""
+        data = [
+            [Paragraph(label, self.styles["SkillCat"]),
+             Paragraph(val, self.styles["SkillVal"])]
+            for label, val in rows
+        ]
         t = Table(data, colWidths=[36 * mm, self.content_width - 36 * mm])
         t.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -381,71 +378,38 @@ class CVPDFGenerator:
             ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
             ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
         ]))
-        return self._section_header("Skills") + [t]
-
-    def _project_cell(self, name, desc):
-        mini = Table(
-            [[Paragraph(name, self.styles["Project"])],
-             [Paragraph(desc, self.styles["ProjectDesc"])]],
-            colWidths=[self.content_width / 2 - 5 * mm],
-        )
-        mini.setStyle(TableStyle([
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ]))
-        return mini
+        return t
 
     def _projects_block(self):
-        p = [
-            self._project_cell(
-                "AI Planning &amp; Procurement Platform · Valerdat",
-                "Demand planning and procurement: forecasting, purchase proposals, replenishment. Multi-tenant Django, Databricks and Spark, ERP connectors for Sage, Business Central, and SAP."),
-            self._project_cell(
-                "Strategic Planning · Inditex",
-                "Internal strategic planning platform, built with Django, React, and Azure."),
-        ]
-        gutter = 8 * mm
-        col_w = (self.content_width - gutter) / 2.0
-        grid = Table(
-            [[p[0], p[1]]],
-            colWidths=[col_w, col_w],
-        )
-        grid.setStyle(TableStyle([
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LEFTPADDING", (0, 0), (0, -1), 0),
-            ("RIGHTPADDING", (0, 0), (0, -1), gutter),
-            ("LEFTPADDING", (1, 0), (1, -1), gutter),
-            ("RIGHTPADDING", (1, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]))
-        return self._section_header("Featured Projects") + [grid]
+        gh = "https://github.com/zabbix-byte/"
 
-    def _open_source_block(self):
-        return self._section_header("Systems &amp; Open Source") + [
-            Paragraph(
-                '<a href="https://github.com/zabbix-byte/ztdriver" color="#171717"><u>Windows kernel drivers</u></a> '
-                "in C++ (user/kernel communication, IOCTL paths) and open-source projects: "
-                '<a href="https://github.com/zabbix-byte/PyPulse" color="#171717"><u>PyPulse</u></a>, '
-                '<a href="https://github.com/zabbix-byte/cefpythonX" color="#171717"><u>cefpythonX</u></a>, '
-                '<a href="https://github.com/zabbix-byte/real-tars" color="#171717"><u>real-tars</u></a>. '
-                'More on <a href="https://github.com/zabbix-byte" color="#171717"><u>GitHub</u></a>.',
-                self.styles["ProjectDesc"],
-            ),
+        def name(label, repo):
+            return f'<a href="{gh}{repo}" color="#171717"><u>{label}</u></a>'
+
+        rows = [
+            (name("Windows kernel drivers", "ztdriver"),
+             "Kernel-mode drivers in C++: user/kernel communication and IOCTL paths."),
+            (name("PyPulse", "PyPulse"),
+             "Open-source framework for Chromium-based desktop apps with a Python backend, published on PyPI."),
+            (name("cefpythonX", "cefpythonX"),
+             "Modern fork of cefpython (Chromium Embedded Framework bindings) for Python 3.10–3.13."),
+            (name("real-tars", "real-tars"),
+             "Real-life TARS robot: ESP32-S3 and Radxa, streaming voice and vision LLM agent, walking gait."),
         ]
+        return self._section_header("Featured Projects") + [self._label_table(rows)]
 
     def _edu_block(self):
-        flow = self._section_header("Education")
+        flow = self._section_header("Education &amp; Languages")
         flow.append(Paragraph(
             "B.Sc. Computer Science coursework, The Open University (self-paced)",
             self.styles["EduTitle"],
         ))
         flow.append(Paragraph(
-            "Romanian (native) · Spanish (C2) · English (B2). "
-            "Platzi courses: Python, C++, AWS, FastAPI.",
+            "Romanian (Native) · Spanish (Bilingual / Native) · English (Full Professional Proficiency)",
+            self.styles["EduMeta"],
+        ))
+        flow.append(Paragraph(
+            "Platzi courses: Python, C++, AWS, FastAPI",
             self.styles["EduMeta"],
         ))
         return flow
@@ -454,7 +418,6 @@ class CVPDFGenerator:
         flow = [Spacer(1, 2)]
         flow += self._skills_block()
         flow += self._projects_block()
-        flow += self._open_source_block()
         flow.append(KeepTogether(self._edu_block()))
         return flow
 
