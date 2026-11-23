@@ -258,9 +258,7 @@ class CVPDFGenerator:
         flow.append(Spacer(1, 2))
         return KeepTogether(flow)
 
-    def _stage_row(self, title, dates, note=None):
-        if note:
-            title = f'{title} <font name="{_FONT}" color="#737373">({note})</font>'
+    def _stage_row(self, title, dates):
         return self._dated_row(title, dates, "Stage", 8, "StageDate")
 
     def _valerdat(self):
@@ -284,17 +282,7 @@ class CVPDFGenerator:
                 self.styles["StageBullet"],
                 bulletText="•",
             ),
-            self._stage_row(
-                "Technical Lead",
-                "Oct 2023 – Oct 2025",
-                "Part-time until Sep 2024; Full-time thereafter",
-            ),
-            Paragraph(
-                "Transitioned full-time in Oct 2024 to resolve accumulated technical debt, stabilizing "
-                "an early-stage MVP into an enterprise-grade SaaS platform.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
+            self._stage_row("Technical Lead", "Oct 2023 – Oct 2025"),
             Paragraph(
                 "Re-architected the platform end to end when I took over as technical lead, migrating the "
                 "data pipelines to Databricks and Spark: the average run went from ~6h to ~1.5h. That rewrite "
@@ -308,11 +296,7 @@ class CVPDFGenerator:
                 self.styles["StageBullet"],
                 bulletText="•",
             ),
-            self._stage_row(
-                "Founding Engineer",
-                "Nov 2021 – Oct 2023",
-                "Part-time initially",
-            ),
+            self._stage_row("Founding Engineer", "Nov 2021 – Oct 2023"),
             Paragraph(
                 "Built the platform from the ground up: the Django backend, the Angular frontend, the "
                 "forecasting models and purchase optimization algorithms, and the systems and AWS infrastructure, "
