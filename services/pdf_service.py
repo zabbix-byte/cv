@@ -221,7 +221,7 @@ class CVPDFGenerator:
         )
         text2 = (
             "The product helps companies decide what to buy and when: it reads their ERP data, "
-            "forecasts demand and proposes purchase orders for more than 500,000 SKUs, and its AI agent, "
+            "forecasts demand and proposes purchase orders for about 360,000 SKUs across 160+ warehouses, and its AI agent, "
             "Maat, helps buyers act on them. "
             "I've been coding for over 13 years, eight of them professionally."
         )
