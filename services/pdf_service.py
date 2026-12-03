@@ -59,7 +59,7 @@ def _register_fonts():
 
 
 class CVPDFGenerator:
-    """Quiet, editorial one-page CV."""
+    """Quiet, editorial two-page CV."""
 
     PAGE_SIZE = A4
     MARGIN = 16 * mm
@@ -87,7 +87,7 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="Section", fontName=_FONT_BOLD, fontSize=10,
-            textColor=INK, leading=12, spaceBefore=3, spaceAfter=0,
+            textColor=INK, leading=12, spaceBefore=8, spaceAfter=0,
         ))
         add(ParagraphStyle(
             name="Summary", fontName=_FONT, fontSize=9.4,
@@ -111,14 +111,14 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="ExpBullet", fontName=_FONT, fontSize=9,
-            textColor=INK, leading=11.8,
-            leftIndent=10, bulletIndent=0, spaceAfter=0,
+            textColor=INK, leading=12.4,
+            leftIndent=10, bulletIndent=0, spaceAfter=1,
             bulletFontName=_BULLET_FONT,
         ))
         add(ParagraphStyle(
             name="StageBullet", fontName=_FONT, fontSize=9,
-            textColor=INK, leading=11.8,
-            leftIndent=18, bulletIndent=8, spaceAfter=0,
+            textColor=INK, leading=12.4,
+            leftIndent=18, bulletIndent=8, spaceAfter=1,
             bulletFontName=_BULLET_FONT,
         ))
         add(ParagraphStyle(
@@ -261,7 +261,7 @@ class CVPDFGenerator:
         flow = [self._dated_row(f"{role} · {company}", dates)]
         for b in bullets:
             flow.append(Paragraph(b, self.styles["ExpBullet"], bulletText="•"))
-        flow.append(Spacer(1, 2))
+        flow.append(Spacer(1, 5))
         return KeepTogether(flow)
 
     def _stage(self, title, dates, bullets, lead=None):
@@ -272,10 +272,14 @@ class CVPDFGenerator:
         return KeepTogether(flow)
 
     def _valerdat(self):
-        cto = [
+        # Whole-tenure results sit under the company row, so they don't read as CTO-only.
+        overview = [
             "I've led the platform since my first day as technical lead, taking it from 2 companies "
-            "using it to more than 50 enterprise B2B clients.",
+            "using it to more than 50 enterprise B2B clients; it now manages about 200 TB of data and "
+            "processes about 1 TB a day.",
             "Raised uptime from about 50% to 99% and cut running costs almost fivefold.",
+        ]
+        cto = [
             "I own the architecture, cloud, security and technical hiring, and still write code on the "
             "hardest parts. The platform is multi-tenant end to end: an Angular 22 app (signals, TanStack), "
             "a Django REST API with one Postgres schema per tenant (django-tenants, MFA, RBAC) and a "
@@ -314,9 +318,11 @@ class CVPDFGenerator:
             "the AWS infrastructure, plus ERP integrations for Sage, Business Central and SAP through "
             "SFTP data feeds (listed on the Sage Marketplace).",
         ]
-        company = self._dated_row("Valerdat", "Nov 2021 – Present")
+        company = [self._dated_row("Valerdat", "Nov 2021 – Present")]
+        company += [Paragraph(b, self.styles["ExpBullet"], bulletText="•") for b in overview]
+        company.append(Spacer(1, 3))
         return [
-            self._stage("Chief Technology Officer", "Oct 2025 – Present", cto, lead=[company]),
+            self._stage("Chief Technology Officer", "Oct 2025 – Present", cto, lead=company),
             self._stage("Technical Lead", "Oct 2023 – Oct 2025", tech_lead),
             self._stage("Founding Engineer", "Nov 2021 – Oct 2023", founding),
             Spacer(1, 2),
@@ -404,7 +410,7 @@ class CVPDFGenerator:
     def _edu_block(self):
         flow = self._section_header("Education &amp; Languages")
         flow.append(Paragraph(
-            "B.Sc. Computer Science coursework, The Open University (self-paced)",
+            "B.Sc. Computer Science, The Open University (in progress)",
             self.styles["EduTitle"],
         ))
         flow.append(Paragraph(
