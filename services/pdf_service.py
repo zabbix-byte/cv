@@ -299,7 +299,7 @@ class CVPDFGenerator:
             self._stage_row("Founding Engineer", "Nov 2021 – Oct 2023"),
             Paragraph(
                 "Built the platform from the ground up: the Django backend, the Angular frontend, the "
-                "forecasting models and purchase optimization algorithms, and the systems and AWS infrastructure, "
+                "forecasting models, purchase optimization with MIP/MILP models (OR-Tools, HiGHS), and the systems and AWS infrastructure, "
                 "plus ERP connectors for Sage, Business Central and SAP (listed on the Sage Marketplace).",
                 self.styles["StageBullet"],
                 bulletText="•",
@@ -341,7 +341,8 @@ class CVPDFGenerator:
             ("Languages", "Python, C/C++, JavaScript/TypeScript, SQL, Bash"),
             ("Backend &amp; Data", "Django, FastAPI, REST, Celery, Redis, PostgreSQL, Databricks, Spark, ETL"),
             ("Frontend &amp; Cloud", "React, Angular, AWS, Azure, Docker, Kubernetes, Terraform, CI/CD, Linux"),
-            ("AI &amp; Architecture", "Time-series forecasting (13+ models), LLM agents, distributed systems, multi-tenant SaaS, ERP integrations"),
+            ("AI &amp; Optimization", "Time-series forecasting (13+ models), MIP/MILP optimization (OR-Tools, HiGHS), LLM agents"),
+            ("Architecture", "Distributed systems, multi-tenant SaaS, ERP integrations"),
             ("Leadership", "Architecture &amp; design reviews, technical direction, hiring, mentoring"),
         ]
         return self._section_header("Skills") + [self._label_table(rows)]
