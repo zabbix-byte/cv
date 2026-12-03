@@ -87,7 +87,7 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="Section", fontName=_FONT_BOLD, fontSize=10,
-            textColor=INK, leading=12, spaceBefore=8, spaceAfter=0,
+            textColor=INK, leading=12, spaceBefore=6, spaceAfter=0,
         ))
         add(ParagraphStyle(
             name="Summary", fontName=_FONT, fontSize=9.4,
@@ -111,14 +111,14 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="ExpBullet", fontName=_FONT, fontSize=9,
-            textColor=INK, leading=12.4,
-            leftIndent=10, bulletIndent=0, spaceAfter=1,
+            textColor=INK, leading=12.2,
+            leftIndent=10, bulletIndent=0, spaceAfter=0.5,
             bulletFontName=_BULLET_FONT,
         ))
         add(ParagraphStyle(
             name="StageBullet", fontName=_FONT, fontSize=9,
-            textColor=INK, leading=12.4,
-            leftIndent=18, bulletIndent=8, spaceAfter=1,
+            textColor=INK, leading=12.2,
+            leftIndent=18, bulletIndent=8, spaceAfter=0.5,
             bulletFontName=_BULLET_FONT,
         ))
         add(ParagraphStyle(
