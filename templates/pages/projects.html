@@ -126,7 +126,7 @@
     <ol class="arch-list">
       <li>
         <strong>Business logic.</strong>
-        Every stage below is tenant-specific: each client’s rules and constraints wrap ingest, models, the purchase optimizer, the platform, and agent actions.
+        Every stage below is tenant-specific: each client has its own data schema and configuration, and its rules and constraints wrap ingest, models, the purchase optimizer, the platform, and agent actions.
       </li>
       <li>
         <strong>Ingest.</strong>
@@ -134,11 +134,11 @@
       </li>
       <li>
         <strong>Forecast.</strong>
-        The system compares forecasting models and keeps the best fit per SKU and warehouse. That signal is the base for planning.
+        For every SKU and warehouse the system backtests 11 models and keeps the best fit. Statistical models (Prophet, SARIMAX, ETS, Theta, Croston for intermittent demand) train per series on CPU with Spark; global deep learning models (N-HiTS, NBEATSx, PatchTST) train across all series on GPU, so new products learn from the rest of the catalog. Hyperparameters are tuned with Optuna and time-series cross-validation, winners must pass sanity checks against history, and only products whose demand has drifted get retrained. Every run is tracked in MLflow, and the weekly forecast is projected to daily and monthly figures that always add up. That signal is the base for planning.
       </li>
       <li>
         <strong>Purchase optimizer.</strong>
-        Turns the forecast into purchase proposals under each customer’s business constraints. This is the technical optimization step.
+        Turns the forecast into purchase proposals under each customer’s business constraints. A rules engine first works out what each product needs and when (reorder point, safety stock, coverage). The optimizer then refines that plan in two levels: a global LP per warehouse, solved with HiGHS, shares out storage capacity and budget and prices them; then a MILP per supplier in OR-Tools CP-SAT sets quantities and dates under minimum orders, pallet multiples, and delivery calendars, and the result is loaded into trucks. New versions are A/B-tested against the previous engine on real client data before they ship.
       </li>
       <li>
         <strong>Platform.</strong>

@@ -37,6 +37,9 @@ LINE = HexColor("#e5e5e5")
 _FONT = "Times-Roman"
 _FONT_BOLD = "Times-Bold"
 _FONT_ITALIC = "Times-Italic"
+# Bullets in Times/Helvetica are written as code 127, which pdfminer and pypdf (and so
+# many ATS parsers) can't map back to "•". The Symbol font's bullet extracts cleanly.
+_BULLET_FONT = "Symbol"
 
 
 def _register_fonts():
@@ -110,11 +113,13 @@ class CVPDFGenerator:
             name="ExpBullet", fontName=_FONT, fontSize=9,
             textColor=INK, leading=11.8,
             leftIndent=10, bulletIndent=0, spaceAfter=0,
+            bulletFontName=_BULLET_FONT,
         ))
         add(ParagraphStyle(
             name="StageBullet", fontName=_FONT, fontSize=9,
             textColor=INK, leading=11.8,
             leftIndent=18, bulletIndent=8, spaceAfter=0,
+            bulletFontName=_BULLET_FONT,
         ))
         add(ParagraphStyle(
             name="SkillCat", fontName=_FONT_BOLD, fontSize=9,
@@ -153,8 +158,8 @@ class CVPDFGenerator:
             pagesize=self.PAGE_SIZE,
             leftMargin=self.MARGIN,
             rightMargin=self.MARGIN,
-            topMargin=self.MARGIN,
-            bottomMargin=12 * mm,
+            topMargin=12 * mm,
+            bottomMargin=10 * mm,
             title="Vasile Ovidiu Ichim · CV",
             author="Vasile Ovidiu Ichim",
         )
@@ -277,6 +282,20 @@ class CVPDFGenerator:
                 bulletText="•",
             ),
             Paragraph(
+                "Designed the multi-tenant ML forecasting system on Databricks: per-SKU selection among 11 "
+                "statistical and deep learning models (Prophet, SARIMAX, N-HiTS, NBEATSx, PatchTST on GPU), "
+                "Optuna tuning, backtesting and MLflow tracking.",
+                self.styles["StageBullet"],
+                bulletText="•",
+            ),
+            Paragraph(
+                "Designed the purchase optimizer: a global LP per warehouse (HiGHS) feeding per-supplier MILP "
+                "models in OR-Tools CP-SAT that respect minimum orders, pallets and delivery calendars, "
+                "A/B-tested against the previous engine.",
+                self.styles["StageBullet"],
+                bulletText="•",
+            ),
+            Paragraph(
                 "I own the architecture, the data and application platform, cloud, security and "
                 "technical hiring, and still write code on the hardest parts.",
                 self.styles["StageBullet"],
@@ -291,15 +310,16 @@ class CVPDFGenerator:
                 bulletText="•",
             ),
             Paragraph(
-                "Led the technical direction: architecture decisions, code reviews and mentoring developers, "
-                "and kept the Databricks pipelines and infrastructure stable.",
+                "Led a cross-functional team of up to 8 engineers (backend, frontend, full-stack, data scientists "
+                "and ML engineers): architecture decisions, code reviews and mentoring, while keeping the "
+                "Databricks pipelines and infrastructure stable.",
                 self.styles["StageBullet"],
                 bulletText="•",
             ),
             self._stage_row("Founding Engineer", "Nov 2021 – Oct 2023"),
             Paragraph(
                 "Built the platform from the ground up: the Django backend, the Angular frontend, the "
-                "forecasting models, purchase optimization with MIP/MILP models (OR-Tools, HiGHS), and the systems and AWS infrastructure, "
+                "forecasting models and purchase optimization algorithms, and the AWS infrastructure, "
                 "plus ERP connectors for Sage, Business Central and SAP (listed on the Sage Marketplace).",
                 self.styles["StageBullet"],
                 bulletText="•",
@@ -341,7 +361,7 @@ class CVPDFGenerator:
             ("Languages", "Python, C/C++, JavaScript/TypeScript, SQL, Bash"),
             ("Backend &amp; Data", "Django, FastAPI, REST, Celery, Redis, PostgreSQL, Databricks, Spark, ETL"),
             ("Frontend &amp; Cloud", "React, Angular, AWS, Azure, Docker, Kubernetes, Terraform, CI/CD, Linux"),
-            ("AI &amp; Optimization", "Time-series forecasting (13+ models), MIP/MILP optimization (OR-Tools, HiGHS), LLM agents"),
+            ("AI &amp; Optimization", "Time-series forecasting, MIP/MILP optimization (OR-Tools, HiGHS), MLflow, Optuna, LLM agents"),
             ("Architecture", "Distributed systems, multi-tenant SaaS, ERP integrations"),
             ("Leadership", "Architecture &amp; design reviews, technical direction, hiring, mentoring"),
         ]
