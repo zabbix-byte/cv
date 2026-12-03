@@ -158,8 +158,8 @@ class CVPDFGenerator:
             pagesize=self.PAGE_SIZE,
             leftMargin=self.MARGIN,
             rightMargin=self.MARGIN,
-            topMargin=12 * mm,
-            bottomMargin=10 * mm,
+            topMargin=self.MARGIN,
+            bottomMargin=14 * mm,
             title="Vasile Ovidiu Ichim · CV",
             author="Vasile Ovidiu Ichim",
         )
@@ -221,7 +221,8 @@ class CVPDFGenerator:
         )
         text2 = (
             "The product helps companies decide what to buy and when: it reads their ERP data, "
-            "forecasts demand and proposes purchase orders for more than 500,000 SKUs. "
+            "forecasts demand and proposes purchase orders for more than 500,000 SKUs, and its AI agent, "
+            "Maat, helps buyers act on them. "
             "I've been coding for over 13 years, eight of them professionally."
         )
         press = (
@@ -263,74 +264,67 @@ class CVPDFGenerator:
         flow.append(Spacer(1, 2))
         return KeepTogether(flow)
 
-    def _stage_row(self, title, dates):
-        return self._dated_row(title, dates, "Stage", 8, "StageDate")
+    def _stage(self, title, dates, bullets, lead=None):
+        """One Valerdat stage, kept on a single page; `lead` rows go above it (the company row)."""
+        flow = list(lead or [])
+        flow.append(self._dated_row(title, dates, "Stage", 8, "StageDate"))
+        flow += [Paragraph(b, self.styles["StageBullet"], bulletText="•") for b in bullets]
+        return KeepTogether(flow)
 
     def _valerdat(self):
-        flow = [
-            self._dated_row("Valerdat", "Nov 2021 – Present"),
-            self._stage_row("Chief Technology Officer", "Oct 2025 – Present"),
-            Paragraph(
-                "I've led the platform since my first day as technical lead, taking it from 2 companies "
-                "using it to more than 50 enterprise B2B clients.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            Paragraph(
-                "Raised uptime from about 50% to 99% and cut running costs almost fivefold.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            Paragraph(
-                "Designed the multi-tenant ML forecasting system on Databricks: per-SKU selection among 11 "
-                "statistical and deep learning models (Prophet, SARIMAX, N-HiTS, NBEATSx, PatchTST on GPU), "
-                "Optuna tuning, backtesting and MLflow tracking.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            Paragraph(
-                "Designed the purchase optimizer: a global LP per warehouse (HiGHS) feeding per-supplier MILP "
-                "models in OR-Tools CP-SAT that respect minimum orders, pallets and delivery calendars, "
-                "A/B-tested against the previous engine.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            Paragraph(
-                "I own the architecture, the data and application platform, cloud, security and "
-                "technical hiring, and still write code on the hardest parts.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            self._stage_row("Technical Lead", "Oct 2023 – Oct 2025"),
-            Paragraph(
-                "Re-architected the platform end to end when I took over as technical lead, migrating the "
-                "data pipelines to Databricks and Spark: the average run went from ~6h to ~1.5h. That rewrite "
-                "is what made the platform stable and let us take on many more clients.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            Paragraph(
-                "Led a cross-functional team of up to 8 engineers (backend, frontend, full-stack, data scientists "
-                "and ML engineers): architecture decisions, code reviews and mentoring, while keeping the "
-                "Databricks pipelines and infrastructure stable.",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
-            self._stage_row("Founding Engineer", "Nov 2021 – Oct 2023"),
-            Paragraph(
-                "Built the platform from the ground up: the Django backend, the Angular frontend, the "
-                "forecasting models and purchase optimization algorithms, and the AWS infrastructure, "
-                "plus ERP connectors for Sage, Business Central and SAP (listed on the Sage Marketplace).",
-                self.styles["StageBullet"],
-                bulletText="•",
-            ),
+        cto = [
+            "I've led the platform since my first day as technical lead, taking it from 2 companies "
+            "using it to more than 50 enterprise B2B clients.",
+            "Raised uptime from about 50% to 99% and cut running costs almost fivefold.",
+            "I own the architecture, cloud, security and technical hiring, and still write code on the "
+            "hardest parts. The platform is multi-tenant end to end: an Angular 22 app (signals, TanStack), "
+            "a Django REST API with one Postgres schema per tenant (django-tenants, MFA, RBAC) and a "
+            "Databricks lakehouse.",
+            "Designed and built Maat, the platform's AI agent: a multi-agent system on Claude (an Opus lead "
+            "with parallel Sonnet helpers) with about 50 tools, guarded read-only SQL over each tenant's data, "
+            "RAG on pgvector and streamed answers. It proposes changes that apply only after the user approves "
+            "them, and prompt caching and compaction cut the average cost per question about 20x.",
+            "Designed the multi-tenant ML forecasting system on Databricks: per-SKU selection among 11 "
+            "statistical and deep learning models (Prophet, SARIMAX, N-HiTS, NBEATSx, PatchTST on GPU), "
+            "Optuna tuning, backtesting and MLflow tracking.",
+            "Designed the purchase optimizer: a global LP per warehouse (HiGHS) feeding per-supplier MILP "
+            "models in OR-Tools CP-SAT that respect minimum orders, pallets and delivery calendars, "
+            "A/B-tested against the previous engine; running the solver in waves cut a nightly run from "
+            "175 to 25 minutes.",
+            "Replaced the per-table sync jobs with about 74 versioned serving contracts that publish "
+            "lakehouse results to Lakebase Postgres per tenant, with reconciliation checks and automatic "
+            "setup for new tenants.",
+            "Built the internal operations console (Django, OAuth2, TOTP) for onboarding tenants, cloning "
+            "their Databricks jobs and tracking Databricks and AI costs, and the public website with its "
+            "own CMS (Astro, React, bilingual).",
+            "Set the engineering standards: about 2,500 automated tests across the API and the data "
+            "platform, CI that blocks migrations needing downtime, and continuous deployment that "
+            "migrates every tenant.",
+        ]
+        tech_lead = [
+            "When I took over as technical lead, the original forecasting and purchasing systems were "
+            "unstable, so I re-architected the platform end to end on Databricks and Spark: the average "
+            "run went from ~6h to ~1.5h, and the platform became stable enough to take on many more clients.",
+            "Led a cross-functional team of up to 8 engineers (backend, frontend, full-stack, data scientists "
+            "and ML engineers): architecture decisions, code reviews and mentoring, while keeping the "
+            "Databricks pipelines and infrastructure stable.",
+        ]
+        founding = [
+            "Built the platform's core from the ground up: the Django backend, the Angular frontend and "
+            "the AWS infrastructure, plus ERP integrations for Sage, Business Central and SAP through "
+            "SFTP data feeds (listed on the Sage Marketplace).",
+        ]
+        company = self._dated_row("Valerdat", "Nov 2021 – Present")
+        return [
+            self._stage("Chief Technology Officer", "Oct 2025 – Present", cto, lead=[company]),
+            self._stage("Technical Lead", "Oct 2023 – Oct 2025", tech_lead),
+            self._stage("Founding Engineer", "Nov 2021 – Oct 2023", founding),
             Spacer(1, 2),
         ]
-        return KeepTogether(flow)
 
     def _experience(self):
         entries = [
-            self._valerdat(),
+            *self._valerdat(),
             self._exp_entry(
                 "Python Software Engineer", "Inditex", "Oct 2023 – Sep 2024",
                 [
@@ -358,14 +352,18 @@ class CVPDFGenerator:
 
     def _skills_block(self):
         rows = [
-            ("Languages", "Python, C/C++, JavaScript/TypeScript, SQL, Bash"),
-            ("Backend &amp; Data", "Django, FastAPI, REST, Celery, Redis, PostgreSQL, Databricks, Spark, ETL"),
-            ("Frontend &amp; Cloud", "React, Angular, AWS, Azure, Docker, Kubernetes, Terraform, CI/CD, Linux"),
-            ("AI &amp; Optimization", "Time-series forecasting, MIP/MILP optimization (OR-Tools, HiGHS), MLflow, Optuna, LLM agents"),
-            ("Architecture", "Distributed systems, multi-tenant SaaS, ERP integrations"),
-            ("Leadership", "Architecture &amp; design reviews, technical direction, hiring, mentoring"),
+            ("Languages", "Python, TypeScript/JavaScript, C/C++, SQL, Bash"),
+            ("Backend", "Django, DRF, django-tenants, FastAPI, Celery, Redis, PostgreSQL, pgvector"),
+            ("Data", "Databricks, Spark, Delta Lake, Unity Catalog, Lakebase, ETL, MLflow"),
+            ("Frontend", "Angular (signals, zoneless), React, Astro, TanStack, Tailwind, ECharts"),
+            ("Cloud &amp; DevOps", "AWS, Azure, Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, Linux"),
+            ("AI &amp; Optimization", "Time-series forecasting (Prophet, SARIMAX, N-HiTS, PatchTST), Optuna, "
+             "MIP/MILP (OR-Tools, HiGHS), LLM agents (Claude, tool use, RAG)"),
+            ("Architecture", "Distributed systems, multi-tenant SaaS, hexagonal architecture, ERP integrations"),
+            ("Leadership", "Cross-functional teams of up to 8 engineers, architecture &amp; design reviews, "
+             "technical direction, hiring, mentoring"),
         ]
-        return self._section_header("Skills") + [self._label_table(rows)]
+        return [KeepTogether(self._section_header("Skills") + [self._label_table(rows)])]
 
     def _label_table(self, rows):
         """Two-column table: bold label on the left, text on the right."""

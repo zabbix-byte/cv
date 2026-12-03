@@ -38,7 +38,7 @@
           Built to cut implementation friction, which was a hard limit on how fast the business could scale.
         </aside>
         <span class="li-main">
-          Delivered connectors for several ERPs (Sage, Microsoft Dynamics 365 Business Central, and SAP) via API/SFTP, listed on the
+          Delivered ERP integrations (Sage, Microsoft Dynamics 365 Business Central, and SAP) through SFTP data feeds, listed on the
           <a href="https://marketplacepartners.sage.com/soluciones/valerdat/" target="_blank" rel="noopener">Sage Marketplace</a>.<span class="sidenote-mark" aria-hidden="true">2</span>
         </span>
       </li>
@@ -76,7 +76,7 @@
             type="button"
             class="diagram-node"
             data-diagram-node
-            data-detail="Data arrives from SAP, Business Central, and Sage into S3. Databricks jobs clean it, apply that client’s business rules, and prepare it for forecasting, all on cluster pools."
+            data-detail="ERP exports from SAP, Business Central, and Sage arrive as files over SFTP. Databricks jobs clean it, apply that client’s business rules, and prepare it for forecasting, all on cluster pools."
             tabindex="0"
           >
             <span class="diagram-node-title">Ingest</span>
@@ -109,7 +109,7 @@
             type="button"
             class="diagram-node"
             data-diagram-node
-            data-detail="Results sync into PostgreSQL and surface in the Angular platform. It is also the base system: each client can build their own system on top of ours, with workflows, rules, and surfaces shaped to how they operate."
+            data-detail="Results are published into each client’s Postgres schema and surface in the Angular platform. It is also the base system: each client can build their own system on top of ours, with workflows, rules, and surfaces shaped to how they operate."
             tabindex="0"
           >
             <span class="diagram-node-title">Platform</span>
@@ -130,7 +130,7 @@
       </li>
       <li>
         <strong>Ingest.</strong>
-        Connectors pull from SAP, Dynamics 365 Business Central, and Sage into S3. Databricks jobs validate the data, apply each client’s rules, and prepare features for forecasting.
+        ERP exports from SAP, Dynamics 365 Business Central, and Sage arrive as files over SFTP. Databricks jobs validate the data, apply each client’s rules, and prepare features for forecasting.
       </li>
       <li>
         <strong>Forecast.</strong>
@@ -142,13 +142,17 @@
       </li>
       <li>
         <strong>Platform.</strong>
-        Results land in PostgreSQL and surface in the Angular app. It is also our base system: clients build their own system on top of it.
+        Each night, about 74 versioned serving contracts publish the lakehouse results into Lakebase Postgres, one schema per client, with reconciliation checks against the source tables; new clients are set up automatically on their first run. The Django REST API (django-tenants, MFA, RBAC) reads only Postgres, and the Angular 22 app (signals, TanStack) presents it. It is also our base system: clients build their own system on top of it.
       </li>
       <li>
         <strong>Agents.</strong>
-        A layer on top of the whole stack that combines natural-language conversation with automations: query demand, inspect proposals, and take actions in the platform, always within that client’s business logic.
+        Maat, the AI agent on top of the whole stack, combines conversation with actions. A lead agent on Claude Opus plans the answer and sends parallel Sonnet helpers to fetch data through about 50 tools: guarded read-only SQL over the client’s own schema (parsed, allow-listed, time- and row-limited), purchase diagnosis, sales and inventory series, external data, charts, and driving the panel itself. It never writes directly: it proposes changes, and they apply only after the user approves them. Business knowledge comes from RAG on pgvector, answers stream as they are written, and prompt caching and compaction cut the average cost per question about 20x.
       </li>
     </ol>
+
+    <p>
+      Around the product I also built the internal operations console (Django, OAuth2, TOTP), where we onboard clients, clone their Databricks jobs, and track Databricks and AI costs, and the public website with its own CMS (Astro and React, in Spanish and English), served by the same API.
+    </p>
   </section>
 
   <section class="role">
