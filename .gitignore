@@ -168,3 +168,6 @@ frontend/node_modules/
 # Local agent skills (installed with `npx skills`, not published)
 .claude/
 skills-lock.json
+
+# Words the copy must never use, checked by cv/translation_check.py (kept local)
+*.local.json

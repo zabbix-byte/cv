@@ -4,7 +4,7 @@
 {# Each employer's block has its colour (company-*), and one phrase per role behind the highlighter. #}
 {% with lvl=lvl|default:3 stack_href=stack_href|default:"#stack" %}
 <div class="path__layout">
-  <nav class="path__rail" aria-label="Roles on this page">
+  <nav class="path__rail" aria-label="{{ ui.roles_rail }}">
     <span class="path__progress" aria-hidden="true"></span>
     <ol>
       {% for stage in cv.VALERDAT.stages %}
@@ -35,7 +35,7 @@
         <ul class="role__bullets">
           {% for bullet in stage.bullets %}<li>{{ bullet|marked:stage.mark }}</li>{% endfor %}
         </ul>
-        <ul class="badges" aria-label="Tools in this role">
+        <ul class="badges" aria-label="{{ ui.tools_in_role }}">
           {% for tool in stage.stack %}<li><a class="badge" href="{{ stack_href }}" data-stack="{{ tool }}">{{ tool }}</a></li>{% endfor %}
         </ul>
       </section>
@@ -65,7 +65,7 @@
         {% endfor %}
       </div>
       {% endif %}
-      <ul class="badges" aria-label="Tools in this role">
+      <ul class="badges" aria-label="{{ ui.tools_in_role }}">
         {% for tool in role.stack %}<li><a class="badge" href="{{ stack_href }}" data-stack="{{ tool }}">{{ tool }}</a></li>{% endfor %}
       </ul>
     </article>

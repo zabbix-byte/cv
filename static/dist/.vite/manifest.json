@@ -6,6 +6,10 @@
       "_jsx-runtime-mofp_ORY.js"
     ]
   },
+  "_i18n-D2gr32eL.js": {
+    "file": "assets/i18n-D2gr32eL.js",
+    "name": "i18n"
+  },
   "_jsx-runtime-mofp_ORY.js": {
     "file": "assets/jsx-runtime-mofp_ORY.js",
     "name": "jsx-runtime"
@@ -35,13 +39,14 @@
     ]
   },
   "src/islands/stack-matrix.tsx": {
-    "file": "assets/stack-matrix-D-yZeEqB.js",
+    "file": "assets/stack-matrix-DoN7iAxi.js",
     "name": "stack-matrix",
     "src": "src/islands/stack-matrix.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-mofp_ORY.js",
-      "_dist-DKXqDwU7.js"
+      "_dist-DKXqDwU7.js",
+      "_i18n-D2gr32eL.js"
     ]
   },
   "src/islands/system-sheet.tsx": {
@@ -55,7 +60,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-DeEW_JBF.js",
+    "file": "assets/main-BXjEXJc0.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -70,7 +75,7 @@
       "src/islands/arch-diagram.ts"
     ],
     "css": [
-      "assets/main-BHnt4xwR.css"
+      "assets/main-DmIBTFfI.css"
     ]
   },
   "src/pages/home.ts": {
@@ -83,21 +88,23 @@
     ]
   },
   "src/pages/walkthrough-charts.ts": {
-    "file": "assets/walkthrough-charts-DYV_nese.js",
+    "file": "assets/walkthrough-charts-_FmLePBs.js",
     "name": "walkthrough-charts",
     "src": "src/pages/walkthrough-charts.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_mode-740c7Wd_.js"
+      "_mode-740c7Wd_.js",
+      "_i18n-D2gr32eL.js"
     ]
   },
   "src/pages/walkthrough.ts": {
-    "file": "assets/walkthrough-CLXcsf8X.js",
+    "file": "assets/walkthrough-D25opFtR.js",
     "name": "walkthrough",
     "src": "src/pages/walkthrough.ts",
     "isEntry": true,
     "imports": [
       "_mode-740c7Wd_.js",
+      "_i18n-D2gr32eL.js",
       "_preload-helper-Ckz_jg57.js"
     ],
     "dynamicImports": [
@@ -108,7 +115,7 @@
     ]
   },
   "src/study/main.tsx": {
-    "file": "assets/study-C91vHV4D.js",
+    "file": "assets/study-CBzsM6wU.js",
     "name": "study",
     "src": "src/study/main.tsx",
     "isEntry": true,
@@ -116,7 +123,7 @@
       "_jsx-runtime-mofp_ORY.js"
     ],
     "css": [
-      "assets/study-CFb-cA60.css"
+      "assets/study-BPiq1G4k.css"
     ]
   }
 }

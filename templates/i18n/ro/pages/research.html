@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cercetare · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Cercetare · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Proiecte personale despre interiorul Windows: un driver de kernel, overlay-uri, injectare de DLL, hook-uri și citirea memoriei, plus proiecte open-source în Python.{% endblock %}
+{% block og_image %}{% static 'img/og/research.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Cercetare</h1>
+    <p>Proiecte personale despre interiorul Windows: cum am început să programez și ce fac în continuare în timpul liber.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/research.svg' %}</figure>
+</div>
+
+<article class="prose">
+  <p class="with-note">
+    În afara muncii la produs, îmi fac timp pentru interiorul Windows, în modul kernel și în modul utilizator: <span class="mark">drivere, hook-uri, injectare de DLL, acces la memorie</span> și felul în care codul privilegiat comunică cu restul sistemului<sup class="note-ref">1</sup>. Curiozitatea asta influențează felul în care mă gândesc la granițele dintre componente, la scenariile de eșec și la performanță în platformele din producție.
+    <span class="note" role="note"><sup class="note-ref">1</sup> De fapt, așa am început să programez. De 13 ani vreau să înțeleg cum funcționează software-ul pe dinăuntru și, cum am crescut cu jocuri pe PC, cele două s-au întâlnit firesc. Am început să scormonesc prin memoria jocurilor cu Cheat Engine, de plăcere, apoi am continuat pe măsură ce protecțiile moderne se înăspreau. Pe parcurs am construit acest set de instrumente și alte câteva (multe nepublicate) pentru propriile experimente. Rămâne în primul rând un hobby: curiozitate față de mecanismele interne, nu o linie de produse.</span>
+  </p>
+</article>
+
+<article class="prose">
+  <h2><a href="https://github.com/zabbix-byte/ztdriver" rel="noopener" target="_blank">Drivere de kernel pentru Windows</a></h2>
+  <p>Un driver în modul kernel, scris în C++, cu o mică bibliotecă în modul utilizator. Driverul este mapat în kernel și creează un dispozitiv; un program obișnuit îi trimite cereri (IOCTL) ca să se atașeze la alt proces, să-i găsească modulele și <span class="mark">să-i citească sau să-i scrie memoria</span>.</p>
+  <pre class="machine" aria-label="Schiță ilustrativă a unui IOCTL într-un driver">// ilustrativ: granița dintre modul utilizator și kernel
+NTSTATUS DeviceControl(
+  PDEVICE_OBJECT DeviceObject,
+  PIRP Irp
+) {
+  /* validează bufferul, direcționează IOCTL-ul */
+  return STATUS_SUCCESS;
+}</pre>
+
+  <h2><a href="https://github.com/zabbix-byte/ztui" rel="noopener" target="_blank">Overlay în modul kernel și în modul utilizator</a></h2>
+  <p>Un set complet de instrumente pentru overlay: driverul de kernel, împreună cu un client în modul utilizator, pentru acces la memorie și desenare în timp real cu DirectX 11. O fereastră transparentă stă deasupra țintei și lasă clicurile să treacă, mai puțin când meniul e deschis, așa că desenează fără să preia interfața aplicației gazdă.</p>
+</article>
+
+<figure class="diagram" data-island="arch-diagram" aria-labelledby="overlay-caption-title">
+  <figcaption id="overlay-caption-title"><strong>Cum funcționează overlay-ul.</strong> <span class="muted">Citiri privilegiate din kernel, desenare din modul utilizator.</span></figcaption>
+  <button type="button" class="diagram__node diagram__node--wide" data-diagram-node
+    data-detail="Un meniu ImGui (DX11) controlează totul din modul utilizator: comutatoare, teme și opțiuni de test. Este interfața operatorului, așezată deasupra buclei de citire și desenare.">
+    <strong>Meniu ImGui (modul utilizator)</strong><span>Comutatoare, teme, comenzi</span>
+  </button>
+  <ol class="diagram__rail">
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Un driver în modul kernel (ztdriver) oferă citire și scriere privilegiată a memoriei prin IOCTL, granița pe care codul din modul utilizator nu o poate trece singur.">
+      <strong>Driver de kernel</strong><span>Citiri și scrieri privilegiate prin IOCTL</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Clientul din modul utilizator trimite driverului cereri IOCTL ca să citească și să scrie în procesul țintă, fără să deschidă el însuși un handle din modul utilizator.">
+      <strong>Client în modul utilizator</strong><span>Cere citiri prin IOCTL</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Citirile cartografiază structura memoriei procesului țintă (entități, poziții și stare), aceleași zone pe care le urmăresc sistemele de protecție.">
+      <strong>Citirea memoriei procesului</strong><span>Entități, poziții, stare</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Un overlay DX11 desenează deasupra ferestrei gazdă fără să-i preia interfața, randând la fiecare cadru starea cartografiată.">
+      <strong>Overlay DX11</strong><span>Desenează deasupra, fără să preia interfața</span></button></li>
+  </ol>
+  <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Alegeți o etapă ca să urmăriți bucla de citire și desenare.">Alegeți o etapă ca să urmăriți bucla de citire și desenare.</p>
+</figure>
+
+<article class="prose">
+  <h2><a href="https://github.com/zabbix-byte/zt_cs_cheat" rel="noopener" target="_blank">Injectare de DLL, din Python</a></h2>
+  <p>Un instrument în Python pentru clientul unui joc aflat în execuție. Încarcă un DLL în jocul care rulează, pe calea clasică: rezervă memorie în interiorul lui, scrie acolo calea DLL-ului și pornește în joc un fir de execuție care apelează LoadLibrary. Apoi citește memoria jocului folosind propriul lui tabel de offset-uri. Arhivat din 2023.</p>
+
+  <h2><a href="https://github.com/zabbix-byte/esp-opengl-csgo" rel="noopener" target="_blank">Un overlay OpenGL</a></h2>
+  <p>Un mic instrument în C++ pe care l-am construit în vreo două ore, de plăcere: o fereastră OpenGL transparentă, prin care trec clicurile, care urmărește lanțuri de pointeri prin memoria jocului și desenează la fiecare cadru ce găsește.</p>
+
+  <h2 id="open-source">Open source în Python</h2>
+  <p><a href="https://github.com/zabbix-byte/PyPulse" rel="noopener" target="_blank">PyPulse</a> este un framework pentru aplicații desktop cu backend în Python și interfață web, publicat pe PyPI.</p>
+</article>
+
+<article class="prose">
+  <h2>Proiecte secundare (de plăcere)</h2>
+  <p>Lucruri mai mici pe care le-am construit în afara muncii:</p>
+  <ul>
+    <li><a href="https://github.com/zabbix-byte/real-tars" rel="noopener" target="_blank">real-tars</a>: un robot care merge și care vede și vorbește printr-un agent AI (ESP32-S3, Radxa).</li>
+    <li><a href="https://github.com/zabbix-byte/bitcoin-ai-predictor" rel="noopener" target="_blank">bitcoin-ai-predictor</a>: prognoze ale prețului Bitcoin cu Prophet și XGBoost, pe un istoric de cinci ani.</li>
+    <li><a href="https://github.com/zabbix-byte/DiscordEasyCloner" rel="noopener" target="_blank">DiscordEasyCloner</a>: aplicație desktop care duplică servere de Discord, construită pe PyPulse.</li>
+    <li><a href="https://github.com/zabbix-byte/Talk-with-Cletus-Spuckler" rel="noopener" target="_blank">Talk with Cletus Spuckler</a>: o mică aplicație desktop cu GPT, construită ca să pun la încercare PyPulse.</li>
+    <li>Și multe altele pe <a href="https://github.com/zabbix-byte" rel="noopener" target="_blank">GitHub</a>.</li>
+  </ul>
+</article>
+{% endblock %}

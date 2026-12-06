@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Proyectos · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Proyectos · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Cómo pasa la plataforma de Valerdat de los datos del ERP a las propuestas de compra: la previsión de la demanda, la optimización de compras, la entrega nocturna y Maat, el agente de IA.{% endblock %}
+{% block og_image %}{% static 'img/og/projects.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Proyectos</h1>
+    <p>Productos que he construido de principio a fin, no una lista de subsistemas. Si quieres la versión corta, mira el <a href="{% url 'walkthrough' %}">recorrido por el sistema</a>.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/projects.svg' %}</figure>
+</div>
+
+<article class="prose company-valerdat" id="valerdat" aria-labelledby="valerdat-title">
+  <h2 id="valerdat-title">Plataforma de planificación y aprovisionamiento con IA, <a href="https://valerdat.com" rel="noopener" target="_blank">Valerdat</a></h2>
+  <p class="muted"><a href="https://valerdat.com/casosdeexito" rel="noopener" target="_blank">Casos de éxito de clientes</a></p>
+  <p>
+    La plataforma de planificación y aprovisionamiento que he liderado y diseñado en primera persona, y que he construido junto al equipo de Valerdat. Abarca la planificación de la demanda, las compras y la reposición: entran los datos de la cadena de suministro del ERP y salen previsiones y propuestas de compra. Por encima, los agentes hacen algo más que conversar: consultan la demanda, revisan las propuestas y ejecutan acciones en la plataforma.
+  </p>
+  <ul>
+    <li class="with-note">
+      Rediseñé la arquitectura de la plataforma de principio a fin<sup class="note-ref">1</sup>, y hoy planifica las compras de <span class="mark">unos 360.000 SKU en más de 160 almacenes</span>, gestiona unos 200 TB de datos y procesa cerca de 1 TB al día.
+      <span class="note" role="note"><sup class="note-ref">1</sup> El primer sistema tardaba más de seis horas incluso con un cliente pequeño y era inestable; los primeros módulos, muy acoplados entre sí, bloqueaban los despliegues. La reescritura los separó: de unas 6 horas a 1,5 de media, y la disponibilidad pasó de alrededor del 50% a cerca del 99%.</span>
+    </li>
+    <li>Trabajé en todo el stack: el backend multi-tenant en Django, el ETL distribuido (Databricks y Spark), los modelos de previsión con ML, la optimización de compras (MIP/MILP con OR-Tools y HiGHS) y la infraestructura, la observabilidad y la seguridad en AWS.</li>
+    <li class="with-note">
+      Entregué integraciones con ERP (Sage, Microsoft Dynamics 365 Business Central y SAP) mediante envíos de datos por SFTP, que figuran en el <a href="https://marketplacepartners.sage.com/soluciones/valerdat/" rel="noopener" target="_blank">Sage Marketplace</a><sup class="note-ref">2</sup>.
+      <span class="note" role="note"><sup class="note-ref">2</sup> Construidas para reducir la fricción de las implantaciones, que ponía un límite duro a lo rápido que podía escalar el negocio.</span>
+    </li>
+  </ul>
+
+  <h3 id="architecture">Arquitectura</h3>
+  <p>
+    Cómo pasa la plataforma de los datos del ERP a las propuestas de compra: el sistema analiza modelos de previsión como base de la planificación, un optimizador de compras lo convierte en propuestas de compra y la plataforma es el sistema base sobre el que construye cada cliente. Por encima, los agentes conversan y automatizan, no solo responden preguntas. Todo el recorrido está envuelto en la lógica de negocio de cada cliente: sus reglas y restricciones dan forma a la ingesta, los modelos, el optimizador de compras, la plataforma y lo que pueden hacer los agentes.
+  </p>
+</article>
+
+<figure class="diagram" data-island="arch-diagram" aria-labelledby="arch-caption-title">
+  <figcaption id="arch-caption-title"><strong>De los datos del ERP a las propuestas de compra.</strong> <span class="muted">Cada paso se ejecuta dentro de la lógica de negocio de cada cliente.</span></figcaption>
+  <button type="button" class="diagram__node diagram__node--wide" data-diagram-node
+    data-detail="Por encima del pipeline, y siempre dentro de las reglas de negocio del cliente, los agentes hablan en lenguaje natural y hacen el trabajo: consultan la demanda, revisan propuestas, lanzan automatizaciones y actúan en la plataforma. No se limitan a responder preguntas.">
+    <strong>Agentes</strong><span>Hablan, automatizan y actúan</span>
+  </button>
+  <ol class="diagram__rail">
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Las exportaciones de SAP, Business Central y Sage llegan como ficheros por SFTP. Los jobs de Databricks las limpian, aplican las reglas de negocio de ese cliente y las preparan para la previsión, todo en pools de clústeres.">
+      <strong>Ingesta</strong><span>Recoger los datos del ERP y prepararlos</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="El sistema compara modelos de previsión y se queda con el que mejor se ajusta a cada SKU y almacén. Ese análisis de modelos es la base de la planificación: la señal de la que parte el optimizador de compras.">
+      <strong>Previsión</strong><span>Análisis de modelos, la base de la planificación</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Un optimizador de compras convierte la previsión en propuestas de compra según las reglas y restricciones de compra de cada cliente. Es el paso que codifica cómo compran en realidad.">
+      <strong>Optimizador de compras</strong><span>Entran restricciones, salen propuestas de compra</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Los resultados se publican en el esquema de Postgres de cada cliente y aparecen en la plataforma en Angular. También es el sistema base: cada cliente puede construir su propio sistema sobre el nuestro, con flujos de trabajo, reglas y pantallas adaptados a su forma de trabajar.">
+      <strong>Plataforma</strong><span>El sistema base sobre el que construir</span></button></li>
+  </ol>
+  <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Elige una etapa para ver qué ocurre en ella.">Elige una etapa para ver qué ocurre en ella.</p>
+</figure>
+
+<article class="prose company-valerdat" aria-label="La arquitectura, paso a paso">
+  <ol>
+    <li><strong>Lógica de negocio.</strong> Todas las etapas siguientes son propias de cada tenant: cada cliente tiene su propio esquema de datos y su propia configuración, y sus reglas y restricciones envuelven la ingesta, los modelos, el optimizador de compras, la plataforma y las acciones de los agentes.</li>
+    <li><strong>Ingesta.</strong> Las exportaciones de SAP, Dynamics 365 Business Central y Sage llegan como ficheros por SFTP. Los jobs de Databricks validan los datos, aplican las reglas de cada cliente y preparan las variables para la previsión.</li>
+    <li><strong>Previsión.</strong> Para cada SKU y almacén, el sistema <span class="mark">evalúa 11 modelos con backtesting y se queda con el que mejor se ajusta</span>. Los modelos estadísticos (Prophet, SARIMAX, ETS, Theta, Croston para la demanda intermitente) se entrenan serie a serie en CPU con Spark; los modelos globales de deep learning (N-HiTS, NBEATSx, PatchTST) se entrenan con todas las series a la vez en GPU, así que los productos nuevos aprenden del resto del catálogo. Los hiperparámetros se ajustan con Optuna y validación cruzada para series temporales, los ganadores tienen que superar comprobaciones de coherencia frente al histórico y solo se vuelven a entrenar los productos cuya demanda se ha desviado. Cada ejecución queda registrada en MLflow, y la previsión semanal se proyecta a cifras diarias y mensuales que siempre cuadran. Esa señal es la base de la planificación.</li>
+    <li><strong>Optimizador de compras.</strong> Convierte la previsión en propuestas de compra con las restricciones de negocio de cada cliente. Primero, un motor de reglas calcula qué necesita cada producto y cuándo (punto de pedido, stock de seguridad, cobertura). Después, el optimizador afina ese plan en dos niveles: un LP global por almacén, resuelto con HiGHS, reparte la capacidad de almacenaje y el presupuesto y les asigna un precio; luego, un MILP por proveedor en OR-Tools CP-SAT fija cantidades y fechas respetando pedidos mínimos, múltiplos de palé y calendarios de entrega, y el resultado se carga en camiones. Antes de salir a producción, cada versión nueva se compara con pruebas A/B frente al motor anterior, con datos reales de clientes.</li>
+    <li><strong>Plataforma.</strong> Cada noche, unos 74 contratos de serving versionados publican los resultados del lakehouse en Lakebase Postgres, un esquema por cliente, con comprobaciones de conciliación frente a las tablas de origen; los clientes nuevos se configuran automáticamente en su primera ejecución. La API REST en Django (django-tenants, MFA, RBAC) solo lee de Postgres, y la app en Angular 22 (signals, TanStack) muestra los datos. También es nuestro sistema base: los clientes construyen su propio sistema sobre ella.</li>
+    <li><strong>Agentes.</strong> Maat, el agente de IA que funciona por encima de todo el stack, combina conversación y acciones. Un agente principal en Claude Opus planifica la respuesta y envía en paralelo agentes auxiliares en Sonnet a buscar datos con unas 50 herramientas: SQL protegido y de solo lectura sobre el esquema del propio cliente (analizado, con lista de elementos permitidos y límites de tiempo y de filas), diagnóstico de compras, series de ventas e inventario, datos externos, gráficos y el manejo del propio panel. Nunca escribe directamente: propone cambios, y solo se aplican cuando el usuario los aprueba. El conocimiento del negocio viene de RAG sobre pgvector, las respuestas se van mostrando a medida que se escriben, y el prompt caching y la compactación reducen unas 20x el coste medio por pregunta.</li>
+  </ol>
+  <p>Alrededor del producto también construí la consola interna de operaciones (Django, OAuth2, TOTP), donde damos de alta a los clientes, clonamos sus jobs de Databricks y seguimos los costes de Databricks y de IA, y la web pública con su propio CMS (Astro y React, en español e inglés), servida por la misma API.</p>
+
+  <h2 id="inditex">Plataforma de planificación estratégica, Inditex</h2>
+  <p class="company-inditex"><span class="mark">Producto interno de planificación estratégica para Inditex</span>: servicios en Django y una interfaz en React sobre Azure, con APIs y flujos de datos pensados en torno a cómo planifica y trabaja de verdad el equipo.</p>
+
+  <p class="muted">El interior de Windows, el código abierto y los proyectos personales (PyPulse, real-tars y más) están en <a href="{% url 'research' %}">Investigación</a>.</p>
+</article>
+{% endblock %}

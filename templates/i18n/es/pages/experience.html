@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static typo %}
+
+{% block title %}Experiencia · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Experiencia · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}De la administración de sistemas al cargo de CTO: Dataxip, IBM, Inditex y Valerdat. Cada puesto, contado con palabras sencillas.{% endblock %}
+{% block og_image %}{% static 'img/og/experience.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Experiencia</h1>
+    <p>De la administración de sistemas al cargo de CTO: Dataxip, IBM, Inditex y Valerdat.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/experience.svg' %}</figure>
+</div>
+<section class="path" aria-label="Puestos">
+  {% url 'skills' as skills_url %}
+  {% include 'partials/path.html' with lvl=2 stack_href=skills_url|add:'#stack' photos=True %}
+</section>
+{% endblock %}

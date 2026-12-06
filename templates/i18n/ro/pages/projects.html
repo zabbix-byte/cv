@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Proiecte · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Proiecte · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Cum ajunge platforma Valerdat de la datele din ERP la propuneri de achiziție: prognoza cererii, optimizarea achizițiilor, transferul de noapte și Maat, agentul AI.{% endblock %}
+{% block og_image %}{% static 'img/og/projects.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Proiecte</h1>
+    <p>Produse pe care le-am construit de la un capăt la altul, nu o listă de subsisteme bifate. Pentru varianta scurtă, vedeți <a href="{% url 'walkthrough' %}">turul sistemului</a>.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/projects.svg' %}</figure>
+</div>
+
+<article class="prose company-valerdat" id="valerdat" aria-labelledby="valerdat-title">
+  <h2 id="valerdat-title">Platformă AI de planificare și achiziții, <a href="https://valerdat.com" rel="noopener" target="_blank">Valerdat</a></h2>
+  <p class="muted"><a href="https://valerdat.com/casosdeexito" rel="noopener" target="_blank">Studii de caz ale clienților</a></p>
+  <p>
+    Platforma de planificare și achiziții pe care am condus-o și am proiectat-o lucrând direct la ea, și pe care am construit-o împreună cu echipa Valerdat. Acoperă planificarea cererii, achizițiile și reaprovizionarea: intră datele din ERP despre lanțul de aprovizionare, ies prognoze și propuneri de achiziție. Peste toate acestea, agenții fac mai mult decât să converseze: interoghează cererea, analizează propunerile și execută acțiuni în platformă.
+  </p>
+  <ul>
+    <li class="with-note">
+      Am refăcut arhitectura platformei de la un capăt la altul<sup class="note-ref">1</sup>, iar acum planifică achizițiile pentru <span class="mark">aproximativ 360.000 de SKU-uri în peste 160 de depozite</span>, gestionând circa 200 TB de date și procesând circa 1 TB pe zi.
+      <span class="note" role="note"><sup class="note-ref">1</sup> Primul sistem dura peste șase ore chiar și pentru un client mic și era instabil; primele module, strâns cuplate între ele, blocau lansările. Rescrierea le-a separat: în medie, de la aproximativ 6 ore la 1,5, iar disponibilitatea de la aproximativ 50% la circa 99%.</span>
+    </li>
+    <li>Am lucrat pe tot stack-ul: backendul Django multi-tenant, ETL-ul distribuit (Databricks și Spark), modelele ML de prognoză, optimizarea achizițiilor (MIP/MILP cu OR-Tools și HiGHS), precum și infrastructura AWS, observabilitatea și securitatea.</li>
+    <li class="with-note">
+      Am livrat integrări ERP (Sage, Microsoft Dynamics 365 Business Central și SAP) prin fluxuri de date SFTP, listate pe <a href="https://marketplacepartners.sage.com/soluciones/valerdat/" rel="noopener" target="_blank">Sage Marketplace</a><sup class="note-ref">2</sup>.
+      <span class="note" role="note"><sup class="note-ref">2</sup> Construite ca să reducă fricțiunile de la implementare, care limitau strict cât de repede putea crește afacerea.</span>
+    </li>
+  </ul>
+
+  <h3 id="architecture">Arhitectura</h3>
+  <p>
+    Cum ajunge platforma de la datele din ERP la propuneri de achiziție: sistemul analizează modele de prognoză ca bază pentru planificare, un optimizator de achiziții transformă rezultatul în propuneri de achiziție, iar platforma este sistemul de bază pe care construiește fiecare client. Deasupra, agenții conversează și automatizează, nu doar răspund la întrebări. Întregul traseu este încadrat de logica de business a fiecărui client: regulile și constrângerile lui modelează ingestia, modelele, optimizatorul de achiziții, platforma și ce au voie să facă agenții.
+  </p>
+</article>
+
+<figure class="diagram" data-island="arch-diagram" aria-labelledby="arch-caption-title">
+  <figcaption id="arch-caption-title"><strong>De la datele din ERP la propuneri de achiziție.</strong> <span class="muted">Fiecare pas rulează în cadrul logicii de business proprii clientului.</span></figcaption>
+  <button type="button" class="diagram__node diagram__node--wide" data-diagram-node
+    data-detail="Peste tot acest flux, și tot în cadrul regulilor de business ale clientului, agenții vorbesc în limbaj natural și fac munca: interoghează cererea, analizează propunerile, declanșează automatizări și acționează în platformă. Nu doar răspund la întrebări.">
+    <strong>Agenți</strong><span>Conversează, automatizează și acționează</span>
+  </button>
+  <ol class="diagram__rail">
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Exporturile ERP din SAP, Business Central și Sage sosesc ca fișiere prin SFTP. Joburile Databricks le curăță, aplică regulile de business ale clientului respectiv și le pregătesc pentru prognoză, totul pe pool-uri de clustere.">
+      <strong>Ingestie</strong><span>Preia datele din ERP și le pregătește</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Sistemul compară modele de prognoză și îl păstrează pe cel mai potrivit pentru fiecare SKU și depozit. Această analiză a modelelor este baza planificării: semnalul de la care pornește optimizatorul de achiziții.">
+      <strong>Prognoză</strong><span>Analiza modelelor, baza planificării</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Un optimizator de achiziții transformă prognoza în propuneri de achiziție, respectând regulile și constrângerile de cumpărare ale fiecărui client. Acesta este pasul care codifică felul în care clientul cumpără de fapt.">
+      <strong>Optimizator de achiziții</strong><span>Intră constrângeri, ies propuneri de achiziție</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Rezultatele sunt publicate în schema Postgres a fiecărui client și apar în platforma Angular. Este și sistemul de bază: fiecare client își poate construi propriul sistem peste al nostru, cu fluxuri de lucru, reguli și interfețe adaptate felului în care lucrează.">
+      <strong>Platformă</strong><span>Sistemul de bază pe care se construiește</span></button></li>
+  </ol>
+  <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Alegeți o etapă ca să vedeți ce se întâmplă acolo.">Alegeți o etapă ca să vedeți ce se întâmplă acolo.</p>
+</figure>
+
+<article class="prose company-valerdat" aria-label="Arhitectura, pas cu pas">
+  <ol>
+    <li><strong>Logica de business.</strong> Toate etapele de mai jos sunt specifice fiecărui tenant: fiecare client are propria schemă de date și propria configurație, iar regulile și constrângerile lui încadrează ingestia, modelele, optimizatorul de achiziții, platforma și acțiunile agenților.</li>
+    <li><strong>Ingestia.</strong> Exporturile ERP din SAP, Dynamics 365 Business Central și Sage sosesc ca fișiere prin SFTP. Joburile Databricks validează datele, aplică regulile fiecărui client și pregătesc feature-urile pentru prognoză.</li>
+    <li><strong>Prognoza.</strong> Pentru fiecare SKU și depozit, sistemul <span class="mark">testează 11 modele pe istoric și îl păstrează pe cel mai potrivit</span>. Modelele statistice (Prophet, SARIMAX, ETS, Theta, Croston pentru cererea intermitentă) se antrenează pe fiecare serie în parte, pe CPU, cu Spark; modelele globale de deep learning (N-HiTS, NBEATSx, PatchTST) se antrenează pe toate seriile deodată, pe GPU, așa că produsele noi învață din restul catalogului. Hiperparametrii sunt ajustați cu Optuna și validare încrucișată pe serii de timp, modelele câștigătoare trebuie să treacă verificări de bun-simț față de istoric și sunt reantrenate doar produsele a căror cerere s-a schimbat. Fiecare rulare este urmărită în MLflow, iar prognoza săptămânală este proiectată în cifre zilnice și lunare care se însumează mereu corect. Acest semnal este baza planificării.</li>
+    <li><strong>Optimizatorul de achiziții.</strong> Transformă prognoza în propuneri de achiziție, respectând constrângerile de business ale fiecărui client. Mai întâi, un motor de reguli calculează de ce are nevoie fiecare produs și când (punctul de reaprovizionare, stocul de siguranță, acoperirea). Apoi optimizatorul rafinează acest plan pe două niveluri: un LP global pentru fiecare depozit, rezolvat cu HiGHS, împarte capacitatea de stocare și bugetul și le atribuie un preț; apoi un MILP pentru fiecare furnizor, în OR-Tools CP-SAT, stabilește cantitățile și datele respectând comenzile minime, multiplii de palet și calendarele de livrare, iar rezultatul este încărcat în camioane. Versiunile noi sunt testate A/B față de motorul anterior, pe date reale ale clienților, înainte de a fi lansate.</li>
+    <li><strong>Platforma.</strong> În fiecare noapte, aproximativ 74 de contracte versionate de servire a datelor publică rezultatele din lakehouse în Lakebase Postgres, câte o schemă pentru fiecare client, cu verificări de reconciliere față de tabelele sursă; clienții noi sunt configurați automat la prima rulare. API-ul REST Django (django-tenants, MFA, RBAC) citește doar din Postgres, iar aplicația Angular 22 (signals, TanStack) prezintă datele. Este și sistemul nostru de bază: clienții își construiesc propriul sistem peste el.</li>
+    <li><strong>Agenții.</strong> Maat, agentul AI care stă deasupra întregului stack, combină conversația cu acțiunile. Un agent principal pe Claude Opus planifică răspunsul și trimite în paralel agenți auxiliari pe Sonnet să aducă date prin aproximativ 50 de instrumente: SQL protejat, doar de citire, pe schema proprie a clientului (parsat, verificat pe o listă de permisiuni, limitat ca timp și număr de rânduri), diagnosticul achizițiilor, serii de vânzări și de stocuri, date externe, grafice și chiar controlul panoului. Nu scrie niciodată direct: propune modificări, iar acestea se aplică doar după ce utilizatorul le aprobă. Cunoștințele de business vin din RAG pe pgvector, răspunsurile se transmit în flux pe măsură ce sunt scrise, iar cache-ul de prompturi și compactarea au redus costul mediu pe întrebare de aproximativ 20x.</li>
+  </ol>
+  <p>În jurul produsului am construit și consola internă de operațiuni (Django, OAuth2, TOTP), unde integrăm clienții noi, le clonăm joburile Databricks și urmărim costurile Databricks și AI, precum și site-ul public cu propriul CMS (Astro și React, în spaniolă și engleză), servit de același API.</p>
+
+  <h2 id="inditex">Platformă de planificare strategică, Inditex</h2>
+  <p class="company-inditex"><span class="mark">Produs intern de planificare strategică pentru Inditex</span>: servicii Django și o interfață React pe Azure, cu API-uri și fluxuri de date gândite în jurul felului în care echipa planifică și lucrează de fapt.</p>
+
+  <p class="muted">Interiorul Windows, proiectele open-source și cele personale (PyPulse, real-tars și altele) se găsesc la <a href="{% url 'research' %}">Cercetare</a>.</p>
+</article>
+{% endblock %}

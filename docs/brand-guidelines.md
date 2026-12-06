@@ -113,7 +113,7 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 
 - STIX Two Text for everything people read. Self-hosted: `static/fonts/stix-var-latin.woff2` (variable, 400 to 700) and `static/fonts/STIXTwoText-Italic.woff2`.
 - Display: weight about 520, tracking -0.03em, tight leading. Body: 400 with generous leading (1.58).
-- Fragment Mono (`static/fonts/FragmentMono-Regular-latin.woff2`) only for machine-like text: the address, years on an axis, a hex dump, code.
+- Fragment Mono (`static/fonts/FragmentMono-Regular-latin.woff2`, plus `-latin-ext` for Romanian) only for machine-like text: the address, years on an axis, a hex dump, code.
 - Sentence case everywhere. Lining figures for numbers.
 
 ## The highlighter rule

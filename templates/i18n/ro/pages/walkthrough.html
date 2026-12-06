@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static typo vite %}
+
+{% block title %}Turul sistemului · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Cum transformă platforma Valerdat, în fiecare noapte, datele din ERP ale fiecărui client în propuneri de achiziție: fluxurile de date, prognoza cererii, optimizatorul de achiziții, transferul de noapte și Maat, agentul AI.{% endblock %}
+{% block og_title %}Turul sistemului · Vasile Ovidiu Ichim{% endblock %}
+{% block og_description %}Cum transformă platforma Valerdat, în fiecare noapte, datele din ERP ale fiecărui client în propuneri de achiziție, în zece slide-uri.{% endblock %}
+{% block og_image %}{% static 'img/og/walkthrough.png' %}{% endblock %}
+
+{% block head %}
+<script>
+  // Înainte de prima randare: așază slide-urile ca prezentare, dacă nu este activată Citirea rapidă (walkthrough.ts).
+  (function (d) {
+    d.classList.add("wt-js");
+    if (d.dataset.mode !== "read") d.classList.add("deck-on");
+  })(document.documentElement);
+</script>
+{% vite_entry 'src/pages/walkthrough.ts' %}
+{% endblock %}
+
+{% block body_class %}is-deck{% endblock %}
+{% block page_class %}page--deck{% endblock %}
+
+{% block content %}
+<div class="deck" data-deck>
+  <div class="deck__track" id="deck-track" data-deck-track>
+
+    <section class="slide slide--title" id="slide-1" data-n="1">
+      <div class="slide__inner">
+        <h1 class="slide__title">De la datele din ERP la o comandă de achiziție</h1>
+        <p class="slide__lede">Cum transformă platforma Valerdat, în fiecare noapte, datele din ERP ale fiecărui client în propuneri de achiziție, și părțile ei pe care le-am proiectat și construit.</p>
+        <p class="slide__hint">Folosiți tastele săgeți sau butoanele de mai jos ca să treceți de la un slide la altul. Pe telefon, glisați.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-2" data-n="2">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Ce trebuie cumpărat și când</h2>
+          <p>Orice companie care ține stocuri trebuie să decidă ce să cumpere și când, pentru fiecare produs din fiecare depozit. Iar fiecare furnizor are propriile reguli: comenzi minime, dimensiuni de palet, zile de livrare.</p>
+          <p>Platforma face această muncă în fiecare noapte. Citește datele din ERP ale clientului, prognozează cererea și propune comenzile de achiziție, iar Maat, agentul ei AI, îi ajută pe achizitori să acționeze pe baza lor.</p>
+        </div>
+        <div class="slide__exhibit">
+          <div class="po" role="group" aria-labelledby="po-title">
+            <p class="po__title" id="po-title">Comandă de achiziție</p>
+            <dl class="po__fields">
+              <div><dt>Produs</dt><dd>din ERP</dd></div>
+              <div><dt>Depozit</dt><dd>din ERP</dd></div>
+              <div><dt>Furnizor</dt><dd>din ERP</dd></div>
+              <div class="is-open" style="--i: 0"><dt>Cantitate</dt><dd><span class="mark">de decis</span></dd></div>
+              <div class="is-open" style="--i: 1"><dt>Zi de livrare</dt><dd><span class="mark">de decis</span></dd></div>
+            </dl>
+            <p class="po__note">În limitele comenzii minime, ale dimensiunii paletului și ale zilelor de livrare ale furnizorului.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-3" data-n="3">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Sosesc datele nopții</h2>
+          <p>Clienții își gestionează afacerea cu sisteme ERP precum Sage, Business Central și SAP. Ca Founding Engineer, am conectat platforma la ele prin fluxuri de date SFTP, iar platforma este listată pe <a href="https://marketplacepartners.sage.com/soluciones/valerdat/" rel="noopener" target="_blank">Sage Marketplace</a>.</p>
+          <p>În fiecare noapte, exporturile lor sosesc ca fișiere. Joburi pe Databricks le curăță, aplică regulile proprii ale clientului și le pregătesc pentru prognoză.</p>
+        </div>
+        <div class="slide__exhibit">
+          <ol class="pipe" aria-label="Cum sosesc datele unui client">
+            <li class="pipe__node">
+              <strong>ERP-ul clientului</strong>
+              <ul class="badges" aria-label="De exemplu">
+                <li class="badge">Sage</li>
+                <li class="badge">Business Central</li>
+                <li class="badge">SAP</li>
+              </ul>
+            </li>
+            <li class="pipe__node"><strong>Fluxuri de date SFTP</strong><span>Exporturile sosesc ca fișiere în fiecare noapte</span></li>
+            <li class="pipe__node"><strong>Databricks</strong><span>Curățate, cu regulile proprii ale clientului aplicate, gata pentru prognoză</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-4" data-n="4">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">O prognoză pentru fiecare produs, în fiecare depozit</h2>
+          <p>Am proiectat sistemul de machine learning care prognozează cererea. Pentru fiecare produs și depozit, încearcă <span class="mark">11 modele</span> și îl păstrează pe cel care prezice cel mai bine.</p>
+          <p>Modelele statistice clasice concurează cu cele de deep learning. Modelele de deep learning învață din tot catalogul, așa că un produs nou poate învăța de la celelalte.</p>
+        </div>
+        <div class="slide__exhibit">
+          {% for system in cv.SYSTEMS %}{% if system.id == "forecast" %}
+          <ol class="flow" aria-label="Cum se face prognoza">
+            {% for step in system.steps %}<li class="flow__step">{{ step|smart }}</li>{% endfor %}
+          </ol>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-5" data-n="5">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">De la prognoză la propunerea de achiziție</h2>
+          <p>Am proiectat optimizatorul de achiziții. Transformă prognozele în propuneri de achiziție care respectă comenzile minime, dimensiunile de palet și zilele de livrare ale fiecărui furnizor.</p>
+          <p>Calculează de ce are nevoie fiecare produs, împarte spațiul și bugetul fiecărui depozit, apoi potrivește fiecare comandă la furnizorul ei și încarcă rezultatul în camioane.</p>
+          <p>Împărțirea muncii în loturi a redus o rulare de noapte de la <span class="mark">175 la 25 de minute</span>.</p>
+        </div>
+        <div class="slide__exhibit">
+          <figure class="chart chart--lead" data-chart data-labels="Înainte|Acum" data-texts="{{ cv.LEDGER.3.1 }}|{{ cv.LEDGER.3.2 }}">
+            <figcaption>{{ cv.LEDGER.3.0 }}, înainte și acum</figcaption>
+            <div class="chart__plot"><canvas aria-hidden="true"></canvas></div>
+            <table class="chart__table">
+              <tbody>
+                <tr><th scope="row">Înainte</th><td>{{ cv.LEDGER.3.1 }}</td></tr>
+                <tr><th scope="row">Acum</th><td>{{ cv.LEDGER.3.2 }}</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-6" data-n="6">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Transferul de noapte</h2>
+          <p>Când rezultatele nopții sunt gata, ele trebuie să ajungă la fiecare client. Am refăcut acest pas: <span class="mark">aproximativ 74 de fluxuri de date</span> le publică în baza de date proprie a fiecărui client.</p>
+          <p>Fiecare flux își verifică cifrele față de sursă, iar un client nou este configurat automat la prima rulare.</p>
+        </div>
+        <div class="slide__exhibit">
+          <ol class="pipe" aria-label="Cum ajung rezultatele la fiecare client">
+            <li class="pipe__node"><strong>Platforma de date</strong><span>Prognozele și propunerile nopții sunt gata</span></li>
+            <li class="pipe__node"><strong>Aproximativ 74 de fluxuri de date</strong><span>Fiecare își verifică cifrele față de sursă</span></li>
+            <li class="pipe__node"><strong>Baza de date proprie a fiecărui client</strong><span>Un client nou este configurat automat la prima rulare</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-7" data-n="7">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Platforma și instrumentele din jurul ei</h2>
+          <p>Platforma este locul unde achizitorii lucrează cu prognozele și propunerile lor de achiziție. Ca Founding Engineer, i-am construit nucleul de la zero: backendul, aplicația web și infrastructura cloud pe AWS.</p>
+          <p>În jurul ei am construit consola internă și site-ul public. În spatele tuturor: <span class="mark">aproximativ 2.500 de teste automate</span> și lansări care ajung la fiecare client fără întreruperi.</p>
+        </div>
+        <div class="slide__exhibit">
+          <table class="ledger__table uses">
+            <caption class="sr-only">Platforma și instrumentele din jurul ei</caption>
+            <thead>
+              <tr><th scope="col">Componentă</th><th scope="col">Ce face</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Platforma</th><td>Achizitorii își văd prognozele și propunerile de achiziție, iar clienții își construiesc peste ea propriile fluxuri de lucru.</td></tr>
+              <tr><th scope="row">Consola</th><td>Echipa integrează clienții noi dintr-un singur ecran și ține sub control costurile de cloud și AI.</td></tr>
+              <tr><th scope="row">Site-ul public</th><td>În spaniolă și engleză, cu propriul editor de conținut, servit de același backend.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-8" data-n="8">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Maat, agentul AI</h2>
+          <p>Am proiectat și construit Maat, agentul AI din platformă. Achizitorii îi pun întrebări în limbaj natural; Maat le analizează datele, explică ce se întâmplă și sugerează modificări.</p>
+          <p>Nimic nu se schimbă de la sine: o sugestie se aplică doar după ce achizitorul o aprobă. Am făcut, de asemenea, fiecare răspuns <span class="mark">de aproximativ 20 de ori mai ieftin</span>.</p>
+        </div>
+        <div class="slide__exhibit">
+          {% for system in cv.SYSTEMS %}{% if system.id == "maat" %}
+          <ol class="flow" aria-label="Cum răspunde Maat">
+            {% for step in system.steps %}<li class="flow__step">{{ step|smart }}</li>{% endfor %}
+          </ol>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ledger" id="slide-9" data-n="9">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Înainte și acum</h2>
+          <p>Când am preluat rolul de Technical Lead, sistemele inițiale de prognoză și de achiziții cădeau în mod repetat. Am reconstruit platforma de la un capăt la altul pe Databricks.</p>
+        </div>
+        <table class="ledger__table slide__table">
+          <caption class="sr-only">Rezultate la Valerdat, înainte și acum</caption>
+          <thead>
+            <tr><th scope="col">Indicator</th><th scope="col">Înainte</th><th scope="col">Acum</th></tr>
+          </thead>
+          <tbody>
+            {% for label, before, after in cv.LEDGER %}
+            <tr style="--i: {{ forloop.counter0 }}">
+              <th scope="row">{{ label }}</th>
+              <td class="ledger__before">{% if before %}<s>{{ before }}</s>{% endif %}</td>
+              <td class="ledger__after"><span class="mark">{{ after }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {# The table above is the text for these two charts, so screen readers skip them. #}
+        <div class="slide__charts" aria-hidden="true">
+          <figure class="chart chart--aux" data-chart data-labels="Înainte|Acum" data-max="100" data-texts="{{ cv.LEDGER.1.1 }}|{{ cv.LEDGER.1.2 }}">
+            <figcaption>{{ cv.LEDGER.1.0 }}</figcaption>
+            <div class="chart__plot"><canvas></canvas></div>
+          </figure>
+          <figure class="chart chart--aux" data-chart data-labels="Înainte|Acum" data-texts="{{ cv.LEDGER.2.1 }}|{{ cv.LEDGER.2.2 }}">
+            <figcaption>{{ cv.LEDGER.2.0 }}</figcaption>
+            <div class="chart__plot"><canvas></canvas></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--close" id="slide-10" data-n="10">
+      <div class="slide__inner">
+        <h2 class="slide__title">Unde a ajuns astăzi</h2>
+        <p class="slide__statement">{{ cv.SCALE }}</p>
+        <p class="slide__close">O folosesc peste 50 de clienți B2B (companii). Conduc tehnologia companiei ca CTO și scriu în continuare cod pentru cele mai dificile părți.</p>
+        <p class="slide__actions">
+          <a class="button" href="{% url 'projects' %}">Detalii tehnice pe pagina Proiecte</a>
+          <a class="button" href="{% url 'download_cv_pdf' %}">Descărcați CV-ul în engleză (PDF)</a>
+          <a class="button button--quiet deck-only" href="#1" data-deck-to="1">Reluați de la început</a>
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="deck__bar" aria-label="Slide-uri">
+    <ol class="deck__route" aria-label="Fluxul de noapte">
+      <li><a href="#3" data-deck-to="3">Date ERP</a></li>
+      <li><a href="#4" data-deck-to="4">Prognoză</a></li>
+      <li><a href="#5" data-deck-to="5">Optimizator</a></li>
+      <li><a href="#6" data-deck-to="6">Transfer</a></li>
+      <li><a href="#7" data-deck-to="7">Platformă</a></li>
+      <li><a href="#8" data-deck-to="8">Maat</a></li>
+    </ol>
+    <div class="deck__controls">
+      <button type="button" class="button" data-deck-prev aria-controls="deck-track" aria-keyshortcuts="ArrowLeft">Anterior</button>
+      <p class="deck__count"><span data-deck-current>1</span> / 10</p>
+      <button type="button" class="button" data-deck-next aria-controls="deck-track" aria-keyshortcuts="ArrowRight">Următor</button>
+    </div>
+    <p class="sr-only" aria-live="polite" data-deck-status></p>
+  </nav>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

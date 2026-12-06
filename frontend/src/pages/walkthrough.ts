@@ -6,6 +6,7 @@
 // is idle, and each chart is drawn when its figure comes into view.
 import "../styles/walkthrough.css";
 import { isReadMode, prefersReducedMotion, whenIdle } from "../core/env";
+import { words } from "../core/i18n";
 import { MODE_EVENT } from "../core/mode";
 
 type ChartsModule = typeof import("./walkthrough-charts");
@@ -43,6 +44,7 @@ function setupDeck(deck: HTMLElement) {
   }
 
   const total = slides.length;
+  const w = words();
   let current = 0;
   let live = false;
   let settleTimer = 0;
@@ -74,7 +76,7 @@ function setupDeck(deck: HTMLElement) {
       current = target;
       render();
       history.replaceState(history.state, "", `#${current + 1}`);
-      status!.textContent = `Slide ${current + 1} of ${total}: ${titleOf(current)}`;
+      status!.textContent = w.slideStatus(current + 1, total, titleOf(current));
       if (focusWasInside) slides[current].focus({ preventScroll: true });
     }
     track!.scrollTo({ left: slides[current].offsetLeft, behavior: behavior(smooth) });
@@ -170,12 +172,12 @@ function setupDeck(deck: HTMLElement) {
     root.classList.add("deck-on");
     deck.classList.add("is-live");
     deck.setAttribute("role", "region");
-    deck.setAttribute("aria-roledescription", "slide deck");
-    deck.setAttribute("aria-label", "System walkthrough");
+    deck.setAttribute("aria-roledescription", w.deckRole);
+    deck.setAttribute("aria-label", w.deck);
     slides.forEach((slide, i) => {
       slide.setAttribute("role", "group");
-      slide.setAttribute("aria-roledescription", "slide");
-      slide.setAttribute("aria-label", `${i + 1} of ${total}`);
+      slide.setAttribute("aria-roledescription", w.slideRole);
+      slide.setAttribute("aria-label", w.slideOf(i + 1, total));
       slide.tabIndex = -1;
     });
     current = slideFromHash(total) ?? 0;

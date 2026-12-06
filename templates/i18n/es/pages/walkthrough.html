@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static typo vite %}
+
+{% block title %}Recorrido por el sistema · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Cómo la plataforma de Valerdat convierte cada noche los datos del ERP de cada cliente en propuestas de compra: los envíos de datos, la previsión de la demanda, el optimizador de compras, la entrega nocturna y Maat, el agente de IA.{% endblock %}
+{% block og_title %}Recorrido por el sistema · Vasile Ovidiu Ichim{% endblock %}
+{% block og_description %}Cómo la plataforma de Valerdat convierte cada noche los datos del ERP de cada cliente en propuestas de compra, en diez diapositivas.{% endblock %}
+{% block og_image %}{% static 'img/og/walkthrough.png' %}{% endblock %}
+
+{% block head %}
+<script>
+  // Antes del primer pintado: monta las diapositivas como presentación, salvo que esté activa la Lectura rápida (walkthrough.ts).
+  (function (d) {
+    d.classList.add("wt-js");
+    if (d.dataset.mode !== "read") d.classList.add("deck-on");
+  })(document.documentElement);
+</script>
+{% vite_entry 'src/pages/walkthrough.ts' %}
+{% endblock %}
+
+{% block body_class %}is-deck{% endblock %}
+{% block page_class %}page--deck{% endblock %}
+
+{% block content %}
+<div class="deck" data-deck>
+  <div class="deck__track" id="deck-track" data-deck-track>
+
+    <section class="slide slide--title" id="slide-1" data-n="1">
+      <div class="slide__inner">
+        <h1 class="slide__title">De los datos del ERP a un pedido de compra</h1>
+        <p class="slide__lede">Cómo la plataforma de Valerdat convierte cada noche los datos del ERP de cada cliente en propuestas de compra, y qué partes diseñé y construí yo.</p>
+        <p class="slide__hint">Usa las flechas del teclado o los botones de abajo para pasar de una diapositiva a otra. En el móvil, desliza el dedo.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-2" data-n="2">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Qué comprar y cuándo</h2>
+          <p>Toda empresa que tiene stock debe decidir qué comprar y cuándo, para cada producto en cada almacén. Y cada proveedor tiene sus propias reglas: pedidos mínimos, tamaños de palé, días de entrega.</p>
+          <p>La plataforma hace ese trabajo cada noche. Lee los datos del ERP del cliente, prevé la demanda y propone los pedidos de compra, y Maat, su agente de IA, ayuda a los compradores a actuar sobre ellos.</p>
+        </div>
+        <div class="slide__exhibit">
+          <div class="po" role="group" aria-labelledby="po-title">
+            <p class="po__title" id="po-title">Pedido de compra</p>
+            <dl class="po__fields">
+              <div><dt>Producto</dt><dd>del ERP</dd></div>
+              <div><dt>Almacén</dt><dd>del ERP</dd></div>
+              <div><dt>Proveedor</dt><dd>del ERP</dd></div>
+              <div class="is-open" style="--i: 0"><dt>Cantidad</dt><dd><span class="mark">por decidir</span></dd></div>
+              <div class="is-open" style="--i: 1"><dt>Día de entrega</dt><dd><span class="mark">por decidir</span></dd></div>
+            </dl>
+            <p class="po__note">Dentro del pedido mínimo, el tamaño de palé y los días de entrega del proveedor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-3" data-n="3">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Llegan los datos de la noche</h2>
+          <p>Los clientes gestionan su negocio con sistemas ERP como Sage, Business Central y SAP. Como Founding Engineer conecté la plataforma con ellos mediante envíos de datos por SFTP, y figura en el <a href="https://marketplacepartners.sage.com/soluciones/valerdat/" rel="noopener" target="_blank">Sage Marketplace</a>.</p>
+          <p>Cada noche, sus exportaciones llegan como ficheros. Unos procesos en Databricks los limpian, aplican las reglas propias de ese cliente y los dejan listos para la previsión.</p>
+        </div>
+        <div class="slide__exhibit">
+          <ol class="pipe" aria-label="Cómo llegan los datos de un cliente">
+            <li class="pipe__node">
+              <strong>El ERP del cliente</strong>
+              <ul class="badges" aria-label="Por ejemplo">
+                <li class="badge">Sage</li>
+                <li class="badge">Business Central</li>
+                <li class="badge">SAP</li>
+              </ul>
+            </li>
+            <li class="pipe__node"><strong>Envíos de datos por SFTP</strong><span>Las exportaciones llegan como ficheros cada noche</span></li>
+            <li class="pipe__node"><strong>Databricks</strong><span>Se limpian, se aplican las reglas propias del cliente y quedan listos para la previsión</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-4" data-n="4">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Una previsión para cada producto, en cada almacén</h2>
+          <p>Diseñé el sistema de machine learning que prevé la demanda. Para cada producto y almacén prueba <span class="mark">11 modelos</span> y se queda con el que mejor predice.</p>
+          <p>Los modelos estadísticos clásicos compiten con los de deep learning. Los modelos de deep learning aprenden de todo el catálogo, así que un producto nuevo puede aprender del resto.</p>
+        </div>
+        <div class="slide__exhibit">
+          {% for system in cv.SYSTEMS %}{% if system.id == "forecast" %}
+          <ol class="flow" aria-label="Cómo se hace la previsión">
+            {% for step in system.steps %}<li class="flow__step">{{ step|smart }}</li>{% endfor %}
+          </ol>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-5" data-n="5">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">De la previsión a la propuesta de compra</h2>
+          <p>Diseñé el optimizador de compras. Convierte las previsiones en propuestas de compra que respetan los pedidos mínimos, los tamaños de palé y los días de entrega de cada proveedor.</p>
+          <p>Calcula qué necesita cada producto, reparte el espacio y el presupuesto de cada almacén, después ajusta cada pedido a su proveedor y carga el resultado en camiones.</p>
+          <p>Dividir el trabajo en lotes redujo una ejecución nocturna de <span class="mark">175 a 25 minutos</span>.</p>
+        </div>
+        <div class="slide__exhibit">
+          <figure class="chart chart--lead" data-chart data-labels="Antes|Ahora" data-texts="{{ cv.LEDGER.3.1 }}|{{ cv.LEDGER.3.2 }}">
+            <figcaption>{{ cv.LEDGER.3.0 }}, antes y ahora</figcaption>
+            <div class="chart__plot"><canvas aria-hidden="true"></canvas></div>
+            <table class="chart__table">
+              <tbody>
+                <tr><th scope="row">Antes</th><td>{{ cv.LEDGER.3.1 }}</td></tr>
+                <tr><th scope="row">Ahora</th><td>{{ cv.LEDGER.3.2 }}</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-6" data-n="6">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">La entrega nocturna</h2>
+          <p>Cuando los resultados de la noche están listos, tienen que llegar a cada cliente. Rehíce ese paso: <span class="mark">unos 74 flujos de datos</span> los publican en la base de datos propia de cada cliente.</p>
+          <p>Cada flujo comprueba sus cifras frente al origen, y un cliente nuevo se configura automáticamente en su primera ejecución.</p>
+        </div>
+        <div class="slide__exhibit">
+          <ol class="pipe" aria-label="Cómo llegan los resultados a cada cliente">
+            <li class="pipe__node"><strong>La plataforma de datos</strong><span>Las previsiones y propuestas de la noche están listas</span></li>
+            <li class="pipe__node"><strong>Unos 74 flujos de datos</strong><span>Cada uno comprueba sus cifras frente al origen</span></li>
+            <li class="pipe__node"><strong>La base de datos propia de cada cliente</strong><span>Un cliente nuevo se configura automáticamente en su primera ejecución</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-7" data-n="7">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">La plataforma y las herramientas a su alrededor</h2>
+          <p>La plataforma es donde los compradores trabajan con sus previsiones y propuestas de compra. Como Founding Engineer construí su núcleo desde cero: el backend, la aplicación web y la infraestructura en la nube sobre AWS.</p>
+          <p>A su alrededor construí la consola interna y la web pública. Detrás de todo ello hay <span class="mark">unas 2.500 pruebas automáticas</span> y despliegues que llegan a todos los clientes sin interrumpir el servicio.</p>
+        </div>
+        <div class="slide__exhibit">
+          <table class="ledger__table uses">
+            <caption class="sr-only">La plataforma y las herramientas a su alrededor</caption>
+            <thead>
+              <tr><th scope="col">Parte</th><th scope="col">Qué hace</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">La plataforma</th><td>Los compradores ven sus previsiones y propuestas de compra, y los clientes construyen encima sus propios flujos de trabajo.</td></tr>
+              <tr><th scope="row">La consola</th><td>El equipo da de alta a los clientes nuevos desde una sola pantalla y mantiene bajo control los costes de nube y de IA.</td></tr>
+              <tr><th scope="row">La web pública</th><td>En español e inglés, con su propio editor de contenidos, servida por el mismo backend.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-8" data-n="8">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Maat, el agente de IA</h2>
+          <p>Diseñé y construí Maat, el agente de IA de la plataforma. Los compradores le hacen preguntas en lenguaje natural; Maat examina sus datos, explica qué está pasando y sugiere cambios.</p>
+          <p>Nada cambia por sí solo: una sugerencia solo se aplica cuando el comprador la aprueba. Además, hice que cada respuesta fuera <span class="mark">unas 20 veces más barata</span>.</p>
+        </div>
+        <div class="slide__exhibit">
+          {% for system in cv.SYSTEMS %}{% if system.id == "maat" %}
+          <ol class="flow" aria-label="Cómo responde Maat">
+            {% for step in system.steps %}<li class="flow__step">{{ step|smart }}</li>{% endfor %}
+          </ol>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ledger" id="slide-9" data-n="9">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Antes y ahora</h2>
+          <p>Cuando asumí el rol de Tech Lead, los sistemas originales de previsión y compras fallaban una y otra vez. Rehíce la plataforma de principio a fin sobre Databricks.</p>
+        </div>
+        <table class="ledger__table slide__table">
+          <caption class="sr-only">Resultados en Valerdat, antes y ahora</caption>
+          <thead>
+            <tr><th scope="col">Indicador</th><th scope="col">Antes</th><th scope="col">Ahora</th></tr>
+          </thead>
+          <tbody>
+            {% for label, before, after in cv.LEDGER %}
+            <tr style="--i: {{ forloop.counter0 }}">
+              <th scope="row">{{ label }}</th>
+              <td class="ledger__before">{% if before %}<s>{{ before }}</s>{% endif %}</td>
+              <td class="ledger__after"><span class="mark">{{ after }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {# The table above is the text for these two charts, so screen readers skip them. #}
+        <div class="slide__charts" aria-hidden="true">
+          <figure class="chart chart--aux" data-chart data-labels="Antes|Ahora" data-max="100" data-texts="{{ cv.LEDGER.1.1 }}|{{ cv.LEDGER.1.2 }}">
+            <figcaption>{{ cv.LEDGER.1.0 }}</figcaption>
+            <div class="chart__plot"><canvas></canvas></div>
+          </figure>
+          <figure class="chart chart--aux" data-chart data-labels="Antes|Ahora" data-texts="{{ cv.LEDGER.2.1 }}|{{ cv.LEDGER.2.2 }}">
+            <figcaption>{{ cv.LEDGER.2.0 }}</figcaption>
+            <div class="chart__plot"><canvas></canvas></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--close" id="slide-10" data-n="10">
+      <div class="slide__inner">
+        <h2 class="slide__title">En qué punto está hoy</h2>
+        <p class="slide__statement">{{ cv.SCALE }}</p>
+        <p class="slide__close">La usan más de 50 clientes empresariales B2B. Lidero la tecnología de la empresa como CTO y sigo escribiendo código en las partes más difíciles.</p>
+        <p class="slide__actions">
+          <a class="button" href="{% url 'projects' %}">Detalle técnico en la página de Proyectos</a>
+          <a class="button" href="{% url 'download_cv_pdf' %}">Descargar CV en inglés (PDF)</a>
+          <a class="button button--quiet deck-only" href="#1" data-deck-to="1">Volver a empezar</a>
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="deck__bar" aria-label="Diapositivas">
+    <ol class="deck__route" aria-label="El flujo nocturno">
+      <li><a href="#3" data-deck-to="3">Datos del ERP</a></li>
+      <li><a href="#4" data-deck-to="4">Previsión</a></li>
+      <li><a href="#5" data-deck-to="5">Optimizador</a></li>
+      <li><a href="#6" data-deck-to="6">Entrega</a></li>
+      <li><a href="#7" data-deck-to="7">Plataforma</a></li>
+      <li><a href="#8" data-deck-to="8">Maat</a></li>
+    </ol>
+    <div class="deck__controls">
+      <button type="button" class="button" data-deck-prev aria-controls="deck-track" aria-keyshortcuts="ArrowLeft">Anterior</button>
+      <p class="deck__count"><span data-deck-current>1</span> / 10</p>
+      <button type="button" class="button" data-deck-next aria-controls="deck-track" aria-keyshortcuts="ArrowRight">Siguiente</button>
+    </div>
+    <p class="sr-only" aria-live="polite" data-deck-status></p>
+  </nav>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

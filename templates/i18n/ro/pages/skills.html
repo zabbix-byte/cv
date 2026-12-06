@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Competențe · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Competențe · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Limbaje, instrumente de date, AI și cloud, plus locul unde l-am folosit pe fiecare.{% endblock %}
+{% block og_image %}{% static 'img/og/skills.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Competențe</h1>
+    <p>Instrumente și domenii pe care le folosesc zi de zi. Se văd în munca mea; nu-mi dau note la ele.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/skills.svg' %}</figure>
+</div>
+<section id="stack" aria-labelledby="where-title">
+  <h2 class="sr-only" id="where-title">Competențe pe domenii și unde am folosit fiecare instrument</h2>
+  {% include 'partials/stack.html' with rows_always=True %}
+  <p class="section__intro not-read">Tabelul marchează doar locurile pe care le pot arăta concret: rolurile de pe pagina <a href="{% url 'experience' %}">Experiență</a>, descrierea din <a href="{% url 'projects' %}">Proiecte</a> și propriile mele repository-uri. Instrumentele fără marcaj sunt cele pe care le cunosc, dar pe care nu le pot lega aici de un rol anume.</p>
+</section>
+{% endblock %}

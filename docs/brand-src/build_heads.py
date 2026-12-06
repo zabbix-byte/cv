@@ -2,7 +2,8 @@
 
     python -X utf8 docs/brand-src/build_heads.py
 
-Writes templates/partials/heads/<page>.svg, included next to each page title. Same motifs as the
+Writes templates/partials/heads/<page>.svg, included next to each page title, and the Spanish and
+Romanian copies (their labels translated) to templates/i18n/<lang>/partials/heads/ (cv/loaders.py). Same motifs as the
 share images (motifs.py), but coloured by the site's CSS (app.css, .head-art) so they follow light
 and dark mode, and with a highlighter in each company's colour (IBM yellow, Inditex pink, Valerdat
 green, Dataxip blue). Every printed element carries --i, its place in the print order: app.css
@@ -19,6 +20,43 @@ from paths import REPO
 from cv import content
 
 OUT = REPO / "templates/partials/heads"
+I18N = REPO / "templates/i18n"
+# What each drawing shows, for screen readers, in every language.
+LABELS = {
+    "experience": {
+        "en": "Timeline: Dataxip from 2018, IBM 2021 to 2022, Valerdat from late 2021, Inditex 2023 to 2024",
+        "es": "Cronología: Dataxip desde 2018, IBM de 2021 a 2022, Valerdat desde finales de 2021, "
+              "Inditex de 2023 a 2024",
+        "ro": "Cronologie: Dataxip din 2018, IBM din 2021 până în 2022, Valerdat de la sfârșitul lui 2021, "
+              "Inditex din 2023 până în 2024",
+    },
+    "projects": {
+        "en": "Stock levels across warehouses turning into a demand forecast, with the forecast highlighted",
+        "es": "Niveles de stock en varios almacenes que se convierten en una previsión de la demanda, con la "
+              "previsión resaltada",
+        "ro": "Niveluri de stoc din mai multe depozite care devin o prognoză a cererii, cu prognoza evidențiată",
+    },
+    "research": {
+        "en": "Hex dump of the first bytes of a Windows executable, with the MZ signature and the DOS message "
+              "highlighted",
+        "es": "Volcado hexadecimal de los primeros bytes de un ejecutable de Windows, con la firma MZ y el "
+              "mensaje de DOS resaltados",
+        "ro": "Dump hexazecimal al primilor octeți dintr-un executabil Windows, cu semnătura MZ și mesajul DOS "
+              "evidențiate",
+    },
+    "skills": {
+        "en": "Matrix of tools and the places I used them",
+        "es": "Matriz de herramientas y los sitios donde las usé",
+        "ro": "Matricea instrumentelor și a locurilor unde le-am folosit",
+    },
+    "education": {
+        "en": "A binary tree sketched on squared paper",
+        "es": "Un árbol binario dibujado en papel cuadriculado",
+        "ro": "Un arbore binar schițat pe hârtie cu pătrățele",
+    },
+}
+# The skills drawing's column for my own projects. Every other word in the drawings is a name.
+OWN = {"en": "Own", "es": "Propios", "ro": "Proprii"}
 P, Y0 = 46, 8  # ledger pitch and first rule, as in the share images
 R = lambda k: Y0 + P * k  # noqa: E731
 MONO_ADVANCE = 0.618  # Fragment Mono advance width, in em
@@ -46,12 +84,16 @@ def numbered(svg, start=0):
     return re.sub(r"<(circle|line|path|rect|text)\b([^>]*)", tag, svg), n
 
 
-def write(name, view_box, body, label):
-    OUT.mkdir(parents=True, exist_ok=True)
-    svg = (f'<svg class="head-art head-art--{name}" viewBox="{view_box}" role="img" aria-label="{label}" '
-           f'xmlns="http://www.w3.org/2000/svg">{body}</svg>\n')
-    (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
-    print(OUT / f"{name}.svg", len(svg), "bytes")
+def write(name, view_box, body):
+    """One file per language; "@OWN@" in the body is the skills drawing's own-projects column."""
+    for lang, label in LABELS[name].items():
+        out = OUT if lang == "en" else I18N / lang / "partials/heads"
+        out.mkdir(parents=True, exist_ok=True)
+        svg = (f'<svg class="head-art head-art--{name}" viewBox="{view_box}" role="img" '
+               f'aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">'
+               f'{body.replace("@OWN@", OWN[lang])}</svg>\n')
+        (out / f"{name}.svg").write_text(svg, encoding="utf-8")
+        print(out / f"{name}.svg", len(svg), "bytes")
 
 
 # ----------------------------------------------------------------------------------------------
@@ -86,8 +128,7 @@ def experience():
         printed.append(f'<line class="ink-line" x1="{f(sx(yr))}" x2="{f(sx(yr))}" y1="{f(ya - 30)}" y2="{f(ya - 22)}"/>')
         printed.append(f'<text class="m" x="{f(sx(yr))}" y="{f(ya - 4)}" text-anchor="middle">{yr}</text>')
     body, _ = numbered("".join(printed))
-    write("experience", f"0 {R(1)} 380 {R(6) - R(1) + 10}", out[0] + body,
-          "Timeline: Dataxip from 2018, IBM 2021 to 2022, Valerdat from late 2021, Inditex 2023 to 2024")
+    write("experience", f"0 {R(1)} 380 {R(6) - R(1) + 10}", out[0] + body)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -111,8 +152,7 @@ def projects():
         alpha = sum(g["a"]) / len(g["a"])
         traces.append(f'<path class="dots dots--{cls}" stroke-opacity="{alpha:.2f}" d="{"".join(g["d"])}"/>')
     body, _ = numbered(band_path + "".join(traces))
-    write("projects", f"0 {R(1) - 10} 400 {R(6) - R(1) + 20}", ledger(0, 400, range(1, 7)) + body,
-          "Stock levels across warehouses turning into a demand forecast, with the forecast highlighted")
+    write("projects", f"0 {R(1) - 10} 400 {R(6) - R(1) + 20}", ledger(0, 400, range(1, 7)) + body)
 
 
 def hilite(line, reads):
@@ -170,8 +210,7 @@ def research():
         d = band(x0 + c0 * cw - 2.5, x0 + c1 * cw + 1.5, y - 0.78 * size, y + 0.24 * size, seed=50 + k)
         marks.append(f'<path class="k read" style="--j:{k}" d="{d}"/>')
     write("research", f"0 {R(1) + 6} 372 {R(9) - R(1) - 12}",
-          ledger(0, 372, range(1, 10)) + '<g class="reads">' + "".join(marks) + "</g>" + body,
-          "Hex dump of the first bytes of a Windows executable, with the MZ signature and the DOS message highlighted")
+          ledger(0, 372, range(1, 10)) + '<g class="reads">' + "".join(marks) + "</g>" + body)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -179,7 +218,7 @@ def research():
 def skills():
     tools = ["Python", "TypeScript", "C/C++", "Django", "Databricks", "Spark", "React", "AWS", "Azure", "Linux"]
     places = [p for p, _ in content.PLACES]
-    labels = {"valerdat": "Valerdat", "inditex": "Inditex", "ibm": "IBM", "dataxip": "Dataxip", "own": "Own"}
+    labels = {"valerdat": "Valerdat", "inditex": "Inditex", "ibm": "IBM", "dataxip": "Dataxip", "own": "@OWN@"}
     where = {t: wh for _, items in content.STACK for t, wh in items}
     rules = [R(k) for k in range(1, 7)]
     # Two rows to each line of the ledger, evenly spaced, so the rules fall between pairs.
@@ -204,8 +243,7 @@ def skills():
             else:
                 printed.append(f'<circle class="d" cx="{f(cx)}" cy="{f(y)}" r="0.9" fill-opacity="0.35"/>')
     body, _ = numbered("".join(printed))
-    write("skills", f"0 {R(1) - 44} 372 {R(6) - R(1) + 50}", ledger(0, 372, range(1, 7)) + body,
-          "Matrix of tools and the places I used them")
+    write("skills", f"0 {R(1) - 44} 372 {R(6) - R(1) + 50}", ledger(0, 372, range(1, 7)) + body)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -214,7 +252,7 @@ def education():
     tree = motifs.tree((14, 18, 336, 252))
     # The sheet and its squares are the paper: they stay put. Branches then nodes print in.
     body, _ = numbered(tree)
-    write("education", "-4 0 372 296", body, "A binary tree sketched on squared paper")
+    write("education", "-4 0 372 296", body)
 
 
 if __name__ == "__main__":

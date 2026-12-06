@@ -1,26 +1,28 @@
 {% load static vite %}<!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
   <head>
     <!-- Made by @zabbix https://github.com/zabbix-byte | Vasile Ovidiu Ichim -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{% block title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}</title>
-    {% with default_description="Software engineer who leads teams and still writes code every day: platforms, data and AI at work, Windows internals in my own time." %}
-    <meta name="description" content="{% block meta_description %}{{ default_description }}{% endblock %}">
+    <title>{% block title %}{{ ui.title }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ ui.description }}{% endblock %}">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vasile Ovidiu Ichim">
-    <link rel="canonical" href="{% block canonical %}https://ztrunk.space/{% endblock %}">
+    <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+    {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ site_url }}{{ alt.path }}">
+    {% endfor %}{% if alternates %}<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ alternates.0.path }}">{% endif %}
 
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Vasile Ovidiu Ichim">
-    <meta property="og:url" content="https://ztrunk.space{{ request.path }}">
-    <meta property="og:title" content="{% block og_title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}{{ default_description }}{% endblock %}">
+    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+    <meta property="og:locale" content="{{ ui.og_locale }}">
+    {% for locale in other_locales %}<meta property="og:locale:alternate" content="{{ locale }}">
+    {% endfor %}<meta property="og:title" content="{% block og_title %}{{ ui.title }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ ui.description }}{% endblock %}">
     <meta property="og:image" content="https://ztrunk.space{% block og_image %}{% static 'img/og/home.png' %}{% endblock %}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    {% endwith %}
 
     <script type="application/ld+json">
     {
@@ -31,7 +33,7 @@
       "url": "https://ztrunk.space/",
       "image": "https://ztrunk.space/static/img/profile-picture.jpeg",
       "jobTitle": "CTO",
-      "description": "Software engineer who leads teams and still writes code every day: platforms, data and AI at work, Windows internals in my own time.",
+      "description": "{{ ui.description|escapejs }}",
       "email": "mailto:zabbix@ztrunk.space",
       "address": { "@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES" },
       "worksFor": { "@type": "Organization", "name": "Valerdat", "url": "https://valerdat.com" },
@@ -63,11 +65,11 @@
   </head>
 
   <body class="{% block body_class %}{% endblock %}">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{{ ui.skip }}</a>
 
     <header class="site-header">
       <a class="site-header__name" href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Vasile Ovidiu Ichim</a>
-      <nav aria-label="Site">
+      <nav aria-label="{{ ui.site_nav }}">
         <ul class="site-nav">
           {% for name, label in nav %}
           <li><a href="{% url name %}"{% if request.resolver_match.url_name == name %} aria-current="page"{% endif %}>{{ label }}</a></li>
@@ -75,17 +77,19 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button type="button" class="button button--quiet mode-toggle" data-mode-toggle aria-pressed="false">Quick read</button>
-        <a class="button site-header__pdf" href="{% url 'download_cv_pdf' %}">CV (PDF)</a>
+        {% include 'partials/languages.html' with where='header' %}
+        <button type="button" class="button button--quiet mode-toggle" data-mode-toggle aria-pressed="false">{{ ui.quick_read }}</button>
+        <a class="button site-header__pdf" href="{% url 'download_cv_pdf' %}" hreflang="en">{{ ui.cv_pdf }}</a>
         <details class="site-menu">
-          <summary class="button">Menu</summary>
+          <summary class="button">{{ ui.menu }}</summary>
           <div class="site-menu__panel">
             <ul>
               {% for name, label in nav %}
               <li><a href="{% url name %}"{% if request.resolver_match.url_name == name %} aria-current="page"{% endif %}>{{ label }}</a></li>
               {% endfor %}
-              <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
+              <li><a href="{% url 'download_cv_pdf' %}" hreflang="en">{{ ui.cv_pdf }}</a></li>
             </ul>
+            {% include 'partials/languages.html' with where='menu' %}
           </div>
         </details>
       </div>
@@ -101,8 +105,8 @@
         <li><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></li>
         <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
         <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
-        <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
-        <li><button type="button" class="button button--quiet" data-print>Print this page</button></li>
+        <li><a href="{% url 'download_cv_pdf' %}" hreflang="en">{{ ui.cv_pdf }}</a></li>
+        <li><button type="button" class="button button--quiet" data-print>{{ ui.print }}</button></li>
       </ul>
       <p>Barcelona, <time class="machine" data-clock>--:--</time></p>
     </footer>

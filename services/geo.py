@@ -6,6 +6,14 @@ import requests
 from django.core.cache import cache
 
 
+def client_ip(request):
+    """The visitor's address: the first hop Render's proxy saw, else the socket's."""
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.META.get("REMOTE_ADDR") or ""
+
+
 def lookup_ip(ip):
     empty = {
         "country": "",

@@ -9,10 +9,10 @@
   {{ stack_data|json_script:"stack-data" }}
   <div class="matrix">
     <table>
-      <caption class="sr-only">Tools and where I used them</caption>
+      <caption class="sr-only">{{ ui.matrix_caption }}</caption>
       <thead>
         <tr>
-          <th scope="col">Tool</th>
+          <th scope="col">{{ ui.tool }}</th>
           {% for id, label in cv.PLACES %}<th scope="col">{{ label }}</th>{% endfor %}
         </tr>
       </thead>
@@ -23,7 +23,7 @@
         <tr>
           <th scope="row">{{ item }}</th>
           {% for id, label in cv.PLACES %}
-          <td>{% if id in where %}<span class="matrix__dot" role="img" aria-label="{{ item }}: used at {{ label }}"></span>{% else %}<span class="sr-only">not used</span>{% endif %}</td>
+          <td>{% if id in where %}<span class="matrix__dot" role="img" aria-label="{{ item }}: {{ ui.used_at }} {{ label }}"></span>{% else %}<span class="sr-only">{{ ui.not_used }}</span>{% endif %}</td>
           {% endfor %}
         </tr>
         {% endfor %}

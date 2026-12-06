@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Prensa · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Prensa · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Publicaciones sobre el trabajo en Valerdat: la IA en la cadena de suministro y cómo usan los clientes la plataforma.{% endblock %}
+{% block og_image %}{% static 'img/og/press.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Prensa</h1>
+  <p>Algunas publicaciones sobre el trabajo que hemos hecho en Valerdat: la IA en la cadena de suministro y cómo usan los clientes la plataforma.</p>
+</div>
+<ul class="also__list">
+  {% for label, url, title in cv.PRESS %}
+  <li><a href="{{ url }}" rel="noopener" target="_blank">{{ title }}</a><br><span class="muted">{{ label }}</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

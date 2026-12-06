@@ -1,51 +1,244 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Every CV page in English, Spanish and Romanian, each listing its translations (cv/languages.py). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ztrunk.space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/experience/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/experience/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/experience/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/experience/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/experience/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/experience/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/experience/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/experience/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/experience/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/experience/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/experience/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/experience/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/experience/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/experience/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/experience/"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/projects/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/projects/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/projects/"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/projects/walkthrough/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/projects/walkthrough/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/projects/walkthrough/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/projects/walkthrough/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/projects/walkthrough/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/projects/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/projects/walkthrough/"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/research/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/research/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/research/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/research/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/research/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/research/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/research/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/research/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/research/"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/press/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/press/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/press/"/>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>yearly</changefreq>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/press/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/press/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/press/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/press/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/press/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/press/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/skills/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/skills/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/skills/"/>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>yearly</changefreq>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/skills/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/skills/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/skills/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/skills/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/skills/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/skills/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ztrunk.space/education/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/education/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/education/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/education/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/education/"/>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>yearly</changefreq>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/education/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/education/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/education/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/education/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/education/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/education/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/education/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/education/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/education/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/education/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>

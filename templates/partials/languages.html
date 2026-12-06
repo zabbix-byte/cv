@@ -1,0 +1,12 @@
+{# The language switcher: this page in English, Spanish and Romanian (cv/languages.py). #}
+{# Shown in the header on wide screens and inside the menu on narrow ones (where = header|menu). #}
+{# A click also stores the choice in the `lang` cookie (frontend/src/core/lang.ts). #}
+{% if alternates %}
+<nav class="lang-switch lang-switch--{{ where }}" aria-label="{{ ui.language }}">
+  <ul>
+    {% for alt in alternates %}
+    <li><a href="{{ alt.path }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}" data-lang="{{ alt.code }}"{% if alt.current %} aria-current="true"{% endif %}><span aria-hidden="true">{{ alt.short }}</span><span class="sr-only">{{ alt.name }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

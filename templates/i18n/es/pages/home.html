@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static typo vite %}
+
+{% block head %}{% vite_entry 'src/pages/home.ts' %}{% endblock %}
+{% block body_class %}is-home{% endblock %}
+
+{% block content %}
+<div class="sku-field" data-island="sku-field" data-island-eager aria-hidden="true"{% if portrait %} data-portrait="{% static portrait.tones %}"{% endif %}></div>
+
+<section class="hero{% if portrait %} has-portrait{% endif %}" aria-labelledby="name">
+  <div class="hero__poster" aria-hidden="true"></div>
+  <h1 class="hero__name" id="name" data-split>{{ cv.NAME }}</h1>
+  {% if portrait %}
+  <figure class="hero__portrait" data-intro>
+    <div class="halftone" role="img" aria-label="Retrato de {{ cv.NAME }}" style="--halftone: url('{% static portrait.halftone %}'); --halftone-dark: url('{% static portrait.halftone_dark %}'); aspect-ratio: {{ portrait.ratio }}"></div>
+  </figure>
+  {% endif %}
+  <div class="hero__lede">
+    <p class="hero__role" data-intro><span>{{ cv.HEADLINE }}</span><span>{{ cv.TAGLINE|marked:cv.TAGLINE_MARK }}</span></p>
+    <ul class="hero__where" data-intro>
+      <li>{{ cv.LOCATION }}<span class="no-print">, <time class="machine" data-clock>--:--</time></span></li>
+      <li>{{ cv.WORK_MODE }}</li>
+      <li class="only-read"><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></li>
+      <li class="only-read"><a href="{{ cv.LINKEDIN }}">linkedin.com/in/zabbix-byte</a></li>
+      <li class="only-read"><a href="{{ cv.GITHUB }}">github.com/zabbix-byte</a></li>
+    </ul>
+  </div>
+  <p class="hero__actions" data-intro>
+    <a class="button" href="{% url 'download_cv_pdf' %}" data-magnetic>Descargar CV en inglés (PDF)</a>
+    <a class="button button--quiet" href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a>
+  </p>
+</section>
+
+<section class="section" id="profile" aria-labelledby="profile-title">
+  <h2 class="sr-only" id="profile-title">Perfil</h2>
+  <div class="profile">
+    {% for paragraph in cv.PROFILE %}<p>{{ paragraph|marked:cv.PROFILE_MARKS }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="section chapter not-read" id="work" aria-labelledby="work-title">
+  <h2 class="section__title" id="work-title">Trabajo que me enorgullece</h2>
+  <p class="section__intro">Cuatro trabajos, del más antiguo al más reciente.</p>
+  <ol class="chapter__steps">
+    {% for item in cv.ACHIEVEMENTS %}
+    <li class="step">
+      <p class="step__where">{{ item.where }}</p>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text|smart }}</p>
+      {% if item.machine %}<p class="machine">{{ item.machine }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="chapter__progress" aria-hidden="true"><span></span></div>
+</section>
+
+<section class="section story no-print" id="story" aria-labelledby="story-title">
+  <h2 class="section__title" id="story-title">Cómo llegué hasta aquí</h2>
+  <div class="story__text">
+    {% for paragraph in cv.STORY %}<p>{{ paragraph|marked:cv.STORY_MARK }}</p>{% endfor %}
+  </div>
+  <p class="story__outside">{{ cv.OUTSIDE }}</p>
+  {% with photo=cv.OUTSIDE_PHOTO %}
+  <figure class="print story__photo not-read">
+    <picture>
+      <source srcset="{% static photo.src|add:'-dark.webp' %}" media="(prefers-color-scheme: dark)">
+      <img src="{% static photo.src|add:'.webp' %}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+    </picture>
+    <figcaption>{{ photo.caption }}</figcaption>
+  </figure>
+  {% endwith %}
+</section>
+
+<section class="section systems internals no-print" id="internals" aria-labelledby="internals-title">
+  <h2 class="section__title" id="internals-title">Dentro de Windows</h2>
+  <p class="internals__intro">{{ cv.INTERNALS_INTRO|smart }}</p>
+  <div class="systems__grid">
+    {% for item in cv.INTERNALS %}
+    <article class="sheet sheet--{{ item.size }}" id="internals-{{ item.id }}" aria-labelledby="internals-{{ item.id }}-name">
+      <h3 class="sheet__name" id="internals-{{ item.id }}-name"><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }}</a></h3>
+      <p class="sheet__what">{{ item.what|smart }}</p>
+      <p class="sheet__result"><span class="mark">{{ item.tag }}</span></p>
+      <div class="sheet__how" data-island="system-sheet">
+        <details>
+          <summary>Cómo funciona</summary>
+          <ol>{% for step in item.steps %}<li>{{ step|smart }}</li>{% endfor %}</ol>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="internals__more">También en GitHub: <a href="{{ cv.ALSO.1 }}" rel="noopener" target="_blank">{{ cv.ALSO.0 }}</a>, {{ cv.ALSO.2 }}. La página de <a href="{% url 'research' %}">Investigación</a> entra en más detalle.</p>
+</section>
+
+<section class="section path" id="experience" aria-labelledby="experience-title">
+  <h2 class="section__title" id="experience-title">Experiencia</h2>
+  {% include 'partials/path.html' with lvl=3 stack_href='#stack' %}
+</section>
+
+<section class="section" id="stack" aria-labelledby="stack-title">
+  <h2 class="section__title" id="stack-title">Habilidades</h2>
+  <p class="section__intro not-read">Dónde usé cada herramienta. Solo están marcados los sitios que puedo señalar.</p>
+  {% include 'partials/stack.html' %}
+</section>
+
+<section class="section" id="education" aria-labelledby="education-title">
+  <h2 class="section__title" id="education-title">Formación e idiomas</h2>
+  <dl class="skills-rows">
+    <div><dt>Titulación</dt><dd>{{ cv.EDUCATION }}</dd></div>
+    <div><dt>Certificaciones</dt><dd>{% for c in cv.CERTIFICATIONS %}{{ c }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
+    <div><dt>Cursos</dt><dd>{{ cv.COURSES }}</dd></div>
+    {% for language, level in cv.LANGUAGES %}<div><dt>{{ language }}</dt><dd>{{ level }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<section class="section contact not-read" id="contact" aria-labelledby="contact-title">
+  <h2 class="section__title" id="contact-title">Contacto</h2>
+  <p class="contact__line"><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></p>
+  <ul class="contact__links">
+    <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
+    <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
+    <li><a href="{% url 'download_cv_pdf' %}">CV en inglés (PDF)</a></li>
+  </ul>
+</section>
+{% endblock %}

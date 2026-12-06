@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Formación · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Formación · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Estoy preparando las certificaciones Databricks Data Engineer Professional y AWS Solutions Architect Professional, con {{ cv.PLATZI.count }} cursos hechos en Platzi. Idiomas: rumano, español e inglés.{% endblock %}
+{% block og_image %}{% static 'img/og/education.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Formación</h1>
+    <p>La mayor parte de lo que sé lo aprendí construyendo cosas, y con muchos cursos cortos por el camino. Ahora mismo estoy preparando <span class="mark">dos certificaciones</span>.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/education.svg' %}</figure>
+</div>
+<dl class="skills-rows">
+  <div><dt>Titulación</dt><dd>{{ cv.EDUCATION }}</dd></div>
+  <div><dt>Certificaciones</dt><dd>{% for c in cv.CERTIFICATIONS %}{{ c }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
+</dl>
+<h2 class="section__title mt-16">Cursos</h2>
+<p class="section__intro"><a href="{{ cv.PLATZI.url }}" rel="noopener" target="_blank">{{ cv.PLATZI.count }} cursos completados en Platzi</a>, {{ cv.PLATZI.years }}.</p>
+<dl class="skills-rows">
+  {% for topic, courses in cv.PLATZI.topics %}<div><dt>{{ topic }}</dt><dd>{{ courses }}</dd></div>{% endfor %}
+</dl>
+<h2 class="section__title mt-16">Idiomas</h2>
+<dl class="skills-rows">
+  {% for language, level in cv.LANGUAGES %}<div><dt>{{ language }}</dt><dd>{{ level }}</dd></div>{% endfor %}
+</dl>
+{% endblock %}

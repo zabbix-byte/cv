@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group";
+import { words } from "../core/i18n";
 import { Tooltip, TooltipProvider } from "../components/ui/tooltip";
 import { cn } from "../utils/cn";
 
@@ -19,6 +20,7 @@ function Matrix({ data }: { data: Data }) {
   const [place, setPlace] = useState("");
   const [focus, setFocus] = useState("");
   const names = useMemo(() => Object.fromEntries(data.places), [data]);
+  const w = words();
 
   useEffect(() => {
     const onFocus = (e: Event) => setFocus(norm((e as CustomEvent<string>).detail));
@@ -30,7 +32,7 @@ function Matrix({ data }: { data: Data }) {
     <TooltipProvider delayDuration={150}>
       <div className="matrix__filters">
         <span className="muted" id="matrix-filter-label">
-          Show what I used at
+          {w.showAt}
         </span>
         <ToggleGroup type="single" value={place} onValueChange={setPlace} aria-labelledby="matrix-filter-label">
           {data.places.map(([id, label]) => (
@@ -48,16 +50,16 @@ function Matrix({ data }: { data: Data }) {
               setFocus("");
             }}
           >
-            Show everything
+            {w.showAll}
           </button>
         )}
       </div>
       <div className="matrix">
         <table>
-          <caption className="sr-only">Tools and where I used them</caption>
+          <caption className="sr-only">{w.matrixCaption}</caption>
           <thead>
             <tr>
-              <th scope="col">Tool</th>
+              <th scope="col">{w.tool}</th>
               {data.places.map(([id, label]) => (
                 <th key={id} scope="col" className={cn(place && place !== id && "opacity-40")}>
                   {label}
@@ -81,11 +83,11 @@ function Matrix({ data }: { data: Data }) {
                     {data.places.map(([id]) => (
                       <td key={id}>
                         {where.includes(id) ? (
-                          <Tooltip label={`${item} at ${names[id]}`}>
-                            <span className="matrix__dot" tabIndex={0} aria-label={`${item}: used at ${names[id]}`} />
+                          <Tooltip label={w.toolAt(item, names[id])}>
+                            <span className="matrix__dot" tabIndex={0} aria-label={w.usedAt(item, names[id])} />
                           </Tooltip>
                         ) : (
-                          <span className="sr-only">not used</span>
+                          <span className="sr-only">{w.notUsed}</span>
                         )}
                       </td>
                     ))}

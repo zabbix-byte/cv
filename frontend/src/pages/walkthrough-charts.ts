@@ -12,6 +12,7 @@ import {
   type Plugin,
 } from "chart.js";
 import { prefersReducedMotion } from "../core/env";
+import { numberIn, words } from "../core/i18n";
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
@@ -50,10 +51,6 @@ function readInks(): Inks {
 }
 
 /** "about 6 hours" -> 6, "99%" -> 99, "1.5 hours" -> 1.5 */
-function figureOf(text: string) {
-  const match = text.replace(/,/g, "").match(/\d+(?:\.\d+)?/);
-  return match ? Number(match[0]) : Number.NaN;
-}
 
 function measure(texts: string[]) {
   const ctx = document.createElement("canvas").getContext("2d");
@@ -102,8 +99,8 @@ function create(figure: HTMLElement, animate: boolean) {
   const canvas = figure.querySelector("canvas");
   if (!canvas || drawn.has(figure)) return;
   const texts = (figure.dataset.texts ?? "").split("|");
-  const labels = (figure.dataset.labels ?? "Before|Now").split("|");
-  const values = texts.map(figureOf);
+  const labels = (figure.dataset.labels ?? words().beforeNow).split("|");
+  const values = texts.map(numberIn);
   if (values.length < 2 || values.some(Number.isNaN)) return;
   const max = Number(figure.dataset.max) || Math.max(...values);
   const last = values.length - 1;

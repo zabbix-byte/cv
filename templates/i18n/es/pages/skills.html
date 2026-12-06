@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Habilidades · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Habilidades · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Lenguajes y herramientas de datos, IA y cloud, y dónde usé cada una.{% endblock %}
+{% block og_image %}{% static 'img/og/skills.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Habilidades</h1>
+    <p>Herramientas y áreas que uso a diario. Puedes verlas en el trabajo; no me pongo nota en ninguna.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/skills.svg' %}</figure>
+</div>
+<section id="stack" aria-labelledby="where-title">
+  <h2 class="sr-only" id="where-title">Habilidades por área, y dónde usé cada herramienta</h2>
+  {% include 'partials/stack.html' with rows_always=True %}
+  <p class="section__intro not-read">La tabla solo marca los sitios que puedo señalar: los puestos de la página de <a href="{% url 'experience' %}">Experiencia</a>, lo que explico en <a href="{% url 'projects' %}">Proyectos</a> y mis propios repositorios. Las herramientas sin marca son las que conozco pero que aquí no puedo vincular a un puesto concreto.</p>
+</section>
+{% endblock %}

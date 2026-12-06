@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Presă · Vasile Ovidiu Ichim{% endblock %}
+{% block og_title %}Presă · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Articole publice despre munca de la Valerdat: AI în lanțul de aprovizionare și felul în care clienții folosesc platforma.{% endblock %}
+{% block og_image %}{% static 'img/og/press.png' %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Presă</h1>
+  <p>Câteva articole publice despre munca pe care am făcut-o la Valerdat: AI în lanțul de aprovizionare și felul în care clienții folosesc platforma.</p>
+</div>
+<ul class="also__list">
+  {% for label, url, title in cv.PRESS %}
+  <li><a href="{{ url }}" rel="noopener" target="_blank">{{ title }}</a><br><span class="muted">{{ label }}</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

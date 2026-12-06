@@ -12,7 +12,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
 from cv.models import PageView, VisitSession
-from services.geo import lookup_ip
+from services.geo import client_ip as _client_ip, lookup_ip
 from services.github_card import render_github_card
 from services.github_service import GitHubService
 from services.pdf_service import generate_cv_pdf_response
@@ -158,13 +158,6 @@ SKIP_TRACK_PREFIXES = (
     "/robots.txt",
     "/sitemap.xml",
 )
-
-
-def _client_ip(request):
-    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.META.get("REMOTE_ADDR") or ""
 
 
 def _json_body(request):
