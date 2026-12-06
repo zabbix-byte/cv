@@ -498,7 +498,7 @@ STORY = [
     "locului. Mă atrăgeau sistemele ERP și programarea, așa că mi-am convins șeful să mă lase să le fac "
     "pe amândouă și am ajuns să construiesc și aplicații în Python și extensii pentru Sage.",
     "Apoi a venit IBM, prima mea experiență într-o companie mare și primul loc unde am lucrat cu "
-    "adevărat la distanță. Mi-a plăcut enorm felul în care lucrau și vedeam în el un mare potențial. "
+    "adevărat la distanță. Mi-a plăcut enorm felul în care lucrau. "
     "Am lucrat la servicii publice critice, iar contextul m-a făcut să înțeleg cât de important era "
     "ceea ce făceam.",
     "Cam în aceeași perioadă am început să construiesc platforma Valerdat de la primele ei linii de "

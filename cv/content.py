@@ -488,7 +488,7 @@ STORY = [
     "curious about ERP systems and programming, so I convinced my boss to let me do both, and I ended "
     "up building Python apps and Sage extensions as well.",
     "Then came IBM, my first job at a large company and my first fully remote one. I loved the way "
-    "they worked and saw great potential in it. I worked on critical public services, and that "
+    "they worked. I worked on critical public services, and that "
     "context showed me how much what we were doing mattered.",
     "Around the same time I started building Valerdat's platform from its first lines as founding "
     "engineer. I also spent a year at Inditex, building an internal planning platform. Seeing a "

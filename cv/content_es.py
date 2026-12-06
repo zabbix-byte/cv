@@ -503,7 +503,7 @@ STORY = [
     "a mi jefe para que me dejara hacer las dos cosas, y acabé desarrollando también aplicaciones en "
     "Python y extensiones para Sage.",
     "Después llegó IBM, mi primera experiencia en una gran empresa y la primera en remoto de verdad. "
-    "Me encantó su forma de trabajar y le veía un gran potencial. Trabajé en servicios públicos "
+    "Me encantó su forma de trabajar. Trabajé en servicios públicos "
     "críticos, y ese contexto me hizo ver la importancia de lo que estábamos haciendo.",
     "Casi a la vez empecé a construir la plataforma de Valerdat desde sus primeras líneas como "
     "Founding Engineer. También pasé un año en Inditex, desarrollando una plataforma interna de "
