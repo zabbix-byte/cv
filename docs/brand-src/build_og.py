@@ -158,7 +158,7 @@ def build_og():
        ["From ERP data to [purchase orders]"],
        motifs.order_lines(800, 316, rules))
     og("research", ["Research"],
-       ["[Windows internals], a Rust service run by", "a neural network, open source"],
+       ["[Windows internals]: a kernel driver,", "hooks, DLL injection and overlays"],
        motifs.hexdump(770, rules))
     og("skills", ["Skills"],
        ["Where I used [each tool]"],
@@ -167,7 +167,7 @@ def build_og():
        ["Written about in [VIA Empresa]"],
        motifs.clipping((790, R(1) - 8, 320, R(9) - R(1) - 10)))
     og("education", ["Education"],
-       ["B.Sc. [Computer Science],", "The Open University (in progress)"],
+       ["[Two certifications] in progress,", "and 29 courses on Platzi"],
        motifs.tree((776, R(1) + 2, 336, 252)))
     og("walkthrough", ["System walkthrough"],
        ["From ERP data to a purchase order, in [ten slides]"],

@@ -5,11 +5,16 @@
 {% block body_class %}is-home{% endblock %}
 
 {% block content %}
-<div class="sku-field" data-island="sku-field" data-island-eager aria-hidden="true"></div>
+<div class="sku-field" data-island="sku-field" data-island-eager aria-hidden="true"{% if portrait %} data-portrait="{% static portrait.tones %}"{% endif %}></div>
 
-<section class="hero" aria-labelledby="name">
+<section class="hero{% if portrait %} has-portrait{% endif %}" aria-labelledby="name">
   <div class="hero__poster" aria-hidden="true"></div>
   <h1 class="hero__name" id="name" data-split>{{ cv.NAME }}</h1>
+  {% if portrait %}
+  <figure class="hero__portrait" data-intro>
+    <div class="halftone" role="img" aria-label="Portrait of {{ cv.NAME }}" style="--halftone: url('{% static portrait.halftone %}'); aspect-ratio: {{ portrait.ratio }}"></div>
+  </figure>
+  {% endif %}
   <div class="hero__lede">
     <p class="hero__role" data-intro><span>{{ cv.HEADLINE }}</span><span>{{ cv.TAGLINE }}</span></p>
     <ul class="hero__where" data-intro>
@@ -29,80 +34,53 @@
 <section class="section" id="profile" aria-labelledby="profile-title">
   <h2 class="sr-only" id="profile-title">Profile</h2>
   <div class="profile">
-    {% for paragraph in cv.PROFILE %}<p>{{ paragraph|smart }}</p>{% endfor %}  </div>
-  <p class="profile__press">
-    Written about in
-    {% for label, url, title in cv.PRESS %}<a href="{{ url }}" rel="noopener" target="_blank" title="{{ title }}">{{ label }}</a>{% if not forloop.last %} and {% endif %}{% endfor %}.
-  </p>
+    {% for paragraph in cv.PROFILE %}<p>{{ paragraph|smart }}</p>{% endfor %}
+  </div>
 </section>
 
-<section class="section chapter not-read" id="how" aria-labelledby="how-title">
-  <h2 class="section__title" id="how-title">From ERP rows to a purchase order</h2>
-  <p class="section__intro">What the platform does every night, and the parts of it I built.</p>
+<section class="section chapter not-read" id="work" aria-labelledby="work-title">
+  <h2 class="section__title" id="work-title">Work I’m proud of</h2>
+  <p class="section__intro">Four pieces of work, oldest first.</p>
   <ol class="chapter__steps">
+    {% for item in cv.ACHIEVEMENTS %}
     <li class="step">
-      <h3>The night’s data arrives</h3>
-      <p>Each client’s ERP (Sage, Business Central, SAP) sends its sales, stock and suppliers through SFTP data feeds. I connected the first ones as founding engineer.</p>
-      <p class="machine" aria-label="Example of an incoming data row">sku;warehouse;date;sold;in_stock
-A-10442;W-031;2026-12-05;14;212</p>
+      <p class="step__where">{{ item.where }}</p>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text|smart }}</p>
+      {% if item.machine %}<p class="machine">{{ item.machine }}</p>{% endif %}
     </li>
-    <li class="step">
-      <h3>Every product, in every warehouse</h3>
-      <p>About 360,000 SKUs across 160+ warehouses. The platform manages about 200 TB of data and processes about 1 TB a day.</p>
-    </li>
-    <li class="step">
-      <h3>A forecast for each one</h3>
-      <p>For every product and warehouse it tries 11 models and keeps the one that predicts best.</p>
-      <p class="machine" aria-label="Example forecasting log">models tried   11
-kept          the one with the lowest error</p>
-    </li>
-    <li class="step">
-      <h3>A purchase order a buyer can approve</h3>
-      <p>The optimizer turns forecasts into purchase proposals that respect each supplier’s minimum orders, pallet sizes and delivery days. Maat, the AI agent, helps buyers act on them.</p>
-      <p class="machine" aria-label="Nightly solver run time">nightly run   175 min  &gt;  25 min</p>
-    </li>
+    {% endfor %}
   </ol>
   <div class="chapter__progress" aria-hidden="true"><span></span></div>
 </section>
 
-<section class="section ledger no-print" id="results" aria-labelledby="results-title">
-  <h2 class="section__title" id="results-title">Before and now</h2>
-  <table class="ledger__table">
-    <caption class="sr-only">Results at Valerdat, before and now</caption>
-    <thead>
-      <tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">Now</th></tr>
-    </thead>
-    <tbody>
-      {% for label, before, after in cv.LEDGER %}
-      <tr>
-        <th scope="row">{{ label }}</th>
-        <td class="ledger__before">{% if before %}<s>{{ before }}</s>{% endif %}</td>
-        <td class="ledger__after"><span class="mark">{{ after }}</span></td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  <p class="ledger__scale">{{ cv.SCALE }}</p>
+<section class="section story no-print" id="story" aria-labelledby="story-title">
+  <h2 class="section__title" id="story-title">How I got here</h2>
+  <div class="story__text">
+    {% for paragraph in cv.STORY %}<p>{{ paragraph|smart }}</p>{% endfor %}
+  </div>
+  <p class="story__outside">{{ cv.OUTSIDE }}</p>
 </section>
 
-<section class="section systems not-read" id="built" aria-labelledby="built-title">
-  <h2 class="section__title" id="built-title">What I built at Valerdat</h2>
-  <p class="section__intro">Each one in plain words. The <a href="{% url 'projects' %}">Projects</a> page has the technical detail, and the <a href="{% url 'walkthrough' %}">system walkthrough</a> shows how they fit together.</p>
+<section class="section systems internals no-print" id="internals" aria-labelledby="internals-title">
+  <h2 class="section__title" id="internals-title">Inside Windows</h2>
+  <p class="internals__intro">{{ cv.INTERNALS_INTRO|smart }}</p>
   <div class="systems__grid">
-    {% for system in cv.SYSTEMS %}
-    <article class="sheet sheet--{{ system.size }}" id="system-{{ system.id }}" aria-labelledby="system-{{ system.id }}-name">
-      <h3 class="sheet__name" id="system-{{ system.id }}-name">{{ system.name }}</h3>
-      <p class="sheet__what">{{ system.what|smart }}</p>
-      <p class="sheet__result"><span class="mark">{{ system.result }}</span></p>
+    {% for item in cv.INTERNALS %}
+    <article class="sheet sheet--{{ item.size }}" id="internals-{{ item.id }}" aria-labelledby="internals-{{ item.id }}-name">
+      <h3 class="sheet__name" id="internals-{{ item.id }}-name"><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }}</a></h3>
+      <p class="sheet__what">{{ item.what|smart }}</p>
+      <p class="sheet__result"><span class="mark">{{ item.tag }}</span></p>
       <div class="sheet__how" data-island="system-sheet">
         <details>
           <summary>How it works</summary>
-          <ol>{% for step in system.steps %}<li>{{ step|smart }}</li>{% endfor %}</ol>
+          <ol>{% for step in item.steps %}<li>{{ step|smart }}</li>{% endfor %}</ol>
         </details>
       </div>
     </article>
     {% endfor %}
   </div>
+  <p class="internals__more">Also on GitHub: <a href="{{ cv.ALSO.1 }}" rel="noopener" target="_blank">{{ cv.ALSO.0 }}</a>, {{ cv.ALSO.2 }}. The <a href="{% url 'research' %}">Research</a> page goes deeper.</p>
 </section>
 
 <section class="section path" id="experience" aria-labelledby="experience-title">
@@ -116,19 +94,11 @@ kept          the one with the lowest error</p>
   {% include 'partials/stack.html' %}
 </section>
 
-<section class="section also" id="also" aria-labelledby="also-title">
-  <h2 class="section__title" id="also-title">Side projects</h2>
-  <ul class="also__list">
-    {% for name, url, description in cv.FEATURED_PROJECTS %}
-    <li><a href="{{ url }}" rel="noopener" target="_blank">{{ name }}</a>. {{ description|smart }}</li>
-    {% endfor %}
-  </ul>
-</section>
-
 <section class="section" id="education" aria-labelledby="education-title">
   <h2 class="section__title" id="education-title">Education and languages</h2>
   <dl class="skills-rows">
     <div><dt>Degree</dt><dd>{{ cv.EDUCATION }}</dd></div>
+    <div><dt>Certifications</dt><dd>{% for c in cv.CERTIFICATIONS %}{{ c }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
     <div><dt>Courses</dt><dd>{{ cv.COURSES }}</dd></div>
     {% for language, level in cv.LANGUAGES %}<div><dt>{{ language }}</dt><dd>{{ level }}</dd></div>{% endfor %}
   </dl>
@@ -141,7 +111,6 @@ kept          the one with the lowest error</p>
     <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
     <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
     <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
-    <li><a href="{% url 'walkthrough' %}">System walkthrough</a></li>
   </ul>
 </section>
 {% endblock %}

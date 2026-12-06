@@ -230,7 +230,7 @@ class CVPDFGenerator:
         return self._section_header("Profile") + [
             Paragraph(bold_names(first), self.styles["Summary"]),
             Spacer(1, 2),
-            Paragraph(escape(second), self.styles["Summary"]),
+            Paragraph(bold_names(second), self.styles["Summary"]),
             Spacer(1, 3),
             Paragraph(press, self.styles["Tech"]),
             Spacer(1, 2),
@@ -316,6 +316,7 @@ class CVPDFGenerator:
     def _edu_block(self):
         flow = self._section_header("Education &amp; Languages")
         flow.append(Paragraph(escape(content.EDUCATION), self.styles["EduTitle"]))
+        flow.append(Paragraph(escape(" · ".join(content.CERTIFICATIONS)), self.styles["EduMeta"]))
         langs = " · ".join(f"{name} ({level})" for name, level in content.LANGUAGES)
         flow.append(Paragraph(escape(langs), self.styles["EduMeta"]))
         flow.append(Paragraph(escape(content.COURSES), self.styles["EduMeta"]))

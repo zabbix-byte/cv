@@ -1,3 +1,7 @@
+import json
+
+from django.conf import settings
+
 from cv import content
 
 NAV = [
@@ -5,9 +9,24 @@ NAV = [
     ("projects", "Projects"),
     ("research", "Research"),
     ("skills", "Skills"),
-    ("press", "Press"),
     ("education", "Education"),
 ]
+
+
+def _portrait():
+    """The halftone portrait, if docs/brand-src/build_portrait.py has made one (see its docstring)."""
+    meta = settings.BASE_DIR / "static/img/portrait/portrait.json"
+    if not meta.exists():
+        return None
+    data = json.loads(meta.read_text(encoding="utf-8"))
+    return {
+        "halftone": "img/portrait/halftone.png",
+        "tones": "img/portrait/tones.png",
+        "ratio": f"{data['width']} / {data['height']}",
+    }
+
+
+PORTRAIT = _portrait()
 
 
 def site(request):
@@ -15,5 +34,6 @@ def site(request):
     return {
         "cv": content,
         "nav": NAV,
+        "portrait": PORTRAIT,
         "stack_data": {"places": content.PLACES, "stack": content.STACK},
     }

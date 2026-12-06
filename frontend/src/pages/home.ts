@@ -111,7 +111,7 @@ function heroIntro() {
 
 /**
  * The story chapter. Pinned on wide screens: steps take turns in one cell while the field
- * behind them rearranges (scatter, warehouses, forecast, order lines). The stage goes out as
+ * behind them rearranges (servers, a plan, uptime, a conversation). The stage goes out as
  * an event so the WebGL island stays decoupled from this file.
  */
 function chapterPinned() {

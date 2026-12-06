@@ -25,7 +25,7 @@
     "isDynamicEntry": true
   },
   "src/islands/sku-field.tsx": {
-    "file": "assets/sku-field-UZUOatDf.js",
+    "file": "assets/sku-field-C2lfiJbF.js",
     "name": "sku-field",
     "src": "src/islands/sku-field.tsx",
     "isDynamicEntry": true,
@@ -55,7 +55,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-BQsQoiZL.js",
+    "file": "assets/main-z782UImT.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -70,7 +70,7 @@
       "src/islands/arch-diagram.ts"
     ],
     "css": [
-      "assets/main-BClXnUZ8.css"
+      "assets/main-C4HPnbEk.css"
     ]
   },
   "src/pages/home.ts": {

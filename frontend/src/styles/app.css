@@ -619,6 +619,76 @@ a.badge:hover,
   }
 }
 
+/* Portrait: a halftone print of a photo (docs/brand-src/build_portrait.py). The dots are a
+   mask filled with the ink colour, so they follow the theme. When the field runs it prints the
+   same dots itself, and this copy steps aside. A strip of tape holds it to the page. */
+.hero__portrait {
+  position: relative;
+  margin: 0;
+  width: min(100%, 15rem);
+}
+.halftone {
+  width: 100%;
+  background: var(--color-ink);
+  -webkit-mask: var(--halftone) center / contain no-repeat;
+  mask: var(--halftone) center / contain no-repeat;
+}
+.field-live .halftone {
+  visibility: hidden;
+}
+.hero__portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.7rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  translate: -50% 0;
+  rotate: -3.5deg;
+  background: color-mix(in oklab, var(--color-marker) 62%, transparent);
+  clip-path: polygon(3% 8%, 0 40%, 4% 70%, 1% 100%, 97% 94%, 100% 62%, 96% 34%, 99% 0);
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .hero.has-portrait .hero__portrait {
+    order: -1;
+    margin-top: 1rem;
+  }
+}
+@media (min-width: 900px) {
+  .hero.has-portrait {
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 25vw, 21rem);
+    grid-template-areas:
+      "name portrait"
+      "lede portrait"
+      "actions where";
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .hero.has-portrait .hero__name {
+    grid-area: name;
+  }
+  .hero.has-portrait .hero__portrait {
+    grid-area: portrait;
+    align-self: end;
+    width: 100%;
+  }
+  .hero.has-portrait .hero__lede {
+    display: contents;
+  }
+  .hero.has-portrait .hero__role {
+    grid-area: lede;
+  }
+  .hero.has-portrait .hero__where {
+    grid-area: where;
+    align-self: center;
+    text-align: left;
+  }
+  .hero.has-portrait .hero__actions {
+    grid-area: actions;
+  }
+}
+
 /* ---- Home: sections ---------------------------------------------------------------------- */
 .section {
   position: relative;
@@ -643,7 +713,8 @@ a.badge:hover,
 }
 .profile p + p {
   margin-top: 1rem;
-}.profile__press {
+}
+.profile__press {
   margin-top: 1.25rem;
   font-size: var(--primitive-size-sm);
   color: var(--color-ink-2);
@@ -660,23 +731,46 @@ a.badge:hover,
   counter-reset: step;
   max-width: 46rem;
 }
+/* Each piece of work has its own highlighter, on its number here and on its stroke in the field
+   behind (sku-field.tsx reads the same four colours). */
 .step {
+  --step-marker: var(--color-marker);
   counter-increment: step;
   display: grid;
   align-content: start;
   grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: 0.25rem 1rem;
 }
+.step:nth-child(2) {
+  --step-marker: var(--color-marker-pink);
+}
+.step:nth-child(3) {
+  --step-marker: var(--color-marker-green);
+}
+.step:nth-child(4) {
+  --step-marker: var(--color-marker-blue);
+}
 .step::before {
   content: counter(step);
-  grid-row: span 3;
+  grid-row: span 4;
+  justify-self: start;
+  align-self: start;
+  padding: 0.05em 0.28em 0;
+  margin-left: -0.28em;
+  border-radius: 1px 4px 2px 5px;
+  rotate: -2deg;
+  background: linear-gradient(var(--step-marker), var(--step-marker)) no-repeat 0 60% / 100% 84%;
   font-size: var(--primitive-size-2xl);
   line-height: 1;
   font-variant-numeric: lining-nums;
-  color: var(--color-ink-2);
+  color: var(--color-on-marker);
 }
 .step h3 {
   font-size: var(--primitive-size-xl);
+}
+.step .step__where {
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
 }
 .step p {
   max-width: 44ch;
@@ -687,8 +781,7 @@ a.badge:hover,
   border: 1px solid var(--sheet-border);
   border-radius: var(--sheet-radius);
   background: color-mix(in oklab, var(--color-bg-raised) 88%, transparent);
-  white-space: pre;
-  overflow-x: auto;
+  white-space: pre-wrap;
   width: fit-content;
   max-width: 100%;
 }
@@ -996,6 +1089,45 @@ a.badge:hover,
 }
 .also__list a {
   font-weight: 500;
+}
+
+/* How I got here: a short story, then one line about life outside work. */
+.story__text {
+  margin-top: 1.5rem;
+  max-width: var(--layout-measure);
+  font-size: var(--primitive-size-lg);
+  line-height: 1.55;
+}
+.story__text p + p {
+  margin-top: 1rem;
+}
+.story__outside {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  max-width: var(--layout-measure);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-ink-2);
+  font-style: italic;
+}
+
+/* Inside Windows: personal internals work, the same sheets as systems. */
+.internals__intro {
+  margin-top: 1rem;
+  max-width: var(--layout-measure);
+  font-size: var(--primitive-size-lg);
+  line-height: 1.55;
+}
+.internals__more {
+  margin-top: 2rem;
+  max-width: var(--layout-measure);
+  color: var(--color-ink-2);
+}
+.sheet__name a {
+  text-decoration: none;
+}
+.sheet__name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .contact__line {
@@ -1332,6 +1464,9 @@ html.lenis body {
     --color-ink-2: #333;
     --color-rule: #bbb;
     --color-marker: transparent;
+    --color-marker-pink: transparent;
+    --color-marker-green: transparent;
+    --color-marker-blue: transparent;
     --layout-section-gap: 1.25rem;
     color-scheme: light;
   }
@@ -1364,6 +1499,7 @@ html.lenis body {
   .not-read,
   .sku-field,
   .hero__poster,
+  .hero__portrait,
   .hero__actions,
   .badges,
   .no-print {

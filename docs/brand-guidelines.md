@@ -53,7 +53,7 @@ Instead: "more than 50 enterprise B2B clients" rather than names; a comma, a col
 
 ## Color Palette
 
-One accent only: the highlighter. Everything else is paper and ink.
+One accent: the highlighter. Yellow is the highlighter everywhere; a set of three more (pink, green, blue) appears only on the home chapter, one colour per piece of work. Everything else is paper and ink.
 
 ### Primary Colors
 
@@ -72,6 +72,7 @@ One accent only: the highlighter. Everything else is paper and ink.
 | Name | Hex | Role |
 |------|-----|------|
 | Highlighter | #F5E663 | A stroke behind ink. Never text, never a border, never decoration on its own |
+| Highlighter set | #F7B5D2 pink, #BDEBA5 green, #AEDCF3 blue | Home chapter only: steps 2 to 4 (step 1 is yellow), on the step number and the stroke in the field |
 
 ### Neutral Palette
 
@@ -94,10 +95,11 @@ Carbon paper: the same roles, inverted.
 | Secondary ink | #98A2B8 | Dates, captions |
 | Rule | #273150 | Ledger lines |
 | Highlighter | #E8D84A | Stroke behind ink; ink on it switches to #11172A |
+| Highlighter set | #E29BBD pink, #A3D48B green, #8FC6E4 blue | As in light mode |
 
 ### Accessibility
 
-WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1, ink on the highlighter 11.78:1. Dark: ink 15.04:1, secondary ink 6.95:1, on-highlighter ink on the stroke 12.16:1. The highlighter on paper is only 1.19:1, so it can never carry meaning by itself: the ink on it does.
+WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1, ink on the highlighter 11.78:1. Dark: ink 15.04:1, secondary ink 6.95:1, on-highlighter ink on the stroke 12.16:1. The highlighter on paper is only 1.19:1, so it can never carry meaning by itself: the ink on it does. On-highlighter ink on the set: pink 10.59:1, green 13.21:1, blue 12.15:1; dark 8.19:1, 10.47:1, 9.63:1.
 
 ## Typography
 
@@ -116,7 +118,7 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 
 ## The highlighter rule
 
-- It is the only accent, and it always sits behind ink, like a buyer marking the line that matters.
+- It is the only accent, and it always sits behind ink, like a buyer marking the line that matters. The pink, green and blue pens stay on the home chapter.
 - One stroke per image. On a page, only the phrase a reader should take away.
 - Its shape: a felt-tip band with chisel-cut, slightly ragged ends and a small tilt (1 to 3 degrees), drawn behind the text with a little padding either side.
 - In data, it marks the part that predicts: the forecast. Dots on the stroke switch to on-highlighter ink.

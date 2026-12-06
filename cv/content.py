@@ -17,14 +17,12 @@ LINKEDIN = "https://www.linkedin.com/in/zabbix-byte/"
 GITHUB = "https://github.com/zabbix-byte"
 
 PROFILE = [
-    "I'm a software engineer who leads teams and still writes code every day. I joined Valerdat "
-    "as its founding engineer and became CTO, and along the way I've owned the entire technical "
-    "stack end-to-end: the backend, the data pipelines, the ML forecasting models and the purchase "
-    "optimization algorithms. Before that I worked at Inditex and IBM.",
-    "The product helps companies decide what to buy and when: it reads their ERP data, forecasts "
-    "demand and proposes purchase orders for about 360,000 SKUs across 160+ warehouses, and its AI "
-    "agent, Maat, helps buyers act on them. I've been coding for over 13 years, eight of them "
-    "professionally.",
+    "I'm a software engineer who leads teams and still writes code every day. I've been programming "
+    "for over 13 years, eight of them professionally, and I work across the whole stack: backends, "
+    "data pipelines, machine learning, optimization and cloud infrastructure.",
+    "I started by taking apart how Windows works on the inside, and I still write kernel drivers in "
+    "my own time. At work I've kept public services running at IBM, built a planning platform at "
+    "Inditex, and at Valerdat went from founding engineer to CTO, leading a team of up to 8 engineers.",
 ]
 
 PRESS = [
@@ -331,21 +329,169 @@ SYSTEMS = [
     },
 ]
 
+# The PDF's Featured Projects. Game internals stay off the PDF; the site shows them (INTERNALS).
 FEATURED_PROJECTS = [
     ("Windows kernel drivers", "https://github.com/zabbix-byte/ztdriver",
-     "Low-level Windows drivers in C++, exploring how programs talk to the operating system's kernel."),
-    ("vigilNT", "https://github.com/zabbix-byte/vigilNT",
-     "A Windows 11 service in Rust where a neural network manages processes and memory, within safety "
-     "limits it can't override (in progress)."),
+     "A kernel-mode driver in C++ with a user-mode library: it attaches to a process, finds its modules "
+     "and reads or writes its memory through IOCTL requests."),
     ("PyPulse", "https://github.com/zabbix-byte/PyPulse",
      "Open-source framework for desktop apps with a Python backend and a web interface, published on PyPI."),
-    ("cefpythonX", "https://github.com/zabbix-byte/cefpythonX",
-     "Fork of cefpython, which embeds the Chromium browser in Python apps, updated for Python 3.10–3.13."),
+    ("real-tars", "https://github.com/zabbix-byte/real-tars",
+     "A walking robot that sees and talks through an AI agent (ESP32-S3, Radxa)."),
 ]
 
-EDUCATION = "B.Sc. Computer Science, The Open University (in progress)"
+# Site only. Work I'm proud of, oldest first; the home page tells it as a pinned story and the
+# field draws one picture per step (servers, a plan, uptime, a conversation).
+ACHIEVEMENTS = [
+    {
+        "where": "IBM",
+        "title": "Keeping public services running",
+        "text": "I coordinated and ran the releases of public services for the Catalan government, such "
+                "as tax and agriculture, and kept the application and web servers behind them running "
+                "on Linux and Windows Server.",
+        "machine": "WebSphere  WebLogic  Tomcat  Apache  Nginx",
+    },
+    {
+        "where": "Inditex",
+        "title": "A planning platform for Inditex",
+        "text": "I built Inditex's internal strategic planning platform with Django, React and Azure, and "
+                "designed the services behind it so it could grow with the department's day-to-day work.",
+        "machine": "",
+    },
+    {
+        "where": "Valerdat, technical lead",
+        "title": "Making a failing platform reliable",
+        "text": "When I took over, the original forecasting and purchasing systems kept failing. I rebuilt "
+                "the platform end to end: uptime went from about 50% to 99%, the average run from about "
+                "6 hours to 1.5, and it grew from 2 clients to more than 50.",
+        "machine": "uptime   ~50%  >  99%",
+    },
+    {
+        "where": "Valerdat, CTO",
+        "title": "An AI agent that asks before it acts",
+        "text": "I designed and built Maat. Buyers ask it questions in plain language; it looks into their "
+                "data and suggests changes that only apply once they approve them. I made each answer "
+                "about 20 times cheaper.",
+        "machine": "cost per answer   ~20x lower",
+    },
+]
+
+# Site only: how I started, and what I still do in my own time. Facts come from each repo's code.
+INTERNALS_INTRO = (
+    "Game cheats are where it started: I began reading game memory with Cheat Engine and kept going "
+    "as anti-cheat protections got harder. Kernel drivers, hooks, DLL injection, overlays and memory "
+    "reading are still what I do in my own time, and they shape how I think about the systems I build "
+    "at work."
+)
+INTERNALS = [
+    {
+        "id": "driver",
+        "name": "A Windows kernel driver",
+        "url": "https://github.com/zabbix-byte/ztdriver",
+        "size": "wide",
+        "what": "A kernel-mode driver in C++ with a small user-mode library: attach to a process, find "
+                "its modules, and read or write its memory through IOCTL requests.",
+        "tag": "Kernel mode, C++",
+        "steps": [
+            "The driver is mapped into the kernel and creates a device.",
+            "A user-mode program sends it requests (IOCTL) through that device.",
+            "The driver attaches to the target process and finds its modules.",
+            "It reads or writes that process's memory and returns the result.",
+        ],
+    },
+    {
+        "id": "overlay",
+        "name": "An overlay on top of any window",
+        "url": "https://github.com/zabbix-byte/ztui",
+        "size": "small",
+        "what": "Draws on top of another app with DirectX 11 and an ImGui menu, fed by the kernel driver.",
+        "tag": "DirectX 11, ImGui",
+        "steps": [
+            "A transparent window stays on top of the target.",
+            "Clicks pass through it unless the menu is open.",
+            "Each frame it reads the target's state through the driver.",
+            "ImGui draws the menu and the overlay with DirectX 11.",
+        ],
+    },
+    {
+        "id": "esp",
+        "name": "An OpenGL overlay",
+        "url": "https://github.com/zabbix-byte/esp-opengl-csgo",
+        "size": "small",
+        "what": "Follows chains of pointers through another process's memory and draws what it finds "
+                "on a click-through OpenGL window.",
+        "tag": "C++, OpenGL",
+        "steps": [
+            "A transparent, click-through window covers the screen.",
+            "The tool finds the target's module in memory.",
+            "It follows pointer chains to the values it needs.",
+            "It draws them with OpenGL every frame.",
+        ],
+    },
+    {
+        "id": "injector",
+        "name": "DLL injection, from Python",
+        "url": "https://github.com/zabbix-byte/zt_cs_cheat",
+        "size": "wide",
+        "what": "A Python tool that loads a DLL into another running process, and reads its memory using "
+                "the game's own table of offsets.",
+        "tag": "Python, Win32 API",
+        "steps": [
+            "Open the target process.",
+            "Reserve memory inside it and write the DLL's path there.",
+            "Start a thread in the target that calls LoadLibrary.",
+            "The DLL now runs inside the other process.",
+        ],
+    },
+]
+# Site only: how I got here, in short. Positive and plain; no ages, no money, no internal history.
+STORY = [
+    "I got my first computer when I was eight, and the first thing I did was take it apart to see how "
+    "it worked. As a teenager I was building PCs, installing operating systems, running game servers "
+    "and writing my first tools, game cheats among them. That's where my interest in how software "
+    "works on the inside, and in security, began.",
+    "My first job in IT was as a systems administrator at Dataxip, setting up physical servers. I was "
+    "curious about ERP systems and programming, so I convinced my boss to let me do both, and I ended "
+    "up building Python apps and Sage extensions as well.",
+    "Then came IBM, and around the same time I started building Valerdat's platform from its first "
+    "lines as founding engineer. I also spent a year at Inditex, where I learned a lot. As technical "
+    "lead I rebuilt the platform the way I believed it should be built, and today I'm the CTO.",
+    "I started a Computer Science degree with The Open University, but with all of this there wasn't "
+    "enough time for it, so I've put it on hold. For now I'm studying for two certifications: "
+    "Databricks Data Engineer Professional and AWS Solutions Architect Professional.",
+]
+OUTSIDE = (
+    "Outside work: building my own circuits, video games and the communities around them on Discord, "
+    "and above all, time with my family."
+)
+
+ALSO = ("PyPulse", "https://github.com/zabbix-byte/PyPulse",
+        "an open-source framework for desktop apps with a Python backend, published on PyPI")
+
+EDUCATION = "B.Sc. Computer Science, The Open University (on hold)"
+CERTIFICATIONS = [
+    "Databricks Certified Data Engineer Professional (in progress)",
+    "AWS Certified Solutions Architect – Professional (in progress)",
+]
 LANGUAGES = [("Romanian", "Native"), ("Spanish", "Bilingual / Native"), ("English", "Full Professional Proficiency")]
-COURSES = "Platzi courses: Python, C++, AWS, FastAPI"
+COURSES = (
+    "29 courses on Platzi, 2020 to 2023: Python, Django, Flask, FastAPI, C, C++, SQL, AWS, Azure, "
+    "Google Cloud, Linux, Jenkins, Git"
+)
+# The education page lists them by topic (from platzi.com/p/zabbix; five English courses not listed).
+PLATZI = {
+    "url": "https://platzi.com/p/zabbix/",
+    "count": 29,
+    "years": "2020 to 2023",
+    "topics": [
+        ("Programming", "Python (five courses, from the basics to pip and virtual environments, plus a "
+                        "CRUD app), Django, Flask, FastAPI, C, C++ and object-oriented C++, object-oriented "
+                        "programming, computational thinking and algorithmic complexity"),
+        ("Data", "Database fundamentals, SQL and MySQL"),
+        ("Cloud and operations", "AWS, Azure IaaS, Google Cloud Platform, Linux server administration, the "
+                                 "command line, Jenkins, Git and GitHub"),
+    ],
+}
 
 
 def all_bullets():

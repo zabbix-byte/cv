@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.org/schema.json",
-  "$description": "ztrunk.space tokens. Subject: purchase orders on carbon paper, ledger sheets, a buyer's highlighter. Source of truth; tokens.css is generated from this file.",
+  "$description": "ztrunk.space tokens. Subject: purchase orders on carbon paper, ledger sheets, a set of highlighters (yellow first; pink, green and blue mark the steps of the home chapter). Source of truth; tokens.css is generated from this file.",
   "primitive": {
     "color": {
       "paper": {
@@ -22,6 +22,18 @@
       "marker": {
         "300": { "$value": "#F5E663", "$type": "color" },
         "400": { "$value": "#E8D84A", "$type": "color" }
+      },
+      "pink": {
+        "300": { "$value": "#F7B5D2", "$type": "color" },
+        "400": { "$value": "#E29BBD", "$type": "color" }
+      },
+      "green": {
+        "300": { "$value": "#BDEBA5", "$type": "color" },
+        "400": { "$value": "#A3D48B", "$type": "color" }
+      },
+      "blue": {
+        "300": { "$value": "#AEDCF3", "$type": "color" },
+        "400": { "$value": "#8FC6E4", "$type": "color" }
       }
     },
     "font": {
@@ -76,6 +88,9 @@
       "ink-2": { "$value": "{primitive.color.carbon.600}", "$type": "color" },
       "rule": { "$value": "{primitive.color.carbon.200}", "$type": "color" },
       "marker": { "$value": "{primitive.color.marker.300}", "$type": "color" },
+      "marker-pink": { "$value": "{primitive.color.pink.300}", "$type": "color" },
+      "marker-green": { "$value": "{primitive.color.green.300}", "$type": "color" },
+      "marker-blue": { "$value": "{primitive.color.blue.300}", "$type": "color" },
       "on-marker": { "$value": "{primitive.color.carbon.900}", "$type": "color" },
       "focus": { "$value": "{primitive.color.carbon.800}", "$type": "color" }
     },
@@ -125,6 +140,9 @@
         "ink-2": { "$value": "{primitive.color.carbon.400}", "$type": "color" },
         "rule": { "$value": "{primitive.color.carbon.700}", "$type": "color" },
         "marker": { "$value": "{primitive.color.marker.400}", "$type": "color" },
+        "marker-pink": { "$value": "{primitive.color.pink.400}", "$type": "color" },
+        "marker-green": { "$value": "{primitive.color.green.400}", "$type": "color" },
+        "marker-blue": { "$value": "{primitive.color.blue.400}", "$type": "color" },
         "focus": { "$value": "{primitive.color.marker.400}", "$type": "color" }
       }
     }

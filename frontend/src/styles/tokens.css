@@ -18,6 +18,12 @@
   --primitive-color-carbon-950: #0C1222;
   --primitive-color-marker-300: #F5E663;
   --primitive-color-marker-400: #E8D84A;
+  --primitive-color-pink-300: #F7B5D2;
+  --primitive-color-pink-400: #E29BBD;
+  --primitive-color-green-300: #BDEBA5;
+  --primitive-color-green-400: #A3D48B;
+  --primitive-color-blue-300: #AEDCF3;
+  --primitive-color-blue-400: #8FC6E4;
   --primitive-font-serif: 'STIX Two Text', 'STIX Two', Georgia, 'Times New Roman', serif;
   --primitive-font-mono: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --primitive-size-xs: 0.8125rem;
@@ -57,6 +63,9 @@
   --color-ink-2: #4A5578;
   --color-rule: #D5DAE3;
   --color-marker: #F5E663;
+  --color-marker-pink: #F7B5D2;
+  --color-marker-green: #BDEBA5;
+  --color-marker-blue: #AEDCF3;
   --color-on-marker: #11172A;
   --color-focus: #1C2541;
   --font-text: 'STIX Two Text', 'STIX Two', Georgia, 'Times New Roman', serif;
@@ -96,6 +105,9 @@
     --color-ink-2: #98A2B8;
     --color-rule: #273150;
     --color-marker: #E8D84A;
+    --color-marker-pink: #E29BBD;
+    --color-marker-green: #A3D48B;
+    --color-marker-blue: #8FC6E4;
     --color-focus: #E8D84A;
   }
 }

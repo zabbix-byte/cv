@@ -3,52 +3,26 @@
 
 {% block title %}Research · Vasile Ovidiu Ichim{% endblock %}
 {% block og_title %}Research · Vasile Ovidiu Ichim{% endblock %}
-{% block meta_description %}Personal work on Windows internals and low-level systems: kernel drivers, a Rust service run by a neural network, and open-source Python tools.{% endblock %}
+{% block meta_description %}Personal work on Windows internals: a kernel driver, overlays, DLL injection, hooks and memory reading, plus open-source Python.{% endblock %}
 {% block canonical %}https://ztrunk.space/research/{% endblock %}
 {% block og_image %}{% static 'img/og/research.png' %}{% endblock %}
 
 {% block content %}
 <div class="page-head">
   <h1>Research</h1>
-  <p>Personal work on OS internals and low-level systems. It’s the other side of how I think about reliability.</p>
+  <p>Personal work on Windows internals: how I started programming, and what I still do in my own time.</p>
 </div>
 
 <article class="prose">
   <p class="with-note">
-    Outside product work I spend time on Windows kernel and user-mode internals: drivers, memory access and how privileged code talks to the rest of the system<sup class="note-ref">1</sup>. That curiosity feeds how I reason about boundaries, failure modes and performance in production platforms.
+    Outside product work I spend time on Windows kernel and user-mode internals: drivers, hooks, DLL injection, memory access and how privileged code talks to the rest of the system<sup class="note-ref">1</sup>. That curiosity feeds how I reason about boundaries, failure modes and performance in production platforms.
     <span class="note" role="note"><sup class="note-ref">1</sup> This is actually how I started programming. For 13 years I’ve wanted to understand how software works on the inside, and since I grew up on PC games, the two met naturally. I began by poking at game memory with Cheat Engine for fun, then kept going as modern protections got harder. Along the way I built this toolkit and several others (many unpublished) for my own experiments. Still a hobby first: curiosity about internals, not a product line.</span>
   </p>
-
-  <h2 id="vigilnt"><a href="https://github.com/zabbix-byte/vigilNT" rel="noopener" target="_blank">vigilNT</a></h2>
-  <p>A Windows 11 service in Rust where a neural network manages processes and memory. Every tick it ranks what is running and chooses how to act: limit a process, trim its memory, or end a hung one. It can only act inside the safety limits a separate guard enforces, the same idea as Maat at work: the model proposes, the rules decide what is allowed. It’s in progress; the network runs with a stand-in score until the trained model is ready.</p>
 </article>
-
-<figure class="diagram" data-island="arch-diagram" aria-labelledby="vigil-caption-title">
-  <figcaption id="vigil-caption-title"><strong>The control loop.</strong> <span class="muted">The network optimizes; the guard decides what it may touch.</span></figcaption>
-  <button type="button" class="diagram__node diagram__node--wide" data-diagram-node
-    data-detail="A small tray companion shows what the service is doing: optimizations made, memory reclaimed, hangs caught, plus optional CPU, GPU and FPS readouts. It stays tiny on purpose.">
-    <strong>Tray panel</strong><span>What it did, in a few numbers</span>
-  </button>
-  <ol class="diagram__rail">
-    <li><button type="button" class="diagram__node" data-diagram-node
-      data-detail="Event Tracing for Windows (ETW) streams what processes are doing: starts, stops, memory and CPU use.">
-      <strong>Telemetry</strong><span>Watch the system through ETW</span></button></li>
-    <li><button type="button" class="diagram__node" data-diagram-node
-      data-detail="Safety rules written in YAML: protected processes, actions that are never allowed. The guard doesn’t replace the network; it only sets the limits it works within.">
-      <strong>Guard</strong><span>What is allowed</span></button></li>
-    <li><button type="button" class="diagram__node" data-diagram-node
-      data-detail="A network trained with reinforcement learning and exported to ONNX scores the options every tick and picks the action.">
-      <strong>Neural network</strong><span>Ranks and chooses the action</span></button></li>
-    <li><button type="button" class="diagram__node" data-diagram-node
-      data-detail="Win32 APIs apply the decision: Job Objects to cap a process, a working-set purge to return memory, or ending a process that hung.">
-      <strong>Win32 control</strong><span>Apply it</span></button></li>
-  </ol>
-  <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Select a stage to follow the loop.">Select a stage to follow the loop.</p>
-</figure>
 
 <article class="prose">
   <h2><a href="https://github.com/zabbix-byte/ztdriver" rel="noopener" target="_blank">Windows kernel drivers</a></h2>
-  <p>Kernel-mode driver experiments in C++ exploring user/kernel communication and IOCTL paths.</p>
+  <p>A kernel-mode driver in C++ with a small user-mode library. The driver is mapped into the kernel and creates a device; a normal program sends it requests (IOCTL) to attach to another process, find its modules, and read or write its memory.</p>
   <pre class="machine" aria-label="Illustrative driver IOCTL sketch">// illustrative: the user and kernel boundary
 NTSTATUS DeviceControl(
   PDEVICE_OBJECT DeviceObject,
@@ -59,7 +33,7 @@ NTSTATUS DeviceControl(
 }</pre>
 
   <h2><a href="https://github.com/zabbix-byte/ztui" rel="noopener" target="_blank">Kernel and user-mode overlay</a></h2>
-  <p>An end-to-end overlay toolkit: a kernel driver paired with a user-mode client for memory access, DLL loading and real-time DX11 overlay rendering. It maps process space and draws without owning the host UI.</p>
+  <p>An end-to-end overlay toolkit: the kernel driver paired with a user-mode client for memory access and real-time DirectX 11 drawing. A transparent window stays on top of the target and lets clicks through unless the menu is open, so it draws without owning the host’s UI.</p>
 </article>
 
 <figure class="diagram" data-island="arch-diagram" aria-labelledby="overlay-caption-title">
@@ -86,11 +60,14 @@ NTSTATUS DeviceControl(
 </figure>
 
 <article class="prose">
-  <h2><a href="https://github.com/zabbix-byte/zt_cs_cheat" rel="noopener" target="_blank">Process attachment and memory layout (archived)</a></h2>
-  <p>An earlier, separate study of a live game client: process attachment, module loading, memory layout and overlay rendering, the same surfaces protection systems watch. Built as a Python tool with a custom loader; archived since 2023. Useful for understanding how untrusted code reaches another process’s address space.</p>
+  <h2><a href="https://github.com/zabbix-byte/zt_cs_cheat" rel="noopener" target="_blank">DLL injection, from Python</a></h2>
+  <p>A Python tool for a live game client. It loads a DLL into the running game the classic way: reserve memory inside it, write the DLL’s path there, and start a thread in the game that calls LoadLibrary. It then reads the game’s memory using its own table of offsets. Archived since 2023.</p>
+
+  <h2><a href="https://github.com/zabbix-byte/esp-opengl-csgo" rel="noopener" target="_blank">An OpenGL overlay</a></h2>
+  <p>A small C++ tool I built in a couple of hours, for fun: a transparent, click-through OpenGL window that follows chains of pointers through the game’s memory and draws what it finds every frame.</p>
 
   <h2 id="open-source">Open source in Python</h2>
-  <p><a href="https://github.com/zabbix-byte/PyPulse" rel="noopener" target="_blank">PyPulse</a> is a framework for desktop apps with a Python backend and a web interface, published on PyPI. <a href="https://github.com/zabbix-byte/cefpythonX" rel="noopener" target="_blank">cefpythonX</a> keeps cefpython alive: it embeds the Chromium browser in Python apps, and I updated it for Python 3.10–3.13. Both put a Chromium window inside a Python app.</p>
+  <p><a href="https://github.com/zabbix-byte/PyPulse" rel="noopener" target="_blank">PyPulse</a> is a framework for desktop apps with a Python backend and a web interface, published on PyPI.</p>
 </article>
 
 <article class="prose">
