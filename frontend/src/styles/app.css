@@ -735,9 +735,11 @@ a.badge:hover,
 }
 
 /* ---- Home: hero --------------------------------------------------------------------------- */
+/* The hero fills the first screen, up to a cap: on a tall monitor a full screen would push the
+   name to the bottom under a wall of empty sky. Past the cap the profile starts on screen. */
 .hero {
   position: relative;
-  min-height: calc(100svh - var(--header-h));
+  min-height: min(calc(100svh - var(--header-h)), 54rem);
   display: grid;
   align-content: end;
   gap: 2rem;
