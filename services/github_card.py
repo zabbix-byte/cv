@@ -38,16 +38,13 @@ TEXT_CHARS = 54
 YEARS_CODING = 13
 
 INTRO = (
-    "I'm a software engineer and technical lead. I design and scale data-heavy "
-    "systems, from distributed pipelines to multi-tenant AI platforms. I've been "
-    "coding for over 13 years, eight of them professionally."
+    "I'm a software engineer who leads teams and still writes code every day. "
+    "I've been coding for over 13 years, eight of them professionally."
 )
 
 STORY = (
-    "As a founding engineer at Valerdat, I led and designed the software hands-on, "
-    "developed it together with the team, and grew into the CTO role. Before that "
-    "I worked at Inditex and IBM. My work sits between technology and product: "
-    "I lead the team and still write code every day."
+    "I joined Valerdat as its founding engineer and became CTO, owning the entire "
+    "technical stack end-to-end. Before that I worked at Inditex and IBM."
 )
 
 WORK = (

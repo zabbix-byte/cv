@@ -273,50 +273,44 @@ class CVPDFGenerator:
 
     def _valerdat(self):
         # Whole-tenure results sit under the company row, so they don't read as CTO-only.
+        # Bullets say what I did and what it achieved, in plain words; tool names live in Skills.
         overview = [
-            "I've led the platform since my first day as technical lead, taking it from 2 companies "
-            "using it to more than 50 enterprise B2B clients; it now manages about 200 TB of data and "
-            "processes about 1 TB a day.",
-            "Raised uptime from about 50% to 99% and cut running costs almost fivefold.",
+            "I've led the platform since my first day as technical lead, growing it from 2 companies to "
+            "more than 50 enterprise B2B clients. Today it manages about 200 TB of data and processes "
+            "about 1 TB a day.",
+            "Made it reliable and cheaper to run: uptime went from about 50% to 99%, and running costs "
+            "fell almost fivefold.",
         ]
         cto = [
-            "I own the architecture, cloud, security and technical hiring, and still write code on the "
-            "hardest parts. The platform is multi-tenant end to end: an Angular 22 app (signals, TanStack), "
-            "a Django REST API with one Postgres schema per tenant (django-tenants, MFA, RBAC) and a "
-            "Databricks lakehouse.",
-            "Designed and built Maat, the platform's AI agent: a multi-agent system on Claude (an Opus lead "
-            "with parallel Sonnet helpers) with about 50 tools, guarded read-only SQL over each tenant's data, "
-            "RAG on pgvector and streamed answers. It proposes changes that apply only after the user approves "
-            "them, and prompt caching and compaction cut the average cost per question about 20x.",
-            "Designed the multi-tenant ML forecasting system on Databricks: per-SKU selection among 11 "
-            "statistical and deep learning models (Prophet, SARIMAX, N-HiTS, NBEATSx, PatchTST on GPU), "
-            "Optuna tuning, backtesting and MLflow tracking.",
-            "Designed the purchase optimizer: a global LP per warehouse (HiGHS) feeding per-supplier MILP "
-            "models in OR-Tools CP-SAT that respect minimum orders, pallets and delivery calendars, "
-            "A/B-tested against the previous engine; running the solver in waves cut a nightly run from "
-            "175 to 25 minutes.",
-            "Replaced the per-table sync jobs with about 74 versioned serving contracts that publish "
-            "lakehouse results to Lakebase Postgres per tenant, with reconciliation checks and automatic "
-            "setup for new tenants.",
-            "Built the internal operations console (Django, OAuth2, TOTP) for onboarding tenants, cloning "
-            "their Databricks jobs and tracking Databricks and AI costs, and the public website with its "
-            "own CMS (Astro, React, bilingual).",
-            "Set the engineering standards: about 2,500 automated tests across the API and the data "
-            "platform, CI that blocks migrations needing downtime, and continuous deployment that "
-            "migrates every tenant.",
+            "Lead the company's technology (architecture, cloud, security, technical hiring) and still "
+            "write code on the hardest parts.",
+            "Designed and built Maat, the AI agent inside the platform. Buyers ask it questions in plain "
+            "language; it looks into their data, explains what's going on and suggests changes that only "
+            "apply once they approve them. I also made each answer about 20 times cheaper.",
+            "Designed the machine learning system that forecasts demand: for every product and warehouse "
+            "it tries 11 models and keeps the one that predicts best.",
+            "Designed the purchase optimizer, which turns those forecasts into purchase proposals that "
+            "respect each supplier's minimum orders, pallet sizes and delivery days. Splitting the work "
+            "into batches cut a nightly run from 175 to 25 minutes.",
+            "Rebuilt how each night's results reach every client: about 74 data feeds that check their "
+            "numbers against the source and set up new clients automatically.",
+            "Built the internal tool the team uses to onboard clients and keep cloud and AI costs in check, "
+            "and the company's bilingual public website with its own content editor.",
+            "Set the engineering standards: about 2,500 automated tests, and releases that reach every "
+            "client without downtime.",
         ]
         tech_lead = [
-            "When I took over as technical lead, the original forecasting and purchasing systems were "
-            "unstable, so I re-architected the platform end to end on Databricks and Spark: the average "
-            "run went from ~6h to ~1.5h, and the platform became stable enough to take on many more clients.",
-            "Led a cross-functional team of up to 8 engineers (backend, frontend, full-stack, data scientists "
-            "and ML engineers): architecture decisions, code reviews and mentoring, while keeping the "
-            "Databricks pipelines and infrastructure stable.",
+            "When I took over, the original forecasting and purchasing systems kept failing. I rebuilt "
+            "the platform end to end on Databricks: the average run went from about 6 hours to 1.5 hours, and "
+            "it became stable enough to take on many more clients.",
+            "Led a cross-functional team of up to 8 engineers (backend, frontend, full-stack, data science "
+            "and machine learning), setting the technical direction, reviewing their work and mentoring them.",
         ]
         founding = [
-            "Built the platform's core from the ground up: the Django backend, the Angular frontend and "
-            "the AWS infrastructure, plus ERP integrations for Sage, Business Central and SAP through "
-            "SFTP data feeds (listed on the Sage Marketplace).",
+            "Built the platform's core from the ground up: the backend, the web app and the cloud "
+            "infrastructure on AWS.",
+            "Connected it to clients' ERP systems (Sage, Business Central, SAP) through SFTP data feeds; "
+            "listed on the Sage Marketplace.",
         ]
         company = [self._dated_row("Valerdat", "Nov 2021 – Present")]
         company += [Paragraph(b, self.styles["ExpBullet"], bulletText="•") for b in overview]
@@ -334,23 +328,25 @@ class CVPDFGenerator:
             self._exp_entry(
                 "Python Software Engineer", "Inditex", "Oct 2023 – Sep 2024",
                 [
-                    "Built Inditex's strategic planning platform (Django, React, Azure).",
-                    "Designed the REST APIs and microservices behind it, built to scale with the department's internal operations.",
+                    "Built Inditex's internal strategic planning platform (Django, React, Azure).",
+                    "Designed the services behind it so it could grow with the department's day-to-day work.",
                 ],
             ),
             self._exp_entry(
                 "Middleware &amp; Application Operations", "IBM", "Feb 2021 – Mar 2022",
                 [
-                    "Coordinated and executed application deployments and updates for CTTI (Generalitat de Catalunya) public services (tax, agriculture, etc.).",
-                    "Administered application and web servers: IBM WebSphere, Oracle WebLogic, Apache Tomcat, Apache HTTP Server and Nginx.",
-                    "Operated across Red Hat Linux and Windows Server environments, ensuring reliable release rollouts.",
+                    "Coordinated and ran deployments and updates for public services of the Catalan government "
+                    "(CTTI, Generalitat de Catalunya), such as tax and agriculture.",
+                    "Kept the application and web servers behind them running on Linux and Windows Server "
+                    "(IBM WebSphere, Oracle WebLogic, Tomcat, Apache, Nginx), so releases went out smoothly.",
                 ],
             ),
             self._exp_entry(
                 "Software &amp; Systems Engineer", "Dataxip SL", "Feb 2018 – Feb 2021",
                 [
-                    "Built and operated physical servers, networking &amp; security (MikroTik), Linux services (Apache/Nginx) and Python web apps.",
-                    "Developed Sage 50 and 200 ERP extensions and custom reports, which became the base for my later ERP integration work.",
+                    "Set up and ran servers, networks, security and Linux web servers, and built Python web apps.",
+                    "Built extensions and custom reports for Sage 50 and Sage 200, the start of my later ERP "
+                    "integration work.",
                 ],
             ),
         ]
@@ -360,11 +356,11 @@ class CVPDFGenerator:
         rows = [
             ("Languages", "Python, TypeScript/JavaScript, C/C++, SQL, Bash"),
             ("Backend", "Django, DRF, django-tenants, FastAPI, Celery, Redis, PostgreSQL, pgvector"),
-            ("Data", "Databricks, Spark, Delta Lake, Unity Catalog, Lakebase, ETL, MLflow"),
+            ("Data", "Databricks, Spark, Delta Lake, Unity Catalog, Lakebase, data pipelines, ETL, MLflow"),
             ("Frontend", "Angular (signals, zoneless), React, Astro, TanStack, Tailwind, ECharts"),
             ("Cloud &amp; DevOps", "AWS, Azure, Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, Linux"),
-            ("AI &amp; Optimization", "Time-series forecasting (Prophet, SARIMAX, N-HiTS, PatchTST), Optuna, "
-             "MIP/MILP (OR-Tools, HiGHS), LLM agents (Claude, tool use, RAG)"),
+            ("AI &amp; Optimization", "Machine learning, time-series forecasting (Prophet, SARIMAX, N-HiTS, "
+             "PatchTST), Optuna, MIP/MILP (OR-Tools, HiGHS), LLM agents (Claude, tool use, RAG)"),
             ("Architecture", "Distributed systems, multi-tenant SaaS, hexagonal architecture, ERP integrations"),
             ("Leadership", "Cross-functional teams of up to 8 engineers, architecture &amp; design reviews, "
              "technical direction, hiring, mentoring"),
@@ -397,13 +393,13 @@ class CVPDFGenerator:
 
         rows = [
             (name("Windows kernel drivers", "ztdriver"),
-             "Kernel-mode drivers in C++: user/kernel communication and IOCTL paths."),
+             "Low-level Windows drivers in C++, exploring how programs talk to the operating system's kernel."),
             (name("PyPulse", "PyPulse"),
-             "Open-source framework for Chromium-based desktop apps with a Python backend, published on PyPI."),
+             "Open-source framework for desktop apps with a Python backend and a web interface, published on PyPI."),
             (name("cefpythonX", "cefpythonX"),
-             "Modern fork of cefpython (Chromium Embedded Framework bindings) for Python 3.10–3.13."),
+             "Fork of cefpython, which embeds the Chromium browser in Python apps, updated for Python 3.10–3.13."),
             (name("real-tars", "real-tars"),
-             "Real-life TARS robot: ESP32-S3 and Radxa, streaming voice and vision LLM agent, walking gait."),
+             "A real-life TARS robot that walks, sees and talks through an AI agent (ESP32-S3, Radxa)."),
         ]
         return self._section_header("Featured Projects") + [self._label_table(rows)]
 
