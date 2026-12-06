@@ -40,9 +40,9 @@ def _embed(username):
         f'<a href="https://ztrunk.space/lab/github/?user={user}">\n'
         "  <picture>\n"
         '    <source media="(prefers-color-scheme: dark)" '
-        f'srcset="https://ztrunk.space/lab/github.svg?user={user}&theme=dark&v=1">\n'
+        f'srcset="https://ztrunk.space/lab/github.svg?user={user}&theme=dark&v=2">\n'
         f'    <img alt="{user} · GitHub profile" '
-        f'src="https://ztrunk.space/lab/github.svg?user={user}&theme=light&v=1" width="880">\n'
+        f'src="https://ztrunk.space/lab/github.svg?user={user}&theme=light&v=2" width="880">\n'
         "  </picture>\n"
         "</a>\n"
         "</div>"

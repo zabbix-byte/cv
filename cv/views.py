@@ -104,9 +104,9 @@ def github_widget(request):
         '<a href="https://ztrunk.space/">\n'
         "  <picture>\n"
         '    <source media="(prefers-color-scheme: dark)" '
-        'srcset="https://ztrunk.space/github.svg?theme=dark&v=7">\n'
+        'srcset="https://ztrunk.space/github.svg?theme=dark&v=8">\n'
         '    <img alt="Vasile Ovidiu Ichim · GitHub profile" '
-        'src="https://ztrunk.space/github.svg?theme=light&v=7" width="880">\n'
+        'src="https://ztrunk.space/github.svg?theme=light&v=8" width="880">\n'
         "  </picture>\n"
         "</a>\n"
         "</div>"

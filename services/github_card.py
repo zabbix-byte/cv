@@ -1,86 +1,183 @@
-"""GitHub README graphic: ztrunk.space clouds + stats GitHub's profile hides."""
+"""The GitHub README card (/github.svg) and the lab's card for any user (/lab/github.svg).
 
-import math
+A ruled sheet in the site's paper and ink, the text sitting on the rules, and the buyer's
+highlighter behind the phrases that matter: the tagline in yellow, then each employer in its own
+pen (IBM yellow, Inditex pink, Valerdat green), as on the home page. The copy comes from
+cv/content.py, so the card says what the site and the PDF say.
+
+GitHub shows the card as an image, and an SVG shown as an image can't load anything, so the fonts
+travel inside it (services/card_fonts.json, from docs/brand-src/build_card_fonts.py). They have no
+kerning or ligatures, so a line is exactly as wide as the sum of its advances: that is how lines
+wrap and where the highlighter goes, without a browser to measure them.
+"""
+
+import json
+import random
+from functools import lru_cache
+from pathlib import Path
 from xml.sax.saxutils import escape
 
+from cv import content
 
 THEMES = {
     "light": {
-        "bg": "#ffffff",
-        "fg": "#171717",
-        "muted": "#737373",
-        "rule": "#171717",
-        "core": "#faf9f6",
-        "mid": "#a8b0ba",
-        "rim": "#7a8490",
-        "edge": "#58606c",
-        "stroke": "#3e444e",
-        "spec": "#ffffff",
+        "paper": "#F6F7F4",
+        "ink": "#1C2541",
+        "ink2": "#4A5578",
+        "rule": "#D5DAE3",
+        "margin": "#C9CFDA",
+        "on": "#1C2541",
+        "pens": {"yellow": "#F5E663", "pink": "#F7B5D2", "green": "#BDEBA5", "blue": "#AEDCF3"},
     },
     "dark": {
-        "bg": "transparent",
-        "fg": "#f0f6fc",
-        "muted": "#f0f6fc",
-        "rule": "#f0f6fc",
-        "core": "#161b22",
-        "mid": "#21262d",
-        "rim": "#30363d",
-        "edge": "#484f58",
-        "stroke": "#f0f6fc",
-        "spec": "#f0f6fc",
+        "paper": "#11172A",
+        "ink": "#E9ECF2",
+        "ink2": "#98A2B8",
+        "rule": "#273150",
+        "margin": "#323D60",
+        "on": "#11172A",
+        "pens": {"yellow": "#E8D84A", "pink": "#E29BBD", "green": "#A3D48B", "blue": "#8FC6E4"},
     },
 }
+COMPANY_PEN = {"ibm": "yellow", "inditex": "pink", "valerdat": "green", "dataxip": "blue"}
+# The home chapter's pens, one per piece of work, oldest first (IBM, Inditex, the rebuild, Maat).
+WORK_PENS = ["yellow", "pink", "green", "blue"]
 
-FONT = "Georgia, 'Times New Roman', Times, serif"
 WIDTH = 880
-PAD = 48
-TEXT_CHARS = 54
+P = 32  # rule pitch: every line of text sits on a rule
+X = 76  # text starts right of the double margin line
+RIGHT = WIDTH - 56
 YEARS_CODING = 13
 
-INTRO = (
-    "I'm a software engineer who leads teams and still writes code every day. "
-    "I've been coding for over 13 years, eight of them professionally."
-)
-
-STORY = (
-    "I joined Valerdat as its founding engineer and became CTO, owning the entire "
-    "technical stack end-to-end. Before that I worked at Inditex and IBM."
-)
-
-WORK = (
-    "Founding engineer to CTO at Valerdat, previously Inditex and IBM",
-    "Planning & procurement platform: ERP data to purchase proposals",
-    "Windows kernel drivers and systems internals",
-    "Press coverage and customer case studies",
-)
-
-CLOSING = (
-    "I'm always happy to talk about architecture, performance, data at scale, "
-    "or whatever you're building."
-)
+FAMILY = {
+    "serif": "'Card Serif', Georgia, serif",
+    "italic": "'Card Italic', Georgia, serif",
+    "medium": "'Card Medium', Georgia, serif",
+    "mono": "'Card Mono', ui-monospace, Menlo, Consolas, monospace",
+}
 
 
-def _t(value, limit=None):
-    text = "" if value is None else str(value)
-    if limit and len(text) > limit:
-        text = text[: limit - 1] + "…"
-    return escape(text)
+@lru_cache(maxsize=1)
+def _fonts():
+    return json.loads((Path(__file__).with_name("card_fonts.json")).read_text(encoding="utf-8"))
 
 
-def _wrap(text, width):
-    words = (text or "").split()
-    lines, current = [], ""
-    for word in words:
-        trial = f"{current} {word}".strip()
-        if len(trial) <= width:
-            current = trial
-        else:
-            if current:
-                lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
-    return lines or [""]
+def _width(text, face, size):
+    adv = _fonts()[face]["adv"]
+    fallback = adv.get("n", 0.5)
+    return sum(adv.get(ch, fallback) for ch in text) * size
+
+
+def _smart(text):
+    return (text or "").replace("'", "’")
+
+
+def _fmt(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+def _band(x0, x1, y0, y1, seed=7, wobble=0.012, ragged=0.22, end_pts=6, edge_pts=10, slant=0.18):
+    """The felt-tip stroke with chisel-cut ends: the same shape as docs/brand-src/marker.py."""
+    rnd = random.Random(seed)
+    h = y1 - y0
+    pts = []
+    for i in range(edge_pts + 1):
+        t = i / edge_pts
+        pts.append((x0 + (x1 - x0) * t + h * slant * 0.5, y0 + h * wobble * rnd.uniform(-1, 1)))
+    for i in range(1, end_pts):
+        t = i / end_pts
+        pts.append((x1 + h * slant * (0.5 - t) + h * ragged * rnd.uniform(-0.5, 0.35), y0 + h * t))
+    for i in range(edge_pts + 1):
+        t = i / edge_pts
+        pts.append((x1 - (x1 - x0) * t - h * slant * 0.5, y1 + h * wobble * rnd.uniform(-1, 1)))
+    for i in range(1, end_pts):
+        t = i / end_pts
+        pts.append((x0 - h * slant * (0.5 - t) + h * ragged * rnd.uniform(-0.35, 0.5), y1 - h * t))
+    return "M" + " L".join(f"{_fmt(x)} {_fmt(y)}" for x, y in pts) + " Z"
+
+
+class Sheet:
+    """Collects the card's layers: highlighter strokes go under the text."""
+
+    def __init__(self, theme):
+        self.t = theme
+        self.marks = []
+        self.text = []
+        self.delay = 350  # ms; each stroke is drawn a little after the one before
+
+    def line(self, x, y, text, face="serif", size=16, fill=None, anchor="start", on_mark=False):
+        """One line of text. on_mark: it sits on the stroke drawn last, so it takes the dark ink
+        as that stroke arrives."""
+        extra = f' text-anchor="{anchor}"' if anchor != "start" else ""
+        if on_mark:
+            extra += f' class="on" style="--d:{self.delay - 260}ms"'
+        self.text.append(
+            f'<text x="{_fmt(x)}" y="{_fmt(y)}" font-family="{FAMILY[face]}" font-size="{size}" '
+            f'fill="{fill or self.t["ink"]}"{extra}>{escape(text)}</text>'
+        )
+
+    def stroke(self, x0, x1, baseline, size, pen, seed):
+        """A highlighter stroke behind text set at `size` on `baseline`, drawn in after a pause."""
+        d = _band(x0, x1, baseline - 0.8 * size, baseline + 0.26 * size, seed=seed)
+        self.marks.append(f'<path class="k" style="--d:{self.delay}ms" fill="{self.t["pens"][pen]}" d="{d}"/>')
+        self.delay += 260
+
+    def marked(self, x, y, text, spans, face="serif", size=16, fill=None):
+        """One line of text with some character ranges behind a pen: spans are (start, end, pen)."""
+        parts, at = [], 0
+        for start, end, pen in sorted(spans):
+            parts.append(escape(text[at:start]))
+            x0 = x + _width(text[:start], face, size) - 0.2 * size
+            x1 = x + _width(text[:end], face, size) + 0.2 * size
+            self.stroke(x0, x1, y, size, pen, seed=len(self.marks) * 7 + 3)
+            # The ink on the stroke turns dark once the stroke reaches it (it matters in dark mode).
+            parts.append(f'<tspan class="on" style="--d:{self.delay - 260}ms">{escape(text[start:end])}</tspan>')
+            at = end
+        parts.append(escape(text[at:]))
+        self.text.append(
+            f'<text x="{_fmt(x)}" y="{_fmt(y)}" font-family="{FAMILY[face]}" font-size="{size}" '
+            f'fill="{fill or self.t["ink"]}" xml:space="preserve">{"".join(parts)}</text>'
+        )
+
+
+def _find_marks(text, marks):
+    """Character ranges of each (phrase, pen) in text; punctuation right after a phrase goes in."""
+    spans = []
+    for phrase, pen in marks:
+        at = text.find(phrase)
+        if at < 0:
+            continue
+        end = at + len(phrase)
+        if text[end:end + 1] in (",", ".", ";", ":"):
+            end += 1
+        spans.append((at, end, pen))
+    return spans
+
+
+def _wrap(text, face, size, width):
+    """Line breaks by measured width, as (start, end) ranges into text."""
+    lines, start, brk = [], 0, -1  # brk: the last space the current line could break at
+    for i, ch in enumerate(text + " "):
+        if ch != " ":
+            continue
+        if brk >= start and _width(text[start:i], face, size) > width:
+            lines.append((start, brk))
+            start = brk + 1
+        brk = i
+    lines.append((start, len(text)))
+    return lines
+
+
+def _paragraph(sheet, y, text, marks=(), face="serif", size=16, fill=None):
+    """Sets a paragraph on consecutive rules from y; returns the rule after its last line."""
+    spans = _find_marks(text, marks)
+    for start, end in _wrap(text, face, size, RIGHT - X):
+        line = text[start:end]
+        local = [(max(s, start) - start, min(e, end) - start, pen) for s, e, pen in spans if s < end and e > start]
+        local = [(s, e, pen) for s, e, pen in local if line[s:e].strip()]
+        sheet.marked(X, y, line, local, face, size, fill)
+        y += P
+    return y
 
 
 def _fmt_n(value):
@@ -97,239 +194,146 @@ def _fmt_n(value):
     return str(number)
 
 
-def _blob_d(cx, cy, scale, phase, unit=152, steps=72):
-    parts = []
-    for i in range(steps + 1):
-        theta = (i / steps) * math.tau
-        morph = (
-            0.13 * math.sin(2 * theta + phase * 0.62)
-            + 0.09 * math.sin(3 * theta - phase * 0.41)
-            + 0.055 * math.sin(4 * theta + phase * 0.88)
-            + 0.04 * math.sin(5 * theta + phase * 0.27)
-            + 0.03 * math.cos(7 * theta - phase * 0.53)
-        )
-        radius = unit * scale * (1 + morph)
-        x = round(cx + math.cos(theta) * radius, 1)
-        y = round(cy + math.sin(theta) * radius, 1)
-        parts.append(f"{'M' if i == 0 else 'L'}{x} {y}")
-    return " ".join(parts) + " Z"
-
-
-def _text(x, y, content, size, fill, weight="400", anchor="start"):
-    extra = f' text-anchor="{anchor}"' if anchor != "start" else ""
-    return (
-        f'<text x="{x}" y="{y}" fill="{fill}" font-family="{FONT}" '
-        f'font-size="{size}" font-weight="{weight}"{extra}>{_t(content)}</text>'
-    )
-
-
-def _cloud(theme, idx, cx, cy, scale, phase, dur):
-    fill_id = f"blob-fill-{idx}"
-    d0 = _blob_d(cx, cy, scale, phase)
-    d1 = _blob_d(cx, cy, scale, phase + 1.15)
-    gx = round(cx - 152 * scale * 0.18, 1)
-    gy = round(cy - 152 * scale * 0.22, 1)
-    gradient = (
-        f'<radialGradient id="{fill_id}" cx="{gx}" cy="{gy}" r="{round(152 * scale * 1.08, 1)}" '
-        f'gradientUnits="userSpaceOnUse">'
-        f'<stop offset="0%" stop-color="{theme["core"]}" stop-opacity="0.22"/>'
-        f'<stop offset="38%" stop-color="{theme["mid"]}" stop-opacity="0.18"/>'
-        f'<stop offset="78%" stop-color="{theme["rim"]}" stop-opacity="0.28"/>'
-        f'<stop offset="100%" stop-color="{theme["edge"]}" stop-opacity="0.34"/>'
-        "</radialGradient>"
-    )
-    animate = (
-        f'<animate attributeName="d" values="{d0};{d1};{d0}" dur="{dur}s" '
-        'repeatCount="indefinite"/>'
-    )
-    body = (
-        f'<path fill="url(#{fill_id})" d="{d0}">{animate}</path>'
-        f'<path fill="none" stroke="{theme["stroke"]}" stroke-opacity="0.38" '
-        f'stroke-width="1.15" stroke-linejoin="round" d="{d0}">{animate}</path>'
-    )
-    return gradient, body
+def _figures(sheet, y, figures):
+    """Up to four totals in a row: the number on one rule, what it counts on the next."""
+    figures = [(value, label) for value, label in figures if value][:4]
+    if not figures:
+        return y
+    for i, (value, label) in enumerate(figures):
+        x = X + i * 190
+        sheet.line(x, y - 2, value, "medium", 28)
+        sheet.line(x, y + P - 2, label, "serif", 13, sheet.t["ink2"])
+    return y + 3 * P
 
 
 def render_github_card(theme="light", metrics=None):
-    theme = THEMES.get(theme, THEMES["light"])
+    """The README card for zabbix-byte: who I am, what I've done, and totals GitHub hides."""
+    sheet = Sheet(THEMES.get(theme, THEMES["light"]))
+    t = sheet.t
     metrics = metrics or {}
-    stars = _fmt_n(metrics.get("stars"))
-    forks = _fmt_n(metrics.get("forks"))
-    langs = [name for name in (metrics.get("langs") or []) if name][:4]
-    github_year = metrics.get("github_year")
-    years_coding = metrics.get("years_coding") or YEARS_CODING
+    y = 2 * P
+    sheet.line(X, y - 2, "ztrunk.space", "mono", 13, t["ink2"])
+    sheet.line(RIGHT, y - 2, content.LOCATION, "mono", 13, t["ink2"], anchor="end")
+    y += 2 * P
+    sheet.line(X, y - 3, content.NAME, "medium", 40)
+    y += P
+    sheet.line(X, y - 2, _smart(content.HEADLINE), "serif", 18)
+    y += P
+    tagline = _smart(content.TAGLINE)
+    sheet.marked(X, y - 2, tagline, _find_marks(tagline, [(content.TAGLINE_MARK, "yellow")]), "italic", 18, t["ink2"])
+    y += 2 * P
 
-    y = 46
-    content = [_text(PAD, y, "ztrunk.space", 13, theme["muted"])]
-    y += 40
-    content.append(_text(PAD, y, "Vasile Ovidiu Ichim", 34, theme["fg"], "500"))
-    y += 14
-    content.append(
-        f'<rect x="{PAD}" y="{y}" width="44" height="1" fill="{theme["rule"]}" opacity="0.28"/>'
-    )
-    y += 28
-    content.append(_text(PAD, y, "Software engineer & technical leader · data and AI platforms", 16, theme["muted"]))
-    y += 40
-    figures = [
-        (stars, "stars across public work"),
-        (forks, "forks of my repos"),
-        (str(years_coding), "years coding"),
-        (str(github_year) if github_year else None, "on GitHub"),
-    ]
-    figures = [(value, label) for value, label in figures if value]
-    if figures:
-        col = 188
-        for i, (value, label) in enumerate(figures):
-            x = PAD + i * col
-            content.append(_text(x, y, value, 26, theme["fg"], "500"))
-            content.append(_text(x, y + 18, label, 11, theme["muted"]))
-        y += 48
-    y += 12
-    for line in _wrap(INTRO, TEXT_CHARS):
-        content.append(_text(PAD, y, line, 16, theme["fg"]))
-        y += 24
-    y += 14
-    for line in _wrap(STORY, TEXT_CHARS):
-        content.append(_text(PAD, y, line, 16, theme["fg"]))
-        y += 24
-    y += 26
-    content.append(_text(PAD, y, "Some of my work", 13, theme["muted"]))
-    y += 26
-    for item in WORK:
-        lines = _wrap(item, TEXT_CHARS - 2)
-        content.append(
-            f'<circle cx="{PAD + 4}" cy="{y - 5}" r="2.2" fill="{theme["fg"]}"/>'
-        )
-        for i, line in enumerate(lines):
-            content.append(_text(PAD + 18, y, line, 15, theme["fg"]))
-            y += 22 if i < len(lines) - 1 else 26
+    years = metrics.get("years_coding") or YEARS_CODING
+    github_year = metrics.get("github_year")
+    y = _figures(sheet, y, [
+        (_fmt_n(metrics.get("stars")), "stars on my public work"),
+        (_fmt_n(metrics.get("forks")), "forks of my repos"),
+        (str(years), "years writing code"),
+        (str(github_year) if github_year else None, "on GitHub since"),
+    ])
+
+    profile_marks = [(_smart(phrase), COMPANY_PEN[company]) for phrase, company in content.PROFILE_MARKS]
+    for paragraph in content.PROFILE:
+        y = _paragraph(sheet, y - 2, _smart(paragraph), profile_marks) + 2 + P
+
+    sheet.line(X, y - 2, "Work I’m proud of", "medium", 16)
+    y += P
+    for i, item in enumerate(content.ACHIEVEMENTS):
+        base = y - 2
+        pen = WORK_PENS[i % len(WORK_PENS)]
+        sheet.stroke(X - 2, X + 20, base, 16, pen, seed=40 + i)
+        sheet.line(X + 9, base, str(i + 1), "medium", 15, anchor="middle", on_mark=True)
+        title = _smart(item["title"])
+        sheet.line(X + 36, base, title, "serif", 16)
+        sheet.line(X + 36 + _width(title, "serif", 16) + 14, base, item["where"], "serif", 14, t["ink2"])
+        y += P
+
+    langs = [name for name in (metrics.get("langs") or []) if name][:4]
     if langs:
-        y += 10
-        content.append(
-            _text(PAD, y, "Public work in " + ", ".join(langs), 13, theme["muted"])
-        )
-        y += 8
-    y += 18
-    for line in _wrap(CLOSING, TEXT_CHARS):
-        content.append(_text(PAD, y, line, 15, theme["muted"]))
-        y += 22
-    y += 18
-    content.append(
-        _text(
-            PAD,
-            y,
-            "ztrunk.space  ·  linkedin.com/in/zabbix-byte  ·  zabbix@ztrunk.space",
-            13,
-            theme["muted"],
-        )
-    )
-    height = y + 64
-    return _assemble_svg(
-        theme,
-        height,
-        content,
-        "Vasile Ovidiu Ichim · Software engineer & technical leader",
-    )
+        y += P
+        sheet.line(X, y - 2, "Public work in " + ", ".join(langs), "serif", 14, t["ink2"])
+    y += 2 * P
+    sheet.line(X, y - 2, content.EMAIL, "mono", 13, t["ink2"])
+    sheet.line(RIGHT, y - 2, content.LINKEDIN.replace("https://www.", "").rstrip("/"), "mono", 13, t["ink2"], anchor="end")
+    return _assemble(sheet, y + P, f"{content.NAME}, {content.HEADLINE}")
 
 
 def render_user_github_card(theme="light", metrics=None):
-    theme = THEMES.get(theme, THEMES["light"])
+    """The lab's card for any GitHub user: the same sheet, their name, bio and totals."""
+    sheet = Sheet(THEMES.get(theme, THEMES["light"]))
+    t = sheet.t
     metrics = metrics or {}
     login = metrics.get("login") or "github"
     name = metrics.get("name") or login
-    bio = metrics.get("bio") or ""
-    company = (metrics.get("company") or "").lstrip("@")
-    location = metrics.get("location") or ""
-    stars = _fmt_n(metrics.get("stars"))
-    forks = _fmt_n(metrics.get("forks"))
-    langs = [item for item in (metrics.get("langs") or []) if item][:4]
-    github_year = metrics.get("github_year")
+    bio = (metrics.get("bio") or "").strip()
+    role = ", ".join(bit for bit in ((metrics.get("company") or "").lstrip("@"), metrics.get("location") or "") if bit)
+    y = 2 * P
+    sheet.line(X, y - 2, f"github.com/{login}", "mono", 13, t["ink2"])
+    y += 2 * P
+    sheet.line(X, y - 3, name, "medium", 40)
+    y += P
+    if role:
+        sheet.line(X, y - 2, role, "serif", 18)
+        y += P
+    y += P
     years_on = metrics.get("years_on_github")
-
-    role_bits = [bit for bit in (company, location) if bit]
-    role = " · ".join(role_bits) if role_bits else f"@{login}"
-
-    y = 46
-    content = [_text(PAD, y, f"github.com/{login}", 13, theme["muted"])]
-    y += 40
-    content.append(_text(PAD, y, name, 34, theme["fg"], "500"))
-    y += 14
-    content.append(
-        f'<rect x="{PAD}" y="{y}" width="44" height="1" fill="{theme["rule"]}" opacity="0.28"/>'
-    )
-    y += 28
-    content.append(_text(PAD, y, role, 16, theme["muted"]))
-    y += 40
-    figures = [
-        (stars, "stars across public work"),
-        (forks, "forks of my repos"),
+    github_year = metrics.get("github_year")
+    y = _figures(sheet, y, [
+        (_fmt_n(metrics.get("stars")), "stars across public work"),
+        (_fmt_n(metrics.get("forks")), "forks of their repos"),
         (str(years_on) if years_on else None, "years on GitHub"),
-        (str(github_year) if github_year else None, "on GitHub"),
-    ]
-    figures = [(value, label) for value, label in figures if value]
-    if figures:
-        col = 188
-        for i, (value, label) in enumerate(figures):
-            x = PAD + i * col
-            content.append(_text(x, y, value, 26, theme["fg"], "500"))
-            content.append(_text(x, y + 18, label, 11, theme["muted"]))
-        y += 48
-    y += 12
+        (str(github_year) if github_year else None, "on GitHub since"),
+    ])
     if bio:
-        for line in _wrap(bio, TEXT_CHARS):
-            content.append(_text(PAD, y, line, 16, theme["fg"]))
-            y += 24
-        y += 14
+        y = _paragraph(sheet, y - 2, bio) + 2 + P
+    langs = [item for item in (metrics.get("langs") or []) if item][:4]
     if langs:
-        content.append(
-            _text(PAD, y, "Public work in " + ", ".join(langs), 13, theme["muted"])
-        )
-        y += 26
-    content.append(
-        _text(PAD, y, f"github.com/{login}  ·  ztrunk.space/lab", 13, theme["muted"])
-    )
-    height = y + 64
-    return _assemble_svg(theme, height, content, f"{name} on GitHub")
+        sheet.line(X, y - 2, "Public work in " + ", ".join(langs), "serif", 14, t["ink2"])
+        y += 2 * P
+    sheet.line(X, y - 2, "ztrunk.space/lab", "mono", 13, t["ink2"])
+    return _assemble(sheet, y + P, f"{name} on GitHub")
 
 
 def render_error_card(theme="light", message="GitHub user not found"):
-    theme = THEMES.get(theme, THEMES["light"])
-    content = [
-        _text(PAD, 80, "ztrunk.space/lab", 13, theme["muted"]),
-        _text(PAD, 130, message, 22, theme["fg"], "500"),
-        _text(PAD, 168, "Check the username and try again.", 16, theme["muted"]),
-    ]
-    return _assemble_svg(theme, 220, content, message)
+    sheet = Sheet(THEMES.get(theme, THEMES["light"]))
+    sheet.line(X, 2 * P - 2, "ztrunk.space/lab", "mono", 13, sheet.t["ink2"])
+    sheet.line(X, 4 * P - 2, message, "medium", 24)
+    sheet.line(X, 5 * P - 2, "Check the username and try again.", "serif", 16, sheet.t["ink2"])
+    return _assemble(sheet, 7 * P, message)
 
 
-def _assemble_svg(theme, height, content, aria):
-    clouds = [
-        (0, round(WIDTH * 0.92, 1), round(height * 0.1, 1), 1.0, 0.0, 9.5),
-        (1, round(WIDTH * 0.08, 1), round(height * 0.9, 1), 0.86, 2.1, 11.0),
-        (2, round(WIDTH * 0.93, 1), round(height * 0.88, 1), 0.74, 4.4, 8.2),
-    ]
-    gradients = []
-    cloud_markup = []
-    for spec in clouds:
-        gradient, markup = _cloud(theme, *spec)
-        gradients.append(gradient)
-        cloud_markup.append(markup)
-
-    defs = "<defs>" + "".join(gradients) + "</defs>"
-    bg = theme["bg"]
-    backdrop = (
-        ""
-        if bg in ("none", "transparent")
-        else f'<rect x="0" y="0" width="{WIDTH}" height="{height}" fill="{bg}"/>'
+def _assemble(sheet, height, aria):
+    t = sheet.t
+    height = int(height)
+    fonts = _fonts()
+    faces = "".join(
+        f"@font-face{{font-family:'Card {label}';src:url(data:font/woff2;base64,{fonts[key]['woff2']}) format('woff2')}}"
+        for key, label in (("serif", "Serif"), ("italic", "Italic"), ("medium", "Medium"), ("mono", "Mono"))
     )
+    style = (
+        "<style>"
+        + faces
+        + "text{font-kerning:none;font-variant-ligatures:none;font-variant-numeric:lining-nums tabular-nums}"
+        ".k{transform-box:fill-box;transform-origin:0 50%;animation:draw 700ms cubic-bezier(.22,1,.36,1) both;"
+        "animation-delay:var(--d)}"
+        f".on{{fill:{t['on']};animation:ink 240ms linear both;animation-delay:calc(var(--d) + 320ms)}}"
+        "@keyframes draw{from{transform:scaleX(0)}}"
+        f"@keyframes ink{{from{{fill:{t['ink']}}}}}"
+        "@media (prefers-reduced-motion:reduce){.k,.on{animation:none}}"
+        "</style>"
+    )
+    rules = "".join(
+        f'<line x1="0" x2="{WIDTH}" y1="{y}" y2="{y}"/>' for y in range(P, height, P)
+    )
+    margin = f'<line x1="44" x2="44" y1="0" y2="{height}"/><line x1="48" x2="48" y1="0" y2="{height}"/>'
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
-        f'viewBox="0 0 {WIDTH} {height}" role="img" '
-        f'style="background:transparent" '
-        f'aria-label="{_t(aria)}">'
-        + backdrop
-        + defs
-        + "".join(cloud_markup)
-        + "".join(content)
+        f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{escape(aria)}">'
+        + style
+        + f'<rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="4" fill="{t["paper"]}" stroke="{t["rule"]}"/>'
+        + f'<g stroke="{t["rule"]}" stroke-width="1">{rules}</g>'
+        + f'<g stroke="{t["margin"]}" stroke-width="1">{margin}</g>'
+        + "".join(sheet.marks)
+        + "".join(sheet.text)
         + "</svg>"
     )

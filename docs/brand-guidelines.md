@@ -157,6 +157,7 @@ Lowercase "vi" in STIX Two Text over a highlighter stroke, with the dot of the i
 | Touch and app icons | `static/img/brand/apple-touch-icon.png`, `icon-512.png` | 180 x 180, 512 x 512 |
 | Share images | `static/img/og/{home,experience,projects,research,skills,press,education,walkthrough}.png` | 1200 x 630 |
 | LinkedIn banner | `static/img/brand/linkedin-banner.png` | 1584 x 396 |
+| GitHub README card | `/github.svg?theme=light|dark` (`services/github_card.py`), fonts from `build_card_fonts.py` | 880 wide, live totals |
 | GitHub header | `static/img/brand/github-header.png`, `github-header-dark.png` | 1280 x 320 |
 | Page-head drawings | `templates/partials/heads/{experience,projects,research,skills,education}.svg` | inline SVG |
 | Generator | `docs/brand-src/` | `python -X utf8 docs/brand-src/build_all.py`; drawings: `build_heads.py` |

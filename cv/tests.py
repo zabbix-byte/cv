@@ -2,6 +2,8 @@
 stays on two pages. Run with `python manage.py test cv` (uses in-memory SQLite)."""
 import html
 import re
+from unittest.mock import patch
+from xml.etree import ElementTree
 
 from django.test import TestCase
 
@@ -63,6 +65,27 @@ class AlignmentTest(TestCase):
         for path in PUBLIC_PAGES:
             with self.subTest(path=path):
                 self.assertNotIn(EM_DASH, _plain(self.client.get(path).content.decode()))
+
+
+class GitHubCardTest(TestCase):
+    """The README card is drawn from cv/content.py, with its fonts inside (GitHub can't load any)."""
+
+    def test_card_renders_in_both_themes(self):
+        metrics = {"stars": 12, "forks": 3, "langs": ["Python"], "github_year": 2016, "years_coding": 13}
+        with patch("cv.views.GitHubService") as service:
+            service.return_value.get_card_metrics.return_value = metrics
+            for theme in ("light", "dark"):
+                with self.subTest(theme=theme):
+                    response = self.client.get(f"/github.svg?theme={theme}")
+                    self.assertEqual(response.status_code, 200)
+                    self.assertTrue(response["Content-Type"].startswith("image/svg+xml"))
+                    svg = response.content.decode()
+                    ElementTree.fromstring(svg)  # well-formed, or GitHub shows a broken image
+                    self.assertIn("data:font/woff2;base64,", svg)
+                    text = _plain(re.sub(r"<style>.*?</style>", " ", svg, flags=re.S))
+                    for phrase, _ in content.PROFILE_MARKS:
+                        self.assertIn(phrase, text)
+                    self.assertNotIn(EM_DASH, text)
 
 
 class PdfTest(TestCase):
