@@ -715,6 +715,24 @@ a.badge:hover,
 .role__bullets li::marker {
   color: var(--color-ink-2);
 }
+/* A role's photos, printed in the page's one ink (docs/brand-src/build_prints.py); dark mode
+   swaps in a print of its own, so light stays light. */
+.role__photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: 1.25rem;
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.print figcaption {
+  margin-top: 0.4rem;
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
 
 /* ---- Home: hero --------------------------------------------------------------------------- */
 .hero {
@@ -837,8 +855,9 @@ a.badge:hover,
 }
 
 /* Portrait: a halftone print of a photo (docs/brand-src/build_portrait.py). The dots are a
-   mask filled with the ink colour, so they follow the theme. When the field runs it prints the
-   same dots itself, and this copy steps aside. A strip of tape holds it to the page. */
+   mask filled with the ink colour, so they follow the theme; dark mode has its own print, where
+   the dots grow with the light instead of the shadows (a light print of the paper's dots would
+   be a negative). When the field runs it prints the same dots itself, and this copy steps aside. */
 .hero__portrait {
   position: relative;
   margin: 0;
@@ -850,22 +869,14 @@ a.badge:hover,
   -webkit-mask: var(--halftone) center / contain no-repeat;
   mask: var(--halftone) center / contain no-repeat;
 }
+@media screen and (prefers-color-scheme: dark) {
+  .halftone {
+    -webkit-mask-image: var(--halftone-dark, var(--halftone));
+    mask-image: var(--halftone-dark, var(--halftone));
+  }
+}
 .field-live .halftone {
   visibility: hidden;
-}
-.hero__portrait::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: -0.7rem;
-  left: 50%;
-  width: 5.5rem;
-  height: 1.5rem;
-  translate: -50% 0;
-  rotate: -3.5deg;
-  background: color-mix(in oklab, var(--color-marker) 62%, transparent);
-  clip-path: polygon(3% 8%, 0 40%, 4% 70%, 1% 100%, 97% 94%, 100% 62%, 96% 34%, 99% 0);
-  pointer-events: none;
 }
 @media (max-width: 899px) {
   .hero.has-portrait .hero__portrait {

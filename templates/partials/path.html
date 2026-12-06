@@ -1,5 +1,6 @@
-{% load typo %}{# Experience: the CV's roles, word for word. Used on the home page and /experience/. #}
-{# Context: lvl = heading level of each employer (default 3); stack_href = where badges point. #}
+{% load static typo %}{# Experience: the CV's roles, word for word. Used on the home page and /experience/. #}
+{# Context: lvl = heading level of each employer (default 3); stack_href = where badges point; #}
+{# photos = show a role's photos (experience page only). #}
 {# Each employer's block has its colour (company-*), and one phrase per role behind the highlighter. #}
 {% with lvl=lvl|default:3 stack_href=stack_href|default:"#stack" %}
 <div class="path__layout">
@@ -51,6 +52,19 @@
       <ul class="role__bullets">
         {% for bullet in role.bullets %}<li>{{ bullet|marked:role.mark }}</li>{% endfor %}
       </ul>
+      {% if photos and role.photos %}
+      <div class="role__photos not-read">
+        {% for photo in role.photos %}
+        <figure class="print">
+          <picture>
+            <source srcset="{% static photo.src|add:'-dark.webp' %}" media="(prefers-color-scheme: dark)">
+            <img src="{% static photo.src|add:'.webp' %}" width="720" height="540" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>{{ photo.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
       <ul class="badges" aria-label="Tools in this role">
         {% for tool in role.stack %}<li><a class="badge" href="{{ stack_href }}" data-stack="{{ tool }}">{{ tool }}</a></li>{% endfor %}
       </ul>

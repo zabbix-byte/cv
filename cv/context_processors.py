@@ -21,6 +21,7 @@ def _portrait():
     data = json.loads(meta.read_text(encoding="utf-8"))
     return {
         "halftone": "img/portrait/halftone.png",
+        "halftone_dark": "img/portrait/halftone-dark.png",
         "tones": "img/portrait/tones.png",
         "ratio": f"{data['width']} / {data['height']}",
     }

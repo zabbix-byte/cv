@@ -17,6 +17,6 @@
 </div>
 <section class="path" aria-label="Roles">
   {% url 'skills' as skills_url %}
-  {% include 'partials/path.html' with lvl=2 stack_href=skills_url|add:'#stack' %}
+  {% include 'partials/path.html' with lvl=2 stack_href=skills_url|add:'#stack' photos=True %}
 </section>
 {% endblock %}

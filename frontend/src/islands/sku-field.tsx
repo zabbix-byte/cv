@@ -28,7 +28,8 @@ type Shared = {
   visible: boolean;
 };
 
-/** Halftone cells of the portrait: (x, y, tone) per cell that has ink, x and y in 0..1. */
+/** Halftone cells of the portrait: (x, y, light tone, dark tone) per cell with ink in either
+ * theme, x and y in 0..1. Dark mode prints the light, not the shadows (build_portrait.py). */
 type Portrait = { cols: number; cells: Float32Array };
 
 type Rect = [number, number, number, number];
@@ -146,7 +147,7 @@ const COMMON_GLSL = /* glsl */ `
 
 const pointsVertex = /* glsl */ `
   attribute vec4 aRand;
-  attribute vec3 aPortrait;
+  attribute vec4 aPortrait;
   uniform float uTime;
   uniform float uIntro;
   uniform float uStage;
@@ -158,6 +159,7 @@ const pointsVertex = /* glsl */ `
   uniform vec4 uRectSky;
   uniform float uSkyDensity;
   uniform vec4 uRectPortrait;
+  uniform float uDark;
   varying float vAlpha;
   varying float vBand;
   ${COMMON_GLSL}
@@ -169,8 +171,8 @@ const pointsVertex = /* glsl */ `
     float id = hash(r.x * 91.7 + r.y * 13.1 + r.w * 47.3);
     vec2 sky = vec2(fract(r.x * 7.13 + r.w * 3.71), fract(r.z * 5.29 + r.y * 2.31));
     vec2 skyClip = toClip(sky, uRectSky);
-    float tone = aPortrait.z;
-    float inPhoto = step(0.0, tone);
+    float inPhoto = step(0.0, aPortrait.z);
+    float tone = mix(aPortrait.z, aPortrait.w, uDark);
     float lag = (1.0 - aPortrait.y) * 0.25 + r.w * 0.1;
     float fall = inPhoto * smoothstep(0.3 + lag, 0.62 + lag, uIntro);
     vec2 photoClip = toClip(aPortrait.xy, uRectPortrait);
@@ -179,7 +181,8 @@ const pointsVertex = /* glsl */ `
     float twinkle = 0.55 + 0.45 * sin(uTime * (1.2 + r.w * 2.4) + r.y * 6.283);
     // uSkyDensity thins the stars out when the band is small, so the sky keeps one density.
     float star = id < 0.005 * uSkyDensity ? 0.95 * twinkle : id < 0.035 * uSkyDensity ? 0.3 * twinkle : 0.0;
-    float heroAlpha = mix(star, 0.92, fall);
+    // A cell inked only in the other theme falls in with the rest but prints nothing.
+    float heroAlpha = mix(star, tone > 0.04 ? 0.92 : 0.0, fall);
     float heroSize = mix(id < 0.005 ? 3.0 : 1.6, uCellPx * sqrt(max(tone, 0.0)) * 1.15, fall);
 
     // ---- Chapter pictures, in the chapter's 0..1 space.
@@ -347,6 +350,7 @@ function useColors() {
       readColor("--color-marker-blue", "#AEDCF3"),
     ],
     onMarker: readColor("--color-on-marker", "#11172A"),
+    dark: window.matchMedia("(prefers-color-scheme: dark)").matches,
   });
   const [colors, setColors] = useState(read);
   useEffect(() => {
@@ -370,13 +374,13 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
     const rand = new Float32Array(count * 4);
     for (let i = 0; i < rand.length; i++) rand[i] = Math.random();
     // The first points print the portrait, one per inked cell; the rest stay sky.
-    const photo = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) photo[i * 3 + 2] = -1;
-    if (portrait) photo.set(portrait.cells.subarray(0, Math.min(portrait.cells.length, count * 3)));
+    const photo = new Float32Array(count * 4);
+    for (let i = 0; i < count; i++) photo[i * 4 + 2] = -1;
+    if (portrait) photo.set(portrait.cells.subarray(0, Math.min(portrait.cells.length, count * 4)));
     // position is required for the draw count; the shader places every point itself.
     g.setAttribute("position", new BufferAttribute(new Float32Array(count * 3), 3));
     g.setAttribute("aRand", new BufferAttribute(rand, 4));
-    g.setAttribute("aPortrait", new BufferAttribute(photo, 3));
+    g.setAttribute("aPortrait", new BufferAttribute(photo, 4));
     return g;
   }, [count, portrait]);
 
@@ -397,6 +401,7 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
       uRectSky: { value: new Vector4(0, -0.7, 0.9, 0.7) },
       uSkyDensity: { value: 1 },
       uRectPortrait: { value: new Vector4(0, -0.7, 0.9, 0.7) },
+      uDark: { value: colors.dark ? 1 : 0 },
       uRectChapter: { value: new Vector4(0, -0.7, 0.9, 0.7) },
       uInk: { value: colors.ink },
       uMarker: { value: colors.markers[0].clone() },
@@ -410,6 +415,7 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
   useEffect(() => {
     uniforms.uInk.value = colors.ink;
     uniforms.uOnMarker.value = colors.onMarker;
+    uniforms.uDark.value = colors.dark ? 1 : 0;
   }, [colors, uniforms]);
 
   const pointsMaterial = useMemo(
@@ -551,7 +557,8 @@ function Scene({
   );
 }
 
-/** Reads the portrait's tone map (one grey pixel per halftone cell, dark = more ink). */
+/** Reads the portrait's tone map: one pixel per halftone cell, dark = more ink, red for light
+ * mode and green for dark mode. */
 async function loadPortrait(url: string | undefined): Promise<Portrait | null> {
   if (!url) return null;
   try {
@@ -570,8 +577,9 @@ async function loadPortrait(url: string | undefined): Promise<Portrait | null> {
     const cells: number[] = [];
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        const tone = 1 - data[(y * cols + x) * 4] / 255;
-        if (tone > 0.04) cells.push((x + 0.5) / cols, 1 - (y + 0.5) / rows, tone);
+        const light = 1 - data[(y * cols + x) * 4] / 255;
+        const dark = 1 - data[(y * cols + x) * 4 + 1] / 255;
+        if (light > 0.04 || dark > 0.04) cells.push((x + 0.5) / cols, 1 - (y + 0.5) / rows, light, dark);
       }
     }
     return { cols, cells: new Float32Array(cells) };

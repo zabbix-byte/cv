@@ -156,6 +156,19 @@ ROLES = [
             "integration work.",
         ],
         "stack": ["Python", "Linux", "ERP integrations"],
+        # Site only (the experience page), not the PDF. Made by docs/brand-src/build_prints.py.
+        "photos": [
+            {
+                "src": "img/prints/dataxip-rack",
+                "alt": "A rack server on a meeting table, next to its box and rails",
+                "caption": "A new HPE rack server, out of the box. 2020",
+            },
+            {
+                "src": "img/prints/dataxip-nas",
+                "alt": "An HP ProLiant MicroServer with its door open and four drive bays",
+                "caption": "An HP MicroServer, set up as a NAS. 2021",
+            },
+        ],
     },
 ]
 

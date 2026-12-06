@@ -12,7 +12,7 @@
   <h1 class="hero__name" id="name" data-split>{{ cv.NAME }}</h1>
   {% if portrait %}
   <figure class="hero__portrait" data-intro>
-    <div class="halftone" role="img" aria-label="Portrait of {{ cv.NAME }}" style="--halftone: url('{% static portrait.halftone %}'); aspect-ratio: {{ portrait.ratio }}"></div>
+    <div class="halftone" role="img" aria-label="Portrait of {{ cv.NAME }}" style="--halftone: url('{% static portrait.halftone %}'); --halftone-dark: url('{% static portrait.halftone_dark %}'); aspect-ratio: {{ portrait.ratio }}"></div>
   </figure>
   {% endif %}
   <div class="hero__lede">
