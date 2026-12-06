@@ -495,7 +495,10 @@ function Scene({
   onPause: (paused: boolean) => void;
 }) {
   const [running, setRunning] = useState(true);
-  useEffect(() => onPause(!running), [running, onPause]);
+  // Braces matter: an effect's return value is its cleanup, and onPause's caller returns a boolean.
+  useEffect(() => {
+    onPause(!running);
+  }, [running, onPause]);
   const count = (navigator.hardwareConcurrency ?? 4) >= 8 ? 64_000 : 40_000;
 
   // Stop drawing once the hero and the chapter are both off screen.

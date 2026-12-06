@@ -26,6 +26,7 @@ PUBLIC_PAGES = [
 def _plain(markup: str) -> str:
     """Visible text of an HTML page, with typographic apostrophes made straight again."""
     text = re.sub(r"<script\b.*?</script>", " ", markup, flags=re.S)
+    text = re.sub(r"</?span\b[^>]*>", "", text)  # highlighter marks sit inside sentences
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text).replace("’", "'")
     return re.sub(r"\s+", " ", text)

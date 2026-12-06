@@ -146,7 +146,7 @@
   padding: 0 0.2em;
   margin: 0 -0.2em;
   border-radius: 1px 3px 2px 4px;
-  background-image: linear-gradient(var(--color-marker), var(--color-marker));
+  background-image: linear-gradient(var(--mark-color, var(--color-marker)), var(--mark-color, var(--color-marker)));
   background-repeat: no-repeat;
   background-position: 0 62%;
   background-size: calc(var(--mark, 1) * 100%) 78%;
@@ -158,6 +158,30 @@
   .mark {
     color: var(--color-on-marker);
   }
+}
+/* Each employer's colour, for the marks in its text (the same as on the home chapter). */
+.company-valerdat {
+  --mark-color: var(--company-valerdat);
+}
+.company-inditex {
+  --mark-color: var(--company-inditex);
+}
+.company-ibm {
+  --mark-color: var(--company-ibm);
+}
+.company-dataxip {
+  --mark-color: var(--company-dataxip);
+}
+/* Marks below the fold wait to be drawn until they are read (core/marks.ts). Until then the text
+   keeps the page's ink: in dark mode the ink on the marker is dark and would vanish. */
+.mark.is-pending {
+  --mark: 0;
+  color: var(--color-ink);
+}
+.mark.is-drawn {
+  transition:
+    background-size 700ms var(--primitive-easing-out),
+    color 260ms linear 180ms;
 }
 
 .button {
@@ -369,6 +393,191 @@ a.badge:hover,
   margin-top: 1rem;
   color: var(--color-ink-2);
   max-width: 52ch;
+}
+
+/* Inner pages: the title and, beside it, the page's drawing (templates/partials/heads, made by
+   docs/brand-src/build_heads.py). Ink and highlighters come from the tokens, so the drawing
+   follows light and dark mode. It prints in once on load: rules first, then each mark in order
+   (--i). With reduced motion it is simply there. */
+.page-head.has-art {
+  max-width: none;
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: center;
+}
+.page-head__art {
+  margin: 0;
+  width: min(100%, 24rem);
+}
+@media (min-width: 900px) {
+  .page-head.has-art {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 25rem);
+  }
+  .page-head__art {
+    width: 100%;
+  }
+}
+.head-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.head-art text {
+  font-family: var(--font-text);
+  font-size: 15px;
+  fill: var(--color-ink);
+  white-space: pre;
+  font-variant-numeric: lining-nums;
+}
+.head-art .m {
+  font-family: var(--font-machine);
+  font-size: 13px;
+  fill: var(--color-ink-2);
+}
+.head-art .m2 {
+  fill: var(--color-ink-2);
+  fill-opacity: 0.55;
+}
+.head-art .m3,
+.head-art .tool {
+  fill: var(--color-ink);
+}
+.head-art .lbl {
+  fill: var(--color-ink-2);
+}
+.head-art .tool {
+  font-size: 14.5px;
+}
+.head-art .r {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+.head-art .ink-line {
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+  stroke-opacity: 0.75;
+}
+.head-art .tick {
+  stroke: var(--color-rule);
+}
+.head-art .cut {
+  stroke: var(--color-bg);
+  stroke-width: 2.5;
+}
+.head-art .d {
+  fill: var(--color-ink);
+}
+.head-art .on {
+  fill: var(--color-on-marker);
+}
+.head-art .k {
+  fill: var(--color-marker);
+}
+.head-art .k-valerdat {
+  fill: var(--company-valerdat);
+}
+.head-art .k-inditex {
+  fill: var(--company-inditex);
+}
+.head-art .k-ibm {
+  fill: var(--company-ibm);
+}
+.head-art .k-dataxip {
+  fill: var(--company-dataxip);
+}
+.head-art .dots {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.9;
+  stroke-linecap: round;
+}
+.head-art .dots--on {
+  stroke: var(--color-on-marker);
+}
+.head-art .used {
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+  fill: var(--color-ink);
+}
+.head-art .used-valerdat {
+  fill: var(--company-valerdat);
+}
+.head-art .used-inditex {
+  fill: var(--company-inditex);
+}
+.head-art .used-ibm {
+  fill: var(--company-ibm);
+}
+.head-art .used-dataxip {
+  fill: var(--company-dataxip);
+}
+.head-art .sheet {
+  fill: var(--color-bg-raised);
+  stroke: var(--color-rule);
+}
+.head-art .node {
+  fill: var(--color-bg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .head-art [style*="--i"] {
+    animation: head-print 420ms var(--primitive-easing-out) both;
+    animation-delay: calc(240ms + var(--i) * var(--head-step, 9ms));
+  }
+  .head-art .k,
+  .head-art .ink-line {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation-name: head-stroke;
+    animation-duration: 640ms;
+  }
+  .head-art--experience {
+    --head-step: 7ms;
+  }
+  .head-art--projects {
+    --head-step: 22ms;
+  }
+  .head-art--research {
+    --head-step: 75ms;
+  }
+  .head-art--skills {
+    --head-step: 12ms;
+  }
+  .head-art--education {
+    --head-step: 45ms;
+  }
+  /* Research: once the dump has printed, the highlighter reads it, line after line. */
+  .head-art .read {
+    animation: head-stroke 380ms var(--primitive-easing-out) both;
+    animation-delay: calc(1500ms + var(--j) * 210ms);
+  }
+}
+/* In dark mode the characters under the highlighter turn to the dark ink, once it reaches them. */
+@media (prefers-color-scheme: dark) {
+  .head-art .hi {
+    fill: var(--color-on-marker);
+  }
+}
+@media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) {
+  .head-art .hi {
+    animation: head-hi 220ms linear both;
+    animation-delay: calc(1680ms + var(--j) * 210ms);
+  }
+}
+@keyframes head-hi {
+  from {
+    fill: var(--color-ink-2);
+  }
+}
+@keyframes head-print {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes head-stroke {
+  from {
+    transform: scaleX(0);
+  }
 }
 .prose {
   max-width: var(--layout-measure);
@@ -1053,10 +1262,26 @@ a.badge:hover,
 }
 .matrix__dot {
   display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.75rem;
+  height: 0.75rem;
   border-radius: 1px;
-  background: var(--color-ink);
+  background: var(--place, var(--color-ink));
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.matrix tr > :nth-child(2) {
+  --place: var(--company-valerdat);
+}
+.matrix tr > :nth-child(3) {
+  --place: var(--company-inditex);
+}
+.matrix tr > :nth-child(4) {
+  --place: var(--company-ibm);
+}
+.matrix tr > :nth-child(5) {
+  --place: var(--company-dataxip);
+}
+.matrix thead th:nth-child(n + 2):not(:last-child) {
+  background: linear-gradient(var(--place), var(--place)) no-repeat 0 78% / 2.25rem 0.3rem;
 }
 .matrix tr.is-dim {
   opacity: 0.28;
@@ -1505,6 +1730,7 @@ html.lenis body {
   .hero__portrait,
   .hero__actions,
   .badges,
+  .page-head__art,
   .no-print {
     display: none !important;
   }

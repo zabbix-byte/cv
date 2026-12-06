@@ -53,7 +53,7 @@ Instead: "more than 50 enterprise B2B clients" rather than names; a comma, a col
 
 ## Color Palette
 
-One accent: the highlighter. Yellow is the highlighter everywhere; a set of three more (pink, green, blue) appears only on the home chapter, one colour per piece of work. Everything else is paper and ink.
+One accent: the highlighter. Yellow is the default pen; a set of three more (pink, green, blue) gives each employer its own colour: IBM yellow, Inditex pink, Valerdat green, Dataxip blue. On the home chapter the set marks one piece of work per step. Everything else is paper and ink.
 
 ### Primary Colors
 
@@ -72,7 +72,7 @@ One accent: the highlighter. Yellow is the highlighter everywhere; a set of thre
 | Name | Hex | Role |
 |------|-----|------|
 | Highlighter | #F5E663 | A stroke behind ink. Never text, never a border, never decoration on its own |
-| Highlighter set | #F7B5D2 pink, #BDEBA5 green, #AEDCF3 blue | Home chapter only: steps 2 to 4 (step 1 is yellow), on the step number and the stroke in the field |
+| Highlighter set | #F7B5D2 pink, #BDEBA5 green, #AEDCF3 blue | One per employer (Inditex pink, Valerdat green, Dataxip blue; IBM keeps yellow), through the `--company-*` tokens. Home chapter: steps 2 to 4 (step 1 is yellow) |
 
 ### Neutral Palette
 
@@ -118,14 +118,16 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 
 ## The highlighter rule
 
-- It is the only accent, and it always sits behind ink, like a buyer marking the line that matters. The pink, green and blue pens stay on the home chapter.
-- One stroke per image. On a page, only the phrase a reader should take away.
+- It is the only accent, and it always sits behind ink, like a buyer marking the line that matters.
+- The pink, green and blue pens belong to employers and appear only next to that employer's work: the home chapter, the phrase marked in each role, the page-head drawings and the stack matrix. Where no employer is involved (Research, Education) the pen is yellow.
+- One stroke per image. In text, one phrase per role or section: the one a reader should take away (the `mark` keys in `cv/content.py`, site only).
 - Its shape: a felt-tip band with chisel-cut, slightly ragged ends and a small tilt (1 to 3 degrees), drawn behind the text with a little padding either side.
 - In data, it marks the part that predicts: the forecast. Dots on the stroke switch to on-highlighter ink.
 
 ## Motion
 
-- One orchestrated moment per page: on the home page, the field of dots and the highlighter drawn left to right. Nothing else moves on its own.
+- One orchestrated moment per page: on the home page, the field of dots and the highlighter drawn left to right; on the inner pages, the drawing next to the title printing in once, mark by mark.
+- A highlight in the text below the fold is drawn once, left to right, when it scrolls into view. Nothing else moves on its own.
 - Scroll-linked motion only where it explains something: the field rearranging from ERP rows to warehouses to a forecast to order lines as the story advances.
 - Motion that answers an action (opening, expanding, confirming) is welcome. No fade-and-slide on every section, no hover effects on every card.
 - Reduced motion is respected: everything is shown in its final state, nothing scrubs with scroll, the highlighter is simply there.
@@ -135,6 +137,7 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 
 - Hand-built SVG from the subject: ledger rules with text sitting on them, dot fields (one dot per product in a warehouse), order lines, sheets of paper.
 - Draw from real content: role dates, the stack matrix, a real headline. Never invent figures.
+- Each inner page has one drawing next to its title, inline SVG coloured by the site's CSS so it follows dark mode: Experience a timeline of employers, Projects stock turning into a forecast, Research the first bytes of a Windows executable read by the highlighter, Skills part of the matrix, Education a tree on squared paper. Hidden in Quick read and in print.
 - Light palette for share images; dark only where the context is dark (the dark GitHub header).
 - No gradient washes, no glassmorphism, no grey drop shadows, no glows, no emoji, no stock or AI-generated pictures.
 
@@ -155,6 +158,7 @@ Lowercase "vi" in STIX Two Text over a highlighter stroke, with the dot of the i
 | Share images | `static/img/og/{home,experience,projects,research,skills,press,education,walkthrough}.png` | 1200 x 630 |
 | LinkedIn banner | `static/img/brand/linkedin-banner.png` | 1584 x 396 |
 | GitHub header | `static/img/brand/github-header.png`, `github-header-dark.png` | 1280 x 320 |
-| Generator | `docs/brand-src/` | `python -X utf8 docs/brand-src/build_all.py` |
+| Page-head drawings | `templates/partials/heads/{experience,projects,research,skills,education}.svg` | inline SVG |
+| Generator | `docs/brand-src/` | `python -X utf8 docs/brand-src/build_all.py`; drawings: `build_heads.py` |
 
 The generator needs fonttools, brotli, Pillow and Microsoft Edge (set `EDGE` to use another Chromium). It reads copy from `cv/content.py` and fonts from `static/fonts`.

@@ -8,12 +8,15 @@
 {% block og_image %}{% static 'img/og/projects.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Projects</h1>
-  <p>Products I’ve built end to end, not a checklist of subsystems. For the short version, see the <a href="{% url 'walkthrough' %}">system walkthrough</a>.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Projects</h1>
+    <p>Products I’ve built end to end, not a checklist of subsystems. For the short version, see the <a href="{% url 'walkthrough' %}">system walkthrough</a>.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/projects.svg' %}</figure>
 </div>
 
-<article class="prose" id="valerdat" aria-labelledby="valerdat-title">
+<article class="prose company-valerdat" id="valerdat" aria-labelledby="valerdat-title">
   <h2 id="valerdat-title">AI planning and procurement platform, <a href="https://valerdat.com" rel="noopener" target="_blank">Valerdat</a></h2>
   <p class="muted"><a href="https://valerdat.com/casosdeexito" rel="noopener" target="_blank">Customer case studies</a></p>
   <p>
@@ -21,7 +24,7 @@
   </p>
   <ul>
     <li class="with-note">
-      Re-architected the platform end to end<sup class="note-ref">1</sup>, so it now plans purchasing for about 360,000 SKUs across 160+ warehouses, managing about 200 TB of data and processing about 1 TB a day.
+      Re-architected the platform end to end<sup class="note-ref">1</sup>, so it now plans purchasing for <span class="mark">about 360,000 SKUs across 160+ warehouses</span>, managing about 200 TB of data and processing about 1 TB a day.
       <span class="note" role="note"><sup class="note-ref">1</sup> The first system took over six hours even for a small client and was unstable; tightly coupled early modules blocked rollouts. The rewrite separated them: about 6 hours down to 1.5 on average, and uptime from about 50% to around 99%.</span>
     </li>
     <li>Worked across the whole stack: the multi-tenant Django backend, distributed ETL (Databricks and Spark), the ML forecasting models, the purchase optimization (MIP/MILP with OR-Tools and HiGHS), and the AWS infrastructure, observability and security.</li>
@@ -60,11 +63,11 @@
   <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Select a stage to see what happens there.">Select a stage to see what happens there.</p>
 </figure>
 
-<article class="prose" aria-label="Architecture, step by step">
+<article class="prose company-valerdat" aria-label="Architecture, step by step">
   <ol>
     <li><strong>Business logic.</strong> Every stage below is tenant-specific: each client has its own data schema and configuration, and its rules and constraints wrap ingest, models, the purchase optimizer, the platform and agent actions.</li>
     <li><strong>Ingest.</strong> ERP exports from SAP, Dynamics 365 Business Central and Sage arrive as files over SFTP. Databricks jobs validate the data, apply each client’s rules and prepare features for forecasting.</li>
-    <li><strong>Forecast.</strong> For every SKU and warehouse the system backtests 11 models and keeps the best fit. Statistical models (Prophet, SARIMAX, ETS, Theta, Croston for intermittent demand) train per series on CPU with Spark; global deep learning models (N-HiTS, NBEATSx, PatchTST) train across all series on GPU, so new products learn from the rest of the catalog. Hyperparameters are tuned with Optuna and time-series cross-validation, winners must pass sanity checks against history, and only products whose demand has drifted get retrained. Every run is tracked in MLflow, and the weekly forecast is projected to daily and monthly figures that always add up. That signal is the base for planning.</li>
+    <li><strong>Forecast.</strong> For every SKU and warehouse the system <span class="mark">backtests 11 models and keeps the best fit</span>. Statistical models (Prophet, SARIMAX, ETS, Theta, Croston for intermittent demand) train per series on CPU with Spark; global deep learning models (N-HiTS, NBEATSx, PatchTST) train across all series on GPU, so new products learn from the rest of the catalog. Hyperparameters are tuned with Optuna and time-series cross-validation, winners must pass sanity checks against history, and only products whose demand has drifted get retrained. Every run is tracked in MLflow, and the weekly forecast is projected to daily and monthly figures that always add up. That signal is the base for planning.</li>
     <li><strong>Purchase optimizer.</strong> Turns the forecast into purchase proposals under each customer’s business constraints. A rules engine first works out what each product needs and when (reorder point, safety stock, coverage). The optimizer then refines that plan in two levels: a global LP per warehouse, solved with HiGHS, shares out storage capacity and budget and prices them; then a MILP per supplier in OR-Tools CP-SAT sets quantities and dates under minimum orders, pallet multiples and delivery calendars, and the result is loaded into trucks. New versions are A/B-tested against the previous engine on real client data before they ship.</li>
     <li><strong>Platform.</strong> Each night, about 74 versioned serving contracts publish the lakehouse results into Lakebase Postgres, one schema per client, with reconciliation checks against the source tables; new clients are set up automatically on their first run. The Django REST API (django-tenants, MFA, RBAC) reads only Postgres, and the Angular 22 app (signals, TanStack) presents it. It is also our base system: clients build their own system on top of it.</li>
     <li><strong>Agents.</strong> Maat, the AI agent on top of the whole stack, combines conversation with actions. A lead agent on Claude Opus plans the answer and sends parallel Sonnet helpers to fetch data through about 50 tools: guarded read-only SQL over the client’s own schema (parsed, allow-listed, time- and row-limited), purchase diagnosis, sales and inventory series, external data, charts, and driving the panel itself. It never writes directly: it proposes changes, and they apply only after the user approves them. Business knowledge comes from RAG on pgvector, answers stream as they are written, and prompt caching and compaction cut the average cost per question about 20x.</li>
@@ -72,7 +75,7 @@
   <p>Around the product I also built the internal operations console (Django, OAuth2, TOTP), where we onboard clients, clone their Databricks jobs and track Databricks and AI costs, and the public website with its own CMS (Astro and React, in Spanish and English), served by the same API.</p>
 
   <h2 id="inditex">Strategic planning platform, Inditex</h2>
-  <p>Internal strategic planning product for Inditex: Django services and a React UI on Azure, with APIs and data paths shaped around how the team actually plans and operates.</p>
+  <p class="company-inditex"><span class="mark">Internal strategic planning product for Inditex</span>: Django services and a React UI on Azure, with APIs and data paths shaped around how the team actually plans and operates.</p>
 
   <p class="muted">Windows internals, open-source and side projects (PyPulse, real-tars and more) live under <a href="{% url 'research' %}">Research</a>.</p>
 </article>

@@ -8,21 +8,24 @@
 {% block og_image %}{% static 'img/og/research.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Research</h1>
-  <p>Personal work on Windows internals: how I started programming, and what I still do in my own time.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Research</h1>
+    <p>Personal work on Windows internals: how I started programming, and what I still do in my own time.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/research.svg' %}</figure>
 </div>
 
 <article class="prose">
   <p class="with-note">
-    Outside product work I spend time on Windows kernel and user-mode internals: drivers, hooks, DLL injection, memory access and how privileged code talks to the rest of the system<sup class="note-ref">1</sup>. That curiosity feeds how I reason about boundaries, failure modes and performance in production platforms.
+    Outside product work I spend time on Windows kernel and user-mode internals: <span class="mark">drivers, hooks, DLL injection, memory access</span> and how privileged code talks to the rest of the system<sup class="note-ref">1</sup>. That curiosity feeds how I reason about boundaries, failure modes and performance in production platforms.
     <span class="note" role="note"><sup class="note-ref">1</sup> This is actually how I started programming. For 13 years I’ve wanted to understand how software works on the inside, and since I grew up on PC games, the two met naturally. I began by poking at game memory with Cheat Engine for fun, then kept going as modern protections got harder. Along the way I built this toolkit and several others (many unpublished) for my own experiments. Still a hobby first: curiosity about internals, not a product line.</span>
   </p>
 </article>
 
 <article class="prose">
   <h2><a href="https://github.com/zabbix-byte/ztdriver" rel="noopener" target="_blank">Windows kernel drivers</a></h2>
-  <p>A kernel-mode driver in C++ with a small user-mode library. The driver is mapped into the kernel and creates a device; a normal program sends it requests (IOCTL) to attach to another process, find its modules, and read or write its memory.</p>
+  <p>A kernel-mode driver in C++ with a small user-mode library. The driver is mapped into the kernel and creates a device; a normal program sends it requests (IOCTL) to attach to another process, find its modules, and <span class="mark">read or write its memory</span>.</p>
   <pre class="machine" aria-label="Illustrative driver IOCTL sketch">// illustrative: the user and kernel boundary
 NTSTATUS DeviceControl(
   PDEVICE_OBJECT DeviceObject,

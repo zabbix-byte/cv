@@ -8,9 +8,12 @@
 {% block og_image %}{% static 'img/og/education.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Education</h1>
-  <p>Most of what I know I learned by building things, and from a lot of short courses along the way. Right now I’m studying for two certifications.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Education</h1>
+    <p>Most of what I know I learned by building things, and from a lot of short courses along the way. Right now I’m studying for <span class="mark">two certifications</span>.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/education.svg' %}</figure>
 </div>
 <dl class="skills-rows">
   <div><dt>Degree</dt><dd>{{ cv.EDUCATION }}</dd></div>

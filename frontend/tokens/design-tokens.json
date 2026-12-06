@@ -106,6 +106,13 @@
     }
   },
   "component": {
+    "company": {
+      "$description": "Each employer's highlighter, the same on the home chapter, the Experience and Projects pages and the Skills matrix.",
+      "valerdat": { "$value": "{semantic.color.marker-green}", "$type": "color" },
+      "inditex": { "$value": "{semantic.color.marker-pink}", "$type": "color" },
+      "ibm": { "$value": "{semantic.color.marker}", "$type": "color" },
+      "dataxip": { "$value": "{semantic.color.marker-blue}", "$type": "color" }
+    },
     "ledger": {
       "rule": { "$value": "{semantic.color.rule}", "$type": "color" },
       "strike": { "$value": "{semantic.color.ink-2}", "$type": "color" },

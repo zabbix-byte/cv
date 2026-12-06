@@ -78,6 +78,10 @@
 
 /* === COMPONENTS === */
 :root {
+  --company-valerdat: var(--color-marker-green);
+  --company-inditex: var(--color-marker-pink);
+  --company-ibm: var(--color-marker);
+  --company-dataxip: var(--color-marker-blue);
   --ledger-rule: var(--color-rule);
   --ledger-strike: var(--color-ink-2);
   --ledger-row-gap: 0.75rem;

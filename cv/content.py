@@ -36,6 +36,8 @@ VALERDAT = {
     "org": "Valerdat",
     "url": "https://valerdat.com",
     "dates": "Nov 2021 – Present",
+    # Site only: the phrase each block puts behind the highlighter (one per role or stage).
+    "mark": "from 2 companies to more than 50 enterprise B2B clients",
     # Whole-tenure results sit under the company, so they don't read as CTO-only.
     "overview": [
         "I've led the platform since my first day as technical lead, growing it from 2 companies to "
@@ -49,6 +51,7 @@ VALERDAT = {
             "id": "cto",
             "title": "Chief Technology Officer",
             "dates": "Oct 2025 – Present",
+            "mark": "about 20 times cheaper",
             "bullets": [
                 "Lead the company's technology (architecture, cloud, security, technical hiring) and "
                 "still write code on the hardest parts.",
@@ -75,6 +78,7 @@ VALERDAT = {
             "id": "tech-lead",
             "title": "Technical Lead",
             "dates": "Oct 2023 – Oct 2025",
+            "mark": "from about 6 hours to 1.5 hours",
             "bullets": [
                 "When I took over, the original forecasting and purchasing systems kept failing. I "
                 "rebuilt the platform end to end on Databricks: the average run went from about 6 hours "
@@ -89,6 +93,7 @@ VALERDAT = {
             "id": "founding",
             "title": "Founding Engineer",
             "dates": "Nov 2021 – Oct 2023",
+            "mark": "from the ground up",
             "bullets": [
                 "Built the platform's core from the ground up: the backend, the web app and the cloud "
                 "infrastructure on AWS.",
@@ -107,6 +112,7 @@ ROLES = [
         "org": "Inditex",
         "url": "https://www.inditex.com",
         "dates": "Oct 2023 – Sep 2024",
+        "mark": "internal strategic planning platform",
         "bullets": [
             "Built Inditex's internal strategic planning platform (Django, React, Azure).",
             "Designed the services behind it so it could grow with the department's day-to-day work.",
@@ -119,6 +125,7 @@ ROLES = [
         "org": "IBM",
         "url": "https://www.ibm.com",
         "dates": "Feb 2021 – Mar 2022",
+        "mark": "public services of the Catalan government",
         "bullets": [
             "Coordinated and ran deployments and updates for public services of the Catalan government "
             "(CTTI, Generalitat de Catalunya), such as tax and agriculture.",
@@ -133,6 +140,7 @@ ROLES = [
         "org": "Dataxip SL",
         "url": "https://dataxip.com",
         "dates": "Feb 2018 – Feb 2021",
+        "mark": "the start of my later ERP integration work",
         "bullets": [
             "Set up and ran servers, networks, security and Linux web servers, and built Python web apps.",
             "Built extensions and custom reports for Sage 50 and Sage 200, the start of my later ERP "

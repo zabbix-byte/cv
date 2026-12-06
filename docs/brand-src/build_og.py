@@ -152,7 +152,7 @@ def build_og():
        ["Software engineer & [technical leader]", *[(t, "it", 31) for t in TAGLINE]],
        motifs.field((720, R(1), 396, R(9) - R(1)), cols=62, pitch=6.2, r=1.55), title_size=104)
     og("experience", ["Experience"],
-       ["Founding engineer [turned CTO] at Valerdat,", "previously Inditex and IBM"],
+       ["From systems administrator [to CTO]:", "Dataxip, IBM, Inditex and Valerdat"],
        motifs.timeline(776, 340, [R(k) for k in range(2, 7)]))
     og("projects", ["Projects"],
        ["From ERP data to [purchase orders]"],

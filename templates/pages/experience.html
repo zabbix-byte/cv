@@ -3,14 +3,17 @@
 
 {% block title %}Experience · Vasile Ovidiu Ichim{% endblock %}
 {% block og_title %}Experience · Vasile Ovidiu Ichim{% endblock %}
-{% block meta_description %}Founding engineer turned CTO at Valerdat, previously Inditex and IBM. Every role, in plain words.{% endblock %}
+{% block meta_description %}From systems administrator to CTO: Dataxip, IBM, Inditex and Valerdat. Every role, in plain words.{% endblock %}
 {% block canonical %}https://ztrunk.space/experience/{% endblock %}
 {% block og_image %}{% static 'img/og/experience.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Experience</h1>
-  <p>Founding engineer turned CTO at Valerdat, previously Inditex and IBM.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Experience</h1>
+    <p>From systems administrator to CTO: Dataxip, IBM, Inditex and Valerdat.</p>
+  </div>
+  <figure class="page-head__art not-read">{% include 'partials/heads/experience.svg' %}</figure>
 </div>
 <section class="path" aria-label="Roles">
   {% url 'skills' as skills_url %}
