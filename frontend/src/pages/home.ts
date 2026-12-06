@@ -123,10 +123,11 @@ function chapterPinned() {
   chapter.classList.add("is-pinned");
   gsap.set(steps.slice(1), { autoAlpha: 0, y: 28 });
 
-  // Each step holds for half a unit, then hands over to the next in the other half.
+  // Each step holds for half a unit, then hands over to the next in the other half: the old
+  // text leaves first and the new one comes in after it, so the two never overlap.
   const last = steps.length - 1;
   const tl = gsap.timeline({
-    defaults: { ease: "power2.inOut", duration: 0.35 },
+    defaults: { ease: "power2.inOut" },
     scrollTrigger: {
       trigger: chapter,
       start: "top top",
@@ -141,7 +142,8 @@ function chapterPinned() {
   });
   steps.forEach((step, i) => {
     if (i === 0) return;
-    tl.to(steps[i - 1], { autoAlpha: 0, y: -28 }, i - 0.5).to(step, { autoAlpha: 1, y: 0 }, i - 0.35);
+    tl.to(steps[i - 1], { autoAlpha: 0, y: -28, duration: 0.2 }, i - 0.5)
+      .to(step, { autoAlpha: 1, y: 0, duration: 0.25 }, i - 0.27);
   });
   tl.to({}, { duration: 0.5 }, last);
 

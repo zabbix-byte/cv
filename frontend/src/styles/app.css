@@ -1320,6 +1320,9 @@ a.badge:hover,
 .diagram + .prose {
   margin-top: 2.5rem;
 }
+.prose + .prose {
+  margin-top: 3.5rem;
+}
 .page-head + .prose,
 .page-head + section,
 .page-head + .path {

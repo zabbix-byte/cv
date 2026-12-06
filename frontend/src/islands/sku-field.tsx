@@ -63,12 +63,14 @@ function layoutTarget(): { sky: Rect; portrait: Rect; chapter: Rect; into: numbe
     sky = box(name.left, top + 8, Math.min(vw - 48, hero.right), name.top - 28);
   }
 
-  // Chapter: right of the steps, vertically centred.
+  // Chapter: right of the steps, centred on the chapter while it is pinned, and carried by it
+  // as it scrolls in and out, so the picture never sits over the sections around it.
   const left = Math.max(steps.right + 64, vw * 0.52);
-  const chapterRect: Rect = [cx(left), -0.62, cx(vw - Math.max(48, vw * 0.06)), 0.62];
+  const chapterRect = box(left, chapter.top + vh * 0.19, vw - Math.max(48, vw * 0.06), chapter.top + vh * 0.81);
 
   // How far into the chapter, and fades so the text between the two stays clean.
-  const t = Math.min(1, Math.max(0, 1 - chapter.top / vh));
+  // The points are nearly in place by the time the chapter is half up, so none cross the text above.
+  const t = Math.min(1, Math.max(0, (vh - chapter.top) / (vh * 0.75)));
   const into = t * t * (3 - 2 * t);
   const heroFade = Math.min(1, Math.max(0, (hero.bottom - vh * 0.3) / (vh * 0.35)));
   const chapterFade = Math.min(1, Math.max(0, (vh * 0.5 - chapter.top) / (vh * 0.4)));
@@ -111,7 +113,7 @@ const COMMON_GLSL = /* glsl */ `
   vec4 bandAt(float k) {
     if (k < 0.5) return vec4(0.0, 0.98, serverY(4.0), 0.085);
     if (k < 1.5) return vec4(barStart(5.0) - 0.02, barStart(5.0) + barLen(5.0) + 0.02, planY(5.0), 0.066);
-    if (k < 2.5) return vec4(0.45, 1.0, 0.06, 0.05);
+    if (k < 2.5) return vec4(0.45, 1.0, 0.093, 0.032);
     return vec4(0.02, 0.5, CHAT[8].z, 0.055);
   }
 
@@ -346,7 +348,7 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
   const intro = useRef(0);
   const fade = useRef(0);
   const pointer = useRef(new Vector2(4, 4));
-  const band = useRef({ stage: 0, since: 0, wasIn: false });
+  const band = useRef({ stage: 0, since: 0, armed: false });
 
   const geometry = useMemo(() => {
     const g = new BufferGeometry();
@@ -448,19 +450,23 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
     uniforms.uFade.value = fade.current;
     const stage = (uniforms.uStage.value += (shared.stage - uniforms.uStage.value) * k);
 
-    // The highlighter sits on the nearest step and is drawn again whenever that changes.
+    // The highlighter sits on the nearest step. It is drawn once the picture has settled there,
+    // and again after every hand-over or a new entry into the chapter.
     const nearest = Math.min(3, Math.max(0, Math.round(stage)));
     const inChapter = target.into > 0.9;
-    if (nearest !== band.current.stage || (inChapter && !band.current.wasIn)) {
+    const off = Math.abs(stage - nearest);
+    if (nearest !== band.current.stage || off > 0.3 || !inChapter) {
       band.current.stage = nearest;
+      band.current.armed = false;
+    }
+    if (!band.current.armed && inChapter && off < 0.05) {
+      band.current.armed = true;
       band.current.since = now;
     }
-    band.current.wasIn = inChapter;
     uniforms.uBandStage.value = nearest;
     // The colour changes while the stroke is faded out between steps.
     uniforms.uMarker.value.copy(colors.markers[nearest]);
-    uniforms.uDraw.value = Math.min(1, Math.max(0, (now - band.current.since - 0.15) / 0.7));
-    const off = Math.abs(stage - nearest);
+    uniforms.uDraw.value = band.current.armed ? Math.min(1, Math.max(0, (now - band.current.since - 0.15) / 0.7)) : 0;
     uniforms.uBandAlpha.value = (1 - Math.min(1, Math.max(0, (off - 0.08) / 0.22))) * Math.min(1, Math.max(0, (target.into - 0.7) / 0.25));
 
     pointer.current.lerp(shared.pointer, 1 - Math.exp(-dt * 10));
