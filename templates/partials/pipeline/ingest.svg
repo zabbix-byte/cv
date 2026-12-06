@@ -1,0 +1,35 @@
+{% with art=cv.PIPELINE_ART.ingest %}<svg class="art art--ingest" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+<path class="sheet" d="M14 26h24l10 10v32h-34z" style="--i:0"/>
+<path class="ln2" d="M38 26v10h10"/>
+<text class="m" x="31" y="82" text-anchor="middle" style="--i:1">SAP</text>
+<path class="sheet" d="M14 92h24l10 10v32h-34z" style="--i:2"/>
+<path class="ln2" d="M38 92v10h10"/>
+<text class="m" x="31" y="148" text-anchor="middle" style="--i:3">D365 BC</text>
+<path class="sheet" d="M14 158h24l10 10v32h-34z" style="--i:4"/>
+<path class="ln2" d="M38 158v10h10"/>
+<text class="m" x="31" y="214" text-anchor="middle" style="--i:5">Sage</text>
+<text class="m" x="104" y="18" text-anchor="middle" style="--i:6">{{ art.sftp }}</text>
+<rect class="d" x="101" y="26" width="6" height="176" rx="1" style="--i:7"/>
+<path class="ln2" d="M52 47h45"/>
+<circle class="d packet" cx="54" cy="47" r="3" style="--dx:42px;--p:0"/>
+<path class="ln2" d="M52 113h45"/>
+<circle class="d packet" cx="54" cy="113" r="3" style="--dx:42px;--p:1"/>
+<path class="ln2" d="M52 179h45"/>
+<circle class="d packet" cx="54" cy="179" r="3" style="--dx:42px;--p:2"/>
+<path class="ln draw" pathLength="1" d="M107 46h17" style="--i:8"/>
+<rect class="sheet" x="124" y="30" width="184" height="32" rx="2" style="--i:9"/>
+<text class="t" x="136" y="50" style="--i:10">{{ art.validate }}</text>
+<path class="ln draw" pathLength="1" d="M284 44 l4 4 l8 -9" style="--i:11"/>
+<path class="ln draw" pathLength="1" d="M150 62v18" style="--i:12"/>
+<rect class="sheet" x="124" y="80" width="184" height="32" rx="2" style="--i:13"/>
+<text class="t" x="136" y="100" style="--i:14">{{ art.apply }}</text>
+<path class="ln draw" pathLength="1" d="M150 112v20" style="--i:15"/>
+<text class="m" x="308" y="128" text-anchor="end" style="--i:16">{{ art.features }}</text>
+<rect class="sheet" x="124" y="134" width="184" height="94" rx="2" style="--i:17"/>
+<text class="m" x="134" y="152" style="--i:18">A-1043  wk14  126</text>
+<rect class="k k-valerdat" x="130" y="157" width="123.6" height="15" style="--i:19"/>
+<text class="m on" x="134" y="168" style="--i:20">A-1043  wk15  118</text>
+<text class="m" x="134" y="184" style="--i:21">B-2210  wk14   42</text>
+<text class="m" x="134" y="200" style="--i:22">B-2210  wk15   57</text>
+<text class="m" x="134" y="216" style="--i:23">C-0871  wk14    9</text>
+</svg>{% endwith %}

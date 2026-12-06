@@ -1,0 +1,26 @@
+{% with art=cv.PIPELINE_ART.rules %}<svg class="art art--rules" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+<rect class="sheet" x="56" y="14" width="246" height="176" rx="2" style="--i:0"/>
+<text class="m" x="66" y="26" style="--i:1">{{ art.client }} 3</text>
+<rect class="sheet" x="38" y="30" width="246" height="176" rx="2" style="--i:2"/>
+<text class="m" x="48" y="42" style="--i:3">{{ art.client }} 2</text>
+<rect class="sheet" x="20" y="46" width="246" height="176" rx="2" style="--i:4"/>
+<text class="m m3" x="30" y="63" style="--i:5">{{ art.client }} 1</text>
+<rect class="ln2 dash" x="32" y="76" width="222" height="132" rx="3" style="--i:6"/>
+<rect class="k k-valerdat" x="40.6" y="86" height="15" width="{% widthratio art.rules|length|add:1 1000 6798 %}" style="--i:7"/>
+<text class="m on" x="44" y="96" style="--i:8">{{ art.rules }}</text>
+<rect class="node ln" x="46" y="108" width="194" height="20" rx="2" style="--i:9"/>
+<path class="ln2" d="M58 118h60" style="--i:10"/>
+<rect class="node ln" x="46" y="146" width="44" height="34" rx="2" style="--i:11"/>
+<path class="ln2" d="M54 157h24M54 166h16" style="--i:12"/>
+<path class="ln" d="M90 163h6"/>
+<rect class="node ln" x="96" y="146" width="44" height="34" rx="2" style="--i:13"/>
+<path class="ln2" d="M104 157h24M104 166h16" style="--i:14"/>
+<path class="ln" d="M140 163h6"/>
+<rect class="node ln" x="146" y="146" width="44" height="34" rx="2" style="--i:15"/>
+<path class="ln2" d="M154 157h24M154 166h16" style="--i:16"/>
+<path class="ln" d="M190 163h6"/>
+<rect class="node ln" x="196" y="146" width="44" height="34" rx="2" style="--i:17"/>
+<path class="ln2" d="M204 157h24M204 166h16" style="--i:18"/>
+<path class="ln2" d="M143 128v18" style="--i:19"/>
+<text class="m" x="244" y="200" text-anchor="end" style="--i:20">{{ art.schema }}</text>
+</svg>{% endwith %}

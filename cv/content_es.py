@@ -275,6 +275,18 @@ LEDGER = [
 ]
 SCALE = "Unos 200 TB de datos, cerca de 1 TB procesado al día y unos 360.000 SKU en más de 160 almacenes."
 
+# Site only: the words inside the drawing beside each step of the pipeline on the Projects page
+# (templates/partials/pipeline/). Short labels; the numbers are the ones the steps give.
+PIPELINE_ART = {
+    "rules": {"client": "Cliente", "rules": "reglas y restricciones", "schema": "esquema propio"},
+    "ingest": {"sftp": "SFTP", "validate": "validar", "apply": "aplicar reglas", "features": "variables"},
+    "forecast": {"history": "histórico", "models": "11 modelos", "best": "mejor ajuste"},
+    "optimizer": {"need": "necesidad", "minimum": "pedido mínimo", "pallets": "palés", "days": "días de entrega"},
+    "platform": {"night": "cada noche", "contracts": "74 contratos", "checked": "verificado", "schemas": "un esquema por cliente"},
+    "agents": {"question": "pregunta", "lead": "agente principal", "helpers": "auxiliares", "tools": "unas 50 herramientas",
+               "proposal": "cambio propuesto", "approve": "aprobar"},
+}
+
 # Systems shown as sheets on the home page. Steps are plain-language and only repeat what the
 # Projects page already says in public.
 SYSTEMS = [

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static charts %}
 
 {% block title %}Projects · Vasile Ovidiu Ichim{% endblock %}
 {% block og_title %}Projects · Vasile Ovidiu Ichim{% endblock %}
@@ -33,6 +33,23 @@
     </li>
   </ul>
 
+  {% before_and_now cv.LEDGER as rows %}
+  <figure class="before-now" data-island="scroll-art" data-art aria-labelledby="before-now-title">
+    <figcaption id="before-now-title"><strong>Before and now.</strong> <span class="muted">The figures from the CV, drawn to scale.</span></figcaption>
+    <p class="before-now__key" aria-hidden="true"><span class="key key--before">Before</span><span class="key key--now">Now</span></p>
+    <dl class="before-now__rows">
+      {% for row in rows %}
+      <div class="before-now__row" style="--r: {{ forloop.counter0 }}">
+        <dt>{{ row.label }}</dt>
+        <dd>
+          <span class="before-now__line"><span class="before-now__bar before-now__bar--before" style="--w: {{ row.before_w }}"></span>{% if row.before %}<span class="sr-only">Before: </span>{{ row.before }}{% endif %}</span>
+          <span class="before-now__line"><span class="before-now__bar before-now__bar--now" style="--w: {{ row.now_w }}"></span><span class="sr-only">Now: </span><span class="mark">{{ row.now }}</span></span>
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </figure>
+
   <h3 id="architecture">Architecture</h3>
   <p>
     How the platform goes from ERP data to purchase proposals: the system analyzes forecasting models as the base for planning, a purchase optimizer turns that into buy proposals, and the platform is the base system each client builds on. Agents on top converse and automate, not only answer questions. The whole path is wrapped in each client’s business logic: their rules and constraints shape ingest, models, the purchase optimizer, the platform and what agents are allowed to do.
@@ -62,15 +79,34 @@
   <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Select a stage to see what happens there.">Select a stage to see what happens there.</p>
 </figure>
 
-<article class="prose company-valerdat" aria-label="Architecture, step by step">
-  <ol>
-    <li><strong>Business logic.</strong> Every stage below is tenant-specific: each client has its own data schema and configuration, and its rules and constraints wrap ingest, models, the purchase optimizer, the platform and agent actions.</li>
-    <li><strong>Ingest.</strong> ERP exports from SAP, Dynamics 365 Business Central and Sage arrive as files over SFTP. Databricks jobs validate the data, apply each client’s rules and prepare features for forecasting.</li>
-    <li><strong>Forecast.</strong> For every SKU and warehouse the system <span class="mark">backtests 11 models and keeps the best fit</span>. Statistical models (Prophet, SARIMAX, ETS, Theta, Croston for intermittent demand) train per series on CPU with Spark; global deep learning models (N-HiTS, NBEATSx, PatchTST) train across all series on GPU, so new products learn from the rest of the catalog. Hyperparameters are tuned with Optuna and time-series cross-validation, winners must pass sanity checks against history, and only products whose demand has drifted get retrained. Every run is tracked in MLflow, and the weekly forecast is projected to daily and monthly figures that always add up. That signal is the base for planning.</li>
-    <li><strong>Purchase optimizer.</strong> Turns the forecast into purchase proposals under each customer’s business constraints. A rules engine first works out what each product needs and when (reorder point, safety stock, coverage). The optimizer then refines that plan in two levels: a global LP per warehouse, solved with HiGHS, shares out storage capacity and budget and prices them; then a MILP per supplier in OR-Tools CP-SAT sets quantities and dates under minimum orders, pallet multiples and delivery calendars, and the result is loaded into trucks. New versions are A/B-tested against the previous engine on real client data before they ship.</li>
-    <li><strong>Platform.</strong> Each night, about 74 versioned serving contracts publish the lakehouse results into Lakebase Postgres, one schema per client, with reconciliation checks against the source tables; new clients are set up automatically on their first run. The Django REST API (django-tenants, MFA, RBAC) reads only Postgres, and the Angular 22 app (signals, TanStack) presents it. It is also our base system: clients build their own system on top of it.</li>
-    <li><strong>Agents.</strong> Maat, the AI agent on top of the whole stack, combines conversation with actions. A lead agent on Claude Opus plans the answer and sends parallel Sonnet helpers to fetch data through about 50 tools: guarded read-only SQL over the client’s own schema (parsed, allow-listed, time- and row-limited), purchase diagnosis, sales and inventory series, external data, charts, and driving the panel itself. It never writes directly: it proposes changes, and they apply only after the user approves them. Business knowledge comes from RAG on pgvector, answers stream as they are written, and prompt caching and compaction cut the average cost per question about 20x.</li>
-  </ol>
+<ol class="pipeline company-valerdat" data-island="scroll-art" aria-label="Architecture, step by step">
+  <li class="pipeline__step">
+    <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/rules.svg' %}</figure>
+    <p class="pipeline__text"><strong>Business logic.</strong> Every stage below is tenant-specific: each client has its own data schema and configuration, and its rules and constraints wrap ingest, models, the purchase optimizer, the platform and agent actions.</p>
+  </li>
+  <li class="pipeline__step">
+    <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/ingest.svg' %}</figure>
+    <p class="pipeline__text"><strong>Ingest.</strong> ERP exports from SAP, Dynamics 365 Business Central and Sage arrive as files over SFTP. Databricks jobs validate the data, apply each client’s rules and prepare features for forecasting.</p>
+  </li>
+  <li class="pipeline__step">
+    <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/forecast.svg' %}</figure>
+    <p class="pipeline__text"><strong>Forecast.</strong> For every SKU and warehouse the system <span class="mark">backtests 11 models and keeps the best fit</span>. Statistical models (Prophet, SARIMAX, ETS, Theta, Croston for intermittent demand) train per series on CPU with Spark; global deep learning models (N-HiTS, NBEATSx, PatchTST) train across all series on GPU, so new products learn from the rest of the catalog. Hyperparameters are tuned with Optuna and time-series cross-validation, winners must pass sanity checks against history, and only products whose demand has drifted get retrained. Every run is tracked in MLflow, and the weekly forecast is projected to daily and monthly figures that always add up. That signal is the base for planning.</p>
+  </li>
+  <li class="pipeline__step">
+    <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/optimizer.svg' %}</figure>
+    <p class="pipeline__text"><strong>Purchase optimizer.</strong> Turns the forecast into purchase proposals under each customer’s business constraints. A rules engine first works out what each product needs and when (reorder point, safety stock, coverage). The optimizer then refines that plan in two levels: a global LP per warehouse, solved with HiGHS, shares out storage capacity and budget and prices them; then a MILP per supplier in OR-Tools CP-SAT sets quantities and dates under minimum orders, pallet multiples and delivery calendars, and the result is loaded into trucks. New versions are A/B-tested against the previous engine on real client data before they ship.</p>
+  </li>
+  <li class="pipeline__step">
+    <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/platform.svg' %}</figure>
+    <p class="pipeline__text"><strong>Platform.</strong> Each night, about 74 versioned serving contracts publish the lakehouse results into Lakebase Postgres, one schema per client, with reconciliation checks against the source tables; new clients are set up automatically on their first run. The Django REST API (django-tenants, MFA, RBAC) reads only Postgres, and the Angular 22 app (signals, TanStack) presents it. It is also our base system: clients build their own system on top of it.</p>
+  </li>
+  <li class="pipeline__step">
+    <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/agents.svg' %}</figure>
+    <p class="pipeline__text"><strong>Agents.</strong> Maat, the AI agent on top of the whole stack, combines conversation with actions. A lead agent on Claude Opus plans the answer and sends parallel Sonnet helpers to fetch data through about 50 tools: guarded read-only SQL over the client’s own schema (parsed, allow-listed, time- and row-limited), purchase diagnosis, sales and inventory series, external data, charts, and driving the panel itself. It never writes directly: it proposes changes, and they apply only after the user approves them. Business knowledge comes from RAG on pgvector, answers stream as they are written, and prompt caching and compaction cut the average cost per question about 20x.</p>
+  </li>
+</ol>
+
+<article class="prose company-valerdat">
   <p>Around the product I also built the internal operations console (Django, OAuth2, TOTP), where we onboard clients, clone their Databricks jobs and track Databricks and AI costs, and the public website with its own CMS (Astro and React, in Spanish and English), served by the same API.</p>
 
   <h2 id="inditex">Strategic planning platform, Inditex</h2>

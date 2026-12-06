@@ -273,6 +273,18 @@ LEDGER = [
 ]
 SCALE = "Circa 200 TB de date, circa 1 TB procesat pe zi, circa 360.000 de SKU-uri în peste 160 de depozite."
 
+# Site only: the words inside the drawing beside each step of the pipeline on the Projects page
+# (templates/partials/pipeline/). Short labels; the numbers are the ones the steps give.
+PIPELINE_ART = {
+    "rules": {"client": "Client", "rules": "reguli și constrângeri", "schema": "schemă proprie"},
+    "ingest": {"sftp": "SFTP", "validate": "validare", "apply": "aplicare reguli", "features": "variabile"},
+    "forecast": {"history": "istoric", "models": "11 modele", "best": "cel mai potrivit"},
+    "optimizer": {"need": "necesar", "minimum": "comandă minimă", "pallets": "paleți", "days": "zile de livrare"},
+    "platform": {"night": "în fiecare noapte", "contracts": "74 de contracte", "checked": "verificat", "schemas": "o schemă per client"},
+    "agents": {"question": "întrebare", "lead": "agent principal", "helpers": "auxiliari", "tools": "circa 50 de instrumente",
+               "proposal": "modificare propusă", "approve": "aprobați"},
+}
+
 # Systems shown as sheets on the home page. Steps are plain-language and only repeat what the
 # Projects page already says in public.
 SYSTEMS = [

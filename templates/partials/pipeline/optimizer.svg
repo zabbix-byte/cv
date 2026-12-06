@@ -1,0 +1,37 @@
+{% with art=cv.PIPELINE_ART.optimizer %}<svg class="art art--optimizer" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+<rect class="d d2" x="18" y="72" width="12" height="46" style="--i:0"/>
+<rect class="d d2" x="36" y="48" width="12" height="70" style="--i:1"/>
+<rect class="d d2" x="54" y="80" width="12" height="38" style="--i:2"/>
+<rect class="d d2" x="72" y="30" width="12" height="88" style="--i:3"/>
+<rect class="d d2" x="90" y="58" width="12" height="60" style="--i:4"/>
+<path class="r" d="M14 118h92" style="--i:5"/>
+<text class="m" x="16" y="134" style="--i:6">{{ art.need }}</text>
+<path class="ln draw" pathLength="1" d="M112 84h26" style="--i:7"/>
+<path class="ln" d="M133 80l5 4-5 4"/>
+<rect class="sheet" x="150" y="18" width="20" height="20" rx="1" style="--i:8"/>
+<rect class="k k-valerdat" x="172" y="18" width="20" height="20" rx="1" style="--i:9"/>
+<rect class="sheet" x="194" y="18" width="20" height="20" rx="1" style="--i:10"/>
+<rect class="sheet" x="216" y="18" width="20" height="20" rx="1" style="--i:11"/>
+<rect class="k k-valerdat" x="238" y="18" width="20" height="20" rx="1" style="--i:12"/>
+<rect class="sheet" x="260" y="18" width="20" height="20" rx="1" style="--i:13"/>
+<rect class="sheet" x="282" y="18" width="20" height="20" rx="1" style="--i:14"/>
+<text class="m" x="150" y="54" style="--i:15">{{ art.days }}</text>
+<rect class="sheet" x="150" y="78" width="110" height="88" rx="2" style="--i:16"/>
+<path class="ln" d="M260 102h26l14 22v42h-40z" style="--i:17"/>
+<path class="ln2" d="M266 108h18l9 14h-27z"/>
+<path class="r" d="M140 182h170"/>
+<circle class="node ln" cx="176" cy="172" r="8"/>
+<circle class="node ln" cx="236" cy="172" r="8"/>
+<circle class="node ln" cx="284" cy="172" r="8"/>
+<g class="pallet" style="--i:18"><rect class="node ln" x="156" y="132" width="22" height="28" rx="1"/><path class="ln2" d="M156 154h22M163 154v6M171 154v6"/></g>
+<g class="pallet" style="--i:19"><rect class="node ln" x="182" y="132" width="22" height="28" rx="1"/><path class="ln2" d="M182 154h22M189 154v6M197 154v6"/></g>
+<g class="pallet" style="--i:20"><rect class="node ln" x="208" y="132" width="22" height="28" rx="1"/><path class="ln2" d="M208 154h22M215 154v6M223 154v6"/></g>
+<g class="pallet" style="--i:21"><rect class="node ln" x="234" y="132" width="22" height="28" rx="1"/><path class="ln2" d="M234 154h22M241 154v6M249 154v6"/></g>
+<g class="pallet" style="--i:22"><rect class="node ln" x="156" y="100" width="22" height="28" rx="1"/><path class="ln2" d="M156 122h22M163 122v6M171 122v6"/></g>
+<g class="pallet" style="--i:23"><rect class="node ln" x="182" y="100" width="22" height="28" rx="1"/><path class="ln2" d="M182 122h22M189 122v6M197 122v6"/></g>
+<g class="pallet" style="--i:24"><rect class="node ln" x="208" y="100" width="22" height="28" rx="1"/><path class="ln2" d="M208 122h22M215 122v6M223 122v6"/></g>
+<g class="pallet" style="--i:25"><rect class="node ln" x="234" y="100" width="22" height="28" rx="1"/><path class="ln2" d="M234 122h22M241 122v6M249 122v6"/></g>
+<rect class="k k-valerdat" x="14.6" y="162" height="15" width="{% widthratio art.minimum|length|add:1 1000 6798 %}" style="--i:26"/>
+<text class="m on" x="18" y="172" style="--i:27">{{ art.minimum }}</text>
+<text class="m m3" x="18" y="200" style="--i:28">{{ art.pallets }}</text>
+</svg>{% endwith %}

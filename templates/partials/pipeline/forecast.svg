@@ -1,0 +1,20 @@
+{% with art=cv.PIPELINE_ART.forecast %}<svg class="art art--forecast" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+<path class="r" d="M14 196h292" style="--i:0"/>
+<path class="ln2 dash" d="M176 22v174" style="--i:1"/>
+<path class="ln draw" pathLength="1" d="M16 140 L24 120.7 L32 112.7 L40 116.6 L48 123.5 L56 125.3 L64 123.9 L72 127.5 L80 140.2 L88 155 L96 159.9 L104 150 L112 132.4 L120 119.2 L128 115 L136 114.2 L144 108.9 L152 99.6 L160 95.4 L168 104.1 L176 122.2" style="--i:2"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 124.1 302 126" style="--i:3"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 97.1 302 90" style="--i:4"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 151.1 302 162" style="--i:5"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 79.1 302 66" style="--i:6"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 169.1 302 186" style="--i:7"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 142.1 302 150" style="--i:8"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 88.1 302 78" style="--i:9"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 160.1 302 174" style="--i:10"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 106.1 302 102" style="--i:11"/>
+<path class="ln2 draw loser" pathLength="1" d="M176 122.2 Q240 133.1 302 138" style="--i:12"/>
+<path class="band draw" pathLength="1" d="M176 122.2 Q240 115.1 302 114" style="--i:13"/>
+<path class="ln ln--bold draw" pathLength="1" d="M176 122.2 Q240 115.1 302 114" style="--i:14"/>
+<text class="m" x="96" y="214" text-anchor="middle" style="--i:15">{{ art.history }}</text>
+<text class="m" x="240" y="214" text-anchor="middle" style="--i:16">{{ art.models }}</text>
+<text class="m m3" x="302" y="100" text-anchor="end" style="--i:17">{{ art.best }}</text>
+</svg>{% endwith %}

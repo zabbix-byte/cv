@@ -128,7 +128,8 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 ## Motion
 
 - One orchestrated moment per page: on the home page, the name setting, the field of dots, then the highlighter drawn left to right across the tagline; on the inner pages, the drawing next to the title printing in once, mark by mark.
-- A highlight in the text below the fold is drawn once, left to right, when it scrolls into view. Nothing else moves on its own.
+- A highlight in the text below the fold is drawn once, left to right, when it scrolls into view. Apart from the Projects drawings below, nothing else moves on its own.
+- On Projects, the before-and-now bars grow once, row by row, and the drawing beside each pipeline step prints in once when a third of it is on screen. A few of them keep one small loop going while they stay in view (a file travelling down the feed, contracts being checked, tools answering) and stop when they leave it.
 - Scroll-linked motion only where it explains something: the field rearranging from ERP rows to warehouses to a forecast to order lines as the story advances.
 - Motion that answers an action (opening, expanding, confirming) is welcome. No fade-and-slide on every section, no hover effects on every card.
 - Reduced motion is respected: everything is shown in its final state, nothing scrubs with scroll, the highlighter is simply there.
@@ -139,6 +140,7 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 - Hand-built SVG from the subject: ledger rules with text sitting on them, dot fields (one dot per product in a warehouse), order lines, sheets of paper.
 - Draw from real content: role dates, the stack matrix, a real headline. Never invent figures.
 - Each inner page has one drawing next to its title, inline SVG coloured by the site's CSS so it follows dark mode: Experience a timeline of employers, Projects stock turning into a forecast, Research the first bytes of a Windows executable read by the highlighter, Skills part of the matrix, Education a tree on squared paper. Hidden in Quick read and in print.
+- Projects also draws each step of the pipeline (rules, ingest, forecast, optimizer, platform, agents) beside its paragraph, and the CV's before-and-now figures as bars to scale, read from `cv.LEDGER`. The drawings' words come from `cv.PIPELINE_ART` in each language; the only figures in them are the ones the steps state. Hidden in Quick read and in print; the bars stay, finished.
 - Light palette for share images; dark only where the context is dark (the dark GitHub header).
 - No gradient washes, no glassmorphism, no grey drop shadows, no glows, no emoji, no stock or AI-generated pictures.
 
@@ -161,6 +163,7 @@ Lowercase "vi" in STIX Two Text over a highlighter stroke, with the dot of the i
 | GitHub README card | `/github.svg?theme=light|dark` (`services/github_card.py`), fonts from `build_card_fonts.py` | 880 wide, live totals |
 | GitHub header | `static/img/brand/github-header.png`, `github-header-dark.png` | 1280 x 320 |
 | Page-head drawings | `templates/partials/heads/{experience,projects,research,skills,education}.svg` | inline SVG |
+| Pipeline drawings | `templates/partials/pipeline/{rules,ingest,forecast,optimizer,platform,agents}.svg` from `build_pipeline_art.py`, Django templates worded by `cv.PIPELINE_ART` | inline SVG, 320 x 240 |
 | Hero portrait | `static/img/portrait/` from `build_portrait.py`: a halftone, dots that grow with the shadows on paper and with the light in dark mode | 88 cells wide |
 | Photos | `static/img/prints/` from `build_prints.py`: printed in the one ink, with a positive for dark mode; Dataxip on the experience page, the home rack beside the story; hidden in Quick read and print | 720 wide WebP |
 | Generator | `docs/brand-src/` | `python -X utf8 docs/brand-src/build_all.py`; drawings: `build_heads.py` |

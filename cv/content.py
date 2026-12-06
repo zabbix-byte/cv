@@ -271,6 +271,18 @@ LEDGER = [
 ]
 SCALE = "About 200 TB of data, about 1 TB processed a day, about 360,000 SKUs across 160+ warehouses."
 
+# Site only: the words inside the drawing beside each step of the pipeline on the Projects page
+# (templates/partials/pipeline/). Short labels; the numbers are the ones the steps give.
+PIPELINE_ART = {
+    "rules": {"client": "Client", "rules": "rules and constraints", "schema": "own schema"},
+    "ingest": {"sftp": "SFTP", "validate": "validate", "apply": "apply rules", "features": "features"},
+    "forecast": {"history": "history", "models": "11 models", "best": "best fit"},
+    "optimizer": {"need": "need", "minimum": "minimum order", "pallets": "pallets", "days": "delivery days"},
+    "platform": {"night": "each night", "contracts": "74 contracts", "checked": "checked", "schemas": "one schema per client"},
+    "agents": {"question": "question", "lead": "lead agent", "helpers": "helpers", "tools": "about 50 tools",
+               "proposal": "proposed change", "approve": "approve"},
+}
+
 # Systems shown as sheets on the home page. Steps are plain-language and only repeat what the
 # Projects page already says in public.
 SYSTEMS = [

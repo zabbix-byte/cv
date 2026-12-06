@@ -1,0 +1,29 @@
+{% with art=cv.PIPELINE_ART.agents %}<svg class="art art--agents" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+<path class="sheet" d="M16 14h82a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-52l-10 9v-9h-20a8 8 0 0 1-8-8v-16a8 8 0 0 1 8-8z" style="--i:0"/>
+<text class="m" x="28" y="34" style="--i:1">{{ art.question }}</text>
+<path class="ln draw" pathLength="1" d="M48 56v34" style="--i:2"/>
+<circle class="d" cx="48" cy="106" r="16" style="--i:3"/>
+<text class="m" x="56" y="177" style="--i:4">{{ art.lead }}</text>
+<text class="m" x="150" y="26" text-anchor="middle" style="--i:5">{{ art.helpers }}</text>
+<path class="ln2 draw" pathLength="1" d="M64 106C100 106 110 44 141 44" style="--i:6"/>
+<path class="ln2 draw" pathLength="1" d="M64 106C100 106 110 76 141 76" style="--i:7"/>
+<path class="ln2 draw" pathLength="1" d="M64 106C100 106 110 108 141 108" style="--i:8"/>
+<path class="ln2 draw" pathLength="1" d="M64 106C100 106 110 140 141 140" style="--i:9"/>
+<circle class="node ln" cx="150" cy="44" r="9" style="--i:10"/>
+<path class="ln2 dash" d="M159 44h31"/>
+<circle class="node ln" cx="150" cy="76" r="9" style="--i:11"/>
+<path class="ln2 dash" d="M159 76h31"/>
+<circle class="node ln" cx="150" cy="108" r="9" style="--i:12"/>
+<path class="ln2 dash" d="M159 108h31"/>
+<circle class="node ln" cx="150" cy="140" r="9" style="--i:13"/>
+<path class="ln2 dash" d="M159 140h31"/>
+<g class="dots" style="--i:14"><circle class="dot" cx="200" cy="40" r="2.6"/><circle class="dot" cx="212" cy="40" r="2.6"/><circle class="dot" cx="224" cy="40" r="2.6"/><circle class="dot ping" cx="236" cy="40" r="2.6" style="--c:0"/><circle class="dot" cx="248" cy="40" r="2.6"/><circle class="dot" cx="200" cy="51" r="2.6"/><circle class="dot" cx="212" cy="51" r="2.6"/><circle class="dot" cx="224" cy="51" r="2.6"/><circle class="dot" cx="236" cy="51" r="2.6"/><circle class="dot" cx="248" cy="51" r="2.6"/><circle class="dot ping" cx="200" cy="62" r="2.6" style="--c:1"/><circle class="dot" cx="212" cy="62" r="2.6"/><circle class="dot" cx="224" cy="62" r="2.6"/><circle class="dot" cx="236" cy="62" r="2.6"/><circle class="dot" cx="248" cy="62" r="2.6"/><circle class="dot" cx="200" cy="73" r="2.6"/><circle class="dot" cx="212" cy="73" r="2.6"/><circle class="dot ping" cx="224" cy="73" r="2.6" style="--c:2"/><circle class="dot" cx="236" cy="73" r="2.6"/><circle class="dot" cx="248" cy="73" r="2.6"/><circle class="dot" cx="200" cy="84" r="2.6"/><circle class="dot" cx="212" cy="84" r="2.6"/><circle class="dot" cx="224" cy="84" r="2.6"/><circle class="dot" cx="236" cy="84" r="2.6"/><circle class="dot ping" cx="248" cy="84" r="2.6" style="--c:3"/><circle class="dot" cx="200" cy="95" r="2.6"/><circle class="dot" cx="212" cy="95" r="2.6"/><circle class="dot" cx="224" cy="95" r="2.6"/><circle class="dot" cx="236" cy="95" r="2.6"/><circle class="dot" cx="248" cy="95" r="2.6"/><circle class="dot" cx="200" cy="106" r="2.6"/><circle class="dot ping" cx="212" cy="106" r="2.6" style="--c:4"/><circle class="dot" cx="224" cy="106" r="2.6"/><circle class="dot" cx="236" cy="106" r="2.6"/><circle class="dot" cx="248" cy="106" r="2.6"/><circle class="dot" cx="200" cy="117" r="2.6"/><circle class="dot" cx="212" cy="117" r="2.6"/><circle class="dot" cx="224" cy="117" r="2.6"/><circle class="dot ping" cx="236" cy="117" r="2.6" style="--c:5"/><circle class="dot" cx="248" cy="117" r="2.6"/><circle class="dot" cx="200" cy="128" r="2.6"/><circle class="dot" cx="212" cy="128" r="2.6"/><circle class="dot" cx="224" cy="128" r="2.6"/><circle class="dot" cx="236" cy="128" r="2.6"/><circle class="dot" cx="248" cy="128" r="2.6"/><circle class="dot ping" cx="200" cy="139" r="2.6" style="--c:6"/><circle class="dot" cx="212" cy="139" r="2.6"/><circle class="dot" cx="224" cy="139" r="2.6"/><circle class="dot" cx="236" cy="139" r="2.6"/><circle class="dot" cx="248" cy="139" r="2.6"/></g>
+<text class="m" x="308" y="163" text-anchor="end" style="--i:15">{{ art.tools }}</text>
+<path class="ln draw" pathLength="1" d="M48 122V196Q48 208 60 208H140" style="--i:16"/>
+<rect class="sheet" x="140" y="182" width="168" height="50" rx="2" style="--i:17"/>
+<text class="m" x="150" y="198" style="--i:18">{{ art.proposal }}</text>
+<path class="ln2" d="M150 211h56M150 221h40"/>
+<rect class="k k-valerdat" x="222" y="206" width="78" height="20" rx="1" style="--i:19"/>
+<path class="ln on-line" d="M228 214 l2.8 2.8 l5.6 -6.3"/>
+<text class="m on" x="242" y="220" style="--i:20">{{ art.approve }}</text>
+</svg>{% endwith %}

@@ -12,6 +12,7 @@ const registry: Record<string, () => Promise<IslandModule>> = {
   "stack-matrix": () => import("../islands/stack-matrix"),
   "system-sheet": () => import("../islands/system-sheet"),
   "arch-diagram": () => import("../islands/arch-diagram"),
+  "scroll-art": () => import("../islands/scroll-art"),
 };
 
 /** Extra islands registered by other entries (the walkthrough and TARS pages add theirs). */

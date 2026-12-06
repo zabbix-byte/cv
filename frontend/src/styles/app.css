@@ -1624,6 +1624,359 @@ a.badge:hover,
   margin-top: 4rem;
 }
 
+/* ---- Projects: before and now, and a drawing beside each pipeline step -------------------
+   Both are finished in the markup, which is what shows without JS, with reduced motion, in Quick
+   read and in print. islands/scroll-art.ts adds .art-on (wait), .is-seen (play once) and
+   .is-live (loops run while on screen). The drawings: docs/brand-src/build_pipeline_art.py. */
+.before-now {
+  margin-top: 2rem;
+}
+.before-now figcaption {
+  font-size: var(--primitive-size-sm);
+}
+.before-now__key {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+.before-now__key .key::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border-radius: 0 2px 2px 0;
+  vertical-align: 0.1em;
+}
+.key--before::before,
+.before-now__bar--before {
+  background: color-mix(in srgb, var(--color-ink-2) 45%, transparent);
+}
+.key--now::before,
+.before-now__bar--now {
+  background: var(--color-ink);
+}
+.before-now__rows {
+  margin-top: 0.75rem;
+}
+.before-now__row {
+  display: grid;
+  gap: 0.35rem 1.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--ledger-rule);
+}
+.before-now__row dt {
+  font-size: var(--primitive-size-sm);
+}
+.before-now__row dd {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+.before-now__line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.35rem;
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+.before-now__line .mark {
+  color: var(--color-ink);
+}
+.before-now__bar {
+  flex: none;
+  width: calc(var(--w) * (100% - 9.5rem));
+  min-width: 3px;
+  height: 0.5rem;
+  border-radius: 0 2px 2px 0;
+  transform-origin: left center;
+  transition: transform 900ms var(--primitive-easing-out);
+  transition-delay: calc(var(--r, 0) * 110ms);
+}
+.before-now__bar--now {
+  transition-delay: calc(var(--r, 0) * 110ms + 180ms);
+}
+.art-on.before-now:not(.is-seen) .before-now__bar {
+  transform: scaleX(0);
+}
+@media (min-width: 640px) {
+  .before-now__row {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.pipeline {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.pipeline__step {
+  display: grid;
+  gap: 1rem;
+  counter-increment: step;
+}
+.pipeline__text::before {
+  content: counter(step) ".";
+  margin-right: 0.4em;
+  color: var(--color-ink-2);
+}
+.pipeline__art {
+  margin: 0;
+  width: min(100%, 22rem);
+}
+@media (min-width: 1100px) {
+  .pipeline__step {
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 27vw, 21rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .pipeline__text {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: var(--layout-measure);
+  }
+  /* The drawing stays beside its step while the step is read. */
+  .pipeline__art {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+.diagram + .pipeline {
+  margin-top: 3rem;
+}
+.pipeline + .prose {
+  margin-top: 3rem;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.art text {
+  font-family: var(--font-text);
+  font-size: 13.5px;
+  fill: var(--color-ink);
+  white-space: pre;
+  font-variant-numeric: lining-nums;
+}
+.art .m {
+  font-family: var(--font-machine);
+  font-size: 11px;
+  fill: var(--color-ink-2);
+}
+.art .m3 {
+  fill: var(--color-ink);
+}
+.art .on {
+  fill: var(--color-on-marker);
+}
+.art .sheet {
+  fill: var(--color-bg-raised);
+  stroke: var(--color-rule);
+}
+.art .r {
+  fill: none;
+  stroke: var(--color-rule);
+}
+.art .ln,
+.art .ln2 {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .ln {
+  stroke: var(--color-ink);
+  stroke-width: 1.3;
+}
+.art .ln2 {
+  stroke: var(--color-ink-2);
+  stroke-width: 1;
+}
+.art .ln--bold {
+  stroke-width: 1.9;
+}
+.art .on-line {
+  stroke: var(--color-on-marker);
+}
+.art .dash {
+  stroke-dasharray: 3 3;
+}
+.art .node {
+  fill: var(--color-bg);
+}
+.art .d {
+  fill: var(--color-ink);
+}
+.art .d2 {
+  fill: var(--color-ink-2);
+  fill-opacity: 0.5;
+}
+.art .k {
+  fill: var(--color-marker);
+}
+.art .k-valerdat {
+  fill: var(--company-valerdat);
+}
+.art .band {
+  fill: none;
+  stroke: var(--company-valerdat);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.art .draw {
+  stroke-dasharray: 1;
+}
+.art .loser {
+  opacity: 0.35;
+}
+.art .packet {
+  opacity: 0;
+}
+.art .cell {
+  fill: var(--color-ink);
+  stroke: var(--color-ink-2);
+  stroke-width: 0.6;
+}
+.art .dot {
+  fill: var(--color-rule);
+}
+.art .dot.ping {
+  fill: var(--company-valerdat);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-on .art [style*="--i"] {
+    opacity: 0;
+  }
+  .art-on .art .draw {
+    stroke-dashoffset: 1;
+  }
+  .art-on .is-seen .art [style*="--i"] {
+    opacity: 1;
+    animation: art-print 420ms var(--primitive-easing-out) both;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+  .art-on .is-seen .art .draw {
+    animation-name: art-draw;
+    animation-duration: 900ms;
+  }
+  .art-on .is-seen .art .k {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation-name: art-stroke;
+    animation-duration: 600ms;
+  }
+  .art-on .is-seen .art .pallet {
+    animation-name: art-drop;
+    animation-duration: 520ms;
+  }
+  /* The models that lose fade once the best fit has been drawn over them. */
+  .art-on .is-seen .art .loser {
+    opacity: 0.35;
+    animation:
+      art-draw 900ms var(--primitive-easing-out) both,
+      art-dim 700ms ease both;
+    animation-delay:
+      calc(120ms + var(--i) * 70ms),
+      calc(120ms + 13 * 70ms + 900ms);
+  }
+  .art-on .is-live .art .packet {
+    animation: art-packet 2.4s linear infinite;
+    animation-delay: calc(var(--p) * 0.8s);
+  }
+  .art-on .is-live .art .cell {
+    animation: art-cell 7s linear infinite backwards;
+    animation-delay: calc(1.2s + var(--c) * 45ms);
+  }
+  .art-on .is-live .art .ping {
+    animation: art-ping 3.5s ease-in-out infinite;
+    animation-delay: calc(var(--c) * 0.5s);
+  }
+}
+@keyframes art-print {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes art-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes art-stroke {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes art-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+@keyframes art-dim {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes art-packet {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--dx));
+  }
+}
+@keyframes art-cell {
+  0% {
+    fill: transparent;
+  }
+  3%,
+  82% {
+    fill: var(--color-ink);
+  }
+  92%,
+  100% {
+    fill: transparent;
+  }
+}
+@keyframes art-ping {
+  0%,
+  60%,
+  100% {
+    fill: var(--color-rule);
+  }
+  20% {
+    fill: var(--company-valerdat);
+  }
+}
+:root[data-mode="read"] .pipeline__step {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* ---- Quick read: the CV as a plain document. Print uses the same rules. ------------------ */
 .only-read {
   display: none;
@@ -1787,6 +2140,12 @@ html.lenis body {
   }
   .page-head {
     padding-block: 0 0.5rem;
+  }
+  .pipeline__step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .before-now__bar {
+    transform: none !important;
   }
   .site-header,
   .site-footer,
