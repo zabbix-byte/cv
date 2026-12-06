@@ -385,10 +385,11 @@ ACHIEVEMENTS = [
     },
     {
         "where": "Valerdat, CTO",
-        "title": "An AI agent that asks before it acts",
-        "text": "I designed and built Maat. Buyers ask it questions in plain language; it looks into their "
-                "data and suggests changes that only apply once they approve them. I made each answer "
-                "about 20 times cheaper.",
+        "title": "Purchasing that buyers build and automate with AI",
+        "text": "I designed and built Maat, an AI agent that works side by side with the platform's "
+                "optimization algorithms, its machine learning models and about 200 TB of data. With it, "
+                "buyers build their own purchasing process in plain language and then automate it; "
+                "nothing changes until they approve it. I made each answer about 20 times cheaper.",
         "machine": "cost per answer   ~20x lower",
     },
 ]

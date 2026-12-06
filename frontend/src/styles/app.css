@@ -725,6 +725,14 @@ a.badge:hover,
   gap: 2rem;
   padding-block: 2rem clamp(2.5rem, 8vh, 6rem);
 }
+/* Without the portrait there is nothing to fill a whole screen with: the sky keeps a band above
+   the name and the profile starts right after, instead of a screen of loose stars. */
+@media screen {
+  .hero:not(.has-portrait) {
+    min-height: min(calc(100svh - var(--header-h)), 40rem);
+    padding-bottom: 1rem;
+  }
+}
 .hero__poster {
   position: absolute;
   inset: -1rem calc(-1 * var(--layout-page-pad)) 0;

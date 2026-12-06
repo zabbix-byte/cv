@@ -34,7 +34,15 @@ type Portrait = { cols: number; cells: Float32Array };
 type Rect = [number, number, number, number];
 
 /** Where things sit, in clip space (x0, y0, x1, y1), and how far the page is into the chapter. */
-function layoutTarget(): { sky: Rect; portrait: Rect; chapter: Rect; into: number; fade: number; cellPx: number } {
+function layoutTarget(): {
+  sky: Rect;
+  skyDensity: number;
+  portrait: Rect;
+  chapter: Rect;
+  into: number;
+  fade: number;
+  cellPx: number;
+} {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const cx = (x: number) => (x / vw) * 2 - 1;
@@ -48,7 +56,8 @@ function layoutTarget(): { sky: Rect; portrait: Rect; chapter: Rect; into: numbe
   const header = q(".site-header");
   const photo = q(".halftone");
   const none: Rect = [0, -0.7, 0.9, 0.7];
-  if (!hero || !name || !chapter || !steps) return { sky: none, portrait: none, chapter: none, into: 0, fade: 0, cellPx: 4 };
+  if (!hero || !name || !chapter || !steps)
+    return { sky: none, skyDensity: 1, portrait: none, chapter: none, into: 0, fade: 0, cellPx: 4 };
 
   const top = Math.max(header?.bottom ?? 0, hero.top) + 16;
   let sky: Rect;
@@ -75,8 +84,12 @@ function layoutTarget(): { sky: Rect; portrait: Rect; chapter: Rect; into: numbe
   const heroFade = Math.min(1, Math.max(0, (hero.bottom - vh * 0.3) / (vh * 0.35)));
   const chapterFade = Math.min(1, Math.max(0, (vh * 0.5 - chapter.top) / (vh * 0.4)));
   const leaving = Math.min(1, Math.max(0, chapter.bottom / (vh * 0.6)));
+  // Stars per area as on a full-screen hero (a band about 900 x 270 px); fewer in a smaller band.
+  const skyArea = ((sky[2] - sky[0]) * vw * (sky[3] - sky[1]) * vh) / 4;
+  const skyDensity = Math.min(1, Math.max(0.12, skyArea / 245_000));
   return {
     sky,
+    skyDensity,
     portrait,
     chapter: chapterRect,
     into,
@@ -143,6 +156,7 @@ const pointsVertex = /* glsl */ `
   uniform float uAspect;
   uniform vec2 uPointer;
   uniform vec4 uRectSky;
+  uniform float uSkyDensity;
   uniform vec4 uRectPortrait;
   varying float vAlpha;
   varying float vBand;
@@ -163,7 +177,8 @@ const pointsVertex = /* glsl */ `
     vec2 across = normalize(vec2(photoClip.y - skyClip.y, skyClip.x - photoClip.x) + 1e-5);
     vec2 heroClip = mix(skyClip, photoClip, fall) + across * sin(fall * 3.1416) * 0.05 * (r.y - 0.5);
     float twinkle = 0.55 + 0.45 * sin(uTime * (1.2 + r.w * 2.4) + r.y * 6.283);
-    float star = id < 0.005 ? 0.95 * twinkle : id < 0.035 ? 0.3 * twinkle : 0.0;
+    // uSkyDensity thins the stars out when the band is small, so the sky keeps one density.
+    float star = id < 0.005 * uSkyDensity ? 0.95 * twinkle : id < 0.035 * uSkyDensity ? 0.3 * twinkle : 0.0;
     float heroAlpha = mix(star, 0.92, fall);
     float heroSize = mix(id < 0.005 ? 3.0 : 1.6, uCellPx * sqrt(max(tone, 0.0)) * 1.15, fall);
 
@@ -380,6 +395,7 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
       uBandAlpha: { value: 0 },
       uPointer: { value: new Vector2(4, 4) },
       uRectSky: { value: new Vector4(0, -0.7, 0.9, 0.7) },
+      uSkyDensity: { value: 1 },
       uRectPortrait: { value: new Vector4(0, -0.7, 0.9, 0.7) },
       uRectChapter: { value: new Vector4(0, -0.7, 0.9, 0.7) },
       uInk: { value: colors.ink },
@@ -442,6 +458,7 @@ function Field({ count, shared, portrait }: { count: number; shared: Shared; por
 
     const target = layoutTarget();
     uniforms.uRectSky.value.set(...target.sky);
+    uniforms.uSkyDensity.value = target.skyDensity;
     uniforms.uRectPortrait.value.set(...target.portrait);
     uniforms.uRectChapter.value.set(...target.chapter);
     uniforms.uInto.value = target.into;
