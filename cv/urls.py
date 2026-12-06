@@ -16,6 +16,7 @@ from .views import (
     sitemap_xml,
     track_visit,
     statistics,
+    study,
 )
 
 urlpatterns = [
@@ -28,6 +29,7 @@ urlpatterns = [
     path("education/", education, name="education"),
     path("press/", press, name="press"),
     path("statistics/", statistics, name="statistics"),
+    path("estudio/databricks/", study, name="study"),
     path("github/", github_widget, name="github_widget"),
     path("github.svg", github_card_svg, name="github_card_svg"),
     path("api/github-data/", github_data_api, name="github_data_api"),

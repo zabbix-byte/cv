@@ -6,6 +6,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 from django.test import TestCase
+from django.urls import reverse
 
 from cv import content
 
@@ -86,6 +87,25 @@ class GitHubCardTest(TestCase):
                     for phrase, _ in content.PROFILE_MARKS:
                         self.assertIn(phrase, text)
                     self.assertNotIn(EM_DASH, text)
+
+
+class StudyPageTest(TestCase):
+    """The study page is private by its address: it renders, is not indexed, and the site, the
+    sitemap and robots.txt never mention it."""
+
+    def test_renders_without_indexing(self):
+        response = self.client.get(reverse("study"))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("noindex", response["X-Robots-Tag"])
+        self.assertContains(response, 'name="robots" content="noindex')
+
+    def test_nothing_links_to_it(self):
+        path = reverse("study")
+        for page in [*PUBLIC_PAGES, "/robots.txt", "/sitemap.xml"]:
+            with self.subTest(page=page):
+                response = self.client.get(page)
+                body = b"".join(response.streaming_content) if response.streaming else response.content
+                self.assertNotIn(path.encode(), body)
 
 
 class PdfTest(TestCase):

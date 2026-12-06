@@ -161,7 +161,7 @@ Lowercase "vi" in STIX Two Text over a highlighter stroke, with the dot of the i
 | GitHub header | `static/img/brand/github-header.png`, `github-header-dark.png` | 1280 x 320 |
 | Page-head drawings | `templates/partials/heads/{experience,projects,research,skills,education}.svg` | inline SVG |
 | Hero portrait | `static/img/portrait/` from `build_portrait.py`: a halftone, dots that grow with the shadows on paper and with the light in dark mode | 88 cells wide |
-| Role photos | `static/img/prints/` from `build_prints.py`: printed in the one ink, with a positive for dark mode; experience page only, hidden in Quick read and print | 720 x 540 WebP |
+| Photos | `static/img/prints/` from `build_prints.py`: printed in the one ink, with a positive for dark mode; Dataxip on the experience page, the home rack beside the story; hidden in Quick read and print | 720 wide WebP |
 | Generator | `docs/brand-src/` | `python -X utf8 docs/brand-src/build_all.py`; drawings: `build_heads.py` |
 
 The generator needs fonttools, brotli, Pillow and Microsoft Edge (set `EDGE` to use another Chromium). It reads copy from `cv/content.py` and fonts from `static/fonts`.

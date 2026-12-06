@@ -1,14 +1,14 @@
 {
-  "_client-BtGEd0ze.js": {
-    "file": "assets/client-BtGEd0ze.js",
-    "name": "client"
-  },
-  "_dist-DdnCPVm7.js": {
-    "file": "assets/dist-DdnCPVm7.js",
+  "_dist-DKXqDwU7.js": {
+    "file": "assets/dist-DKXqDwU7.js",
     "name": "dist",
     "imports": [
-      "_client-BtGEd0ze.js"
+      "_jsx-runtime-mofp_ORY.js"
     ]
+  },
+  "_jsx-runtime-mofp_ORY.js": {
+    "file": "assets/jsx-runtime-mofp_ORY.js",
+    "name": "jsx-runtime"
   },
   "_mode-740c7Wd_.js": {
     "file": "assets/mode-740c7Wd_.js",
@@ -25,37 +25,37 @@
     "isDynamicEntry": true
   },
   "src/islands/sku-field.tsx": {
-    "file": "assets/sku-field-DSLZpyT6.js",
+    "file": "assets/sku-field-CrSbAEcZ.js",
     "name": "sku-field",
     "src": "src/islands/sku-field.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_client-BtGEd0ze.js",
+      "_jsx-runtime-mofp_ORY.js",
       "_mode-740c7Wd_.js"
     ]
   },
   "src/islands/stack-matrix.tsx": {
-    "file": "assets/stack-matrix-Dfca4d0u.js",
+    "file": "assets/stack-matrix-D-yZeEqB.js",
     "name": "stack-matrix",
     "src": "src/islands/stack-matrix.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_client-BtGEd0ze.js",
-      "_dist-DdnCPVm7.js"
+      "_jsx-runtime-mofp_ORY.js",
+      "_dist-DKXqDwU7.js"
     ]
   },
   "src/islands/system-sheet.tsx": {
-    "file": "assets/system-sheet-CPuV-HnR.js",
+    "file": "assets/system-sheet-C9xL_Iro.js",
     "name": "system-sheet",
     "src": "src/islands/system-sheet.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_client-BtGEd0ze.js",
-      "_dist-DdnCPVm7.js"
+      "_jsx-runtime-mofp_ORY.js",
+      "_dist-DKXqDwU7.js"
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-BfQmOPW8.js",
+    "file": "assets/main-DeEW_JBF.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -70,7 +70,7 @@
       "src/islands/arch-diagram.ts"
     ],
     "css": [
-      "assets/main-AKR1uLA9.css"
+      "assets/main-BHnt4xwR.css"
     ]
   },
   "src/pages/home.ts": {
@@ -105,6 +105,18 @@
     ],
     "css": [
       "assets/walkthrough-BVSaudbN.css"
+    ]
+  },
+  "src/study/main.tsx": {
+    "file": "assets/study-C91vHV4D.js",
+    "name": "study",
+    "src": "src/study/main.tsx",
+    "isEntry": true,
+    "imports": [
+      "_jsx-runtime-mofp_ORY.js"
+    ],
+    "css": [
+      "assets/study-CFb-cA60.css"
     ]
   }
 }

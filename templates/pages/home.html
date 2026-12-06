@@ -60,6 +60,15 @@
     {% for paragraph in cv.STORY %}<p>{{ paragraph|marked:cv.STORY_MARK }}</p>{% endfor %}
   </div>
   <p class="story__outside">{{ cv.OUTSIDE }}</p>
+  {% with photo=cv.OUTSIDE_PHOTO %}
+  <figure class="print story__photo not-read">
+    <picture>
+      <source srcset="{% static photo.src|add:'-dark.webp' %}" media="(prefers-color-scheme: dark)">
+      <img src="{% static photo.src|add:'.webp' %}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+    </picture>
+    <figcaption>{{ photo.caption }}</figcaption>
+  </figure>
+  {% endwith %}
 </section>
 
 <section class="section systems internals no-print" id="internals" aria-labelledby="internals-title">

@@ -27,6 +27,7 @@ export default defineConfig({
         main: here("src/main.ts"),
         home: here("src/pages/home.ts"),
         walkthrough: here("src/pages/walkthrough.ts"),
+        study: here("src/study/main.tsx"),
       },
     },
   },

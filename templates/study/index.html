@@ -1,0 +1,30 @@
+{% load static vite %}<!DOCTYPE html>
+{# Private study page: reached only by its address, never linked from the site, not indexed. #}
+{# The app is frontend/src/study/main.tsx; nothing of the CV (header, tracker, schema) loads here. #}
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Data Engineer Professional · simulador</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-title" content="DE Pro">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon.png' %}">
+    <link rel="preload" href="{% static 'fonts/stix-var-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    {% vite_entry 'src/study/main.tsx' %}
+  </head>
+  <body>
+    <div id="study-root">
+      <main class="st-wrap st-main">
+        <h1 class="st-title">Data Engineer Professional</h1>
+        <p class="st-lead">Cargando el simulador…</p>
+        <noscript><p class="st-note">El simulador necesita JavaScript.</p></noscript>
+      </main>
+    </div>
+  </body>
+</html>

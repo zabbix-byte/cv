@@ -51,6 +51,15 @@ def walkthrough(request):
     return render(request, "pages/walkthrough.html")
 
 
+def study(request):
+    """A private study page (templates/study/index.html): reached only by its address. Nothing on
+    the site links to it, search engines are told to skip it, and links out send no referrer."""
+    response = render(request, "study/index.html")
+    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+    response["Referrer-Policy"] = "no-referrer"
+    return response
+
+
 def research(request):
     return render(request, "pages/research.html")
 

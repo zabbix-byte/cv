@@ -497,6 +497,14 @@ OUTSIDE = (
     "Outside work: building my own circuits, video games and the communities around them on Discord, "
     "and above all, time with my family."
 )
+# Site only, beside OUTSIDE on the home page. Made by docs/brand-src/build_prints.py.
+OUTSIDE_PHOTO = {
+    "src": "img/prints/home-rig",
+    "width": 720,
+    "height": 1066,
+    "alt": "An empty server rack at home, by a window, with crypto mining rigs on the desk beside it",
+    "caption": "Setting up a rack at home for my crypto mining rigs. 2022",
+}
 
 ALSO = ("PyPulse", "https://github.com/zabbix-byte/PyPulse",
         "an open-source framework for desktop apps with a Python backend, published on PyPI")
