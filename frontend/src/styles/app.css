@@ -764,10 +764,10 @@ a.badge:hover,
   font-size: var(--primitive-size-xl);
   line-height: 1.3;
 }
-.hero__role span {
+.hero__role > span {
   display: block;
 }
-.hero__role span + span {
+.hero__role > span + span {
   max-width: 36ch;
   margin-top: 0.15em;
   color: var(--color-ink-2);

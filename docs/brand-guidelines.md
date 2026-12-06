@@ -119,14 +119,14 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 ## The highlighter rule
 
 - It is the only accent, and it always sits behind ink, like a buyer marking the line that matters.
-- The pink, green and blue pens belong to employers and appear only next to that employer's work: the home chapter, the phrase marked in each role, the page-head drawings and the stack matrix. Where no employer is involved (Research, Education) the pen is yellow.
+- The pink, green and blue pens belong to employers and appear only next to that employer's work: the home chapter, the phrase marked in each role, the page-head drawings and the stack matrix. The home profile names IBM, Inditex and Valerdat, each behind its own pen. Where no employer is involved (the hero tagline, the story, Research, Education) the pen is yellow.
 - One stroke per image. In text, one phrase per role or section: the one a reader should take away (the `mark` keys in `cv/content.py`, site only).
 - Its shape: a felt-tip band with chisel-cut, slightly ragged ends and a small tilt (1 to 3 degrees), drawn behind the text with a little padding either side.
 - In data, it marks the part that predicts: the forecast. Dots on the stroke switch to on-highlighter ink.
 
 ## Motion
 
-- One orchestrated moment per page: on the home page, the field of dots and the highlighter drawn left to right; on the inner pages, the drawing next to the title printing in once, mark by mark.
+- One orchestrated moment per page: on the home page, the name setting, the field of dots, then the highlighter drawn left to right across the tagline; on the inner pages, the drawing next to the title printing in once, mark by mark.
 - A highlight in the text below the fold is drawn once, left to right, when it scrolls into view. Nothing else moves on its own.
 - Scroll-linked motion only where it explains something: the field rearranging from ERP rows to warehouses to a forecast to order lines as the story advances.
 - Motion that answers an action (opening, expanding, confirming) is welcome. No fade-and-slide on every section, no hover effects on every card.

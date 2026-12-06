@@ -16,7 +16,7 @@
   </figure>
   {% endif %}
   <div class="hero__lede">
-    <p class="hero__role" data-intro><span>{{ cv.HEADLINE }}</span><span>{{ cv.TAGLINE }}</span></p>
+    <p class="hero__role" data-intro><span>{{ cv.HEADLINE }}</span><span>{{ cv.TAGLINE|marked:cv.TAGLINE_MARK }}</span></p>
     <ul class="hero__where" data-intro>
       <li>{{ cv.LOCATION }}<span class="no-print">, <time class="machine" data-clock>--:--</time></span></li>
       <li>{{ cv.WORK_MODE }}</li>
@@ -34,7 +34,7 @@
 <section class="section" id="profile" aria-labelledby="profile-title">
   <h2 class="sr-only" id="profile-title">Profile</h2>
   <div class="profile">
-    {% for paragraph in cv.PROFILE %}<p>{{ paragraph|smart }}</p>{% endfor %}
+    {% for paragraph in cv.PROFILE %}<p>{{ paragraph|marked:cv.PROFILE_MARKS }}</p>{% endfor %}
   </div>
 </section>
 
@@ -57,7 +57,7 @@
 <section class="section story no-print" id="story" aria-labelledby="story-title">
   <h2 class="section__title" id="story-title">How I got here</h2>
   <div class="story__text">
-    {% for paragraph in cv.STORY %}<p>{{ paragraph|smart }}</p>{% endfor %}
+    {% for paragraph in cv.STORY %}<p>{{ paragraph|marked:cv.STORY_MARK }}</p>{% endfor %}
   </div>
   <p class="story__outside">{{ cv.OUTSIDE }}</p>
 </section>

@@ -10,6 +10,8 @@ HEADLINE = "Software engineer & technical leader"
 HEADLINE_FOCUS = "data-intensive and AI platforms"
 # Site only: the PDF keeps HEADLINE_FOCUS, which is what ATS filters look for.
 TAGLINE = "In love with where technology is going, and careful about how it gets there."
+# Site only: what the highlighter draws on the hero once the name has set.
+TAGLINE_MARK = "where technology is going"
 LOCATION = "Barcelona, Spain"
 WORK_MODE = "Remote, open to relocation"
 EMAIL = "zabbix@ztrunk.space"
@@ -23,6 +25,13 @@ PROFILE = [
     "I started by taking apart how Windows works on the inside, and I still write kernel drivers in "
     "my own time. At work I've kept public services running at IBM, built a planning platform at "
     "Inditex, and at Valerdat went from founding engineer to CTO, leading a team of up to 8 engineers.",
+]
+# Site only: each employer in the profile behind its own pen, the colours the home chapter and
+# the inner pages use for it.
+PROFILE_MARKS = [
+    ("kept public services running at IBM", "ibm"),
+    ("built a planning platform at Inditex", "inditex"),
+    ("at Valerdat went from founding engineer to CTO", "valerdat"),
 ]
 
 PRESS = [
@@ -468,6 +477,8 @@ STORY = [
     "enough time for it, so I've put it on hold. For now I'm studying for two certifications: "
     "Databricks Data Engineer Professional and AWS Solutions Architect Professional.",
 ]
+# Site only: the phrase the story puts behind the highlighter.
+STORY_MARK = "take it apart to see how it worked"
 OUTSIDE = (
     "Outside work: building my own circuits, video games and the communities around them on Discord, "
     "and above all, time with my family."

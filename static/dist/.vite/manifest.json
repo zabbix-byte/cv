@@ -55,7 +55,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-Bn6ssUga.js",
+    "file": "assets/main-B5sptW7r.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -70,11 +70,11 @@
       "src/islands/arch-diagram.ts"
     ],
     "css": [
-      "assets/main-DYzfuecx.css"
+      "assets/main-DUoxV4H9.css"
     ]
   },
   "src/pages/home.ts": {
-    "file": "assets/home-DnUaDsxo.js",
+    "file": "assets/home-Kvce68iP.js",
     "name": "home",
     "src": "src/pages/home.ts",
     "isEntry": true,

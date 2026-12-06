@@ -1,13 +1,14 @@
 // Highlighter marks in the text (.mark): the ones below the fold wait, and each is drawn left to
 // right, once, when it scrolls into view. Without JS, with reduced motion, in Quick read or in
-// print they are simply there (app.css draws them by default). The home ledger has its own.
+// print they are simply there (app.css draws them by default). The home ledger and the hero
+// tagline have their own (pages/home.ts).
 import { isReadMode, prefersReducedMotion } from "./env";
 
 export function initMarks() {
   if (prefersReducedMotion() || isReadMode() || !("IntersectionObserver" in window)) return;
   const fold = window.innerHeight * 0.85;
   const marks = [...document.querySelectorAll<HTMLElement>(".mark")].filter(
-    (el) => !el.closest(".ledger") && el.getBoundingClientRect().top > fold,
+    (el) => !el.closest(".ledger, .hero") && el.getBoundingClientRect().top > fold,
   );
   if (!marks.length) return;
 

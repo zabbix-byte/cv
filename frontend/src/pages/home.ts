@@ -53,7 +53,7 @@ function setup(): () => void {
       gsap.ticker.lagSmoothing(0);
 
       const undo: Array<(() => void) | void> = [];
-      heroIntro();
+      undo.push(heroIntro());
       ledgerMarks();
       pathRail();
       if (wide) undo.push(chapterPinned());
@@ -90,23 +90,48 @@ function setup(): () => void {
   };
 }
 
-/** The name sets line by line behind a mask; the rest of the hero follows once. */
+/**
+ * The name sets line by line behind a mask; the rest of the hero follows once, and then the
+ * highlighter runs over the tagline (the same pending/drawn classes as core/marks.ts, so dark
+ * mode keeps the ink readable while the stroke is still on its way).
+ */
 function heroIntro() {
   const name = document.querySelector<HTMLElement>(".hero__name[data-split]");
   if (!name) return;
   const rest = gsap.utils.toArray<HTMLElement>(".hero [data-intro]");
+  const marks = gsap.utils.toArray<HTMLElement>(".hero .mark");
+  marks.forEach((m) => m.classList.add("is-pending"));
+  const draw = () =>
+    marks.forEach((m) => {
+      m.classList.add("is-drawn");
+      requestAnimationFrame(() => m.classList.remove("is-pending"));
+    });
+  let drawn = false;
   SplitText.create(name, {
     type: "lines",
     mask: "lines",
     linesClass: "line",
     autoSplit: true,
     onSplit(self) {
-      return gsap
+      const tl = gsap
         .timeline({ defaults: { ease } })
         .from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.08 })
         .from(rest, { autoAlpha: 0, y: 12, duration: 0.8, stagger: 0.06 }, "-=0.7");
+      // autoSplit re-runs this on resize: the stroke is drawn only the first time.
+      if (!drawn)
+        tl.call(
+          () => {
+            drawn = true;
+            draw();
+          },
+          [],
+          "-=0.2",
+        );
+      return tl;
     },
   });
+  // Quick read or reduced motion halfway through the intro: show the stroke as it ends.
+  return () => marks.forEach((m) => m.classList.remove("is-pending"));
 }
 
 /**

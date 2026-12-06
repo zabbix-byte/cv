@@ -14,13 +14,26 @@ def smart(value, autoescape=True):
 
 
 @register.filter(needs_autoescape=True)
-def marked(value, phrase, autoescape=True):
-    """Like `smart`, with `phrase` (when it is in the text) behind the highlighter."""
+def marked(value, marks, autoescape=True):
+    """Like `smart`, with each phrase in `marks` (when it is in the text) behind the highlighter.
+
+    `marks` is one phrase, or a list of phrases or (phrase, company) pairs: a company gives the
+    phrase that employer's pen (app.css, .company-*). Phrases not in this text are skipped, so one
+    list can serve every paragraph of a section."""
     text = smart(value, autoescape)
-    if not phrase:
+    if not marks:
         return text
-    target = smart(phrase, autoescape)
-    at = text.find(target)
-    if at < 0:
-        return text
-    return mark_safe(f'{text[:at]}<span class="mark">{target}</span>{text[at + len(target):]}')
+    for item in [marks] if isinstance(marks, str) else marks:
+        phrase, company = (item, "") if isinstance(item, str) else item
+        target = smart(phrase, autoescape)
+        at = text.find(target)
+        if at < 0:
+            continue
+        end = at + len(target)
+        # Punctuation right after the phrase sits on the stroke's padding anyway: take it in, so
+        # in dark mode it gets the dark ink too instead of vanishing into the marker.
+        if text[end:end + 1] in (",", ".", ";", ":"):
+            end += 1
+        cls = f"mark company-{company}" if company else "mark"
+        text = mark_safe(f'{text[:at]}<span class="{cls}">{text[at:end]}</span>{text[end:]}')
+    return text
