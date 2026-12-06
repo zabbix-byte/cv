@@ -8,7 +8,7 @@ A small Django project with no front-end build step: server-rendered templates, 
 
 - **Site**: experience, projects, research, skills, education, and press, as plain text-first pages with interactive architecture diagrams.
 - **Three languages**: English, Spanish (`/es/`) and Romanian (`/ro/`). A first visit opens in the visitor's language, chosen by where they connect from and by their browser, and the switcher in the header changes it ([cv/languages.py](cv/languages.py)). Translations live in `cv/content_<lang>.py` and `templates/i18n/<lang>/`, and `python cv/translation_check.py <lang>` keeps them in step with the English.
-- **One-page CV**: generated on request as a PDF with ReportLab ([services/pdf_service.py](services/pdf_service.py)), served at `/download-cv/`.
+- **CV as a PDF**: two pages, generated on request with ReportLab ([services/pdf_service.py](services/pdf_service.py)) in each language: `/download-cv/`, `/es/download-cv/` and `/ro/download-cv/`.
 - **GitHub profile card**: an animated SVG for a profile README, with totals GitHub's profile page doesn't show ([services/github_card.py](services/github_card.py)). Anyone can generate one for their own username at [ztrunk.space/lab](https://ztrunk.space/lab/).
 - **First-party statistics**: a private, token-gated dashboard at `/statistics/`; no third-party analytics.
 

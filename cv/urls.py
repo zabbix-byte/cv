@@ -31,7 +31,13 @@ pages = [
     path("press/", press, name="press"),
 ]
 
-# Everything else has one address: tools, the PDF (English, the ATS version), feeds and files.
+# The PDF CV, in every language too. Not a page: a bare /download-cv/ is never redirected, and it
+# has no alternates in the page head.
+documents = [
+    path("download-cv/", download_cv_pdf, name="download_cv_pdf"),
+]
+
+# Everything else has one address: tools, feeds and files.
 urlpatterns = [
     path("statistics/", statistics, name="statistics"),
     path("estudio/databricks/", study, name="study"),
@@ -39,7 +45,6 @@ urlpatterns = [
     path("github.svg", github_card_svg, name="github_card_svg"),
     path("api/github-data/", github_data_api, name="github_data_api"),
     path("api/track/", track_visit, name="track_visit"),
-    path("download-cv/", download_cv_pdf, name="download_cv_pdf"),
     path("robots.txt", robots_txt, name="robots_txt"),
     path("sitemap.xml", sitemap_xml, name="sitemap_xml"),
 ]

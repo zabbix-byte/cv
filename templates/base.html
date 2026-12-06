@@ -79,7 +79,7 @@
       <div class="site-header__actions">
         {% include 'partials/languages.html' with where='header' %}
         <button type="button" class="button button--quiet mode-toggle" data-mode-toggle aria-pressed="false">{{ ui.quick_read }}</button>
-        <a class="button site-header__pdf" href="{% url 'download_cv_pdf' %}" hreflang="en">{{ ui.cv_pdf }}</a>
+        <a class="button site-header__pdf" href="{% url 'download_cv_pdf' %}" hreflang="{{ lang }}">{{ ui.cv_pdf }}</a>
         <details class="site-menu">
           <summary class="button">{{ ui.menu }}</summary>
           <div class="site-menu__panel">
@@ -87,7 +87,7 @@
               {% for name, label in nav %}
               <li><a href="{% url name %}"{% if request.resolver_match.url_name == name %} aria-current="page"{% endif %}>{{ label }}</a></li>
               {% endfor %}
-              <li><a href="{% url 'download_cv_pdf' %}" hreflang="en">{{ ui.cv_pdf }}</a></li>
+              <li><a href="{% url 'download_cv_pdf' %}" hreflang="{{ lang }}">{{ ui.cv_pdf }}</a></li>
             </ul>
             {% include 'partials/languages.html' with where='menu' %}
           </div>
@@ -105,7 +105,7 @@
         <li><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></li>
         <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
         <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
-        <li><a href="{% url 'download_cv_pdf' %}" hreflang="en">{{ ui.cv_pdf }}</a></li>
+        <li><a href="{% url 'download_cv_pdf' %}" hreflang="{{ lang }}">{{ ui.cv_pdf }}</a></li>
         <li><button type="button" class="button button--quiet" data-print>{{ ui.print }}</button></li>
       </ul>
       <p>Barcelona, <time class="machine" data-clock>--:--</time></p>

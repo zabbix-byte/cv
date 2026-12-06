@@ -162,14 +162,25 @@ class LanguageTest(TestCase):
         self.assertNotIn("lang", response.cookies)
 
     def test_one_language_addresses_stay_put(self):
-        self.assertEqual(self.get("/download-cv/", HTTP_ACCEPT_LANGUAGE="es").status_code, 200)
-        self.assertEqual(self.get("/es/download-cv/").status_code, 404)
+        self.assertEqual(self.get("/github/", HTTP_ACCEPT_LANGUAGE="es").status_code, 200)
+        self.assertEqual(self.get("/es/github/").status_code, 404)
         self.assertEqual(self.get("/lab/", HTTP_ACCEPT_LANGUAGE="ro").status_code, 200)
+
+    def test_the_pdf_follows_its_address_not_the_visitor(self):
+        response = self.get("/download-cv/", country="ES", cookie="ro", HTTP_ACCEPT_LANGUAGE="es")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Language"], "en")
+        self.assertEqual(self.get("/ro/download-cv/", cookie="es")["Content-Language"], "ro")
+        for lang in ["en", *TRANSLATIONS]:
+            page = self.get("/" if lang == "en" else f"/{lang}/", cookie=lang)
+            pdf = "/download-cv/" if lang == "en" else f"/{lang}/download-cv/"
+            with self.subTest(lang=lang):
+                self.assertContains(page, f'href="{pdf}" hreflang="{lang}"')
 
     def test_sitemap_lists_every_translation(self):
         sitemap = self.client.get("/sitemap.xml")
         body = b"".join(sitemap.streaming_content).decode()
-        for path in CV_PAGES:
+        for path in [*CV_PAGES, "/download-cv/"]:
             for lang in ["en", *TRANSLATIONS]:
                 address = path if lang == "en" else f"/{lang}{path}"
                 with self.subTest(address=address):
@@ -217,10 +228,19 @@ class StudyPageTest(TestCase):
 
 
 class PdfTest(TestCase):
-    def test_pdf_has_two_pages(self):
-        response = self.client.get("/download-cv/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response["Content-Type"], "application/pdf")
-        body = b"".join(response.streaming_content) if response.streaming else response.content
-        # ReportLab writes one "/Type /Page" object per page (plus a "/Pages" tree).
-        self.assertEqual(len(re.findall(rb"/Type\s*/Page[^s]", body)), 2)
+    """The PDF CV in each language: two pages, named for its language."""
+
+    FILES = {"en": "Vasile_Ovidiu_Ichim_CV.pdf", "es": "Vasile_Ovidiu_Ichim_CV_ES.pdf",
+             "ro": "Vasile_Ovidiu_Ichim_CV_RO.pdf"}
+
+    def test_pdf_has_two_pages_in_every_language(self):
+        for lang, file in self.FILES.items():
+            with self.subTest(lang=lang):
+                response = self.client.get("/download-cv/" if lang == "en" else f"/{lang}/download-cv/")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response["Content-Type"], "application/pdf")
+                self.assertIn(f'filename="{file}"', response["Content-Disposition"])
+                body = b"".join(response.streaming_content) if response.streaming else response.content
+                # ReportLab writes one "/Type /Page" object per page (plus a "/Pages" tree).
+                self.assertEqual(len(re.findall(rb"/Type\s*/Page[^s]", body)), 2)
+                self.assertIn(f"/Lang ({lang})".encode(), body)

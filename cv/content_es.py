@@ -1,4 +1,4 @@
-"""Spanish translation of cv/content.py, for the site (the PDF stays in English). Same names and shape as the English; cv/translation_check.py checks it."""
+"""Spanish translation of cv/content.py, for the site and the PDF. Same names and shape as the English; cv/translation_check.py checks it."""
 
 NAME = "Vasile Ovidiu Ichim"
 HEADLINE = "Ingeniería de software y liderazgo técnico"

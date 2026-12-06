@@ -26,7 +26,7 @@
     </ul>
   </div>
   <p class="hero__actions" data-intro>
-    <a class="button" href="{% url 'download_cv_pdf' %}" data-magnetic>Descargar CV en inglés (PDF)</a>
+    <a class="button" href="{% url 'download_cv_pdf' %}" data-magnetic>Descargar CV (PDF)</a>
     <a class="button button--quiet" href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a>
   </p>
 </section>
@@ -119,7 +119,7 @@
   <ul class="contact__links">
     <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
     <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
-    <li><a href="{% url 'download_cv_pdf' %}">CV en inglés (PDF)</a></li>
+    <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
   </ul>
 </section>
 {% endblock %}

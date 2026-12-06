@@ -1,7 +1,8 @@
 """
 PDF generation service for CV.
 
-Editorial, monochrome layout, in the same spirit as the site (serif, quiet hierarchy).
+Editorial, monochrome layout, in the same spirit as the site (serif, quiet hierarchy). One PDF per
+language, from cv/content.py or its translation; the headings are in cv/ui.py (PDF).
 """
 
 import io
@@ -24,11 +25,11 @@ from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from django.http import HttpResponse
-from django.conf import settings
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from cv import content
+from cv.languages import CONTENT, DEFAULT
+from cv.ui import PDF
 
 
 # ---- Palette (leerob-aligned) -------------------------------------------
@@ -36,39 +37,31 @@ INK = HexColor("#171717")
 MUTED = HexColor("#737373")
 LINE = HexColor("#e5e5e5")
 
-# Prefer Times (built-in serif). Optional STIX if present under static/fonts.
-_FONT = "Times-Roman"
-_FONT_BOLD = "Times-Bold"
-_FONT_ITALIC = "Times-Italic"
+# STIX Two Text, the site's serif, as TrueType: the fonts built into PDF readers have no ă, ș
+# or ț for Romanian. docs/brand-src/build_pdf_fonts.py makes these files.
+FONTS = Path(__file__).resolve().parent / "fonts"
+_FONT = "STIXTwo"
+_FONT_BOLD = "STIXTwo-SemiBold"
+_FONT_ITALIC = "STIXTwo-Italic"
+for _name, _file in ((_FONT, "Regular"), (_FONT_BOLD, "SemiBold"), (_FONT_ITALIC, "Italic")):
+    pdfmetrics.registerFont(TTFont(_name, str(FONTS / f"STIXTwoText-{_file}.ttf")))
+# So <b> and <i> inside a paragraph switch face.
+pdfmetrics.registerFontFamily(_FONT, normal=_FONT, bold=_FONT_BOLD, italic=_FONT_ITALIC, boldItalic=_FONT_BOLD)
 # Bullets in Times/Helvetica are written as code 127, which pdfminer and pypdf (and so
 # many ATS parsers) can't map back to "•". The Symbol font's bullet extracts cleanly.
 _BULLET_FONT = "Symbol"
 
 
-def _register_fonts():
-    global _FONT, _FONT_BOLD, _FONT_ITALIC
-    fonts_dir = Path(settings.BASE_DIR) / "static" / "fonts"
-    regular = fonts_dir / "STIXTwoText-Regular.ttf"
-    bold = fonts_dir / "STIXTwoText-Medium.ttf"
-    if regular.exists() and bold.exists():
-        try:
-            pdfmetrics.registerFont(TTFont("STIXTwo", str(regular)))
-            pdfmetrics.registerFont(TTFont("STIXTwo-Bold", str(bold)))
-            _FONT = "STIXTwo"
-            _FONT_BOLD = "STIXTwo-Bold"
-            _FONT_ITALIC = "STIXTwo"
-        except Exception:
-            pass
-
-
 class CVPDFGenerator:
-    """Quiet, editorial two-page CV."""
+    """Quiet, editorial two-page CV, in one language."""
 
     PAGE_SIZE = A4
     MARGIN = 16 * mm
 
-    def __init__(self):
-        _register_fonts()
+    def __init__(self, lang=DEFAULT):
+        self.lang = lang if lang in CONTENT else DEFAULT
+        self.cv = CONTENT[self.lang]
+        self.words = PDF[self.lang]
         self.styles = getSampleStyleSheet()
         self._setup_custom_styles()
         self.content_width = self.PAGE_SIZE[0] - 2 * self.MARGIN
@@ -153,7 +146,7 @@ class CVPDFGenerator:
             textColor=MUTED, leading=11,
         ))
 
-    def generate_cv_pdf(self, context_data):
+    def generate_cv_pdf(self):
         buffer = io.BytesIO()
 
         doc = BaseDocTemplate(
@@ -163,8 +156,9 @@ class CVPDFGenerator:
             rightMargin=self.MARGIN,
             topMargin=self.MARGIN,
             bottomMargin=14 * mm,
-            title="Vasile Ovidiu Ichim · CV",
-            author="Vasile Ovidiu Ichim",
+            title=f"{self.cv.NAME} · CV",
+            author=self.cv.NAME,
+            lang=self.lang,
         )
         frame = Frame(
             doc.leftMargin, doc.bottomMargin, doc.width, doc.height,
@@ -173,7 +167,7 @@ class CVPDFGenerator:
         doc.addPageTemplates([PageTemplate(id="cv", frames=[frame])])
 
         elements = []
-        elements += self._header(context_data)
+        elements += self._header()
         elements += self._summary()
         elements += self._experience()
         elements += self._bottom()
@@ -183,34 +177,35 @@ class CVPDFGenerator:
         buffer.close()
         return io.BytesIO(pdf_value)
 
-    def _header(self, ctx):
-        name = ctx.get("name", "Vasile Ovidiu Ichim")
-        title = ctx.get("title", "Software engineer &amp; technical leader · data-intensive and AI platforms")
-        location = ctx.get("location", "Remote · Barcelona, Spain · open to relocation")
-        email = ctx.get("email", "zabbix@ztrunk.space")
+    def _header(self):
+        cv = self.cv
+        title = escape(f"{cv.HEADLINE} · {cv.HEADLINE_FOCUS}")
+        # WORK_MODE reads "Remote, open to relocation": the city goes between its two halves.
+        mode, _, relocation = cv.WORK_MODE.partition(", ")
+        location = escape(" · ".join(part for part in (mode, cv.LOCATION, relocation) if part))
 
         def link(url, label):
             return f'<a href="{url}" color="#171717"><u>{label}</u></a>'
 
-        contact = "&nbsp;&nbsp;·&nbsp;&nbsp;".join([
-            location,
-            link("https://www.linkedin.com/in/zabbix-byte/", "linkedin.com/in/zabbix-byte"),
-            link("https://github.com/zabbix-byte", "github.com/zabbix-byte"),
-            link(f"mailto:{email}", email),
+        # Where and how on one line, the links on the next: together they don't fit in any language.
+        contact = location + "<br/>" + "&nbsp;&nbsp;·&nbsp;&nbsp;".join([
+            link(cv.LINKEDIN, "linkedin.com/in/zabbix-byte"),
+            link(cv.GITHUB, "github.com/zabbix-byte"),
+            link(f"mailto:{cv.EMAIL}", cv.EMAIL),
             link("https://ztrunk.space/", "ztrunk.space"),
         ])
 
         return [
-            Paragraph(name, self.styles["Name"]),
+            Paragraph(escape(cv.NAME), self.styles["Name"]),
             Paragraph(title, self.styles["JobTitle"]),
             Paragraph(contact, self.styles["Contact"]),
             HRFlowable(width="100%", thickness=0.6, color=LINE,
                        spaceBefore=0, spaceAfter=8, lineCap="round"),
         ]
 
-    def _section_header(self, text):
+    def _section_header(self, key):
         return [
-            Paragraph(text, self.styles["Section"]),
+            Paragraph(escape(self.words[key]), self.styles["Section"]),
             HRFlowable(width="100%", thickness=0.5, color=LINE,
                        spaceBefore=0, spaceAfter=2, lineCap="round"),
         ]
@@ -222,12 +217,12 @@ class CVPDFGenerator:
                 text = text.replace(name, f"<b>{name}</b>", 1)
             return text
 
-        first, second = content.PROFILE
-        press = "Featured in " + " · ".join(
+        first, second = self.cv.PROFILE
+        press = escape(self.words["press"]) + " · ".join(
             f'<a href="{escape(url)}" color="#737373"><u>{escape(label)}</u></a>'
-            for label, url, _ in content.PRESS
+            for label, url, _ in self.cv.PRESS
         )
-        return self._section_header("Profile") + [
+        return self._section_header("profile") + [
             Paragraph(bold_names(first), self.styles["Summary"]),
             Spacer(1, 2),
             Paragraph(bold_names(second), self.styles["Summary"]),
@@ -268,7 +263,7 @@ class CVPDFGenerator:
 
     def _valerdat(self):
         # Whole-tenure results sit under the company row, so they don't read as CTO-only.
-        v = content.VALERDAT
+        v = self.cv.VALERDAT
         company = [self._dated_row(v["org"], v["dates"])]
         company += [Paragraph(escape(b), self.styles["ExpBullet"], bulletText="•") for b in v["overview"]]
         company.append(Spacer(1, 3))
@@ -280,13 +275,13 @@ class CVPDFGenerator:
 
     def _experience(self):
         entries = [*self._valerdat()]
-        for role in content.ROLES:
+        for role in self.cv.ROLES:
             entries.append(self._exp_entry(role["title"], role["org"], role["dates"], role["bullets"]))
-        return self._section_header("Experience") + entries
+        return self._section_header("experience") + entries
 
     def _skills_block(self):
-        rows = [(escape(label), escape(", ".join(items))) for label, items in content.SKILLS]
-        return [KeepTogether(self._section_header("Skills") + [self._label_table(rows)])]
+        rows = [(escape(label), escape(", ".join(items))) for label, items in self.cv.SKILLS]
+        return [KeepTogether(self._section_header("skills") + [self._label_table(rows)])]
 
     def _label_table(self, rows):
         """Two-column table: bold label on the left, text on the right."""
@@ -300,6 +295,7 @@ class CVPDFGenerator:
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
             ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (0, -1), 6),  # a label that wraps stays clear of its text
             ("TOPPADDING", (0, 0), (-1, -1), 1.5),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
             ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
@@ -309,17 +305,17 @@ class CVPDFGenerator:
     def _projects_block(self):
         rows = [
             (f'<a href="{escape(url)}" color="#171717"><u>{escape(label)}</u></a>', escape(desc))
-            for label, url, desc in content.FEATURED_PROJECTS
+            for label, url, desc in self.cv.FEATURED_PROJECTS
         ]
-        return self._section_header("Featured Projects") + [self._label_table(rows)]
+        return self._section_header("projects") + [self._label_table(rows)]
 
     def _edu_block(self):
-        flow = self._section_header("Education &amp; Languages")
-        flow.append(Paragraph(escape(content.EDUCATION), self.styles["EduTitle"]))
-        flow.append(Paragraph(escape(" · ".join(content.CERTIFICATIONS)), self.styles["EduMeta"]))
-        langs = " · ".join(f"{name} ({level})" for name, level in content.LANGUAGES)
+        flow = self._section_header("education")
+        flow.append(Paragraph(escape(self.cv.EDUCATION), self.styles["EduTitle"]))
+        flow.append(Paragraph(escape(" · ".join(self.cv.CERTIFICATIONS)), self.styles["EduMeta"]))
+        langs = " · ".join(f"{name} ({level})" for name, level in self.cv.LANGUAGES)
         flow.append(Paragraph(escape(langs), self.styles["EduMeta"]))
-        flow.append(Paragraph(escape(content.COURSES), self.styles["EduMeta"]))
+        flow.append(Paragraph(escape(self.cv.COURSES), self.styles["EduMeta"]))
         return flow
 
     def _bottom(self):
@@ -330,14 +326,13 @@ class CVPDFGenerator:
         return flow
 
 
-def generate_cv_pdf_response(context_data):
-    """Generate PDF response for CV download."""
-    generator = CVPDFGenerator()
-    pdf_buffer = generator.generate_cv_pdf(context_data)
+def generate_cv_pdf_response(lang=DEFAULT):
+    """The CV in `lang` as a PDF download."""
+    generator = CVPDFGenerator(lang)
+    pdf_buffer = generator.generate_cv_pdf()
 
     response = HttpResponse(content_type="application/pdf")
-    response["Content-Disposition"] = (
-        'attachment; filename="Vasile_Ovidiu_Ichim_CV.pdf"'
-    )
+    response["Content-Disposition"] = f'attachment; filename="{generator.words["file"]}"'
+    response["Content-Language"] = generator.lang
     response.write(pdf_buffer.getvalue())
     return response

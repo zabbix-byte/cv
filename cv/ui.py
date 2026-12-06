@@ -50,7 +50,7 @@ UI = {
             "education": "Formación",
         },
         "quick_read": "Lectura rápida",
-        "cv_pdf": "CV en inglés (PDF)",
+        "cv_pdf": "CV (PDF)",
         "menu": "Menú",
         "print": "Imprimir esta página",
         "language": "Idioma",
@@ -76,7 +76,7 @@ UI = {
             "education": "Educație",
         },
         "quick_read": "Citire rapidă",
-        "cv_pdf": "CV în engleză (PDF)",
+        "cv_pdf": "CV (PDF)",
         "menu": "Meniu",
         "print": "Tipăriți pagina",
         "language": "Limba",
@@ -91,3 +91,35 @@ UI = {
 
 # How each language names itself, and its short form in the switcher.
 NAMES = {"en": ("English", "EN"), "es": ("Español", "ES"), "ro": ("Română", "RO")}
+
+# The PDF CV (services/pdf_service.py): its headings, the words before the press links, and the
+# name of the downloaded file.
+PDF = {
+    "en": {
+        "profile": "Profile",
+        "press": "Featured in ",
+        "experience": "Experience",
+        "skills": "Skills",
+        "projects": "Featured Projects",
+        "education": "Education & Languages",
+        "file": "Vasile_Ovidiu_Ichim_CV.pdf",
+    },
+    "es": {
+        "profile": "Perfil",
+        "press": "En los medios: ",
+        "experience": "Experiencia",
+        "skills": "Habilidades",
+        "projects": "Proyectos destacados",
+        "education": "Formación e idiomas",
+        "file": "Vasile_Ovidiu_Ichim_CV_ES.pdf",
+    },
+    "ro": {
+        "profile": "Profil",
+        "press": "În presă: ",
+        "experience": "Experiență",
+        "skills": "Competențe",
+        "projects": "Proiecte selectate",
+        "education": "Educație și limbi",
+        "file": "Vasile_Ovidiu_Ichim_CV_RO.pdf",
+    },
+}

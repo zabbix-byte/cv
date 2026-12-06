@@ -16,6 +16,7 @@ English lives at the bare addresses (/experience/), Spanish under /es/ and Roman
 """
 import re
 from functools import cache
+from importlib import import_module
 
 from django.conf import settings
 from django.http import HttpResponseRedirect
@@ -23,10 +24,25 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.cache import patch_vary_headers
 
+from cv import content
 from services.geo import client_ip, lookup_ip
 
 CODES = [code for code, _ in settings.LANGUAGES]
 DEFAULT = settings.LANGUAGE_CODE
+
+
+def _content(code):
+    """The CV in one language: cv/content.py, or its translation cv/content_<code>.py."""
+    if code == DEFAULT:
+        return content
+    try:
+        return import_module(f"cv.content_{code}")
+    except ModuleNotFoundError:
+        return content
+
+
+# The CV in each language, for the pages and the PDF.
+CONTENT = {code: _content(code) for code in CODES}
 
 # Countries whose visitors are sent to Spanish or Romanian by default.
 COUNTRY_LANGUAGE = {

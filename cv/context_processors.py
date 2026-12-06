@@ -1,28 +1,13 @@
 import json
-from importlib import import_module
 
 from django.conf import settings
 from django.utils import translation
 
-from cv import content
-from cv.languages import CODES, DEFAULT, page_names, path_in
+from cv.languages import CODES, CONTENT, DEFAULT, page_names, path_in
 from cv.ui import NAMES, UI
 
 SITE = "https://ztrunk.space"
 NAV = ["experience", "projects", "research", "skills", "education"]
-
-
-def _content(code):
-    """The CV in one language: cv/content.py, or its translation cv/content_<code>.py."""
-    if code == DEFAULT:
-        return content
-    try:
-        return import_module(f"cv.content_{code}")
-    except ModuleNotFoundError:
-        return content
-
-
-CONTENT = {code: _content(code) for code in CODES}
 
 
 def _portrait():

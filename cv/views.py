@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db.models import Sum, Count
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
@@ -128,19 +128,11 @@ def github_widget(request):
 
 
 def download_cv_pdf(request):
-    """Generate and download CV as PDF"""
+    """The CV as a PDF, in the language of the address (/download-cv/, /es/..., /ro/...)."""
     try:
-        context = {
-            "name": "Vasile Ovidiu Ichim",
-            "title": "Software engineer &amp; technical leader · data-intensive and AI platforms",
-            "location": "Remote · Barcelona, Spain · open to relocation",
-            "email": "zabbix@ztrunk.space",
-            "github_url": "https://github.com/zabbix-byte",
-            "linkedin_url": "https://www.linkedin.com/in/zabbix-byte/",
-        }
-
-        logger.info("Generating CV PDF for download")
-        return generate_cv_pdf_response(context)
+        lang = translation.get_language()
+        logger.info("Generating CV PDF for download (%s)", lang)
+        return generate_cv_pdf_response(lang)
 
     except Exception as e:
         logger.error(f"Error generating CV PDF: {str(e)}")

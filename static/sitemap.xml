@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Every CV page in English, Spanish and Romanian, each listing its translations (cv/languages.py). -->
+<!-- Every CV page and the PDF in English, Spanish and Romanian, each listing its translations (cv/languages.py). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ztrunk.space/</loc>
@@ -243,6 +243,30 @@
   </url>
   <url>
     <loc>https://ztrunk.space/download-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/download-cv/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/es/download-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/download-cv/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ztrunk.space/ro/download-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ztrunk.space/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ztrunk.space/es/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ztrunk.space/ro/download-cv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ztrunk.space/download-cv/"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
