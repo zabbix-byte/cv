@@ -151,11 +151,12 @@ ROLES = [
         "dates": "Feb 2018 – Feb 2021",
         "mark": "the start of my later ERP integration work",
         "bullets": [
-            "Set up and ran servers, networks, security and Linux web servers, and built Python web apps.",
+            "Installed and configured physical servers and networks, from CGNAT to on-site MikroTik "
+            "routers, looked after security and Linux web servers, and built Python web apps.",
             "Built extensions and custom reports for Sage 50 and Sage 200, the start of my later ERP "
             "integration work.",
         ],
-        "stack": ["Python", "Linux", "ERP integrations"],
+        "stack": ["Python", "Linux", "Networking", "ERP integrations"],
         # Site only (the experience page), not the PDF. Made by docs/brand-src/build_prints.py.
         "photos": [
             {
@@ -235,6 +236,7 @@ STACK = [
         ("Docker", ["valerdat", "own"]),
         ("GitHub Actions", ["valerdat"]),
         ("Linux", ["valerdat", "ibm", "dataxip"]),
+        ("Networking", ["dataxip"]),
         ("Kubernetes", []),
         ("Terraform", []),
     ]),
@@ -481,12 +483,18 @@ STORY = [
     "it worked. As a teenager I was building PCs, installing operating systems, running game servers "
     "and writing my first tools, game cheats among them. That's where my interest in how software "
     "works on the inside, and in security, began.",
-    "My first job in IT was as a systems administrator at Dataxip, setting up physical servers. I was "
+    "My first job in IT was as a systems administrator at Dataxip. I installed and configured physical "
+    "servers, and networks too, from setting up CGNAT to putting in a MikroTik router on site. I was "
     "curious about ERP systems and programming, so I convinced my boss to let me do both, and I ended "
     "up building Python apps and Sage extensions as well.",
-    "Then came IBM, and around the same time I started building Valerdat's platform from its first "
-    "lines as founding engineer. I also spent a year at Inditex, where I learned a lot. As technical "
-    "lead I rebuilt the platform the way I believed it should be built, and today I'm the CTO.",
+    "Then came IBM, my first job at a large company and my first fully remote one. I loved the way "
+    "they worked and saw great potential in it. I worked on critical public services, and that "
+    "context showed me how much what we were doing mattered.",
+    "Around the same time I started building Valerdat's platform from its first lines as founding "
+    "engineer. I also spent a year at Inditex, building an internal planning platform. Seeing a "
+    "company of that size from the inside, and building a tool for a department's day-to-day work, "
+    "taught me to design for the way people really work and to leave room to grow. As technical "
+    "lead I rebuilt Valerdat's platform the way I believed it should be built, and today I'm the CTO.",
     "I started a Computer Science degree with The Open University, but with all of this there wasn't "
     "enough time for it, so I've put it on hold. For now I'm studying for two certifications: "
     "Databricks Data Engineer Professional and AWS Solutions Architect Professional.",
