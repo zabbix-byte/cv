@@ -47,6 +47,10 @@ def projects(request):
     return render(request, "pages/projects.html")
 
 
+def walkthrough(request):
+    return render(request, "pages/walkthrough.html")
+
+
 def research(request):
     return render(request, "pages/research.html")
 

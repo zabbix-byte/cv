@@ -160,3 +160,11 @@ cython_debug/
 #.idea/
 .neon
 .env.local
+
+# Front-end build: sources in frontend/, built bundle committed to static/dist/
+frontend/node_modules/
+!static/dist/
+
+# Local agent skills (installed with `npx skills`, not published)
+.claude/
+skills-lock.json

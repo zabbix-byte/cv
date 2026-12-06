@@ -1,30 +1,23 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Education · Vasile Ovidiu Ichim{% endblock %}
 {% block og_title %}Education · Vasile Ovidiu Ichim{% endblock %}
-{% block twitter_title %}Education · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}{{ cv.EDUCATION }}. Languages: Romanian, Spanish and English.{% endblock %}
 {% block canonical %}https://ztrunk.space/education/{% endblock %}
+{% block og_image %}{% static 'img/og/education.png' %}{% endblock %}
 
 {% block content %}
-<article>
+<div class="page-head">
   <h1>Education</h1>
-  {% include 'partials/byline.html' %}
-
-  <section class="role">
-    <h2 class="role-title">B.Sc. Computer Science, The Open University (in progress)</h2>
-  </section>
-
-  <h2>Languages</h2>
-  <ul>
-    <li>Romanian: native</li>
-    <li>Spanish: bilingual / native</li>
-    <li>English: full professional proficiency</li>
-  </ul>
-
-  <p class="footnote">
-    I’ve also taken courses on
-    <a href="https://platzi.com/p/zabbix/" target="_blank" rel="noopener">Platzi</a>
-    covering Python, C++, AWS, FastAPI, Git, and more.
-  </p>
-</article>
+  <p>Most of what I know I learned by building things, and I’m finishing a degree alongside work.</p>
+</div>
+<dl class="skills-rows">
+  <div><dt>Degree</dt><dd>{{ cv.EDUCATION }}</dd></div>
+  <div><dt>Courses</dt><dd><a href="https://platzi.com/p/zabbix/" rel="noopener" target="_blank">Platzi</a> courses on Python, C++, AWS, FastAPI and Git</dd></div>
+</dl>
+<h2 class="section__title mt-16">Languages</h2>
+<dl class="skills-rows">
+  {% for language, level in cv.LANGUAGES %}<div><dt>{{ language }}</dt><dd>{{ level }}</dd></div>{% endfor %}
+</dl>
 {% endblock %}

@@ -1,6 +1,6 @@
 # ztrunk.space
 
-Source of [ztrunk.space](https://ztrunk.space/), the personal site of Vasile Ovidiu Ichim, software engineer and technical leader working on data-intensive and AI platforms.
+Source of [ztrunk.space](https://ztrunk.space/), the personal site of Vasile Ovidiu Ichim, software engineer and technical leader.
 
 A small Django project with no front-end build step: server-rendered templates, hand-written CSS, and a few vanilla JS modules.
 

@@ -3,148 +3,105 @@
 
 {% block title %}Research · Vasile Ovidiu Ichim{% endblock %}
 {% block og_title %}Research · Vasile Ovidiu Ichim{% endblock %}
-{% block twitter_title %}Research · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Personal work on Windows internals and low-level systems: kernel drivers, a Rust service run by a neural network, and open-source Python tools.{% endblock %}
 {% block canonical %}https://ztrunk.space/research/{% endblock %}
+{% block og_image %}{% static 'img/og/research.png' %}{% endblock %}
 
 {% block content %}
-<article>
+<div class="page-head">
   <h1>Research</h1>
-  {% include 'partials/byline.html' %}
-  <p class="meta">Personal work on OS internals and low-level systems. It’s the other side of how I think about reliability.</p>
+  <p>Personal work on OS internals and low-level systems. It’s the other side of how I think about reliability.</p>
+</div>
 
-  <div class="text-sidenote">
-    <aside class="sidenote">
-      <span class="sidenote-num">1</span>
-      This is actually how I started programming. For 13 years I’ve wanted to understand how software works on the inside, and since I grew up on PC games, the two met naturally. I began by poking at game memory with Cheat Engine for fun, then kept going as modern protections got harder. Along the way I built this toolkit and several others (many unpublished) for my own experiments. Still a hobby first: curiosity about internals, not a product line.
-    </aside>
-    <p class="text-main">
-      Outside product work I spend time on Windows kernel and user-mode internals: drivers, memory access, and how privileged code talks to the rest of the system.<span class="sidenote-mark" aria-hidden="true">1</span>
-      That curiosity feeds how I reason about boundaries, failure modes, and performance in production platforms.
-    </p>
-  </div>
+<article class="prose">
+  <p class="with-note">
+    Outside product work I spend time on Windows kernel and user-mode internals: drivers, memory access and how privileged code talks to the rest of the system<sup class="note-ref">1</sup>. That curiosity feeds how I reason about boundaries, failure modes and performance in production platforms.
+    <span class="note" role="note"><sup class="note-ref">1</sup> This is actually how I started programming. For 13 years I’ve wanted to understand how software works on the inside, and since I grew up on PC games, the two met naturally. I began by poking at game memory with Cheat Engine for fun, then kept going as modern protections got harder. Along the way I built this toolkit and several others (many unpublished) for my own experiments. Still a hobby first: curiosity about internals, not a product line.</span>
+  </p>
 
-  <section class="role">
-    <h2 class="role-title"><a href="https://github.com/zabbix-byte/ztdriver" target="_blank" rel="noopener">Windows Kernel Drivers</a></h2>
-    <p>Kernel-mode driver experiments in C++ exploring user/kernel communication and IOCTL paths.</p>
-    <pre class="code-block" aria-label="Illustrative driver IOCTL sketch"><span class="cm">// illustrative: user ↔ kernel boundary</span>
-<span class="kw">NTSTATUS</span> DeviceControl(
+  <h2 id="vigilnt"><a href="https://github.com/zabbix-byte/vigilNT" rel="noopener" target="_blank">vigilNT</a></h2>
+  <p>A Windows 11 service in Rust where a neural network manages processes and memory. Every tick it ranks what is running and chooses how to act: limit a process, trim its memory, or end a hung one. It can only act inside the safety limits a separate guard enforces, the same idea as Maat at work: the model proposes, the rules decide what is allowed. It’s in progress; the network runs with a stand-in score until the trained model is ready.</p>
+</article>
+
+<figure class="diagram" data-island="arch-diagram" aria-labelledby="vigil-caption-title">
+  <figcaption id="vigil-caption-title"><strong>The control loop.</strong> <span class="muted">The network optimizes; the guard decides what it may touch.</span></figcaption>
+  <button type="button" class="diagram__node diagram__node--wide" data-diagram-node
+    data-detail="A small tray companion shows what the service is doing: optimizations made, memory reclaimed, hangs caught, plus optional CPU, GPU and FPS readouts. It stays tiny on purpose.">
+    <strong>Tray panel</strong><span>What it did, in a few numbers</span>
+  </button>
+  <ol class="diagram__rail">
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Event Tracing for Windows (ETW) streams what processes are doing: starts, stops, memory and CPU use.">
+      <strong>Telemetry</strong><span>Watch the system through ETW</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Safety rules written in YAML: protected processes, actions that are never allowed. The guard doesn’t replace the network; it only sets the limits it works within.">
+      <strong>Guard</strong><span>What is allowed</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="A network trained with reinforcement learning and exported to ONNX scores the options every tick and picks the action.">
+      <strong>Neural network</strong><span>Ranks and chooses the action</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Win32 APIs apply the decision: Job Objects to cap a process, a working-set purge to return memory, or ending a process that hung.">
+      <strong>Win32 control</strong><span>Apply it</span></button></li>
+  </ol>
+  <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Select a stage to follow the loop.">Select a stage to follow the loop.</p>
+</figure>
+
+<article class="prose">
+  <h2><a href="https://github.com/zabbix-byte/ztdriver" rel="noopener" target="_blank">Windows kernel drivers</a></h2>
+  <p>Kernel-mode driver experiments in C++ exploring user/kernel communication and IOCTL paths.</p>
+  <pre class="machine" aria-label="Illustrative driver IOCTL sketch">// illustrative: the user and kernel boundary
+NTSTATUS DeviceControl(
   PDEVICE_OBJECT DeviceObject,
   PIRP Irp
 ) {
-  <span class="cm">/* validate buffer, dispatch IOCTL */</span>
-  <span class="kw">return</span> STATUS_SUCCESS;
+  /* validate buffer, dispatch IOCTL */
+  return STATUS_SUCCESS;
 }</pre>
-  </section>
 
-  <section class="role">
-    <h2 class="role-title"><a href="https://github.com/zabbix-byte/ztui" target="_blank" rel="noopener">Kernel + user-mode overlay</a></h2>
-    <p>
-      An end-to-end overlay toolkit: a kernel driver paired with a user-mode client for memory access, DLL loading, and real-time DX11 overlay rendering. It maps process space and draws without owning the host UI.
-    </p>
+  <h2><a href="https://github.com/zabbix-byte/ztui" rel="noopener" target="_blank">Kernel and user-mode overlay</a></h2>
+  <p>An end-to-end overlay toolkit: a kernel driver paired with a user-mode client for memory access, DLL loading and real-time DX11 overlay rendering. It maps process space and draws without owning the host UI.</p>
+</article>
 
-    <div
-      class="diagram arch-diagram"
-      data-interactive-diagram
-      role="group"
-      aria-label="Overlay toolkit architecture"
-    >
-      <p class="diagram-label">How the overlay works</p>
-      <p class="diagram-sublabel">Privileged reads from the kernel, drawing from user-mode</p>
+<figure class="diagram" data-island="arch-diagram" aria-labelledby="overlay-caption-title">
+  <figcaption id="overlay-caption-title"><strong>How the overlay works.</strong> <span class="muted">Privileged reads from the kernel, drawing from user-mode.</span></figcaption>
+  <button type="button" class="diagram__node diagram__node--wide" data-diagram-node
+    data-detail="An ImGui menu (DX11) drives everything from user-mode: toggles, themes and test options. It’s the operator surface that sits on top of the read and draw loop.">
+    <strong>ImGui menu (user-mode)</strong><span>Toggles, themes, controls</span>
+  </button>
+  <ol class="diagram__rail">
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="A kernel-mode driver (ztdriver) exposes privileged memory read and write over IOCTL, the boundary user-mode code cannot cross on its own.">
+      <strong>Kernel driver</strong><span>Privileged reads and writes via IOCTL</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="The user-mode client sends IOCTL requests to the driver to read and write the target process, without opening a handle from user-mode itself.">
+      <strong>User-mode client</strong><span>Requests reads over IOCTL</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="Reads map the target process’s memory layout (entities, positions and state), the same surfaces protection systems watch.">
+      <strong>Read process memory</strong><span>Entities, positions, state</span></button></li>
+    <li><button type="button" class="diagram__node" data-diagram-node
+      data-detail="A DX11 overlay draws on top of the host window without owning its UI, rendering from the mapped state each frame.">
+      <strong>DX11 overlay</strong><span>Draw on top, don’t own the UI</span></button></li>
+  </ol>
+  <p class="diagram__caption" data-diagram-caption aria-live="polite" data-default="Select a stage to follow the read and draw loop.">Select a stage to follow the read and draw loop.</p>
+</figure>
 
-      <div class="arch-business" role="group" aria-label="User-mode client">
-        <button
-          type="button"
-          class="diagram-node arch-agentic"
-          data-diagram-node
-          data-detail="An ImGui menu (DX11) drives everything from user-mode: toggles, themes, and test options. It’s the operator surface that sits on top of the read/draw loop."
-          tabindex="0"
-        >
-          <span class="diagram-node-title">ImGui menu (user-mode)</span>
-          <span class="diagram-node-desc">Toggles, themes, controls</span>
-        </button>
+<article class="prose">
+  <h2><a href="https://github.com/zabbix-byte/zt_cs_cheat" rel="noopener" target="_blank">Process attachment and memory layout (archived)</a></h2>
+  <p>An earlier, separate study of a live game client: process attachment, module loading, memory layout and overlay rendering, the same surfaces protection systems watch. Built as a Python tool with a custom loader; archived since 2023. Useful for understanding how untrusted code reaches another process’s address space.</p>
 
-        <div class="arch-rail">
-          <button
-            type="button"
-            class="diagram-node"
-            data-diagram-node
-            data-detail="A kernel-mode driver (ztdriver) exposes privileged memory read/write over IOCTL, the boundary user-mode code cannot cross on its own."
-            tabindex="0"
-          >
-            <span class="diagram-node-title">Kernel driver</span>
-            <span class="diagram-node-desc">Privileged R/W via IOCTL</span>
-          </button>
-          <span class="diagram-arrow" aria-hidden="true">→</span>
-          <button
-            type="button"
-            class="diagram-node"
-            data-diagram-node
-            data-detail="The user-mode client sends IOCTL requests to the driver to read and write the target process, without opening a handle from user-mode itself."
-            tabindex="0"
-          >
-            <span class="diagram-node-title">User-mode client</span>
-            <span class="diagram-node-desc">Requests reads over IOCTL</span>
-          </button>
-          <span class="diagram-arrow" aria-hidden="true">→</span>
-          <button
-            type="button"
-            class="diagram-node"
-            data-diagram-node
-            data-detail="Reads map the target process’s memory layout (entities, positions, and state), the same surfaces protection systems watch."
-            tabindex="0"
-          >
-            <span class="diagram-node-title">Read process memory</span>
-            <span class="diagram-node-desc">Entities, positions, state</span>
-          </button>
-          <span class="diagram-arrow" aria-hidden="true">→</span>
-          <button
-            type="button"
-            class="diagram-node"
-            data-diagram-node
-            data-detail="A DX11 overlay draws on top of the host window without owning its UI, rendering from the mapped state each frame."
-            tabindex="0"
-          >
-            <span class="diagram-node-title">DX11 overlay</span>
-            <span class="diagram-node-desc">Draw on top, don’t own the UI</span>
-          </button>
-        </div>
-      </div>
+  <h2 id="open-source">Open source in Python</h2>
+  <p><a href="https://github.com/zabbix-byte/PyPulse" rel="noopener" target="_blank">PyPulse</a> is a framework for desktop apps with a Python backend and a web interface, published on PyPI. <a href="https://github.com/zabbix-byte/cefpythonX" rel="noopener" target="_blank">cefpythonX</a> keeps cefpython alive: it embeds the Chromium browser in Python apps, and I updated it for Python 3.10–3.13. Both put a Chromium window inside a Python app.</p>
+</article>
 
-      <p class="diagram-caption" data-diagram-caption data-default="Select a stage to follow the read-and-draw loop.">
-        Select a stage to follow the read-and-draw loop.
-      </p>
-    </div>
-  </section>
-
-  <section class="role">
-    <h2 class="role-title"><a href="https://github.com/zabbix-byte/zt_cs_cheat" target="_blank" rel="noopener">Process attachment and memory layout (archived)</a></h2>
-    <p>
-      An earlier, separate study of a live game client: process attachment, module loading, memory layout, and overlay rendering, the same surfaces protection systems watch.
-      Built as a Python tool with a custom loader; archived since 2023. Useful for understanding how untrusted code reaches another process’s address space.
-    </p>
-  </section>
-
-  <section class="role">
-    <h2 class="role-title">Side projects (for fun)</h2>
-    <p>A few open-source tools, frameworks, and hardware projects I’ve built outside work:</p>
-    <ul>
-      <li>
-        <a href="https://github.com/zabbix-byte/PyPulse" target="_blank" rel="noopener">PyPulse</a>: open-source framework for desktop apps with a Python backend and a web interface, published on PyPI.
-      </li>
-      <li>
-        <a href="https://github.com/zabbix-byte/cefpythonX" target="_blank" rel="noopener">cefpythonX</a>: a fork of cefpython, which embeds the Chromium browser in Python apps, updated for Python 3.10–3.13.
-      </li>
-      <li>
-        <a href="https://github.com/zabbix-byte/real-tars" target="_blank" rel="noopener">real-tars</a>: a real-life TARS robot (from Interstellar) that walks, sees, and talks through an AI agent (ESP32-S3, Radxa).
-      </li>
-      <li>
-        <a href="https://github.com/zabbix-byte/DiscordEasyCloner" target="_blank" rel="noopener">DiscordEasyCloner</a>: desktop app to duplicate Discord servers, built on PyPulse.
-      </li>
-      <li>
-        <a href="https://github.com/zabbix-byte/Talk-with-Cletus-Spuckler" target="_blank" rel="noopener">Talk with Cletus Spuckler</a>: a small GPT desktop app built to exercise PyPulse.
-      </li>
-      <li>…and many more on <a href="https://github.com/zabbix-byte" target="_blank" rel="noopener">GitHub</a>.</li>
-    </ul>
-  </section>
+<article class="prose">
+  <h2>Side projects (for fun)</h2>
+  <p>Smaller things I’ve built outside work:</p>
+  <ul>
+    <li><a href="https://github.com/zabbix-byte/real-tars" rel="noopener" target="_blank">real-tars</a>: a real-life TARS robot (from Interstellar) that walks, sees and talks through an AI agent (ESP32-S3, Radxa).</li>
+    <li><a href="https://github.com/zabbix-byte/bitcoin-ai-predictor" rel="noopener" target="_blank">bitcoin-ai-predictor</a>: Bitcoin price forecasts with Prophet and XGBoost on five years of history.</li>
+    <li><a href="https://github.com/zabbix-byte/DiscordEasyCloner" rel="noopener" target="_blank">DiscordEasyCloner</a>: desktop app to duplicate Discord servers, built on PyPulse.</li>
+    <li><a href="https://github.com/zabbix-byte/Talk-with-Cletus-Spuckler" rel="noopener" target="_blank">Talk with Cletus Spuckler</a>: a small GPT desktop app built to exercise PyPulse.</li>
+    <li>And many more on <a href="https://github.com/zabbix-byte" rel="noopener" target="_blank">GitHub</a>.</li>
+  </ul>
 </article>
 {% endblock %}

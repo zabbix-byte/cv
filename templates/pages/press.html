@@ -1,26 +1,20 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Press · Vasile Ovidiu Ichim{% endblock %}
 {% block og_title %}Press · Vasile Ovidiu Ichim{% endblock %}
-{% block twitter_title %}Press · Vasile Ovidiu Ichim{% endblock %}
+{% block meta_description %}Public pieces about the work at Valerdat: AI in the supply chain, and how customers use the platform.{% endblock %}
 {% block canonical %}https://ztrunk.space/press/{% endblock %}
+{% block og_image %}{% static 'img/og/press.png' %}{% endblock %}
 
 {% block content %}
-<article>
+<div class="page-head">
   <h1>Press</h1>
-  {% include 'partials/byline.html' %}
-
-  <p>
-    A few public pieces about the work we’ve done at Valerdat: AI in the supply chain, and how customers use the platform.
-  </p>
-
-  <ul class="section-list">
-    <li>
-      <a href="https://www.viaempresa.cat/es/empresa/como-inteligencia-artificial-redefine-cadena-suministro-caso-valerdat_2202088_102.html" target="_blank" rel="noopener">How AI is redefining the supply chain (VIA Empresa)</a>
-    </li>
-    <li>
-      <a href="https://valerdat.com/casosdeexito" target="_blank" rel="noopener">Customer case studies at valerdat.com</a>
-    </li>
-  </ul>
-</article>
+  <p>A few public pieces about the work we’ve done at Valerdat: AI in the supply chain, and how customers use the platform.</p>
+</div>
+<ul class="also__list">
+  {% for label, url, title in cv.PRESS %}
+  <li><a href="{{ url }}" rel="noopener" target="_blank">{{ title }}</a><br><span class="muted">{{ label }}</span></li>
+  {% endfor %}
+</ul>
 {% endblock %}

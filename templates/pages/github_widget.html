@@ -5,14 +5,16 @@
 {% block canonical %}https://ztrunk.space/github/{% endblock %}
 
 {% block head %}
-<link rel="stylesheet" href="{% static 'css/github-widget.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/github-widget.css' %}">
 {% endblock %}
 
 {% block content %}
-<article>
+<div class="page-head">
   <h1>GitHub profile</h1>
-  <p class="meta">The ztrunk.space clouds, plus totals GitHub’s profile doesn’t show. It isn’t a copy of the heatmap, pins, or follower counts.</p>
+  <p>The ztrunk.space clouds, plus totals GitHub’s profile doesn’t show. It isn’t a copy of the heatmap, pins, or follower counts.</p>
+</div>
 
+<article class="prose gh-page">
   <p>
     <img class="gh-preview" src="{% url 'github_card_svg' %}?theme=light&v=7" alt="GitHub profile, light" width="880">
   </p>
@@ -22,11 +24,11 @@
 
   <h2>Paste this in README.md</h2>
   <textarea id="embed-code" class="gh-markdown" readonly rows="10">{{ embed_code }}</textarea>
-  <p><button type="button" id="embed-copy" class="gh-copy">Copy markdown</button></p>
+  <p><button type="button" id="embed-copy" class="button">Copy markdown</button></p>
   <p class="muted"><a href="{% url 'lab_github' %}">Make a card with your GitHub username</a></p>
 </article>
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/github-widget.js' %}?v=2"></script>
+<script src="{% static 'js/github-widget.js' %}"></script>
 {% endblock %}

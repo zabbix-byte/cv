@@ -26,6 +26,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from django.http import HttpResponse
 from django.conf import settings
 from pathlib import Path
+from xml.sax.saxutils import escape
+
+from cv import content
 
 
 # ---- Palette (leerob-aligned) -------------------------------------------
@@ -213,29 +216,21 @@ class CVPDFGenerator:
         ]
 
     def _summary(self):
-        text = (
-            "I'm a software engineer who leads teams and still writes code every day. "
-            "I joined <b>Valerdat</b> as its founding engineer and became CTO, and along the way I've "
-            "owned the entire technical stack end-to-end: the backend, the data pipelines, the ML forecasting models "
-            "and the purchase optimization algorithms. Before that I worked at <b>Inditex</b> and <b>IBM</b>."
-        )
-        text2 = (
-            "The product helps companies decide what to buy and when: it reads their ERP data, "
-            "forecasts demand and proposes purchase orders for about 360,000 SKUs across 160+ warehouses, and its AI agent, "
-            "Maat, helps buyers act on them. "
-            "I've been coding for over 13 years, eight of them professionally."
-        )
-        press = (
-            'Featured in <a href="https://www.viaempresa.cat/es/empresa/'
-            'como-inteligencia-artificial-redefine-cadena-suministro-caso-valerdat_2202088_102.html" '
-            'color="#737373"><u>VIA Empresa</u></a>'
-            ' · <a href="https://valerdat.com/casosdeexito" '
-            'color="#737373"><u>valerdat.com/casosdeexito</u></a>'
+        def bold_names(text):
+            text = escape(text)
+            for name in ("Valerdat", "Inditex", "IBM"):
+                text = text.replace(name, f"<b>{name}</b>", 1)
+            return text
+
+        first, second = content.PROFILE
+        press = "Featured in " + " · ".join(
+            f'<a href="{escape(url)}" color="#737373"><u>{escape(label)}</u></a>'
+            for label, url, _ in content.PRESS
         )
         return self._section_header("Profile") + [
-            Paragraph(text, self.styles["Summary"]),
+            Paragraph(bold_names(first), self.styles["Summary"]),
             Spacer(1, 2),
-            Paragraph(text2, self.styles["Summary"]),
+            Paragraph(escape(second), self.styles["Summary"]),
             Spacer(1, 3),
             Paragraph(press, self.styles["Tech"]),
             Spacer(1, 2),
@@ -258,113 +253,39 @@ class CVPDFGenerator:
         return head
 
     def _exp_entry(self, role, company, dates, bullets):
-        flow = [self._dated_row(f"{role} · {company}", dates)]
+        flow = [self._dated_row(f"{escape(role)} · {escape(company)}", dates)]
         for b in bullets:
-            flow.append(Paragraph(b, self.styles["ExpBullet"], bulletText="•"))
+            flow.append(Paragraph(escape(b), self.styles["ExpBullet"], bulletText="•"))
         flow.append(Spacer(1, 5))
         return KeepTogether(flow)
 
     def _stage(self, title, dates, bullets, lead=None):
         """One Valerdat stage, kept on a single page; `lead` rows go above it (the company row)."""
         flow = list(lead or [])
-        flow.append(self._dated_row(title, dates, "Stage", 8, "StageDate"))
-        flow += [Paragraph(b, self.styles["StageBullet"], bulletText="•") for b in bullets]
+        flow.append(self._dated_row(escape(title), dates, "Stage", 8, "StageDate"))
+        flow += [Paragraph(escape(b), self.styles["StageBullet"], bulletText="•") for b in bullets]
         return KeepTogether(flow)
 
     def _valerdat(self):
         # Whole-tenure results sit under the company row, so they don't read as CTO-only.
-        # Bullets say what I did and what it achieved, in plain words; tool names live in Skills.
-        overview = [
-            "I've led the platform since my first day as technical lead, growing it from 2 companies to "
-            "more than 50 enterprise B2B clients. Today it manages about 200 TB of data and processes "
-            "about 1 TB a day.",
-            "Made it reliable and cheaper to run: uptime went from about 50% to 99%, and running costs "
-            "fell almost fivefold.",
-        ]
-        cto = [
-            "Lead the company's technology (architecture, cloud, security, technical hiring) and still "
-            "write code on the hardest parts.",
-            "Designed and built Maat, the AI agent inside the platform. Buyers ask it questions in plain "
-            "language; it looks into their data, explains what's going on and suggests changes that only "
-            "apply once they approve them. I also made each answer about 20 times cheaper.",
-            "Designed the machine learning system that forecasts demand: for every product and warehouse "
-            "it tries 11 models and keeps the one that predicts best.",
-            "Designed the purchase optimizer, which turns those forecasts into purchase proposals that "
-            "respect each supplier's minimum orders, pallet sizes and delivery days. Splitting the work "
-            "into batches cut a nightly run from 175 to 25 minutes.",
-            "Rebuilt how each night's results reach every client: about 74 data feeds that check their "
-            "numbers against the source and set up new clients automatically.",
-            "Built the internal tool the team uses to onboard clients and keep cloud and AI costs in check, "
-            "and the company's bilingual public website with its own content editor.",
-            "Set the engineering standards: about 2,500 automated tests, and releases that reach every "
-            "client without downtime.",
-        ]
-        tech_lead = [
-            "When I took over, the original forecasting and purchasing systems kept failing. I rebuilt "
-            "the platform end to end on Databricks: the average run went from about 6 hours to 1.5 hours, and "
-            "it became stable enough to take on many more clients.",
-            "Led a cross-functional team of up to 8 engineers (backend, frontend, full-stack, data science "
-            "and machine learning), setting the technical direction, reviewing their work and mentoring them.",
-        ]
-        founding = [
-            "Built the platform's core from the ground up: the backend, the web app and the cloud "
-            "infrastructure on AWS.",
-            "Connected it to clients' ERP systems (Sage, Business Central, SAP) through SFTP data feeds; "
-            "listed on the Sage Marketplace.",
-        ]
-        company = [self._dated_row("Valerdat", "Nov 2021 – Present")]
-        company += [Paragraph(b, self.styles["ExpBullet"], bulletText="•") for b in overview]
+        v = content.VALERDAT
+        company = [self._dated_row(v["org"], v["dates"])]
+        company += [Paragraph(escape(b), self.styles["ExpBullet"], bulletText="•") for b in v["overview"]]
         company.append(Spacer(1, 3))
-        return [
-            self._stage("Chief Technology Officer", "Oct 2025 – Present", cto, lead=company),
-            self._stage("Technical Lead", "Oct 2023 – Oct 2025", tech_lead),
-            self._stage("Founding Engineer", "Nov 2021 – Oct 2023", founding),
-            Spacer(1, 2),
-        ]
+        stages = []
+        for i, stage in enumerate(v["stages"]):
+            lead = company if i == 0 else None
+            stages.append(self._stage(stage["title"], stage["dates"], stage["bullets"], lead=lead))
+        return stages + [Spacer(1, 2)]
 
     def _experience(self):
-        entries = [
-            *self._valerdat(),
-            self._exp_entry(
-                "Python Software Engineer", "Inditex", "Oct 2023 – Sep 2024",
-                [
-                    "Built Inditex's internal strategic planning platform (Django, React, Azure).",
-                    "Designed the services behind it so it could grow with the department's day-to-day work.",
-                ],
-            ),
-            self._exp_entry(
-                "Middleware &amp; Application Operations", "IBM", "Feb 2021 – Mar 2022",
-                [
-                    "Coordinated and ran deployments and updates for public services of the Catalan government "
-                    "(CTTI, Generalitat de Catalunya), such as tax and agriculture.",
-                    "Kept the application and web servers behind them running on Linux and Windows Server "
-                    "(IBM WebSphere, Oracle WebLogic, Tomcat, Apache, Nginx), so releases went out smoothly.",
-                ],
-            ),
-            self._exp_entry(
-                "Software &amp; Systems Engineer", "Dataxip SL", "Feb 2018 – Feb 2021",
-                [
-                    "Set up and ran servers, networks, security and Linux web servers, and built Python web apps.",
-                    "Built extensions and custom reports for Sage 50 and Sage 200, the start of my later ERP "
-                    "integration work.",
-                ],
-            ),
-        ]
+        entries = [*self._valerdat()]
+        for role in content.ROLES:
+            entries.append(self._exp_entry(role["title"], role["org"], role["dates"], role["bullets"]))
         return self._section_header("Experience") + entries
 
     def _skills_block(self):
-        rows = [
-            ("Languages", "Python, TypeScript/JavaScript, C/C++, SQL, Bash"),
-            ("Backend", "Django, DRF, django-tenants, FastAPI, Celery, Redis, PostgreSQL, pgvector"),
-            ("Data", "Databricks, Spark, Delta Lake, Unity Catalog, Lakebase, data pipelines, ETL, MLflow"),
-            ("Frontend", "Angular (signals, zoneless), React, Astro, TanStack, Tailwind, ECharts"),
-            ("Cloud &amp; DevOps", "AWS, Azure, Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, Linux"),
-            ("AI &amp; Optimization", "Machine learning, time-series forecasting (Prophet, SARIMAX, N-HiTS, "
-             "PatchTST), Optuna, MIP/MILP (OR-Tools, HiGHS), LLM agents (Claude, tool use, RAG)"),
-            ("Architecture", "Distributed systems, multi-tenant SaaS, hexagonal architecture, ERP integrations"),
-            ("Leadership", "Cross-functional teams of up to 8 engineers, architecture &amp; design reviews, "
-             "technical direction, hiring, mentoring"),
-        ]
+        rows = [(escape(label), escape(", ".join(items))) for label, items in content.SKILLS]
         return [KeepTogether(self._section_header("Skills") + [self._label_table(rows)])]
 
     def _label_table(self, rows):
@@ -386,37 +307,18 @@ class CVPDFGenerator:
         return t
 
     def _projects_block(self):
-        gh = "https://github.com/zabbix-byte/"
-
-        def name(label, repo):
-            return f'<a href="{gh}{repo}" color="#171717"><u>{label}</u></a>'
-
         rows = [
-            (name("Windows kernel drivers", "ztdriver"),
-             "Low-level Windows drivers in C++, exploring how programs talk to the operating system's kernel."),
-            (name("PyPulse", "PyPulse"),
-             "Open-source framework for desktop apps with a Python backend and a web interface, published on PyPI."),
-            (name("cefpythonX", "cefpythonX"),
-             "Fork of cefpython, which embeds the Chromium browser in Python apps, updated for Python 3.10–3.13."),
-            (name("real-tars", "real-tars"),
-             "A real-life TARS robot that walks, sees and talks through an AI agent (ESP32-S3, Radxa)."),
+            (f'<a href="{escape(url)}" color="#171717"><u>{escape(label)}</u></a>', escape(desc))
+            for label, url, desc in content.FEATURED_PROJECTS
         ]
         return self._section_header("Featured Projects") + [self._label_table(rows)]
 
     def _edu_block(self):
         flow = self._section_header("Education &amp; Languages")
-        flow.append(Paragraph(
-            "B.Sc. Computer Science, The Open University (in progress)",
-            self.styles["EduTitle"],
-        ))
-        flow.append(Paragraph(
-            "Romanian (Native) · Spanish (Bilingual / Native) · English (Full Professional Proficiency)",
-            self.styles["EduMeta"],
-        ))
-        flow.append(Paragraph(
-            "Platzi courses: Python, C++, AWS, FastAPI",
-            self.styles["EduMeta"],
-        ))
+        flow.append(Paragraph(escape(content.EDUCATION), self.styles["EduTitle"]))
+        langs = " · ".join(f"{name} ({level})" for name, level in content.LANGUAGES)
+        flow.append(Paragraph(escape(langs), self.styles["EduMeta"]))
+        flow.append(Paragraph(escape(content.COURSES), self.styles["EduMeta"]))
         return flow
 
     def _bottom(self):

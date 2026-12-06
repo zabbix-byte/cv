@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% load static typo vite %}
+
+{% block title %}System walkthrough · Vasile Ovidiu Ichim{% endblock %}
+{% block canonical %}https://ztrunk.space/projects/walkthrough/{% endblock %}
+{% block meta_description %}How the Valerdat platform turns each client’s ERP data into purchase proposals every night: the data feeds, demand forecasting, the purchase optimizer, the nightly hand-off and Maat, the AI agent.{% endblock %}
+{% block og_title %}System walkthrough · Vasile Ovidiu Ichim{% endblock %}
+{% block og_description %}How the Valerdat platform turns each client’s ERP data into purchase proposals every night, in ten slides.{% endblock %}
+{% block og_image %}{% static 'img/og/walkthrough.png' %}{% endblock %}
+
+{% block head %}
+<script>
+  // Before first paint: lay the slides out as a deck unless Quick read is on (walkthrough.ts).
+  (function (d) {
+    d.classList.add("wt-js");
+    if (d.dataset.mode !== "read") d.classList.add("deck-on");
+  })(document.documentElement);
+</script>
+{% vite_entry 'src/pages/walkthrough.ts' %}
+{% endblock %}
+
+{% block body_class %}is-deck{% endblock %}
+{% block page_class %}page--deck{% endblock %}
+
+{% block content %}
+<div class="deck" data-deck>
+  <div class="deck__track" id="deck-track" data-deck-track>
+
+    <section class="slide slide--title" id="slide-1" data-n="1">
+      <div class="slide__inner">
+        <h1 class="slide__title">From ERP data to a purchase order</h1>
+        <p class="slide__lede">How the Valerdat platform turns each client’s ERP data into purchase proposals every night, and the parts of it I designed and built.</p>
+        <p class="slide__hint">Use the arrow keys or the buttons below to move between slides. On a phone, swipe.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-2" data-n="2">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">What to buy, and when</h2>
+          <p>Every company that keeps stock has to decide what to buy and when, for each product in each warehouse. And every supplier has its own rules: minimum orders, pallet sizes, delivery days.</p>
+          <p>The platform does that work every night. It reads the client’s ERP data, forecasts demand and proposes the purchase orders, and Maat, its AI agent, helps buyers act on them.</p>
+        </div>
+        <div class="slide__exhibit">
+          <div class="po" role="group" aria-labelledby="po-title">
+            <p class="po__title" id="po-title">Purchase order</p>
+            <dl class="po__fields">
+              <div><dt>Product</dt><dd>from the ERP</dd></div>
+              <div><dt>Warehouse</dt><dd>from the ERP</dd></div>
+              <div><dt>Supplier</dt><dd>from the ERP</dd></div>
+              <div class="is-open" style="--i: 0"><dt>Quantity</dt><dd><span class="mark">to decide</span></dd></div>
+              <div class="is-open" style="--i: 1"><dt>Delivery day</dt><dd><span class="mark">to decide</span></dd></div>
+            </dl>
+            <p class="po__note">Within the supplier’s minimum order, pallet size and delivery days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-3" data-n="3">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">The night’s data arrives</h2>
+          <p>Clients run their business on ERP systems such as Sage, Business Central and SAP. As founding engineer I connected the platform to them through SFTP data feeds, and it’s listed on the <a href="https://marketplacepartners.sage.com/soluciones/valerdat/" rel="noopener" target="_blank">Sage Marketplace</a>.</p>
+          <p>Every night their exports arrive as files. Jobs on Databricks clean them, apply that client’s own rules and get them ready for forecasting.</p>
+        </div>
+        <div class="slide__exhibit">
+          <ol class="pipe" aria-label="How a client’s data arrives">
+            <li class="pipe__node">
+              <strong>The client’s ERP</strong>
+              <ul class="badges" aria-label="Such as">
+                <li class="badge">Sage</li>
+                <li class="badge">Business Central</li>
+                <li class="badge">SAP</li>
+              </ul>
+            </li>
+            <li class="pipe__node"><strong>SFTP data feeds</strong><span>The exports arrive as files every night</span></li>
+            <li class="pipe__node"><strong>Databricks</strong><span>Cleaned, the client’s own rules applied, ready for forecasting</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-4" data-n="4">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">A forecast for every product, in every warehouse</h2>
+          <p>I designed the machine learning system that forecasts demand. For every product and warehouse it tries <span class="mark">11 models</span> and keeps the one that predicts best.</p>
+          <p>Classic statistical models compete with deep learning ones. The deep learning models learn across the whole catalog, so a new product can learn from the rest.</p>
+        </div>
+        <div class="slide__exhibit">
+          {% for system in cv.SYSTEMS %}{% if system.id == "forecast" %}
+          <ol class="flow" aria-label="How the forecast is made">
+            {% for step in system.steps %}<li class="flow__step">{{ step|smart }}</li>{% endfor %}
+          </ol>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-5" data-n="5">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">From forecast to purchase proposal</h2>
+          <p>I designed the purchase optimizer. It turns the forecasts into purchase proposals that respect each supplier’s minimum orders, pallet sizes and delivery days.</p>
+          <p>It works out what each product needs, shares out each warehouse’s space and budget, then fits every order to its supplier and loads the result into trucks.</p>
+          <p>Splitting the work into batches cut a nightly run from <span class="mark">175 to 25 minutes</span>.</p>
+        </div>
+        <div class="slide__exhibit">
+          <figure class="chart chart--lead" data-chart data-labels="Before|Now" data-texts="{{ cv.LEDGER.3.1 }}|{{ cv.LEDGER.3.2 }}">
+            <figcaption>{{ cv.LEDGER.3.0 }}, before and now</figcaption>
+            <div class="chart__plot"><canvas aria-hidden="true"></canvas></div>
+            <table class="chart__table">
+              <tbody>
+                <tr><th scope="row">Before</th><td>{{ cv.LEDGER.3.1 }}</td></tr>
+                <tr><th scope="row">Now</th><td>{{ cv.LEDGER.3.2 }}</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-6" data-n="6">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">The nightly hand-off</h2>
+          <p>Once the night’s results are ready, they have to reach every client. I rebuilt that step: <span class="mark">about 74 data feeds</span> publish them into each client’s own database.</p>
+          <p>Each feed checks its numbers against the source, and a new client is set up automatically on its first run.</p>
+        </div>
+        <div class="slide__exhibit">
+          <ol class="pipe" aria-label="How the results reach each client">
+            <li class="pipe__node"><strong>The data platform</strong><span>The night’s forecasts and proposals are ready</span></li>
+            <li class="pipe__node"><strong>About 74 data feeds</strong><span>Each one checks its numbers against the source</span></li>
+            <li class="pipe__node"><strong>Each client’s own database</strong><span>A new client is set up automatically on its first run</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-7" data-n="7">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">The platform, and the tools around it</h2>
+          <p>The platform is where buyers work with their forecasts and purchase proposals. As founding engineer I built its core from the ground up: the backend, the web app and the cloud infrastructure on AWS.</p>
+          <p>Around it I built the internal console and the public website. Behind all of it: <span class="mark">about 2,500 automated tests</span>, and releases that reach every client without downtime.</p>
+        </div>
+        <div class="slide__exhibit">
+          <table class="ledger__table uses">
+            <caption class="sr-only">The platform and the tools around it</caption>
+            <thead>
+              <tr><th scope="col">Part</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">The platform</th><td>Buyers see their forecasts and purchase proposals, and clients build their own workflows on top.</td></tr>
+              <tr><th scope="row">The console</th><td>The team onboards new clients from one screen and keeps cloud and AI costs in check.</td></tr>
+              <tr><th scope="row">The public website</th><td>In Spanish and English, with its own content editor, served by the same backend.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="slide-8" data-n="8">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Maat, the AI agent</h2>
+          <p>I designed and built Maat, the AI agent inside the platform. Buyers ask it questions in plain language; it looks into their data, explains what’s going on and suggests changes.</p>
+          <p>Nothing changes on its own: a suggestion only applies once the buyer approves it. I also made each answer <span class="mark">about 20 times cheaper</span>.</p>
+        </div>
+        <div class="slide__exhibit">
+          {% for system in cv.SYSTEMS %}{% if system.id == "maat" %}
+          <ol class="flow" aria-label="How Maat answers">
+            {% for step in system.steps %}<li class="flow__step">{{ step|smart }}</li>{% endfor %}
+          </ol>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ledger" id="slide-9" data-n="9">
+      <div class="slide__inner">
+        <div class="slide__text">
+          <h2 class="slide__title">Before and now</h2>
+          <p>When I took over as technical lead, the original forecasting and purchasing systems kept failing. I rebuilt the platform end to end on Databricks.</p>
+        </div>
+        <table class="ledger__table slide__table">
+          <caption class="sr-only">Results at Valerdat, before and now</caption>
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">Now</th></tr>
+          </thead>
+          <tbody>
+            {% for label, before, after in cv.LEDGER %}
+            <tr style="--i: {{ forloop.counter0 }}">
+              <th scope="row">{{ label }}</th>
+              <td class="ledger__before">{% if before %}<s>{{ before }}</s>{% endif %}</td>
+              <td class="ledger__after"><span class="mark">{{ after }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {# The table above is the text for these two charts, so screen readers skip them. #}
+        <div class="slide__charts" aria-hidden="true">
+          <figure class="chart chart--aux" data-chart data-labels="Before|Now" data-max="100" data-texts="{{ cv.LEDGER.1.1 }}|{{ cv.LEDGER.1.2 }}">
+            <figcaption>{{ cv.LEDGER.1.0 }}</figcaption>
+            <div class="chart__plot"><canvas></canvas></div>
+          </figure>
+          <figure class="chart chart--aux" data-chart data-labels="Before|Now" data-texts="{{ cv.LEDGER.2.1 }}|{{ cv.LEDGER.2.2 }}">
+            <figcaption>{{ cv.LEDGER.2.0 }}</figcaption>
+            <div class="chart__plot"><canvas></canvas></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--close" id="slide-10" data-n="10">
+      <div class="slide__inner">
+        <h2 class="slide__title">Where it stands today</h2>
+        <p class="slide__statement">{{ cv.SCALE }}</p>
+        <p class="slide__close">More than 50 enterprise B2B clients use it. I lead the company’s technology as CTO, and I still write code on the hardest parts.</p>
+        <p class="slide__actions">
+          <a class="button" href="{% url 'projects' %}">Technical detail on the Projects page</a>
+          <a class="button" href="{% url 'download_cv_pdf' %}">Download CV (PDF)</a>
+          <a class="button button--quiet deck-only" href="#1" data-deck-to="1">Start again</a>
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="deck__bar" aria-label="Slides">
+    <ol class="deck__route" aria-label="The nightly flow">
+      <li><a href="#3" data-deck-to="3">ERP data</a></li>
+      <li><a href="#4" data-deck-to="4">Forecast</a></li>
+      <li><a href="#5" data-deck-to="5">Optimizer</a></li>
+      <li><a href="#6" data-deck-to="6">Hand-off</a></li>
+      <li><a href="#7" data-deck-to="7">Platform</a></li>
+      <li><a href="#8" data-deck-to="8">Maat</a></li>
+    </ol>
+    <div class="deck__controls">
+      <button type="button" class="button" data-deck-prev aria-controls="deck-track" aria-keyshortcuts="ArrowLeft">Previous</button>
+      <p class="deck__count"><span data-deck-current>1</span> / 10</p>
+      <button type="button" class="button" data-deck-next aria-controls="deck-track" aria-keyshortcuts="ArrowRight">Next</button>
+    </div>
+    <p class="sr-only" aria-live="polite" data-deck-status></p>
+  </nav>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

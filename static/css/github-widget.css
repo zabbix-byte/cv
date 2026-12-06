@@ -1,12 +1,20 @@
+/* GitHub card pages (/github/ and /lab/github/), on the design tokens. */
+
+.prose.gh-page {
+  max-width: 55rem;
+}
+
 .gh-preview {
   display: block;
   width: 100%;
   max-width: 880px;
   height: auto;
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--sheet-radius);
 }
 
+/* The dark card has a transparent background. Preview it on GitHub's own dark page colour,
+   which is what a README shows behind it (not a site colour, so not a token). */
 .gh-preview-dark {
   background: #0d1117;
 }
@@ -14,23 +22,13 @@
 .gh-markdown {
   display: block;
   width: 100%;
-  margin: 0.4rem 0 0.6rem;
-  padding: 0.75rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--fg);
-  font: 0.82rem/1.45 var(--mono);
+  padding: 0.75rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--color-bg-sunk);
+  color: var(--color-ink);
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-xs);
+  line-height: 1.6;
   resize: vertical;
-}
-
-.gh-copy {
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--fg);
-  border-radius: 8px;
-  background: var(--fg);
-  color: var(--bg);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
 }

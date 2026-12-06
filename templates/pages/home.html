@@ -1,43 +1,147 @@
 {% extends 'base.html' %}
+{% load static typo vite %}
 
-{% block title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}
-{% block canonical %}https://ztrunk.space/{% endblock %}
-{% block page_class %} page-home{% endblock %}
-{% block footer %}{% endblock %}
+{% block head %}{% vite_entry 'src/pages/home.ts' %}{% endblock %}
+{% block body_class %}is-home{% endblock %}
 
 {% block content %}
-<article>
-  <h1>Vasile Ovidiu Ichim</h1>
-  <p class="meta home-role">Software engineer &amp; technical leader · data-intensive and AI platforms</p>
+<div class="sku-field" data-island="sku-field" data-island-eager aria-hidden="true"></div>
 
-  <p>
-    I’m a software engineer who leads teams and still writes code every day. I joined <a href="https://valerdat.com" target="_blank" rel="noopener">Valerdat</a> as its founding engineer and became CTO, and along the way I’ve owned the entire technical stack end-to-end: the backend, the data pipelines, the ML forecasting models, and the purchase optimization algorithms. Before that I worked at Inditex and IBM.
+<section class="hero" aria-labelledby="name">
+  <div class="hero__poster" aria-hidden="true"></div>
+  <h1 class="hero__name" id="name" data-split>{{ cv.NAME }}</h1>
+  <div class="hero__lede">
+    <p class="hero__role" data-intro><span>{{ cv.HEADLINE }}</span><span>{{ cv.TAGLINE }}</span></p>
+    <ul class="hero__where" data-intro>
+      <li>{{ cv.LOCATION }}<span class="no-print">, <time class="machine" data-clock>--:--</time></span></li>
+      <li>{{ cv.WORK_MODE }}</li>
+      <li class="only-read"><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></li>
+      <li class="only-read"><a href="{{ cv.LINKEDIN }}">linkedin.com/in/zabbix-byte</a></li>
+      <li class="only-read"><a href="{{ cv.GITHUB }}">github.com/zabbix-byte</a></li>
+    </ul>
+  </div>
+  <p class="hero__actions" data-intro>
+    <a class="button" href="{% url 'download_cv_pdf' %}" data-magnetic>Download CV (PDF)</a>
+    <a class="button button--quiet" href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a>
   </p>
+</section>
 
-  <p>
-    The product helps companies decide what to buy and when: it reads their ERP data, forecasts demand, and proposes purchase orders for about 360,000 SKUs across 160+ warehouses, and its AI agent, Maat, helps buyers act on them. I’ve been coding for over 13 years, eight of them professionally.
+<section class="section" id="profile" aria-labelledby="profile-title">
+  <h2 class="sr-only" id="profile-title">Profile</h2>
+  <div class="profile">
+    {% for paragraph in cv.PROFILE %}<p>{{ paragraph|smart }}</p>{% endfor %}  </div>
+  <p class="profile__press">
+    Written about in
+    {% for label, url, title in cv.PRESS %}<a href="{{ url }}" rel="noopener" target="_blank" title="{{ title }}">{{ label }}</a>{% if not forloop.last %} and {% endif %}{% endfor %}.
   </p>
+</section>
 
-  <p>Some of my work includes:</p>
-  <ul class="section-list">
-    <li><a href="{% url 'experience' %}">From founding engineer to CTO, and the companies I’ve worked with</a></li>
-    <li><a href="{% url 'projects' %}">A planning and procurement platform that turns ERP data into purchase proposals, plus my other professional projects</a></li>
-    <li><a href="{% url 'research' %}">Windows kernel drivers, systems internals, and side projects</a></li>
-    <li><a href="{% url 'press' %}">Press coverage and customer case studies</a></li>
-    <li><a href="{% url 'skills' %}">The tools and domains I work in every day</a></li>
-    <li><a href="{% url 'education' %}">Education, languages, and coursework</a></li>
+<section class="section chapter not-read" id="how" aria-labelledby="how-title">
+  <h2 class="section__title" id="how-title">From ERP rows to a purchase order</h2>
+  <p class="section__intro">What the platform does every night, and the parts of it I built.</p>
+  <ol class="chapter__steps">
+    <li class="step">
+      <h3>The night’s data arrives</h3>
+      <p>Each client’s ERP (Sage, Business Central, SAP) sends its sales, stock and suppliers through SFTP data feeds. I connected the first ones as founding engineer.</p>
+      <p class="machine" aria-label="Example of an incoming data row">sku;warehouse;date;sold;in_stock
+A-10442;W-031;2026-12-05;14;212</p>
+    </li>
+    <li class="step">
+      <h3>Every product, in every warehouse</h3>
+      <p>About 360,000 SKUs across 160+ warehouses. The platform manages about 200 TB of data and processes about 1 TB a day.</p>
+    </li>
+    <li class="step">
+      <h3>A forecast for each one</h3>
+      <p>For every product and warehouse it tries 11 models and keeps the one that predicts best.</p>
+      <p class="machine" aria-label="Example forecasting log">models tried   11
+kept          the one with the lowest error</p>
+    </li>
+    <li class="step">
+      <h3>A purchase order a buyer can approve</h3>
+      <p>The optimizer turns forecasts into purchase proposals that respect each supplier’s minimum orders, pallet sizes and delivery days. Maat, the AI agent, helps buyers act on them.</p>
+      <p class="machine" aria-label="Nightly solver run time">nightly run   175 min  &gt;  25 min</p>
+    </li>
+  </ol>
+  <div class="chapter__progress" aria-hidden="true"><span></span></div>
+</section>
+
+<section class="section ledger no-print" id="results" aria-labelledby="results-title">
+  <h2 class="section__title" id="results-title">Before and now</h2>
+  <table class="ledger__table">
+    <caption class="sr-only">Results at Valerdat, before and now</caption>
+    <thead>
+      <tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">Now</th></tr>
+    </thead>
+    <tbody>
+      {% for label, before, after in cv.LEDGER %}
+      <tr>
+        <th scope="row">{{ label }}</th>
+        <td class="ledger__before">{% if before %}<s>{{ before }}</s>{% endif %}</td>
+        <td class="ledger__after"><span class="mark">{{ after }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="ledger__scale">{{ cv.SCALE }}</p>
+</section>
+
+<section class="section systems not-read" id="built" aria-labelledby="built-title">
+  <h2 class="section__title" id="built-title">What I built at Valerdat</h2>
+  <p class="section__intro">Each one in plain words. The <a href="{% url 'projects' %}">Projects</a> page has the technical detail, and the <a href="{% url 'walkthrough' %}">system walkthrough</a> shows how they fit together.</p>
+  <div class="systems__grid">
+    {% for system in cv.SYSTEMS %}
+    <article class="sheet sheet--{{ system.size }}" id="system-{{ system.id }}" aria-labelledby="system-{{ system.id }}-name">
+      <h3 class="sheet__name" id="system-{{ system.id }}-name">{{ system.name }}</h3>
+      <p class="sheet__what">{{ system.what|smart }}</p>
+      <p class="sheet__result"><span class="mark">{{ system.result }}</span></p>
+      <div class="sheet__how" data-island="system-sheet">
+        <details>
+          <summary>How it works</summary>
+          <ol>{% for step in system.steps %}<li>{{ step|smart }}</li>{% endfor %}</ol>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section path" id="experience" aria-labelledby="experience-title">
+  <h2 class="section__title" id="experience-title">Experience</h2>
+  {% include 'partials/path.html' with lvl=3 stack_href='#stack' %}
+</section>
+
+<section class="section" id="stack" aria-labelledby="stack-title">
+  <h2 class="section__title" id="stack-title">Skills</h2>
+  <p class="section__intro not-read">Where I used each tool. Only places I can point to are marked.</p>
+  {% include 'partials/stack.html' %}
+</section>
+
+<section class="section also" id="also" aria-labelledby="also-title">
+  <h2 class="section__title" id="also-title">Side projects</h2>
+  <ul class="also__list">
+    {% for name, url, description in cv.FEATURED_PROJECTS %}
+    <li><a href="{{ url }}" rel="noopener" target="_blank">{{ name }}</a>. {{ description|smart }}</li>
+    {% endfor %}
   </ul>
+</section>
 
-  <p>
-    I’m always happy to talk about architecture, performance, data at scale, or whatever you’re building. You can reach me at
-    <a href="mailto:zabbix@ztrunk.space">zabbix@ztrunk.space</a>,
-    or on
-    <a href="https://www.linkedin.com/in/zabbix-byte/" target="_blank" rel="noopener">LinkedIn</a>
-    and
-    <a href="https://github.com/zabbix-byte" target="_blank" rel="noopener">GitHub</a>.
-    There’s also a <a href="{% url 'download_cv_pdf' %}">two-page CV (PDF)</a>.
-  </p>
+<section class="section" id="education" aria-labelledby="education-title">
+  <h2 class="section__title" id="education-title">Education and languages</h2>
+  <dl class="skills-rows">
+    <div><dt>Degree</dt><dd>{{ cv.EDUCATION }}</dd></div>
+    <div><dt>Courses</dt><dd>{{ cv.COURSES }}</dd></div>
+    {% for language, level in cv.LANGUAGES %}<div><dt>{{ language }}</dt><dd>{{ level }}</dd></div>{% endfor %}
+  </dl>
+</section>
 
-  <p class="meta home-facts">Remote · based in Barcelona, open to relocation · Romanian (native), Spanish (bilingual / native), English (full professional proficiency)</p>
-</article>
+<section class="section contact not-read" id="contact" aria-labelledby="contact-title">
+  <h2 class="section__title" id="contact-title">Contact</h2>
+  <p class="contact__line"><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></p>
+  <ul class="contact__links">
+    <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
+    <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
+    <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
+    <li><a href="{% url 'walkthrough' %}">System walkthrough</a></li>
+  </ul>
+</section>
 {% endblock %}

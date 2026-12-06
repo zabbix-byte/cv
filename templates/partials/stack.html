@@ -1,0 +1,34 @@
+{# Skills two ways: the CV's skill rows (Quick read, print, ATS) and the matrix of where each #}
+{# tool was used (screen). The island adds filters; without JS the table is already there. #}
+<dl class="skills-rows{% if not rows_always %} only-read{% endif %}">
+  {% for label, items in cv.SKILLS %}
+  <div><dt>{{ label }}</dt><dd>{{ items|join:", " }}</dd></div>
+  {% endfor %}
+</dl>
+<div class="not-read" data-island="stack-matrix">
+  {{ stack_data|json_script:"stack-data" }}
+  <div class="matrix">
+    <table>
+      <caption class="sr-only">Tools and where I used them</caption>
+      <thead>
+        <tr>
+          <th scope="col">Tool</th>
+          {% for id, label in cv.PLACES %}<th scope="col">{{ label }}</th>{% endfor %}
+        </tr>
+      </thead>
+      {% for domain, items in cv.STACK %}
+      <tbody>
+        <tr class="matrix__domain"><th scope="rowgroup" colspan="{{ cv.PLACES|length|add:1 }}">{{ domain }}</th></tr>
+        {% for item, where in items %}
+        <tr>
+          <th scope="row">{{ item }}</th>
+          {% for id, label in cv.PLACES %}
+          <td>{% if id in where %}<span class="matrix__dot" role="img" aria-label="{{ item }}: used at {{ label }}"></span>{% else %}<span class="sr-only">not used</span>{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+</div>

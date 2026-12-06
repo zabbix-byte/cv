@@ -7,12 +7,27 @@
     (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon)
   );
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  const fg = cssVar("--fg") || (darkQuery.matches ? "#e8e8e8" : "#171717");
-  const bg = cssVar("--bg") || (darkQuery.matches ? "#1a1a1a" : "#ffffff");
   let autoTilt = false;
 
   function cssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  // Site tokens (tokens.css), read when a style is built so a theme switch picks up the
+  // new values. The fallbacks are the same tokens' light and dark values.
+  function palette() {
+    const dark = darkQuery.matches;
+    const token = (name, light, darkValue) => cssVar(name) || (dark ? darkValue : light);
+    return {
+      dark,
+      ink: token("--color-ink", "#1C2541", "#E9ECF2"),
+      ink2: token("--color-ink-2", "#4A5578", "#98A2B8"),
+      rule: token("--color-rule", "#D5DAE3", "#273150"),
+      marker: token("--color-marker", "#F5E663", "#E8D84A"),
+      bg: token("--color-bg", "#F6F7F4", "#11172A"),
+      raised: token("--color-bg-raised", "#FCFCFA", "#171F37"),
+      sunk: token("--color-bg-sunk", "#ECEEE9", "#0C1222"),
+    };
   }
 
   function styleUrl() {
@@ -22,6 +37,7 @@
   }
 
   function enhanceStyle(nextStyle) {
+    const c = palette();
     const next = {
       ...nextStyle,
       sources: { ...nextStyle.sources },
@@ -44,13 +60,13 @@
       if (layer.id === "boundary_3") layer.minzoom = 3;
       if (layer.id === "label_state") layer.maxzoom = 12;
       if (layer.id === "background") {
-        layer.paint["background-color"] = darkQuery.matches ? "#2a2a2a" : "#ebe4d6";
+        layer.paint["background-color"] = c.raised;
       }
       if (layer.id === "water") {
-        layer.paint["fill-color"] = darkQuery.matches ? "#1a2a36" : "#8fb7cc";
+        layer.paint["fill-color"] = c.rule;
       }
       if (layer.id === "boundary_2") {
-        layer.paint["line-color"] = darkQuery.matches ? "#a3a3a3" : "#7d776f";
+        layer.paint["line-color"] = c.ink2;
         layer.paint["line-width"] = [
           "interpolate",
           ["linear"],
@@ -73,8 +89,8 @@
       minzoom: 6,
       paint: {
         "hillshade-exaggeration": 0.42,
-        "hillshade-shadow-color": darkQuery.matches ? "#0b0b0b" : "#64748b",
-        "hillshade-highlight-color": "#ffffff",
+        "hillshade-shadow-color": c.dark ? c.sunk : c.ink2,
+        "hillshade-highlight-color": c.dark ? c.ink2 : c.raised,
         "hillshade-illumination-anchor": "viewport",
       },
     };
@@ -125,7 +141,7 @@
         minzoom: 14,
         filter: ["!=", ["get", "hide_3d"], true],
         paint: {
-          "fill-extrusion-color": darkQuery.matches ? "#3a3a3a" : "#d4d4d4",
+          "fill-extrusion-color": palette().rule,
           "fill-extrusion-height": ["coalesce", ["get", "render_height"], 8],
           "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
           "fill-extrusion-opacity": 0.85,
@@ -140,6 +156,7 @@
       map.getSource("visitors").setData(visitorGeo());
       return;
     }
+    const c = palette();
     map.addSource("visitors", {
       type: "geojson",
       data: visitorGeo(),
@@ -154,8 +171,8 @@
       filter: ["!", ["has", "point_count"]],
       paint: {
         "circle-radius": 18,
-        "circle-color": fg,
-        "circle-opacity": 0.12,
+        "circle-color": c.marker,
+        "circle-opacity": 0.5,
         "circle-blur": 0.85,
       },
     });
@@ -165,8 +182,8 @@
       source: "visitors",
       filter: ["has", "point_count"],
       paint: {
-        "circle-color": fg,
-        "circle-stroke-color": bg,
+        "circle-color": c.ink,
+        "circle-stroke-color": c.bg,
         "circle-stroke-width": 2,
         "circle-radius": ["step", ["get", "point_count"], 14, 4, 18, 10, 24],
       },
@@ -181,7 +198,7 @@
         "text-size": 12,
         "text-font": ["Noto Sans Bold"],
       },
-      paint: { "text-color": bg },
+      paint: { "text-color": c.bg },
     });
     map.addLayer({
       id: "visitors-point",
@@ -189,8 +206,8 @@
       source: "visitors",
       filter: ["!", ["has", "point_count"]],
       paint: {
-        "circle-color": fg,
-        "circle-stroke-color": bg,
+        "circle-color": c.ink,
+        "circle-stroke-color": c.bg,
         "circle-stroke-width": 2,
         "circle-radius": ["interpolate", ["linear"], ["get", "visitors"], 1, 5.5, 8, 9],
       },
@@ -216,7 +233,7 @@
   function popupHtml(props) {
     const place = [props.city, props.country].filter(Boolean).join(", ") || "Unknown";
     const n = Number(props.visitors) || 1;
-    return `<div class="stats-map-tip"><strong>${escapeHtml(place)}</strong><span>${n} visitor${n === 1 ? "" : "s"} · ${escapeHtml(props.time)}</span></div>`;
+    return `<div class="stats-map-tip"><strong>${escapeHtml(place)}</strong><span>${n} visitor${n === 1 ? "" : "s"}, ${escapeHtml(props.time)}</span></div>`;
   }
 
   function syncCamera() {
@@ -244,7 +261,7 @@
     addBuildings();
     addVisitors();
     if (map.getLayer("boundary_3")) {
-      map.setPaintProperty("boundary_3", "line-color", darkQuery.matches ? "#8a8a8a" : "#9aa3ad");
+      map.setPaintProperty("boundary_3", "line-color", palette().rule);
       map.setPaintProperty("boundary_3", "line-width", [
         "interpolate",
         ["linear"],

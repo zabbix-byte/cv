@@ -1,25 +1,26 @@
-<!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/Person">
+{% load static vite %}<!DOCTYPE html>
+<html lang="en">
   <head>
     <!-- Made by @zabbix https://github.com/zabbix-byte | Vasile Ovidiu Ichim -->
-
-    <title>{% block title %}Vasile Ovidiu Ichim{% endblock %}</title>
-    <meta name="title" content="{% block meta_title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}">
-    <meta name="description" content="{% block meta_description %}Software engineer who leads teams and still writes code every day. Founding engineer turned CTO at Valerdat, previously Inditex and IBM.{% endblock %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}</title>
+    {% with default_description="Software engineer who leads teams and still writes code every day. Founding engineer turned CTO at Valerdat, previously Inditex and IBM." %}
+    <meta name="description" content="{% block meta_description %}{{ default_description }}{% endblock %}">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vasile Ovidiu Ichim">
     <link rel="canonical" href="{% block canonical %}https://ztrunk.space/{% endblock %}">
 
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Vasile Ovidiu Ichim">
-    <meta property="og:url" content="{% block og_url %}https://ztrunk.space{{ request.path }}{% endblock %}">
+    <meta property="og:url" content="https://ztrunk.space{{ request.path }}">
     <meta property="og:title" content="{% block og_title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Software engineer who leads teams and still writes code every day. Founding engineer turned CTO at Valerdat, previously Inditex and IBM.{% endblock %}">
-    <meta property="og:image" content="https://ztrunk.space/static/img/profile-picture.jpeg">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{% block twitter_title %}Vasile Ovidiu Ichim · Software engineer &amp; technical leader{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}Software engineer who leads teams and still writes code every day. Founding engineer turned CTO at Valerdat, previously Inditex and IBM.{% endblock %}">
-    <meta name="twitter:image" content="https://ztrunk.space/static/img/profile-picture.jpeg">
+    <meta property="og:description" content="{% block og_description %}{{ default_description }}{% endblock %}">
+    <meta property="og:image" content="https://ztrunk.space{% block og_image %}{% static 'img/og/home.png' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endwith %}
 
     <script type="application/ld+json">
     {
@@ -36,61 +37,78 @@
       "worksFor": { "@type": "Organization", "name": "Valerdat", "url": "https://valerdat.com" },
       "knowsLanguage": ["ro", "es", "en"],
       "knowsAbout": ["Software Architecture", "Distributed Systems", "Machine Learning", "Time-series Forecasting", "Mathematical Optimization", "Large Language Models", "LLM Agents", "Angular", "Python", "Django", "AWS", "Data Engineering", "Supply Chain"],
-      "sameAs": [
-        "https://github.com/zabbix-byte",
-        "https://www.linkedin.com/in/zabbix-byte/"
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "itemListElement": [
-        { "@type": "SiteNavigationElement", "position": 1, "name": "Experience", "url": "https://ztrunk.space/experience/" },
-        { "@type": "SiteNavigationElement", "position": 2, "name": "Projects", "url": "https://ztrunk.space/projects/" },
-        { "@type": "SiteNavigationElement", "position": 3, "name": "Research", "url": "https://ztrunk.space/research/" },
-        { "@type": "SiteNavigationElement", "position": 4, "name": "Press", "url": "https://ztrunk.space/press/" },
-        { "@type": "SiteNavigationElement", "position": 5, "name": "Skills", "url": "https://ztrunk.space/skills/" },
-        { "@type": "SiteNavigationElement", "position": 6, "name": "Education", "url": "https://ztrunk.space/education/" },
-        { "@type": "SiteNavigationElement", "position": 7, "name": "CV", "url": "https://ztrunk.space/download-cv/" }
-      ]
+      "sameAs": ["https://github.com/zabbix-byte", "https://www.linkedin.com/in/zabbix-byte/"]
     }
     </script>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
-    <meta name="view-transition" content="same-origin">
+    <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
 
-    {% load static %}
-    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}?v=7">
-    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16.png' %}?v=7">
-    <link rel="icon" type="image/png" sizes="48x48" href="{% static 'img/favicon-48.png' %}?v=7">
-    <link rel="icon" href="{% static 'img/favicon-32.png' %}?v=7" sizes="any">
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/favicon-180.png' %}?v=7">
+    <link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'img/brand/favicon-32.png' %}" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon.png' %}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="preload" href="{% static 'fonts/stix-var-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=45">
+    <script>
+      // Before first paint: remembered Quick read, and whether the hero may animate.
+      (function () {
+        var d = document.documentElement;
+        try { if (localStorage.getItem("ztrunk:mode") === "read") d.dataset.mode = "read"; } catch (e) {}
+        if (d.dataset.mode !== "read" && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("js-motion");
+      })();
+    </script>
+    {% vite_entry 'src/main.ts' %}
     {% block head %}{% endblock %}
   </head>
 
-  <body>
-    <canvas id="ambient-blob" class="ambient-blob" aria-hidden="true"></canvas>
-    <main class="page{% block page_class %}{% endblock %}" id="main">
+  <body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="site-header__name" href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Vasile Ovidiu Ichim</a>
+      <nav aria-label="Site">
+        <ul class="site-nav">
+          {% for name, label in nav %}
+          <li><a href="{% url name %}"{% if request.resolver_match.url_name == name %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button type="button" class="button button--quiet mode-toggle" data-mode-toggle aria-pressed="false">Quick read</button>
+        <a class="button site-header__pdf" href="{% url 'download_cv_pdf' %}">CV (PDF)</a>
+        <details class="site-menu">
+          <summary class="button">Menu</summary>
+          <div class="site-menu__panel">
+            <ul>
+              {% for name, label in nav %}
+              <li><a href="{% url name %}"{% if request.resolver_match.url_name == name %} aria-current="page"{% endif %}>{{ label }}</a></li>
+              {% endfor %}
+              <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main class="page {% block page_class %}{% endblock %}" id="main" tabindex="-1">
       {% block content %}{% endblock %}
-      {% block footer %}{% include 'partials/footer.html' %}{% endblock %}
     </main>
 
-    <script src="{% static 'js/blob.js' %}?v=9"></script>
-    <script src="{% static 'js/systems-diagram.js' %}?v=2"></script>
-    <script src="{% static 'js/page-turn.js' %}?v=5"></script>
-    <script src="{% static 'js/tracker.js' %}?v=4"></script>
+    {% block footer %}
+    <footer class="site-footer">
+      <ul>
+        <li><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></li>
+        <li><a href="{{ cv.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="{{ cv.GITHUB }}" rel="noopener" target="_blank">GitHub</a></li>
+        <li><a href="{% url 'download_cv_pdf' %}">CV (PDF)</a></li>
+        <li><button type="button" class="button button--quiet" data-print>Print this page</button></li>
+      </ul>
+      <p>Barcelona, <time class="machine" data-clock>--:--</time></p>
+    </footer>
+    {% endblock %}
+
+    <script src="{% static 'js/tracker.js' %}" defer></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

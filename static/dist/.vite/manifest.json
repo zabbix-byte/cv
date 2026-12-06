@@ -1,0 +1,110 @@
+{
+  "_client-BtGEd0ze.js": {
+    "file": "assets/client-BtGEd0ze.js",
+    "name": "client"
+  },
+  "_dist-DdnCPVm7.js": {
+    "file": "assets/dist-DdnCPVm7.js",
+    "name": "dist",
+    "imports": [
+      "_client-BtGEd0ze.js"
+    ]
+  },
+  "_mode-740c7Wd_.js": {
+    "file": "assets/mode-740c7Wd_.js",
+    "name": "mode"
+  },
+  "_preload-helper-Ckz_jg57.js": {
+    "file": "assets/preload-helper-Ckz_jg57.js",
+    "name": "preload-helper"
+  },
+  "src/islands/arch-diagram.ts": {
+    "file": "assets/arch-diagram-CvVq4UaV.js",
+    "name": "arch-diagram",
+    "src": "src/islands/arch-diagram.ts",
+    "isDynamicEntry": true
+  },
+  "src/islands/sku-field.tsx": {
+    "file": "assets/sku-field-UZUOatDf.js",
+    "name": "sku-field",
+    "src": "src/islands/sku-field.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_client-BtGEd0ze.js",
+      "_mode-740c7Wd_.js"
+    ]
+  },
+  "src/islands/stack-matrix.tsx": {
+    "file": "assets/stack-matrix-Dfca4d0u.js",
+    "name": "stack-matrix",
+    "src": "src/islands/stack-matrix.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_client-BtGEd0ze.js",
+      "_dist-DdnCPVm7.js"
+    ]
+  },
+  "src/islands/system-sheet.tsx": {
+    "file": "assets/system-sheet-CPuV-HnR.js",
+    "name": "system-sheet",
+    "src": "src/islands/system-sheet.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_client-BtGEd0ze.js",
+      "_dist-DdnCPVm7.js"
+    ]
+  },
+  "src/main.ts": {
+    "file": "assets/main-BQsQoiZL.js",
+    "name": "main",
+    "src": "src/main.ts",
+    "isEntry": true,
+    "imports": [
+      "_mode-740c7Wd_.js",
+      "_preload-helper-Ckz_jg57.js"
+    ],
+    "dynamicImports": [
+      "src/islands/sku-field.tsx",
+      "src/islands/stack-matrix.tsx",
+      "src/islands/system-sheet.tsx",
+      "src/islands/arch-diagram.ts"
+    ],
+    "css": [
+      "assets/main-BClXnUZ8.css"
+    ]
+  },
+  "src/pages/home.ts": {
+    "file": "assets/home-BCAoC2yQ.js",
+    "name": "home",
+    "src": "src/pages/home.ts",
+    "isEntry": true,
+    "imports": [
+      "_mode-740c7Wd_.js"
+    ]
+  },
+  "src/pages/walkthrough-charts.ts": {
+    "file": "assets/walkthrough-charts-DYV_nese.js",
+    "name": "walkthrough-charts",
+    "src": "src/pages/walkthrough-charts.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mode-740c7Wd_.js"
+    ]
+  },
+  "src/pages/walkthrough.ts": {
+    "file": "assets/walkthrough-CLXcsf8X.js",
+    "name": "walkthrough",
+    "src": "src/pages/walkthrough.ts",
+    "isEntry": true,
+    "imports": [
+      "_mode-740c7Wd_.js",
+      "_preload-helper-Ckz_jg57.js"
+    ],
+    "dynamicImports": [
+      "src/pages/walkthrough-charts.ts"
+    ],
+    "css": [
+      "assets/walkthrough-BVSaudbN.css"
+    ]
+  }
+}

@@ -8,13 +8,16 @@
 {% block head %}
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
+<link rel="stylesheet" href="{% static 'css/stats.css' %}">
 {% endblock %}
 
 {% block content %}
-<article>
+<div class="page-head">
   <h1>Statistics</h1>
-  <p class="meta">Visitors, time on page, and where they come from.</p>
+  <p>Visitors, time on page, and where they come from.</p>
+</div>
 
+<div class="stats">
   <div class="stats-kpis">
     <div class="stats-kpi">
       <span class="stats-kpi-value">{{ total_sessions }}</span>
@@ -43,7 +46,7 @@
   </div>
 
   <div id="stats-map" class="stats-map" role="img" aria-label="Visitor map"></div>
-  <p class="stats-globe-hint muted">Scroll to zoom into regions · drag to pan · Ctrl+drag to tilt</p>
+  <p class="stats-globe-hint muted">Scroll to zoom into regions, drag to pan, Ctrl+drag to tilt.</p>
   {{ map_points|json_script:"stats-map-data" }}
 
   <div class="stats-cols">
@@ -53,14 +56,14 @@
       <div class="stats-scroll">
         <table class="stats-table">
           <thead>
-            <tr><th>Path</th><th>Views</th><th>Time</th></tr>
+            <tr><th>Path</th><th class="stats-num">Views</th><th class="stats-num">Time</th></tr>
           </thead>
           <tbody>
             {% for row in pages %}
             <tr>
               <td>{{ row.path }}</td>
-              <td>{{ row.hits }}</td>
-              <td>{{ row.time }}</td>
+              <td class="stats-num">{{ row.hits }}</td>
+              <td class="stats-num">{{ row.time }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -77,13 +80,13 @@
       <div class="stats-scroll">
         <table class="stats-table">
           <thead>
-            <tr><th>Country</th><th>Visitors</th></tr>
+            <tr><th>Country</th><th class="stats-num">Visitors</th></tr>
           </thead>
           <tbody>
             {% for row in countries %}
             <tr>
               <td>{{ row.country }}</td>
-              <td>{{ row.n }}</td>
+              <td class="stats-num">{{ row.n }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -100,10 +103,10 @@
       <h2>Browsers</h2>
       {% if browsers %}
       <table class="stats-table">
-        <thead><tr><th>Browser</th><th>Visitors</th></tr></thead>
+        <thead><tr><th>Browser</th><th class="stats-num">Visitors</th></tr></thead>
         <tbody>
           {% for row in browsers %}
-          <tr><td>{{ row.browser }}</td><td>{{ row.n }}</td></tr>
+          <tr><td>{{ row.browser }}</td><td class="stats-num">{{ row.n }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -115,10 +118,10 @@
       <h2>Systems</h2>
       {% if systems %}
       <table class="stats-table">
-        <thead><tr><th>OS</th><th>Visitors</th></tr></thead>
+        <thead><tr><th>OS</th><th class="stats-num">Visitors</th></tr></thead>
         <tbody>
           {% for row in systems %}
-          <tr><td>{{ row.os }}</td><td>{{ row.n }}</td></tr>
+          <tr><td>{{ row.os }}</td><td class="stats-num">{{ row.n }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -133,10 +136,10 @@
       <h2>Devices</h2>
       {% if devices %}
       <table class="stats-table">
-        <thead><tr><th>Device</th><th>Visitors</th></tr></thead>
+        <thead><tr><th>Device</th><th class="stats-num">Visitors</th></tr></thead>
         <tbody>
           {% for row in devices %}
-          <tr><td>{{ row.device }}</td><td>{{ row.n }}</td></tr>
+          <tr><td>{{ row.device }}</td><td class="stats-num">{{ row.n }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -148,10 +151,10 @@
       <h2>Languages</h2>
       {% if languages %}
       <table class="stats-table">
-        <thead><tr><th>Language</th><th>Visitors</th></tr></thead>
+        <thead><tr><th>Language</th><th class="stats-num">Visitors</th></tr></thead>
         <tbody>
           {% for row in languages %}
-          <tr><td>{{ row.language }}</td><td>{{ row.n }}</td></tr>
+          <tr><td>{{ row.language }}</td><td class="stats-num">{{ row.n }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -166,10 +169,10 @@
       <h2>ISPs</h2>
       {% if isps %}
       <table class="stats-table">
-        <thead><tr><th>ISP</th><th>Visitors</th></tr></thead>
+        <thead><tr><th>ISP</th><th class="stats-num">Visitors</th></tr></thead>
         <tbody>
           {% for row in isps %}
-          <tr><td>{{ row.isp }}</td><td>{{ row.n }}</td></tr>
+          <tr><td>{{ row.isp }}</td><td class="stats-num">{{ row.n }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -181,12 +184,12 @@
       <h2>Referrers</h2>
       {% if referrers %}
       <table class="stats-table">
-        <thead><tr><th>Referrer</th><th>Visitors</th></tr></thead>
+        <thead><tr><th>Referrer</th><th class="stats-num">Visitors</th></tr></thead>
         <tbody>
           {% for row in referrers %}
           <tr>
             <td class="stats-clip" title="{{ row.referrer }}">{{ row.referrer }}</td>
-            <td>{{ row.n }}</td>
+            <td class="stats-num">{{ row.n }}</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -282,8 +285,8 @@
             <th>Landing</th>
             <th>Referrer</th>
             <th>UTM</th>
-            <th>Pages</th>
-            <th>Time</th>
+            <th class="stats-num">Pages</th>
+            <th class="stats-num">Time</th>
           </tr>
         </thead>
         <tbody>
@@ -313,8 +316,8 @@
             <td>{{ row.landing }}</td>
             <td class="stats-clip" title="{{ row.referrer }}">{{ row.referrer }}</td>
             <td>{{ row.utm }}</td>
-            <td>{{ row.pages }}</td>
-            <td>{{ row.time }}</td>
+            <td class="stats-num">{{ row.pages }}</td>
+            <td class="stats-num">{{ row.time }}</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -324,10 +327,10 @@
     <p class="muted">No sessions yet.</p>
     {% endif %}
   </section>
-</article>
+</div>
 {% endblock %}
 
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
-<script src="{% static 'js/stats-map.js' %}?v=4"></script>
+<script src="{% static 'js/stats-map.js' %}"></script>
 {% endblock %}

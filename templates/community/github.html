@@ -5,21 +5,23 @@
 {% block canonical %}https://ztrunk.space/lab/github/{% endblock %}
 
 {% block head %}
-<link rel="stylesheet" href="{% static 'css/github-widget.css' %}?v=6">
-<link rel="stylesheet" href="{% static 'css/community.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/github-widget.css' %}">
+<link rel="stylesheet" href="{% static 'css/community.css' %}">
 {% endblock %}
 
 {% block content %}
-<article>
-  <p class="meta"><a href="{% url 'lab_home' %}">Lab</a></p>
+<div class="page-head">
+  <p class="lab-crumb"><a href="{% url 'lab_home' %}">Lab</a></p>
   <h1>GitHub profile card</h1>
-  <p class="meta">Enter a GitHub username. Paste the markdown into that account’s profile README.</p>
+  <p>Enter a GitHub username. Paste the markdown into that account’s profile README.</p>
+</div>
 
-  <form class="lab-form" method="get" action="{% url 'lab_github' %}">
+<article class="prose gh-page">
+  <form method="get" action="{% url 'lab_github' %}">
     <label class="lab-label" for="user">GitHub username</label>
     <div class="lab-row">
       <input id="user" name="user" type="text" value="{{ query }}" placeholder="octocat" autocomplete="username" spellcheck="false">
-      <button type="submit" class="gh-copy">Preview</button>
+      <button type="submit" class="button">Preview</button>
     </div>
   </form>
 
@@ -39,11 +41,11 @@
 
   <h2>Paste this in README.md</h2>
   <textarea id="embed-code" class="gh-markdown" readonly rows="12">{{ embed_code }}</textarea>
-  <p><button type="button" id="embed-copy" class="gh-copy">Copy markdown</button></p>
+  <p><button type="button" id="embed-copy" class="button">Copy markdown</button></p>
   {% endif %}
 </article>
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/github-widget.js' %}?v=2"></script>
+<script src="{% static 'js/github-widget.js' %}"></script>
 {% endblock %}

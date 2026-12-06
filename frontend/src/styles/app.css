@@ -1,0 +1,1456 @@
+/* ztrunk.space: purchase orders on carbon paper, ledger sheets, a buyer's highlighter.
+   Tokens come from tokens.css (generated, see frontend/tokens). One accent only: the
+   highlighter, always as a background behind ink, never as a text colour. */
+
+@import "tailwindcss";
+@import "./tokens.css";
+@source "../../../templates";
+
+@theme inline {
+  --color-paper: var(--color-bg);
+  --color-paper-raised: var(--color-bg-raised);
+  --color-carbon: var(--color-ink);
+  --color-carbon-soft: var(--color-ink-2);
+  --color-pauta: var(--color-rule);
+  --color-highlight: var(--color-marker);
+  --color-on-highlight: var(--color-on-marker);
+  --font-serif: var(--font-text);
+  --font-mono: var(--font-machine);
+  --radius-data: 2px;
+}
+
+/* ---- Fonts (self-hosted; WhiteNoise hashes these URLs at collectstatic) ---------------- */
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("/static/fonts/stix-var-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("/static/fonts/stix-var-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("/static/fonts/STIXTwoText-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fragment Mono";
+  src: url("/static/fonts/FragmentMono-Regular-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Base ------------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --header-h: 4rem;
+    /* One frame for header, content and footer, so their left edges line up. */
+    --frame: calc(var(--layout-measure) + var(--layout-margin-col) + 4rem + 2 * var(--layout-page-pad));
+  }
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-text);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    font-size: var(--primitive-size-base);
+    line-height: var(--primitive-leading-body);
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-on-marker);
+  }
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+    transition: text-decoration-color var(--primitive-duration-quick) var(--primitive-easing-out);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1, h2, h3 {
+    font-weight: 500;
+    text-wrap: balance;
+    line-height: var(--primitive-leading-snug);
+  }
+  p, li {
+    text-wrap: pretty;
+  }
+  strong {
+    font-weight: 600;
+  }
+  s {
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--ledger-strike);
+  }
+}
+
+/* ---- Shared pieces --------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: var(--layout-page-pad);
+  top: -4rem;
+  z-index: 50;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-marker);
+  color: var(--color-on-marker);
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.machine {
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-xs);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* The highlighter: a stroke behind the ink, one per line when the phrase wraps. --mark goes from
+   0 to 1 to draw it left to right (see pages/home.ts); it defaults to fully drawn. */
+.mark {
+  padding: 0 0.2em;
+  margin: 0 -0.2em;
+  border-radius: 1px 3px 2px 4px;
+  background-image: linear-gradient(var(--color-marker), var(--color-marker));
+  background-repeat: no-repeat;
+  background-position: 0 62%;
+  background-size: calc(var(--mark, 1) * 100%) 78%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--color-ink);
+}
+@media (prefers-color-scheme: dark) {
+  .mark {
+    color: var(--color-on-marker);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--button-pad-y) var(--button-pad-x);
+  border: 1px solid var(--button-border);
+  border-radius: var(--button-radius);
+  font-size: var(--primitive-size-sm);
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--primitive-duration-quick) var(--primitive-easing-out),
+    color var(--primitive-duration-quick) var(--primitive-easing-out);
+}
+.button:hover {
+  background: var(--color-marker);
+  color: var(--color-on-marker);
+  border-color: var(--color-on-marker);
+}
+.button--quiet {
+  border-color: transparent;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+  text-underline-offset: 0.2em;
+}
+.button--quiet:hover {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: transparent;
+  text-decoration-color: currentColor;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--badge-border);
+  border-radius: var(--badge-radius);
+  font-size: var(--primitive-size-xs);
+  line-height: 1.6;
+  text-decoration: none;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  transition:
+    background-color var(--primitive-duration-quick) var(--primitive-easing-out),
+    color var(--primitive-duration-quick) var(--primitive-easing-out);
+}
+a.badge:hover,
+.badge[aria-pressed="true"] {
+  background: var(--badge-bg-on);
+  color: var(--badge-ink-on);
+  border-color: var(--badge-bg-on);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Header and footer ----------------------------------------------------------------- */
+.site-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding: 0.75rem var(--layout-page-pad);
+  view-transition-name: site-header;
+}
+.site-header__name {
+  font-size: var(--primitive-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0 auto 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--primitive-size-sm);
+}
+.site-nav a {
+  text-decoration-color: transparent;
+  color: var(--color-ink-2);
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
+}
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.mode-toggle[aria-pressed="true"] {
+  background: var(--color-marker);
+  color: var(--color-on-marker);
+  border-color: var(--color-on-marker);
+}
+.site-menu {
+  display: none;
+  position: relative;
+}
+.site-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.site-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.site-menu__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 12rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--sheet-bg);
+}
+.site-menu__panel ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .site-header > nav,
+  .site-header__pdf {
+    display: none;
+  }
+  .site-menu {
+    display: block;
+  }
+  .site-header__actions {
+    gap: 0.5rem;
+  }
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  max-width: var(--frame);
+  margin: var(--layout-section-gap) auto 0;
+  padding: 2rem var(--layout-page-pad) 3rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer p {
+  margin: 0 0 0 auto;
+}
+.site-footer .button--quiet {
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.sku-field.is-paused {
+  opacity: 0;
+}
+
+/* ---- Page frame: an editorial column plus a margin column for notes -------------------- */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding-inline: var(--layout-page-pad);
+}
+.page-head {
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+  max-width: var(--layout-measure);
+}
+.page-head h1 {
+  font-size: var(--primitive-size-3xl);
+  line-height: var(--primitive-leading-tight);
+  letter-spacing: -0.015em;
+}
+.page-head p {
+  margin-top: 1rem;
+  color: var(--color-ink-2);
+  max-width: 52ch;
+}
+.prose {
+  max-width: var(--layout-measure);
+}
+.prose > * + * {
+  margin-top: 1rem;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  margin-top: 3.5rem;
+  font-size: var(--primitive-size-xl);
+}
+.prose h3 {
+  margin-top: 2rem;
+  font-size: var(--primitive-size-lg);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.375rem;
+}
+.prose li::marker {
+  color: var(--color-ink-2);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--color-bg-sunk);
+}
+.muted {
+  color: var(--color-ink-2);
+}
+
+/* Notes sit in the margin column from 1100px; below that they follow the text. */
+.with-note {
+  position: relative;
+}
+.note {
+  display: block;
+  margin: 0.5rem 0 1rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-marker);
+  font-size: var(--primitive-size-sm);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+.note-ref {
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--color-ink-2);
+}
+@media (min-width: 1100px) {
+  /* The note's containing block is the line it annotates, which spans the text column. */
+  .note {
+    position: absolute;
+    left: calc(100% + 3rem);
+    width: var(--layout-margin-col);
+    margin: 0;
+    top: 0.25rem;
+    line-height: 1.45;
+  }
+}
+
+/* ---- Roles (experience page, home path, print) ----------------------------------------- */
+.role {
+  max-width: var(--layout-measure);
+}
+.role + .role {
+  margin-top: 3rem;
+}
+.role__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ledger-rule);
+}
+.role__title {
+  font-size: var(--primitive-size-lg);
+}
+.role__title a {
+  text-decoration-color: transparent;
+}
+.role__title a:hover {
+  text-decoration-color: currentColor;
+}
+.role__dates {
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.role__overview {
+  margin-top: 0.75rem;
+}
+.role__overview p + p {
+  margin-top: 0.6rem;
+}
+.role__stage {
+  margin-top: 1.75rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--ledger-rule);
+}
+.role__stage .role__head {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.role__stage-title {
+  font-size: var(--primitive-size-base);
+  font-weight: 600;
+}
+.role__bullets {
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.role__bullets li + li {
+  margin-top: 0.5rem;
+}
+.role__bullets li::marker {
+  color: var(--color-ink-2);
+}
+
+/* ---- Home: hero --------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  align-content: end;
+  gap: 2rem;
+  padding-block: 2rem clamp(2.5rem, 8vh, 6rem);
+}
+.hero__poster {
+  position: absolute;
+  inset: -1rem calc(-1 * var(--layout-page-pad)) 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at center, var(--color-ink) 0.7px, transparent 0.9px);
+  background-size: 11px 11px;
+  opacity: 0.16;
+  mask-image: radial-gradient(120% 90% at 70% 30%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.field-live .hero__poster {
+  display: none;
+}
+.hero__name {
+  font-size: var(--primitive-size-display);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  font-variation-settings: "wght" 520;
+  max-width: 12ch;
+}
+.hero__name .line {
+  display: block;
+}
+.hero__lede {
+  display: grid;
+  gap: 1.5rem 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .hero__lede {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+.hero__role {
+  font-size: var(--primitive-size-xl);
+  line-height: 1.3;
+}
+.hero__role span {
+  display: block;
+}
+.hero__role span + span {
+  max-width: 36ch;
+  margin-top: 0.15em;
+  color: var(--color-ink-2);
+  font-style: italic;
+  text-wrap: balance;
+}
+.hero__where {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--primitive-size-sm);
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+@media (min-width: 900px) {
+  .hero__where {
+    text-align: right;
+  }
+}
+.hero__where .machine {
+  color: var(--color-ink);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.hero__actions .button--quiet {
+  padding-inline: 0;
+}
+
+/* The WebGL field (island) is a fixed layer behind the hero and the story chapter. */
+.sku-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms var(--primitive-easing-out);
+}
+.sku-field.is-ready {
+  opacity: 1;
+}
+.sku-field canvas {
+  display: block;
+}
+
+/* JS hides the hero until it can animate it. If the script never arrives, it shows anyway. */
+.js-motion [data-split],
+.js-motion [data-intro] {
+  visibility: hidden;
+  animation: show-anyway 0s 2.5s forwards;
+}
+@keyframes show-anyway {
+  to {
+    visibility: visible;
+  }
+}
+
+/* ---- Home: sections ---------------------------------------------------------------------- */
+.section {
+  position: relative;
+  padding-top: var(--layout-section-gap);
+}
+.section__title {
+  font-size: var(--primitive-size-2xl);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  max-width: 20ch;
+}
+.section__intro {
+  margin-top: 1rem;
+  max-width: 54ch;
+  color: var(--color-ink-2);
+}
+
+.profile {
+  max-width: var(--layout-measure);
+  font-size: var(--primitive-size-lg);
+  line-height: 1.55;
+}
+.profile p + p {
+  margin-top: 1rem;
+}.profile__press {
+  margin-top: 1.25rem;
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+
+/* Story chapter: a real sequence, so the steps are numbered. Static list by default; on wide
+   screens with motion, home.ts pins it and the steps take turns in one cell. */
+.chapter__steps {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  max-width: 46rem;
+}
+.step {
+  counter-increment: step;
+  display: grid;
+  align-content: start;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+}
+.step::before {
+  content: counter(step);
+  grid-row: span 3;
+  font-size: var(--primitive-size-2xl);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--color-ink-2);
+}
+.step h3 {
+  font-size: var(--primitive-size-xl);
+}
+.step p {
+  max-width: 44ch;
+}
+.step .machine {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: color-mix(in oklab, var(--color-bg-raised) 88%, transparent);
+  white-space: pre;
+  overflow-x: auto;
+  width: fit-content;
+  max-width: 100%;
+}
+.chapter.is-pinned {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-top: 0;
+}
+.chapter.is-pinned .chapter__steps {
+  grid-template-areas: "stack";
+  max-width: min(46rem, 44vw);
+}
+.chapter.is-pinned .step {
+  grid-area: stack;
+}
+.chapter__progress {
+  display: none;
+}
+.chapter.is-pinned .chapter__progress {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 2.5rem;
+  width: min(46rem, 100%);
+  height: 2px;
+  background: var(--color-rule);
+}
+.chapter__progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Ledger: before and now, the way a corrected ledger reads. */
+.ledger__table {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 2rem;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ledger__table th,
+.ledger__table td {
+  padding: var(--ledger-row-gap) 1rem var(--ledger-row-gap) 0;
+  border-bottom: 1px solid var(--ledger-rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+.ledger__table thead th {
+  font-size: var(--primitive-size-sm);
+  font-weight: 400;
+  color: var(--color-ink-2);
+  border-bottom-color: var(--color-ink);
+}
+.ledger__table tbody th {
+  font-weight: 400;
+}
+.ledger__before {
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.ledger__after {
+  font-size: var(--primitive-size-lg);
+  white-space: nowrap;
+}
+.ledger__scale {
+  margin-top: 1.25rem;
+  max-width: 54ch;
+  color: var(--color-ink-2);
+}
+@media (max-width: 640px) {
+  .ledger__table thead {
+    display: none;
+  }
+  .ledger__table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.125rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--ledger-rule);
+  }
+  .ledger__table th,
+  .ledger__table td {
+    padding: 0;
+    border: 0;
+  }
+  .ledger__table tbody th {
+    grid-column: 1 / -1;
+    color: var(--color-ink-2);
+    font-size: var(--primitive-size-sm);
+  }
+}
+
+/* Systems: ruled sheets of different sizes, like pages pulled from an order book. */
+.systems__grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) {
+  .systems__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet--wide {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1100px) {
+  .systems__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sheet--wide {
+    grid-column: span 2;
+  }
+}
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: var(--sheet-pad);
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background-color: var(--sheet-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.6rem - 1px),
+    color-mix(in oklab, var(--color-rule) 55%, transparent) calc(1.6rem - 1px),
+    color-mix(in oklab, var(--color-rule) 55%, transparent) 1.6rem
+  );
+  background-position: 0 3.6rem;
+  background-repeat: no-repeat;
+  background-size: 100% calc(100% - 3.6rem);
+}
+.sheet__name {
+  font-size: var(--primitive-size-xl);
+  line-height: 1.15;
+}
+.sheet--wide .sheet__name {
+  font-size: var(--primitive-size-2xl);
+}
+.sheet__what {
+  max-width: 46ch;
+}
+.sheet__result {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-variant-numeric: lining-nums;
+}
+.sheet__how {
+  font-size: var(--primitive-size-sm);
+}
+.sheet__how summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--color-ink-2);
+}
+.sheet__how ol {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+.sheet__how li + li {
+  margin-top: 0.25rem;
+}
+
+/* Path: a sticky rail of roles next to the roles themselves. */
+.path__layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 1000px) {
+  .path__layout {
+    grid-template-columns: 14rem minmax(0, var(--layout-measure));
+    gap: 4rem;
+  }
+}
+.path__rail {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .path__rail {
+    display: block;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    font-size: var(--primitive-size-sm);
+  }
+}
+.path__rail ol {
+  position: relative;
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  list-style: none;
+}
+.path__rail ol::before,
+.path__progress {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 2px;
+  background: var(--color-rule);
+}
+.path__progress {
+  background: var(--color-ink);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+.path__rail a {
+  display: grid;
+  text-decoration: none;
+  color: var(--color-ink-2);
+  line-height: 1.35;
+}
+.path__rail a span + span {
+  font-size: var(--primitive-size-xs);
+  font-variant-numeric: lining-nums;
+}
+.path__rail a.is-active,
+.path__rail a:hover {
+  color: var(--color-ink);
+}
+
+/* Stack matrix (server-rendered table; the island adds filters). */
+.matrix {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+.matrix table {
+  border-collapse: collapse;
+  min-width: 34rem;
+  width: 100%;
+  max-width: 60rem;
+  font-size: var(--primitive-size-sm);
+}
+.matrix th,
+.matrix td {
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--ledger-rule);
+  text-align: left;
+}
+.matrix thead th {
+  font-weight: 400;
+  color: var(--color-ink-2);
+  border-bottom-color: var(--color-ink);
+  white-space: nowrap;
+}
+.matrix tbody th {
+  font-weight: 400;
+}
+.matrix .matrix__domain th {
+  padding-top: 1.25rem;
+  font-weight: 600;
+  border-bottom-color: var(--color-ink);
+}
+.matrix td {
+  text-align: center;
+  width: 6.5rem;
+}
+.matrix__dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 1px;
+  background: var(--color-ink);
+}
+.matrix tr.is-dim {
+  opacity: 0.28;
+}
+.matrix tr.is-focus th {
+  background: var(--color-marker);
+  color: var(--color-on-marker);
+}
+.matrix__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  margin-top: 2rem;
+  font-size: var(--primitive-size-sm);
+}
+.matrix__filters [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.also__list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+  max-width: var(--layout-measure);
+}
+.also__list a {
+  font-weight: 500;
+}
+
+.contact__line {
+  margin-top: 1.5rem;
+  font-size: var(--primitive-size-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Skills as plain rows: shown in quick read and print, the skills page, and without JS. */
+.skills-rows {
+  display: grid;
+  gap: 0;
+  margin-top: 1.5rem;
+  max-width: 60rem;
+}
+.skills-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.125rem 1.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ledger-rule);
+}
+@media (min-width: 720px) {
+  .skills-rows > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+.skills-rows dt {
+  font-weight: 600;
+}
+
+/* ---- Dialog (shadcn-style, Radix) --------------------------------------------------------- */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in oklab, var(--color-bg-sunk) 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+.dialog-content {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  top: 50%;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 3rem);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  padding: 1.75rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--sheet-bg);
+  color: var(--color-ink);
+}
+
+/* Steps inside a system dialog: a vertical flow, each step joined to the next. */
+.flow {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+.flow__step {
+  counter-increment: flow;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--color-bg);
+}
+.flow__step::before {
+  content: counter(flow);
+  font-variant-numeric: lining-nums;
+  color: var(--color-ink-2);
+}
+.flow__step + .flow__step::after {
+  content: "";
+  position: absolute;
+  left: 1.6rem;
+  top: calc(-0.5rem - 1px);
+  height: 0.5rem;
+  border-left: 1px solid var(--color-ink-2);
+}
+
+/* ---- Inner pages: interactive diagrams (Projects, Research) ------------------------------ */
+.diagram {
+  max-width: 60rem;
+  margin-block: 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--sheet-bg);
+}
+.diagram figcaption {
+  margin-bottom: 1rem;
+  font-size: var(--primitive-size-sm);
+}
+.diagram__rail {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.diagram__rail > li {
+  position: relative;
+  display: grid;
+}
+/* Connectors between stages: vertical on narrow screens, horizontal from 760px. */
+.diagram__rail > li + li::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: -0.75rem;
+  height: 0.75rem;
+  border-left: 1px solid var(--color-ink-2);
+}
+@media (min-width: 760px) {
+  .diagram__rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .diagram__rail > li + li::before {
+    left: -0.75rem;
+    top: 50%;
+    width: 0.75rem;
+    height: 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-ink-2);
+  }
+}
+.diagram__node {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--color-bg);
+  text-align: left;
+  font: inherit;
+  font-size: var(--primitive-size-sm);
+  line-height: 1.35;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--primitive-duration-quick) var(--primitive-easing-out);
+}
+.diagram__node span {
+  color: var(--color-ink-2);
+}
+.diagram__node strong {
+  font-size: var(--primitive-size-base);
+  font-weight: 600;
+}
+.diagram__node:hover {
+  border-color: var(--color-ink-2);
+}
+.diagram__node[aria-pressed="true"] {
+  background: var(--color-marker);
+  border-color: var(--color-marker);
+}
+.diagram__node[aria-pressed="true"],
+.diagram__node[aria-pressed="true"] span {
+  color: var(--color-on-marker);
+}
+.diagram__caption {
+  min-height: 4.8em;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+.prose + .diagram,
+.diagram + .prose {
+  margin-top: 2.5rem;
+}
+.page-head + .prose,
+.page-head + section,
+.page-head + .path {
+  margin-top: 0.5rem;
+}
+.mt-16 {
+  margin-top: 4rem;
+}
+
+/* ---- Quick read: the CV as a plain document. Print uses the same rules. ------------------ */
+.only-read {
+  display: none;
+}
+:root[data-mode="read"] .only-read {
+  display: block;
+}
+:root[data-mode="read"] .not-read,
+:root[data-mode="read"] .sku-field,
+:root[data-mode="read"] .hero__poster {
+  display: none !important;
+}
+:root[data-mode="read"] .hero {
+  min-height: 0;
+  padding-block: 1.5rem 0;
+  gap: 1rem;
+}
+:root[data-mode="read"] .hero__lede {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root[data-mode="read"] .hero__where {
+  text-align: left;
+}
+:root[data-mode="read"] .hero__name {
+  font-size: var(--primitive-size-3xl);
+}
+:root[data-mode="read"] [data-split],
+:root[data-mode="read"] [data-intro] {
+  visibility: visible;
+  animation: none;
+}
+:root[data-mode="read"] .section {
+  padding-top: 3rem;
+}
+
+/* Lenis (smooth scroll on the home page only) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---- Page transitions ------------------------------------------------------------------- */
+/* The next page is laid over the last one along a hand-cut edge: straight snips at slightly
+   different angles, as if cut with scissors. --cut is where the edge is, swept left to right. */
+@view-transition {
+  navigation: auto;
+}
+@property --cut {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: 620ms var(--primitive-easing-out) both page-under;
+}
+::view-transition-new(root) {
+  animation: 620ms cubic-bezier(0.7, 0, 0.25, 1) both page-cut;
+  clip-path: polygon(
+    0 0,
+    calc(var(--cut) + 1.2%) 0,
+    calc(var(--cut) - 0.8%) 9%,
+    calc(var(--cut) + 1.6%) 17%,
+    calc(var(--cut) + 0.4%) 28%,
+    calc(var(--cut) + 2.4%) 36%,
+    calc(var(--cut) - 0.6%) 47%,
+    calc(var(--cut) + 1%) 58%,
+    calc(var(--cut) - 1.4%) 66%,
+    calc(var(--cut) + 0.8%) 77%,
+    calc(var(--cut) - 0.2%) 88%,
+    calc(var(--cut) + 1.8%) 100%,
+    0 100%
+  );
+}
+@keyframes page-cut {
+  from {
+    --cut: -4%;
+  }
+  to {
+    --cut: 104%;
+  }
+}
+/* The last page sinks a little into shadow, so the cut edge reads against it. */
+@keyframes page-under {
+  to {
+    filter: brightness(0.9);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  @keyframes page-under {
+    to {
+      filter: brightness(0.7);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js-motion [data-split],
+  .js-motion [data-intro] {
+    visibility: visible;
+  }
+}
+
+/* ---- Print: one or two A4 pages, black on white ----------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  :root {
+    --color-bg: #fff;
+    --color-bg-raised: #fff;
+    --color-ink: #000;
+    --color-ink-2: #333;
+    --color-rule: #bbb;
+    --color-marker: transparent;
+    --layout-section-gap: 1.25rem;
+    color-scheme: light;
+  }
+  html {
+    font-size: 9.5pt;
+  }
+  body {
+    line-height: 1.34;
+  }
+  .role__stage {
+    margin-top: 0.6rem;
+  }
+  .role__bullets {
+    margin-top: 0.3rem;
+  }
+  .skills-rows > div {
+    padding: 0.2rem 0;
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+  .also__list {
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+  }
+  .page-head {
+    padding-block: 0 0.5rem;
+  }
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .not-read,
+  .sku-field,
+  .hero__poster,
+  .hero__actions,
+  .badges,
+  .no-print {
+    display: none !important;
+  }
+  .only-read {
+    display: block !important;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .role,
+  .profile,
+  .prose,
+  .also__list,
+  .skills-rows,
+  .path__layout {
+    max-width: none;
+  }
+  .path__layout {
+    display: block;
+    margin-top: 0.5rem;
+  }
+  .hero__where {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .hero {
+    min-height: 0;
+    padding: 0;
+    gap: 0.5rem;
+  }
+  .hero__name {
+    font-size: 22pt;
+    visibility: visible !important;
+    max-width: none;
+  }
+  .hero__role {
+    font-size: 12pt;
+  }
+  .hero__where {
+    text-align: left;
+  }
+  .section {
+    padding-top: 1rem;
+  }
+  .section__title {
+    font-size: 13pt;
+    max-width: none;
+    border-bottom: 1px solid #000;
+  }
+  .profile {
+    font-size: 10.5pt;
+  }
+  /* GSAP leaves inline styles behind (pin spacer, split lines mid-animation): print the end state. */
+  .pin-spacer {
+    display: none !important;
+  }
+  .hero__name,
+  .hero__name *,
+  .hero [data-intro] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .role:not(#valerdat),
+  .role__stage li,
+  .ledger__table tr {
+    break-inside: avoid;
+  }
+  .role__head {
+    break-after: avoid;
+  }
+  .role + .role {
+    margin-top: 0.75rem;
+  }
+  .role__bullets li + li {
+    margin-top: 0.15rem;
+  }
+  .mark {
+    background: none;
+    padding: 0;
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+}

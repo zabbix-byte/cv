@@ -1,4 +1,5 @@
 import os
+import sys
 
 from pathlib import Path
 from dotenv import load_dotenv
@@ -80,6 +81,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "cv.context_processors.site",
             ],
         },
     },
@@ -120,7 +122,9 @@ def _database():
     }
 
 
-DATABASES = {"default": _database()}
+# Tests never touch the configured (remote) database: they run on in-memory SQLite.
+TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}} if TESTING else {"default": _database()}
 
 STATS_TOKEN = os.getenv("STATS_TOKEN", "")
 
@@ -163,7 +167,10 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        # Tests render templates without running collectstatic first.
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        if TESTING
+        else "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
 

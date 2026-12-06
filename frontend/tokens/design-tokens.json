@@ -1,0 +1,132 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$description": "ztrunk.space tokens. Subject: purchase orders on carbon paper, ledger sheets, a buyer's highlighter. Source of truth; tokens.css is generated from this file.",
+  "primitive": {
+    "color": {
+      "paper": {
+        "base": { "$value": "#F6F7F4", "$type": "color" },
+        "raised": { "$value": "#FCFCFA", "$type": "color" },
+        "sunk": { "$value": "#ECEEE9", "$type": "color" }
+      },
+      "carbon": {
+        "950": { "$value": "#0C1222", "$type": "color" },
+        "900": { "$value": "#11172A", "$type": "color" },
+        "850": { "$value": "#171F37", "$type": "color" },
+        "800": { "$value": "#1C2541", "$type": "color" },
+        "700": { "$value": "#273150", "$type": "color" },
+        "600": { "$value": "#4A5578", "$type": "color" },
+        "400": { "$value": "#98A2B8", "$type": "color" },
+        "200": { "$value": "#D5DAE3", "$type": "color" },
+        "100": { "$value": "#E9ECF2", "$type": "color" }
+      },
+      "marker": {
+        "300": { "$value": "#F5E663", "$type": "color" },
+        "400": { "$value": "#E8D84A", "$type": "color" }
+      }
+    },
+    "font": {
+      "serif": { "$value": "'STIX Two Text', 'STIX Two', Georgia, 'Times New Roman', serif", "$type": "fontFamily" },
+      "mono": { "$value": "'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace", "$type": "fontFamily" }
+    },
+    "size": {
+      "xs": { "$value": "0.8125rem", "$type": "dimension" },
+      "sm": { "$value": "0.9375rem", "$type": "dimension" },
+      "base": { "$value": "1.125rem", "$type": "dimension" },
+      "lg": { "$value": "1.3125rem", "$type": "dimension" },
+      "xl": { "$value": "1.5rem", "$type": "dimension" },
+      "2xl": { "$value": "2.25rem", "$type": "dimension" },
+      "3xl": { "$value": "3rem", "$type": "dimension" },
+      "display": { "$value": "clamp(3rem, 2rem + 6.5vw, 8.5rem)", "$type": "dimension" }
+    },
+    "leading": {
+      "tight": { "$value": "1.02", "$type": "number" },
+      "snug": { "$value": "1.25", "$type": "number" },
+      "body": { "$value": "1.58", "$type": "number" }
+    },
+    "space": {
+      "1": { "$value": "0.25rem", "$type": "dimension" },
+      "2": { "$value": "0.5rem", "$type": "dimension" },
+      "3": { "$value": "0.75rem", "$type": "dimension" },
+      "4": { "$value": "1rem", "$type": "dimension" },
+      "6": { "$value": "1.5rem", "$type": "dimension" },
+      "8": { "$value": "2rem", "$type": "dimension" },
+      "12": { "$value": "3rem", "$type": "dimension" },
+      "18": { "$value": "4.5rem", "$type": "dimension" },
+      "28": { "$value": "7rem", "$type": "dimension" }
+    },
+    "radius": {
+      "none": { "$value": "0", "$type": "dimension" },
+      "data": { "$value": "2px", "$type": "dimension" }
+    },
+    "duration": {
+      "quick": { "$value": "160ms", "$type": "duration" },
+      "base": { "$value": "240ms", "$type": "duration" },
+      "slow": { "$value": "600ms", "$type": "duration" }
+    },
+    "easing": {
+      "out": { "$value": "cubic-bezier(0.22, 1, 0.36, 1)", "$type": "cubicBezier" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "bg": { "$value": "{primitive.color.paper.base}", "$type": "color" },
+      "bg-raised": { "$value": "{primitive.color.paper.raised}", "$type": "color" },
+      "bg-sunk": { "$value": "{primitive.color.paper.sunk}", "$type": "color" },
+      "ink": { "$value": "{primitive.color.carbon.800}", "$type": "color" },
+      "ink-2": { "$value": "{primitive.color.carbon.600}", "$type": "color" },
+      "rule": { "$value": "{primitive.color.carbon.200}", "$type": "color" },
+      "marker": { "$value": "{primitive.color.marker.300}", "$type": "color" },
+      "on-marker": { "$value": "{primitive.color.carbon.900}", "$type": "color" },
+      "focus": { "$value": "{primitive.color.carbon.800}", "$type": "color" }
+    },
+    "font": {
+      "text": { "$value": "{primitive.font.serif}", "$type": "fontFamily" },
+      "machine": { "$value": "{primitive.font.mono}", "$type": "fontFamily" }
+    },
+    "layout": {
+      "measure": { "$value": "68ch", "$type": "dimension" },
+      "margin-col": { "$value": "15rem", "$type": "dimension" },
+      "page-pad": { "$value": "clamp(1.25rem, 0.5rem + 4vw, 4.5rem)", "$type": "dimension" },
+      "section-gap": { "$value": "{primitive.space.28}", "$type": "dimension" }
+    }
+  },
+  "component": {
+    "ledger": {
+      "rule": { "$value": "{semantic.color.rule}", "$type": "color" },
+      "strike": { "$value": "{semantic.color.ink-2}", "$type": "color" },
+      "row-gap": { "$value": "{primitive.space.3}", "$type": "dimension" }
+    },
+    "sheet": {
+      "bg": { "$value": "{semantic.color.bg-raised}", "$type": "color" },
+      "border": { "$value": "{semantic.color.rule}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.data}", "$type": "dimension" },
+      "pad": { "$value": "{primitive.space.6}", "$type": "dimension" }
+    },
+    "badge": {
+      "border": { "$value": "{semantic.color.rule}", "$type": "color" },
+      "bg-on": { "$value": "{semantic.color.marker}", "$type": "color" },
+      "ink-on": { "$value": "{semantic.color.on-marker}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.data}", "$type": "dimension" }
+    },
+    "button": {
+      "border": { "$value": "{semantic.color.ink}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.data}", "$type": "dimension" },
+      "pad-x": { "$value": "{primitive.space.4}", "$type": "dimension" },
+      "pad-y": { "$value": "{primitive.space.2}", "$type": "dimension" }
+    }
+  },
+  "dark": {
+    "semantic": {
+      "color": {
+        "bg": { "$value": "{primitive.color.carbon.900}", "$type": "color" },
+        "bg-raised": { "$value": "{primitive.color.carbon.850}", "$type": "color" },
+        "bg-sunk": { "$value": "{primitive.color.carbon.950}", "$type": "color" },
+        "ink": { "$value": "{primitive.color.carbon.100}", "$type": "color" },
+        "ink-2": { "$value": "{primitive.color.carbon.400}", "$type": "color" },
+        "rule": { "$value": "{primitive.color.carbon.700}", "$type": "color" },
+        "marker": { "$value": "{primitive.color.marker.400}", "$type": "color" },
+        "focus": { "$value": "{primitive.color.marker.400}", "$type": "color" }
+      }
+    }
+  }
+}

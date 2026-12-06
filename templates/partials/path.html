@@ -1,0 +1,60 @@
+{% load typo %}{# Experience: the CV's roles, word for word. Used on the home page and /experience/. #}
+{# Context: lvl = heading level of each employer (default 3); stack_href = where badges point. #}
+{% with lvl=lvl|default:3 stack_href=stack_href|default:"#stack" %}
+<div class="path__layout">
+  <nav class="path__rail" aria-label="Roles on this page">
+    <span class="path__progress" aria-hidden="true"></span>
+    <ol>
+      {% for stage in cv.VALERDAT.stages %}
+      <li><a href="#{{ stage.id }}"><span>{{ stage.title }}</span><span>{{ cv.VALERDAT.org }}, {{ stage.dates }}</span></a></li>
+      {% endfor %}
+      {% for role in cv.ROLES %}
+      <li><a href="#{{ role.id }}"><span>{{ role.title }}</span><span>{{ role.org }}, {{ role.dates }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+
+  <div class="path__roles">
+    {% with v=cv.VALERDAT %}
+    <article class="role" id="valerdat" aria-labelledby="valerdat-title">
+      <header class="role__head">
+        <h{{ lvl }} class="role__title" id="valerdat-title"><a href="{{ v.url }}" rel="noopener" target="_blank">{{ v.org }}</a></h{{ lvl }}>
+        <p class="role__dates">{{ v.dates }}</p>
+      </header>
+      <div class="role__overview">
+        {% for paragraph in v.overview %}<p>{{ paragraph|smart }}</p>{% endfor %}
+      </div>
+      {% for stage in v.stages %}
+      <section class="role__stage" id="{{ stage.id }}" aria-labelledby="{{ stage.id }}-title">
+        <header class="role__head">
+          <h{{ lvl|add:1 }} class="role__stage-title" id="{{ stage.id }}-title">{{ stage.title }}</h{{ lvl|add:1 }}>
+          <p class="role__dates">{{ stage.dates }}</p>
+        </header>
+        <ul class="role__bullets">
+          {% for bullet in stage.bullets %}<li>{{ bullet|smart }}</li>{% endfor %}
+        </ul>
+        <ul class="badges" aria-label="Tools in this role">
+          {% for tool in stage.stack %}<li><a class="badge" href="{{ stack_href }}" data-stack="{{ tool }}">{{ tool }}</a></li>{% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </article>
+    {% endwith %}
+
+    {% for role in cv.ROLES %}
+    <article class="role" id="{{ role.id }}" aria-labelledby="{{ role.id }}-title">
+      <header class="role__head">
+        <h{{ lvl }} class="role__title" id="{{ role.id }}-title">{{ role.title }}, <a href="{{ role.url }}" rel="noopener" target="_blank">{{ role.org }}</a></h{{ lvl }}>
+        <p class="role__dates">{{ role.dates }}</p>
+      </header>
+      <ul class="role__bullets">
+        {% for bullet in role.bullets %}<li>{{ bullet|smart }}</li>{% endfor %}
+      </ul>
+      <ul class="badges" aria-label="Tools in this role">
+        {% for tool in role.stack %}<li><a class="badge" href="{{ stack_href }}" data-stack="{{ tool }}">{{ tool }}</a></li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endwith %}
