@@ -1428,8 +1428,8 @@ a.badge:hover,
   font-size: var(--primitive-size-lg);
   line-height: 1.55;
 }
-/* Each paragraph of the story has a small ink drawing beside it (templates/partials/story/, from
-   docs/brand-src/build_story_art.py): above the text on phones, then floated in the text, left
+/* Each paragraph of the story has a small ink drawing beside it (templates/partials/ink/, from
+   docs/brand-src/build_ink_art.py): above the text on phones, then floated in the text, left
    and right in turn. Played on scroll like the pipeline drawings; hidden in Quick read. */
 .story__part {
   display: flow-root;
@@ -1468,8 +1468,9 @@ a.badge:hover,
   color: var(--color-ink-2);
   font-style: italic;
 }
-/* A photo from outside work: under the text on phones, in the margin column beside it on wide
-   screens, lined up with the bottom of the story. */
+/* A photo from outside work: under the text on phones; on wide screens in the margin column,
+   starting level with the line about outside work, which it belongs to, rather than beside the
+   story above it. */
 .story__photo {
   margin-top: 1.5rem;
   width: min(100%, 18rem);
@@ -1479,16 +1480,16 @@ a.badge:hover,
     display: grid;
     grid-template-columns: minmax(0, var(--layout-measure)) var(--layout-margin-col);
     column-gap: 3rem;
-    align-items: end;
+    align-items: start;
   }
   .story > :not(.story__photo) {
     grid-column: 1;
   }
   .story__photo {
     grid-column: 2;
-    grid-row: 2 / span 2;
+    grid-row: 3;
     width: 100%;
-    margin: 0;
+    margin: 2rem 0 0;
   }
 }
 

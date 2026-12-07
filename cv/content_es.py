@@ -507,35 +507,34 @@ INTERNALS = [
 STORY = [
     "Tuve mi primer ordenador a los ocho años, y lo primero que hice fue desmontarlo para ver cómo "
     "funcionaba. De adolescente montaba ordenadores, instalaba sistemas operativos, gestionaba "
-    "servidores de juegos y escribía mis primeras herramientas, entre ellas cheats para videojuegos. "
-    "Ahí empezó mi interés por cómo funciona el software por dentro, y por la seguridad.",
+    "servidores de juegos y escribía mis primeras herramientas, entre ellas cheats para "
+    "videojuegos. De ahí viene mi interés por cómo funciona el software por dentro, y por la "
+    "seguridad.",
     "Mi primer trabajo en informática, en 2018, fue en administración de sistemas, en Dataxip. "
-    "Instalaba y configuraba servidores físicos, y también redes, desde la configuración de CGNAT hasta "
-    "la instalación in situ de un MikroTik. Tenía curiosidad por los sistemas ERP y por la "
-    "programación, así que convencí a mi jefe para que me dejara hacer las dos cosas, y acabé "
-    "desarrollando también aplicaciones en Python y extensiones para Sage. Ahí empezó el trabajo con "
-    "ERP que después haría en Valerdat.",
-    "En 2021 llegó IBM, mi primera experiencia en una gran empresa y la primera en remoto de verdad. "
-    "Me encantó su forma de trabajar. Mantenía en marcha servicios públicos del Gobierno catalán, "
-    "como los de impuestos y agricultura, y ese contexto me hizo ver la importancia de lo que "
-    "estábamos haciendo. Más adelante pasé un año en Inditex, desarrollando una plataforma interna de "
-    "planificación. Ver por dentro una empresa de ese tamaño, y hacer una herramienta para el día a "
-    "día de un departamento, me enseñó a diseñar para la forma en que la gente trabaja de verdad y a "
-    "dejar sitio para crecer.",
-    "Desde finales de 2021 estoy en Valerdat, que ayuda a las empresas a decidir qué comprar, y "
-    "cuánto, para cada uno de sus almacenes. Empecé como Founding Engineer, construyendo su "
-    "plataforma desde las primeras líneas. Como Tech Lead la rehíce como creía que debía construirse, "
-    "y pasó de 2 clientes a más de 50. Hoy soy CTO y estoy construyendo Maat, un agente de IA con el "
-    "que los compradores montan su proceso de compras en lenguaje natural y después lo automatizan.",
-    "Empecé un grado en Informática en The Open University, pero con todo esto no me daba el tiempo, "
-    "así que lo he dejado en pausa. Por ahora me preparo para dos certificaciones: Databricks Data "
-    "Engineer Professional y AWS Solutions Architect Professional.",
+    "Montaba servidores físicos y redes, desde configurar CGNAT hasta instalar routers MikroTik in "
+    "situ. También me llamaban la atención los ERP y la programación, así que convencí a mi jefe "
+    "para que me dejara meterme en eso, y acabé haciendo aplicaciones en Python y extensiones para "
+    "Sage. Ahí empezó el trabajo con ERP que después me llevé a Valerdat.",
+    "Mi primera gran empresa fue IBM, en 2021, y también mi primer trabajo en remoto de verdad. Me "
+    "encantó su forma de trabajar. Mantenía en marcha servicios públicos del Gobierno catalán, y "
+    "saber que la gente dependía de ellos me hizo ver lo mucho que importaba nuestro trabajo. La "
+    "segunda fue Inditex, en 2023, donde pasé un año desarrollando una plataforma interna de "
+    "planificación. Hacer una herramienta que usa a diario todo un departamento me enseñó a "
+    "diseñar para la forma en que la gente trabaja de verdad.",
+    "Desde finales de 2021 estoy en Valerdat, cuya plataforma ayuda a las empresas a decidir qué "
+    "comprar, y cuánto, para cada uno de sus almacenes. Entré como Founding Engineer y la construí "
+    "desde las primeras líneas. Como Tech Lead la rehíce de principio a fin hasta hacerla fiable, "
+    "y hoy, como CTO, estoy construyendo Maat, un agente de IA con el que los compradores "
+    "describen su proceso de compras en lenguaje natural y después lo automatizan.",
+    "Empecé un grado en Informática en The Open University, pero el trabajo no me dejaba tiempo, "
+    "así que lo he puesto en pausa. Mientras tanto me preparo para dos certificaciones: Databricks "
+    "Data Engineer Professional y AWS Solutions Architect Professional.",
 ]
 # Site only: the phrase the story puts behind the highlighter.
 STORY_MARK = "desmontarlo para ver cómo funcionaba"
 OUTSIDE = (
-    "Fuera del trabajo: montar mis propios circuitos, los videojuegos y las comunidades que los rodean "
-    "en Discord y, sobre todo, el tiempo con mi familia."
+    "Fuera del trabajo monto mis propios circuitos, juego a videojuegos y paso tiempo en sus "
+    "comunidades de Discord y, sobre todo, con mi familia."
 )
 # Site only, beside OUTSIDE on the home page. Made by docs/brand-src/build_prints.py.
 OUTSIDE_PHOTO = {

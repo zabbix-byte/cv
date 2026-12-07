@@ -491,35 +491,34 @@ INTERNALS = [
 ]
 # Site only: how I got here, in short. Positive and plain; no ages, no money, no internal history.
 STORY = [
-    "I got my first computer when I was eight, and the first thing I did was take it apart to see how "
-    "it worked. As a teenager I was building PCs, installing operating systems, running game servers "
-    "and writing my first tools, game cheats among them. That's where my interest in how software "
-    "works on the inside, and in security, began.",
-    "My first job in IT, in 2018, was as a systems administrator at Dataxip. I installed and configured "
-    "physical servers, and networks too, from setting up CGNAT to putting in a MikroTik router on site. "
-    "I was curious about ERP systems and programming, so I convinced my boss to let me do both, and I "
-    "ended up building Python apps and Sage extensions as well. That was the start of the ERP work I "
-    "went on to do at Valerdat.",
-    "In 2021 came IBM, my first job at a large company and my first fully remote one. I loved the way "
-    "they worked. I kept public services running for the Catalan government, such as tax and "
-    "agriculture, and that context showed me how much what we were doing mattered. Later I spent a "
-    "year at Inditex, building an internal planning platform. Seeing a company of that size from the "
-    "inside, and building a tool for a department's day-to-day work, taught me to design for the way "
-    "people really work and to leave room to grow.",
-    "Since the end of 2021 I've been at Valerdat, which helps companies decide what to buy, and how "
-    "much, for each of their warehouses. I started as founding engineer, building its platform from "
-    "the first lines. As technical lead I rebuilt it the way I believed it should be built, and it "
-    "grew from 2 clients to more than 50. Today I'm the CTO, and I'm building Maat, an AI agent with "
-    "which buyers set up their purchasing in plain language and then automate it.",
-    "I started a Computer Science degree with The Open University, but with all of this there wasn't "
-    "enough time for it, so I've put it on hold. For now I'm studying for two certifications: "
-    "Databricks Data Engineer Professional and AWS Solutions Architect Professional.",
+    "I got my first computer when I was eight, and the first thing I did was take it apart to see "
+    "how it worked. As a teenager I built PCs, installed operating systems, ran game servers and "
+    "wrote my first tools, game cheats among them. That's where my interest in how software works "
+    "on the inside, and in security, began.",
+    "My first job in IT, in 2018, was as a systems administrator at Dataxip. I set up physical "
+    "servers and networks, from configuring CGNAT to installing MikroTik routers on site. I was "
+    "also curious about ERP systems and programming, so I convinced my boss to let me work on them "
+    "too, and I ended up writing Python apps and extensions for Sage. That was the start of the "
+    "ERP work I later took to Valerdat.",
+    "My first large company was IBM, in 2021, which was also my first fully remote job. I loved "
+    "the way they worked. I kept public services running for the Catalan government, and knowing "
+    "that people depended on them showed me how much the work mattered. The second was Inditex, in "
+    "2023, where I spent a year building an internal planning platform. Making a tool that a whole "
+    "department uses every day taught me to design for the way people actually work.",
+    "Since the end of 2021 I've been at Valerdat, whose platform helps companies decide what to "
+    "buy, and how much, for each of their warehouses. I joined as founding engineer and built it "
+    "from the first lines. As technical lead I rebuilt it end to end until it was reliable, and "
+    "today, as CTO, I'm building Maat, an AI agent that lets buyers describe their purchasing "
+    "process in plain language and then automate it.",
+    "I started a Computer Science degree with The Open University, but work left me no time for "
+    "it, so I've put it on hold. In the meantime I'm preparing for two certifications: Databricks "
+    "Data Engineer Professional and AWS Solutions Architect Professional.",
 ]
 # Site only: the phrase the story puts behind the highlighter.
 STORY_MARK = "take it apart to see how it worked"
 OUTSIDE = (
-    "Outside work: building my own circuits, video games and the communities around them on Discord, "
-    "and above all, time with my family."
+    "Outside work I build my own circuits, play video games and spend time in their communities on "
+    "Discord and, above all, with my family."
 )
 # Site only, beside OUTSIDE on the home page. Made by docs/brand-src/build_prints.py.
 OUTSIDE_PHOTO = {
