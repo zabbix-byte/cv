@@ -359,6 +359,30 @@ a.badge:hover,
     gap: 0.5rem;
   }
 }
+/* On a phone the header holds the name, Quick read and Menu. "Lectura rápida" and "Citire rapidă"
+   run longer than the screen at 360px, so the gaps tighten and the name breaks onto two lines
+   when, and only when, the buttons need the room. */
+@media (max-width: 440px) {
+  .site-header {
+    gap: 0.75rem;
+  }
+  .site-header__name {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .site-header__actions,
+  :root:not([lang="en"]) .site-header__actions {
+    flex-shrink: 0;
+    gap: 0.25rem;
+  }
+  .site-header__actions .button {
+    padding-inline: 0.75em;
+  }
+  .site-header__actions .button--quiet {
+    padding-inline: 0.375em;
+  }
+}
 
 .site-footer {
   position: relative;
@@ -1268,8 +1292,11 @@ a.badge:hover,
   color: var(--color-ink);
 }
 
-/* Stack matrix (server-rendered table; the island adds filters). */
+/* Stack matrix (server-rendered table; the island adds filters). Positioned so the sr-only
+   labels in its cells stay inside the scroller: otherwise they hang past the right edge on a
+   phone and the whole page pans sideways. */
 .matrix {
+  position: relative;
   margin-top: 2rem;
   overflow-x: auto;
 }
@@ -1424,7 +1451,9 @@ a.badge:hover,
 
 .contact__line {
   margin-top: 1.5rem;
-  font-size: var(--primitive-size-2xl);
+  /* The address is about 8.9 em wide: on the narrowest phones the size follows the column, so it
+     never runs off the screen. */
+  font-size: min(var(--primitive-size-2xl), calc((100vw - 2 * var(--layout-page-pad)) / 9.2));
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
