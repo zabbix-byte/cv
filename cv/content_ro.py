@@ -505,20 +505,25 @@ STORY = [
     "administram servere de jocuri și scriam primele mele instrumente, printre care și cheat-uri pentru "
     "jocuri. De acolo a pornit interesul meu pentru felul în care funcționează software-ul pe dinăuntru "
     "și pentru securitate.",
-    "Prima mea slujbă în IT a fost la Dataxip, în administrarea de sisteme. Instalam și configuram "
-    "servere fizice, dar și rețele, de la configurarea CGNAT până la montarea unui MikroTik la fața "
-    "locului. Mă atrăgeau sistemele ERP și programarea, așa că mi-am convins șeful să mă lase să le fac "
-    "pe amândouă și am ajuns să construiesc și aplicații în Python și extensii pentru Sage.",
-    "Apoi a venit IBM, prima mea experiență într-o companie mare și primul loc unde am lucrat cu "
-    "adevărat la distanță. Mi-a plăcut enorm felul în care lucrau. "
-    "Am lucrat la servicii publice critice, iar contextul m-a făcut să înțeleg cât de important era "
-    "ceea ce făceam.",
-    "Cam în aceeași perioadă am început să construiesc platforma Valerdat de la primele ei linii de "
-    "cod, ca Founding Engineer. Am petrecut și un an la Inditex, unde am dezvoltat o platformă "
-    "internă de planificare. Faptul că am văzut din interior o companie de asemenea dimensiuni și am "
-    "construit un instrument pentru munca de zi cu zi a unui departament m-a învățat să proiectez "
-    "pentru felul în care oamenii lucrează cu adevărat și să las loc de creștere. Ca Tech Lead am "
-    "reconstruit platforma Valerdat așa cum credeam că trebuie construită, iar astăzi sunt CTO.",
+    "Prima mea slujbă în IT, în 2018, a fost la Dataxip, în administrarea de sisteme. Instalam și "
+    "configuram servere fizice, dar și rețele, de la configurarea CGNAT până la montarea unui MikroTik "
+    "la fața locului. Mă atrăgeau sistemele ERP și programarea, așa că mi-am convins șeful să mă lase "
+    "să le fac pe amândouă și am ajuns să construiesc și aplicații în Python și extensii pentru Sage. "
+    "De acolo a pornit munca cu ERP-uri pe care am făcut-o apoi la Valerdat.",
+    "În 2021 a venit IBM, prima mea experiență într-o companie mare și primul loc unde am lucrat cu "
+    "adevărat la distanță. Mi-a plăcut enorm felul în care lucrau. Am ținut în funcțiune servicii "
+    "publice ale guvernului catalan, din domenii precum fiscalitatea și agricultura, iar contextul m-a "
+    "făcut să înțeleg cât de important era ceea ce făceam. Mai târziu am petrecut un an la Inditex, "
+    "unde am dezvoltat o platformă internă de planificare. Faptul că am văzut din interior o companie "
+    "de asemenea dimensiuni și am construit un instrument pentru munca de zi cu zi a unui departament "
+    "m-a învățat să proiectez pentru felul în care oamenii lucrează cu adevărat și să las loc de "
+    "creștere.",
+    "De la sfârșitul lui 2021 lucrez la Valerdat, care ajută companiile să decidă ce să cumpere, și "
+    "cât, pentru fiecare dintre depozitele lor. Am început ca Founding Engineer, construind platforma "
+    "de la primele ei linii de cod. Ca Tech Lead am reconstruit-o așa cum credeam că trebuie "
+    "construită, iar numărul de clienți a crescut de la 2 la peste 50. Astăzi sunt CTO și construiesc "
+    "Maat, un agent AI cu care achizitorii își pun la punct procesul de achiziții în limbaj natural și "
+    "apoi îl automatizează.",
     "Am început o licență în informatică la The Open University, dar, cu tot ce se întâmpla în paralel, "
     "nu mai aveam destul timp pentru ea, așa că am pus-o în pauză. Deocamdată învăț pentru două "
     "certificări: Databricks Data Engineer Professional și AWS Solutions Architect Professional.",

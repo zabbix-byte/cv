@@ -509,20 +509,24 @@ STORY = [
     "funcionaba. De adolescente montaba ordenadores, instalaba sistemas operativos, gestionaba "
     "servidores de juegos y escribía mis primeras herramientas, entre ellas cheats para videojuegos. "
     "Ahí empezó mi interés por cómo funciona el software por dentro, y por la seguridad.",
-    "Mi primer trabajo en informática fue en administración de sistemas, en Dataxip. Instalaba y "
-    "configuraba servidores físicos, y también redes, desde la configuración de CGNAT hasta la "
-    "instalación in situ de un MikroTik. Tenía curiosidad por los sistemas ERP y por la programación, así que convencí "
-    "a mi jefe para que me dejara hacer las dos cosas, y acabé desarrollando también aplicaciones en "
-    "Python y extensiones para Sage.",
-    "Después llegó IBM, mi primera experiencia en una gran empresa y la primera en remoto de verdad. "
-    "Me encantó su forma de trabajar. Trabajé en servicios públicos "
-    "críticos, y ese contexto me hizo ver la importancia de lo que estábamos haciendo.",
-    "Casi a la vez empecé a construir la plataforma de Valerdat desde sus primeras líneas como "
-    "Founding Engineer. También pasé un año en Inditex, desarrollando una plataforma interna de "
+    "Mi primer trabajo en informática, en 2018, fue en administración de sistemas, en Dataxip. "
+    "Instalaba y configuraba servidores físicos, y también redes, desde la configuración de CGNAT hasta "
+    "la instalación in situ de un MikroTik. Tenía curiosidad por los sistemas ERP y por la "
+    "programación, así que convencí a mi jefe para que me dejara hacer las dos cosas, y acabé "
+    "desarrollando también aplicaciones en Python y extensiones para Sage. Ahí empezó el trabajo con "
+    "ERP que después haría en Valerdat.",
+    "En 2021 llegó IBM, mi primera experiencia en una gran empresa y la primera en remoto de verdad. "
+    "Me encantó su forma de trabajar. Mantenía en marcha servicios públicos del Gobierno catalán, "
+    "como los de impuestos y agricultura, y ese contexto me hizo ver la importancia de lo que "
+    "estábamos haciendo. Más adelante pasé un año en Inditex, desarrollando una plataforma interna de "
     "planificación. Ver por dentro una empresa de ese tamaño, y hacer una herramienta para el día a "
     "día de un departamento, me enseñó a diseñar para la forma en que la gente trabaja de verdad y a "
-    "dejar sitio para crecer. Como Tech Lead rehíce la plataforma de Valerdat como creía que debía "
-    "construirse, y hoy soy CTO.",
+    "dejar sitio para crecer.",
+    "Desde finales de 2021 estoy en Valerdat, que ayuda a las empresas a decidir qué comprar, y "
+    "cuánto, para cada uno de sus almacenes. Empecé como Founding Engineer, construyendo su "
+    "plataforma desde las primeras líneas. Como Tech Lead la rehíce como creía que debía construirse, "
+    "y pasó de 2 clientes a más de 50. Hoy soy CTO y estoy construyendo Maat, un agente de IA con el "
+    "que los compradores montan su proceso de compras en lenguaje natural y después lo automatizan.",
     "Empecé un grado en Informática en The Open University, pero con todo esto no me daba el tiempo, "
     "así que lo he dejado en pausa. Por ahora me preparo para dos certificaciones: Databricks Data "
     "Engineer Professional y AWS Solutions Architect Professional.",

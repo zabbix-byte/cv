@@ -495,18 +495,22 @@ STORY = [
     "it worked. As a teenager I was building PCs, installing operating systems, running game servers "
     "and writing my first tools, game cheats among them. That's where my interest in how software "
     "works on the inside, and in security, began.",
-    "My first job in IT was as a systems administrator at Dataxip. I installed and configured physical "
-    "servers, and networks too, from setting up CGNAT to putting in a MikroTik router on site. I was "
-    "curious about ERP systems and programming, so I convinced my boss to let me do both, and I ended "
-    "up building Python apps and Sage extensions as well.",
-    "Then came IBM, my first job at a large company and my first fully remote one. I loved the way "
-    "they worked. I worked on critical public services, and that "
-    "context showed me how much what we were doing mattered.",
-    "Around the same time I started building Valerdat's platform from its first lines as founding "
-    "engineer. I also spent a year at Inditex, building an internal planning platform. Seeing a "
-    "company of that size from the inside, and building a tool for a department's day-to-day work, "
-    "taught me to design for the way people really work and to leave room to grow. As technical "
-    "lead I rebuilt Valerdat's platform the way I believed it should be built, and today I'm the CTO.",
+    "My first job in IT, in 2018, was as a systems administrator at Dataxip. I installed and configured "
+    "physical servers, and networks too, from setting up CGNAT to putting in a MikroTik router on site. "
+    "I was curious about ERP systems and programming, so I convinced my boss to let me do both, and I "
+    "ended up building Python apps and Sage extensions as well. That was the start of the ERP work I "
+    "went on to do at Valerdat.",
+    "In 2021 came IBM, my first job at a large company and my first fully remote one. I loved the way "
+    "they worked. I kept public services running for the Catalan government, such as tax and "
+    "agriculture, and that context showed me how much what we were doing mattered. Later I spent a "
+    "year at Inditex, building an internal planning platform. Seeing a company of that size from the "
+    "inside, and building a tool for a department's day-to-day work, taught me to design for the way "
+    "people really work and to leave room to grow.",
+    "Since the end of 2021 I've been at Valerdat, which helps companies decide what to buy, and how "
+    "much, for each of their warehouses. I started as founding engineer, building its platform from "
+    "the first lines. As technical lead I rebuilt it the way I believed it should be built, and it "
+    "grew from 2 clients to more than 50. Today I'm the CTO, and I'm building Maat, an AI agent with "
+    "which buyers set up their purchasing in plain language and then automate it.",
     "I started a Computer Science degree with The Open University, but with all of this there wasn't "
     "enough time for it, so I've put it on hold. For now I'm studying for two certifications: "
     "Databricks Data Engineer Professional and AWS Solutions Architect Professional.",
