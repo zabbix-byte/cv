@@ -94,7 +94,7 @@
   </li>
   <li class="pipeline__step">
     <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/optimizer.svg' %}</figure>
-    <p class="pipeline__text"><strong>Optimizatorul de achiziții.</strong> Transformă prognoza în propuneri de achiziție, respectând constrângerile de business ale fiecărui client. Mai întâi, un motor de reguli calculează de ce are nevoie fiecare produs și când (punctul de reaprovizionare, stocul de siguranță, acoperirea). Apoi optimizatorul rafinează acest plan pe două niveluri: un LP global pentru fiecare depozit, rezolvat cu HiGHS, împarte capacitatea de stocare și bugetul și le atribuie un preț; apoi un MILP pentru fiecare furnizor, în OR-Tools CP-SAT, stabilește cantitățile și datele respectând comenzile minime, multiplii de palet și calendarele de livrare, iar rezultatul este încărcat în camioane. Versiunile noi sunt testate A/B față de motorul anterior, pe date reale ale clienților, înainte de a fi lansate.</p>
+    <p class="pipeline__text"><strong>Optimizatorul de achiziții.</strong> Transformă prognoza în propuneri de achiziție, respectând constrângerile de business ale fiecărui client. Mai întâi, un motor de reguli calculează de ce are nevoie fiecare produs și când (punctul de reaprovizionare, stocul de siguranță, acoperirea). Apoi optimizatorul rafinează acest plan pe două niveluri: un LP global pentru fiecare depozit, rezolvat cu HiGHS, împarte capacitatea de stocare și bugetul și le atribuie un preț; apoi un MILP pentru fiecare furnizor, în OR-Tools CP-SAT, stabilește cantitățile și datele respectând comenzile minime, multiplii de palet și calendarele de livrare, iar rezultatul este încărcat în camioane. Versiunile noi sunt testate A/B față de motorul anterior, pe date reale ale clienților, înainte de a fi lansate. <a class="not-read" href="#play">Încercați o versiune mică mai jos.</a></p>
   </li>
   <li class="pipeline__step">
     <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/platform.svg' %}</figure>
@@ -105,6 +105,17 @@
     <p class="pipeline__text"><strong>Agenții.</strong> Maat, agentul AI care stă deasupra întregului stack, combină conversația cu acțiunile. Un agent principal pe Claude Opus planifică răspunsul și trimite în paralel agenți auxiliari pe Sonnet să aducă date prin aproximativ 50 de instrumente: SQL protejat, doar de citire, pe schema proprie a clientului (parsat, verificat pe o listă de permisiuni, limitat ca timp și număr de rânduri), diagnosticul achizițiilor, serii de vânzări și de stocuri, date externe, grafice și chiar controlul panoului. Nu scrie niciodată direct: propune modificări, iar acestea se aplică doar după ce utilizatorul le aprobă. Cunoștințele de business vin din RAG pe pgvector, răspunsurile se transmit în flux pe măsură ce sunt scrise, iar cache-ul de prompturi și compactarea au redus costul mediu pe întrebare de aproximativ 20x.</p>
   </li>
 </ol>
+
+<section class="order-game company-valerdat not-read" id="play" data-island="order-game" aria-labelledby="play-title">
+  <h3 id="play-title">Rândul dumneavoastră: comanda săptămânii</h3>
+  <p>Trei SKU-uri, o săptămână de prognoză și regulile furnizorului. Plasați comanda pe care o considerați cea mai bună, apoi comparați-o cu cea a optimizatorului. Cifrele sunt inventate; regulile sunt de felul celor reale.</p>
+  <ul class="order-game__rules">
+    <li>Furnizorul livrează lunea și joia, la prima oră.</li>
+    <li>Se comandă paleți întregi, iar un camion pleacă doar cu cel puțin 4.</li>
+    <li>Fiecare camion costă 40 €, fiecare bucată care rămâne o noapte în depozit 0,10 €, iar fiecare vânzare pierdută 2 €.</li>
+  </ul>
+  <p class="order-game__nojs muted">Jocul are nevoie de JavaScript.</p>
+</section>
 
 <article class="prose company-valerdat">
   <p>În jurul produsului am construit și consola internă de operațiuni (Django, OAuth2, TOTP), unde integrăm clienții noi, le clonăm joburile Databricks și urmărim costurile Databricks și AI, precum și site-ul public cu propriul CMS (Astro și React, în spaniolă și engleză), servit de același API.</p>

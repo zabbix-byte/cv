@@ -94,7 +94,7 @@
   </li>
   <li class="pipeline__step">
     <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/optimizer.svg' %}</figure>
-    <p class="pipeline__text"><strong>Optimizador de compras.</strong> Convierte la previsión en propuestas de compra con las restricciones de negocio de cada cliente. Primero, un motor de reglas calcula qué necesita cada producto y cuándo (punto de pedido, stock de seguridad, cobertura). Después, el optimizador afina ese plan en dos niveles: un LP global por almacén, resuelto con HiGHS, reparte la capacidad de almacenaje y el presupuesto y les asigna un precio; luego, un MILP por proveedor en OR-Tools CP-SAT fija cantidades y fechas respetando pedidos mínimos, múltiplos de palé y calendarios de entrega, y el resultado se carga en camiones. Antes de salir a producción, cada versión nueva se compara con pruebas A/B frente al motor anterior, con datos reales de clientes.</p>
+    <p class="pipeline__text"><strong>Optimizador de compras.</strong> Convierte la previsión en propuestas de compra con las restricciones de negocio de cada cliente. Primero, un motor de reglas calcula qué necesita cada producto y cuándo (punto de pedido, stock de seguridad, cobertura). Después, el optimizador afina ese plan en dos niveles: un LP global por almacén, resuelto con HiGHS, reparte la capacidad de almacenaje y el presupuesto y les asigna un precio; luego, un MILP por proveedor en OR-Tools CP-SAT fija cantidades y fechas respetando pedidos mínimos, múltiplos de palé y calendarios de entrega, y el resultado se carga en camiones. Antes de salir a producción, cada versión nueva se compara con pruebas A/B frente al motor anterior, con datos reales de clientes. <a class="not-read" href="#play">Prueba una versión pequeña más abajo.</a></p>
   </li>
   <li class="pipeline__step">
     <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/platform.svg' %}</figure>
@@ -105,6 +105,17 @@
     <p class="pipeline__text"><strong>Agentes.</strong> Maat, el agente de IA que funciona por encima de todo el stack, combina conversación y acciones. Un agente principal en Claude Opus planifica la respuesta y envía en paralelo agentes auxiliares en Sonnet a buscar datos con unas 50 herramientas: SQL protegido y de solo lectura sobre el esquema del propio cliente (analizado, con lista de elementos permitidos y límites de tiempo y de filas), diagnóstico de compras, series de ventas e inventario, datos externos, gráficos y el manejo del propio panel. Nunca escribe directamente: propone cambios, y solo se aplican cuando el usuario los aprueba. El conocimiento del negocio viene de RAG sobre pgvector, las respuestas se van mostrando a medida que se escriben, y el prompt caching y la compactación reducen unas 20x el coste medio por pregunta.</p>
   </li>
 </ol>
+
+<section class="order-game company-valerdat not-read" id="play" data-island="order-game" aria-labelledby="play-title">
+  <h3 id="play-title">Te toca: el pedido de la semana</h3>
+  <p>Tres SKUs, una semana de previsión y las reglas del proveedor. Haz el pedido que te parezca mejor y compáralo con el del optimizador. Las cifras son inventadas; las reglas, de las de verdad.</p>
+  <ul class="order-game__rules">
+    <li>El proveedor entrega el lunes y el jueves, a primera hora.</li>
+    <li>Se pide por palés enteros, y un camión solo sale con 4 como mínimo.</li>
+    <li>Cada camión cuesta 40 €, cada unidad que pasa una noche en el almacén 0,10 € y cada venta que se pierde 2 €.</li>
+  </ul>
+  <p class="order-game__nojs muted">El juego necesita JavaScript.</p>
+</section>
 
 <article class="prose company-valerdat">
   <p>Alrededor del producto también construí la consola interna de operaciones (Django, OAuth2, TOTP), donde damos de alta a los clientes, clonamos sus jobs de Databricks y seguimos los costes de Databricks y de IA, y la web pública con su propio CMS (Astro y React, en español e inglés), servida por la misma API.</p>

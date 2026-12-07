@@ -2006,6 +2006,283 @@ a.badge:hover,
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* ---- Order game (Projects, islands/order-game.tsx) --------------------------------------
+   The visitor orders a week of stock for three SKUs and compares it with the optimizer's. The
+   forecast sits on the highlighter (in data, the highlighter marks what predicts); the stock is
+   ink; sales lost are a grey band under the axis. Hidden in Quick read and print (.not-read). */
+.order-game {
+  position: relative;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-rule);
+}
+.order-game h3 {
+  margin: 0;
+  font-size: var(--primitive-size-xl);
+}
+.order-game > p,
+.order-game__rules {
+  max-width: var(--layout-measure);
+  margin-top: 0.75rem;
+}
+.order-game__rules {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.order-game__rules li::marker {
+  color: var(--color-ink-2);
+}
+.order-game__rules li + li {
+  margin-top: 0.35rem;
+}
+.order-game__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 2rem 0 0;
+  font-size: var(--primitive-size-xs);
+  color: var(--color-ink-2);
+}
+.order-game__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.order-game__key::before {
+  content: "";
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.6rem;
+}
+.order-game__key--line::before {
+  height: 0;
+  border-top: 2px solid var(--color-ink);
+}
+.order-game__key--forecast::before {
+  border-radius: 1px;
+  background: var(--mark-color, var(--color-marker));
+}
+.order-game__key--lost::before {
+  background: color-mix(in oklab, var(--color-ink-2) 45%, transparent);
+}
+.order-game__key--theirs::before {
+  height: 0;
+  border-top: 2px dashed var(--color-ink-2);
+}
+.order-game__skus {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.order-game__sku {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  background: var(--sheet-bg);
+}
+.order-game__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin: 0;
+  font-size: var(--primitive-size-xs);
+}
+.order-game__code {
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-sm);
+}
+.order-game__chart {
+  display: block;
+  width: 100%;
+  height: 5.5rem;
+  overflow: visible;
+}
+.order-game__area {
+  fill: color-mix(in oklab, var(--color-rule) 55%, transparent);
+}
+.order-game__axis {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+.order-game__line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.order-game__theirs {
+  fill: none;
+  stroke: var(--color-ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.order-game__lost {
+  fill: color-mix(in oklab, var(--color-ink-2) 45%, transparent);
+}
+.order-game__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: -0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-xs);
+  text-align: center;
+  color: var(--color-ink-2);
+}
+.order-game__days li {
+  display: grid;
+  gap: 0.2rem;
+}
+.order-game__days .is-delivery > span:first-child {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.order-game__f {
+  margin-inline: 0.1rem;
+  border-radius: 1px;
+  background: var(--mark-color, var(--color-marker));
+  color: var(--color-on-marker);
+}
+.order-game__status {
+  margin: 0;
+  font-size: var(--primitive-size-sm);
+}
+.order-game__steps {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-rule);
+}
+.order-game__step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: var(--primitive-size-sm);
+}
+.order-game__day {
+  min-width: 4.25rem;
+}
+.order-game__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--button-border);
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--primitive-size-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.order-game__btn:hover:not(:disabled) {
+  background: var(--color-marker);
+  color: var(--color-on-marker);
+  border-color: var(--color-on-marker);
+}
+.order-game__btn:disabled {
+  border-color: var(--color-rule);
+  color: var(--color-ink-2);
+  cursor: default;
+}
+.order-game__n {
+  min-width: 1.5rem;
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-base);
+  text-align: center;
+}
+.order-game__units {
+  font-size: var(--primitive-size-xs);
+}
+.order-game__hint {
+  flex-basis: 100%;
+  padding-left: 4.75rem;
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-xs);
+  color: var(--color-ink-2);
+}
+.order-game__sum {
+  display: grid;
+  gap: 1rem;
+  max-width: var(--layout-measure);
+  margin-top: 1.5rem;
+}
+.order-game__trucks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.order-game__trucks .is-short {
+  font-weight: 600;
+}
+.order-game__costs {
+  display: grid;
+  margin: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.order-game__costs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--ledger-rule);
+}
+.order-game__costs dt {
+  color: var(--color-ink-2);
+}
+.order-game__costs dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+.order-game__total {
+  font-size: var(--primitive-size-lg);
+}
+.order-game__total dt {
+  color: var(--color-ink);
+}
+.order-game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.order-game__sum .button--quiet {
+  padding-inline: 0;
+}
+.order-game__actions .button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.order-game__verdict {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+.order-game__verdict p {
+  margin: 0;
+}
+.order-game__how {
+  font-size: var(--primitive-size-sm);
+}
+@media (min-width: 900px) {
+  .order-game__skus {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ---- Quick read: the CV as a plain document. Print uses the same rules. ------------------ */
 .only-read {
   display: none;

@@ -6,8 +6,8 @@
       "_jsx-runtime-mofp_ORY.js"
     ]
   },
-  "_i18n-D2gr32eL.js": {
-    "file": "assets/i18n-D2gr32eL.js",
+  "_i18n-CsnJfLmV.js": {
+    "file": "assets/i18n-CsnJfLmV.js",
     "name": "i18n"
   },
   "_jsx-runtime-mofp_ORY.js": {
@@ -27,6 +27,16 @@
     "name": "arch-diagram",
     "src": "src/islands/arch-diagram.ts",
     "isDynamicEntry": true
+  },
+  "src/islands/order-game.tsx": {
+    "file": "assets/order-game-CcWbuDG1.js",
+    "name": "order-game",
+    "src": "src/islands/order-game.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-mofp_ORY.js",
+      "_i18n-CsnJfLmV.js"
+    ]
   },
   "src/islands/scroll-art.ts": {
     "file": "assets/scroll-art-3lmX8Vfa.js",
@@ -48,14 +58,14 @@
     ]
   },
   "src/islands/stack-matrix.tsx": {
-    "file": "assets/stack-matrix-DoN7iAxi.js",
+    "file": "assets/stack-matrix-D4yB4tkh.js",
     "name": "stack-matrix",
     "src": "src/islands/stack-matrix.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-mofp_ORY.js",
       "_dist-DKXqDwU7.js",
-      "_i18n-D2gr32eL.js"
+      "_i18n-CsnJfLmV.js"
     ]
   },
   "src/islands/system-sheet.tsx": {
@@ -69,7 +79,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-Cz7pSEBp.js",
+    "file": "assets/main-DNYHDHWK.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -82,10 +92,11 @@
       "src/islands/stack-matrix.tsx",
       "src/islands/system-sheet.tsx",
       "src/islands/arch-diagram.ts",
-      "src/islands/scroll-art.ts"
+      "src/islands/scroll-art.ts",
+      "src/islands/order-game.tsx"
     ],
     "css": [
-      "assets/main-BFIxQRLF.css"
+      "assets/main-C7fEKo09.css"
     ]
   },
   "src/pages/home.ts": {
@@ -98,23 +109,23 @@
     ]
   },
   "src/pages/walkthrough-charts.ts": {
-    "file": "assets/walkthrough-charts-_FmLePBs.js",
+    "file": "assets/walkthrough-charts-D5JNyDah.js",
     "name": "walkthrough-charts",
     "src": "src/pages/walkthrough-charts.ts",
     "isDynamicEntry": true,
     "imports": [
       "_mode-740c7Wd_.js",
-      "_i18n-D2gr32eL.js"
+      "_i18n-CsnJfLmV.js"
     ]
   },
   "src/pages/walkthrough.ts": {
-    "file": "assets/walkthrough-D25opFtR.js",
+    "file": "assets/walkthrough-BDqdpYEa.js",
     "name": "walkthrough",
     "src": "src/pages/walkthrough.ts",
     "isEntry": true,
     "imports": [
       "_mode-740c7Wd_.js",
-      "_i18n-D2gr32eL.js",
+      "_i18n-CsnJfLmV.js",
       "_preload-helper-Ckz_jg57.js"
     ],
     "dynamicImports": [

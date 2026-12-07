@@ -141,6 +141,7 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 - Draw from real content: role dates, the stack matrix, a real headline. Never invent figures.
 - Each inner page has one drawing next to its title, inline SVG coloured by the site's CSS so it follows dark mode: Experience a timeline of employers, Projects stock turning into a forecast, Research the first bytes of a Windows executable read by the highlighter, Skills part of the matrix, Education a tree on squared paper. Hidden in Quick read and in print.
 - Projects also draws each step of the pipeline (rules, ingest, forecast, optimizer, platform, agents) beside its paragraph, and the CV's before-and-now figures as bars to scale, read from `cv.LEDGER`. The drawings' words come from `cv.PIPELINE_ART` in each language; the only figures in them are the ones the steps state. Hidden in Quick read and in print; the bars stay, finished.
+- After the pipeline, Projects has one small game (`islands/order-game.tsx`): the visitor orders a week of stock for three SKUs under delivery days, whole pallets and a minimum per truck, then compares it with the cheapest order. Its figures are toy numbers and say so; the forecast sits on the highlighter, stock is ink, lost sales a grey band. Nothing in it moves on its own, and it is hidden in Quick read and in print.
 - Light palette for share images; dark only where the context is dark (the dark GitHub header).
 - No gradient washes, no glassmorphism, no grey drop shadows, no glows, no emoji, no stock or AI-generated pictures.
 
