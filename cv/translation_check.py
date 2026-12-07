@@ -42,8 +42,6 @@ EXPECTED_TEMPLATES = [
     "partials/heads/experience.svg",
     "partials/heads/projects.svg",
     "partials/heads/research.svg",
-    "partials/heads/skills.svg",
-    "partials/heads/education.svg",
 ]
 
 # Attributes whose values are words for people, so they are translated.

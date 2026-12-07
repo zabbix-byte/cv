@@ -7,9 +7,12 @@
 {% block og_image %}{% static 'img/og/press.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Press</h1>
-  <p>A few public pieces about the work we’ve done at Valerdat: AI in the supply chain, and how customers use the platform.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Press</h1>
+    <p>A few public pieces about the work we’ve done at Valerdat: AI in the supply chain, and how customers use the platform.</p>
+  </div>
+  <figure class="page-head__art not-read" data-island="scroll-art" data-art aria-hidden="true">{% include 'partials/ink/press.svg' %}</figure>
 </div>
 <ul class="also__list">
   {% for label, url, title in cv.PRESS %}

@@ -1,4 +1,4 @@
-"""Page-head drawings for the inner pages: the share-image motifs, as inline SVG for the site.
+"""Page-head drawings for Experience, Projects and Research: the share-image motifs, as inline SVG.
 
     python -X utf8 docs/brand-src/build_heads.py
 
@@ -7,7 +7,8 @@ Romanian copies (their labels translated) to templates/i18n/<lang>/partials/head
 share images (motifs.py), but coloured by the site's CSS (app.css, .head-art) so they follow light
 and dark mode, and with a highlighter in each company's colour (IBM yellow, Inditex pink, Valerdat
 green, Dataxip blue). Every printed element carries --i, its place in the print order: app.css
-prints them in one by one on load, unless motion is reduced.
+prints them in one by one on load, unless motion is reduced. Skills, Education and Press use ink
+drawings instead (build_ink_art.py).
 """
 import html
 import re
@@ -16,8 +17,6 @@ import motifs
 from marker import band
 from motifs import f
 from paths import REPO
-
-from cv import content
 
 OUT = REPO / "templates/partials/heads"
 I18N = REPO / "templates/i18n"
@@ -44,19 +43,7 @@ LABELS = {
         "ro": "Dump hexazecimal al primilor octeți dintr-un executabil Windows, cu semnătura MZ și mesajul DOS "
               "evidențiate",
     },
-    "skills": {
-        "en": "Matrix of tools and the places I used them",
-        "es": "Matriz de herramientas y los sitios donde las usé",
-        "ro": "Matricea instrumentelor și a locurilor unde le-am folosit",
-    },
-    "education": {
-        "en": "A binary tree sketched on squared paper",
-        "es": "Un árbol binario dibujado en papel cuadriculado",
-        "ro": "Un arbore binar schițat pe hârtie cu pătrățele",
-    },
 }
-# The skills drawing's column for my own projects. Every other word in the drawings is a name.
-OWN = {"en": "Own", "es": "Propios", "ro": "Proprii"}
 P, Y0 = 46, 8  # ledger pitch and first rule, as in the share images
 R = lambda k: Y0 + P * k  # noqa: E731
 MONO_ADVANCE = 0.618  # Fragment Mono advance width, in em
@@ -85,13 +72,13 @@ def numbered(svg, start=0):
 
 
 def write(name, view_box, body):
-    """One file per language; "@OWN@" in the body is the skills drawing's own-projects column."""
+    """One file per language: the same drawing, its description translated."""
     for lang, label in LABELS[name].items():
         out = OUT if lang == "en" else I18N / lang / "partials/heads"
         out.mkdir(parents=True, exist_ok=True)
         svg = (f'<svg class="head-art head-art--{name}" viewBox="{view_box}" role="img" '
                f'aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">'
-               f'{body.replace("@OWN@", OWN[lang])}</svg>\n')
+               f'{body}</svg>\n')
         (out / f"{name}.svg").write_text(svg, encoding="utf-8")
         print(out / f"{name}.svg", len(svg), "bytes")
 
@@ -213,51 +200,7 @@ def research():
           ledger(0, 372, range(1, 10)) + '<g class="reads">' + "".join(marks) + "</g>" + body)
 
 
-# ----------------------------------------------------------------------------------------------
-# Skills: part of the matrix. A dot where a tool was used, in that place's colour.
-def skills():
-    tools = ["Python", "TypeScript", "C/C++", "Django", "Databricks", "Spark", "React", "AWS", "Azure", "Linux"]
-    places = [p for p, _ in content.PLACES]
-    labels = {"valerdat": "Valerdat", "inditex": "Inditex", "ibm": "IBM", "dataxip": "Dataxip", "own": "@OWN@"}
-    where = {t: wh for _, items in content.STACK for t, wh in items}
-    rules = [R(k) for k in range(1, 7)]
-    # Two rows to each line of the ledger, evenly spaced, so the rules fall between pairs.
-    ys = []
-    for a in rules[:-1]:
-        ys += [a + P / 4, a + 3 * P / 4]
-    x0, w, name_w = 6, 356, 104
-    cw = (w - name_w) / len(places)
-    printed = []
-    for c, p in enumerate(places):
-        cx = x0 + name_w + cw * (c + 0.5)
-        hy = rules[0] - (8 if c % 2 == 0 else 26)
-        printed.append(f'<text class="lbl" x="{f(cx)}" y="{f(hy)}" text-anchor="middle">{labels[p]}</text>')
-        if c % 2:
-            printed.append(f'<line class="tick" x1="{f(cx)}" x2="{f(cx)}" y1="{f(hy + 5)}" y2="{f(rules[0] - 4)}"/>')
-    for t, y in zip(tools, ys):
-        printed.append(f'<text class="lbl tool" x="{f(x0 + name_w - 14)}" y="{f(y + 4.5)}" text-anchor="end">{t}</text>')
-        for c, p in enumerate(places):
-            cx = x0 + name_w + cw * (c + 0.5)
-            if p in where[t]:
-                printed.append(f'<circle class="used used-{p}" cx="{f(cx)}" cy="{f(y)}" r="4.2"/>')
-            else:
-                printed.append(f'<circle class="d" cx="{f(cx)}" cy="{f(y)}" r="0.9" fill-opacity="0.35"/>')
-    body, _ = numbered("".join(printed))
-    write("skills", f"0 {R(1) - 44} 372 {R(6) - R(1) + 50}", ledger(0, 372, range(1, 7)) + body)
-
-
-# ----------------------------------------------------------------------------------------------
-# Education: a tree sketched on squared exercise paper; the branches draw, then the nodes.
-def education():
-    tree = motifs.tree((14, 18, 336, 252))
-    # The sheet and its squares are the paper: they stay put. Branches then nodes print in.
-    body, _ = numbered(tree)
-    write("education", "-4 0 372 296", body)
-
-
 if __name__ == "__main__":
     experience()
     projects()
     research()
-    skills()
-    education()

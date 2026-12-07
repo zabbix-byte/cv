@@ -94,7 +94,7 @@
   </li>
   <li class="pipeline__step">
     <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/optimizer.svg' %}</figure>
-    <p class="pipeline__text"><strong>Purchase optimizer.</strong> Turns the forecast into purchase proposals under each customer’s business constraints. A rules engine first works out what each product needs and when (reorder point, safety stock, coverage). The optimizer then refines that plan in two levels: a global LP per warehouse, solved with HiGHS, shares out storage capacity and budget and prices them; then a MILP per supplier in OR-Tools CP-SAT sets quantities and dates under minimum orders, pallet multiples and delivery calendars, and the result is loaded into trucks. New versions are A/B-tested against the previous engine on real client data before they ship. <a class="not-read" href="#play">Try a small version below.</a></p>
+    <p class="pipeline__text"><strong>Purchase optimizer.</strong> Turns the forecast into purchase proposals under each customer’s business constraints. A rules engine first works out what each product needs and when (reorder point, safety stock, coverage). The optimizer then refines that plan in two levels: a global LP per warehouse, solved with HiGHS, shares out storage capacity and budget and prices them; then a MILP per supplier in OR-Tools CP-SAT sets quantities and dates under minimum orders, pallet multiples and delivery calendars, and the result is loaded into trucks. New versions are A/B-tested against the previous engine on real client data before they ship.</p>
   </li>
   <li class="pipeline__step">
     <figure class="pipeline__art not-read" data-art aria-hidden="true">{% include 'partials/pipeline/platform.svg' %}</figure>
@@ -106,16 +106,10 @@
   </li>
 </ol>
 
-<section class="order-game company-valerdat not-read" id="play" data-island="order-game" aria-labelledby="play-title">
-  <h3 id="play-title">Your turn: the week’s order</h3>
-  <p>Three SKUs, a week of forecast and the supplier’s rules. Place the order you think is best, then compare it with the optimizer’s. The numbers are made up; the rules are the real kind.</p>
-  <ul class="order-game__rules">
-    <li>The supplier delivers on Monday and Thursday, first thing in the morning.</li>
-    <li>You order whole pallets, and a truck only leaves with at least 4.</li>
-    <li>Each truck costs €40, each unit that spends a night in the warehouse €0.10, and each sale you miss €2.</li>
-  </ul>
-  <p class="order-game__nojs muted">The game needs JavaScript.</p>
-</section>
+<figure class="night not-read" data-island="scroll-art" data-art>
+  {% include 'partials/ink/night.svg' %}
+  <figcaption>Each night, from the ERP files to the trucks at the door.</figcaption>
+</figure>
 
 <article class="prose company-valerdat">
   <p>Around the product I also built the internal operations console (Django, OAuth2, TOTP), where we onboard clients, clone their Databricks jobs and track Databricks and AI costs, and the public website with its own CMS (Astro and React, in Spanish and English), served by the same API.</p>

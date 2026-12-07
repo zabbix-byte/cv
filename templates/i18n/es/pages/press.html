@@ -7,9 +7,12 @@
 {% block og_image %}{% static 'img/og/press.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Prensa</h1>
-  <p>Algunas publicaciones sobre el trabajo que hemos hecho en Valerdat: la IA en la cadena de suministro y cómo usan los clientes la plataforma.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Prensa</h1>
+    <p>Algunas publicaciones sobre el trabajo que hemos hecho en Valerdat: la IA en la cadena de suministro y cómo usan los clientes la plataforma.</p>
+  </div>
+  <figure class="page-head__art not-read" data-island="scroll-art" data-art aria-hidden="true">{% include 'partials/ink/press.svg' %}</figure>
 </div>
 <ul class="also__list">
   {% for label, url, title in cv.PRESS %}

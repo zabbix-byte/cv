@@ -7,9 +7,12 @@
 {% block og_image %}{% static 'img/og/press.png' %}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <h1>Presă</h1>
-  <p>Câteva articole publice despre munca pe care am făcut-o la Valerdat: AI în lanțul de aprovizionare și felul în care clienții folosesc platforma.</p>
+<div class="page-head has-art">
+  <div class="page-head__text">
+    <h1>Presă</h1>
+    <p>Câteva articole publice despre munca pe care am făcut-o la Valerdat: AI în lanțul de aprovizionare și felul în care clienții folosesc platforma.</p>
+  </div>
+  <figure class="page-head__art not-read" data-island="scroll-art" data-art aria-hidden="true">{% include 'partials/ink/press.svg' %}</figure>
 </div>
 <ul class="also__list">
   {% for label, url, title in cv.PRESS %}

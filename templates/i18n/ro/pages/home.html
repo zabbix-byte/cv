@@ -56,8 +56,13 @@
 
 <section class="section story no-print" id="story" aria-labelledby="story-title">
   <h2 class="section__title" id="story-title">Cum am ajuns aici</h2>
-  <div class="story__text">
-    {% for paragraph in cv.STORY %}<p>{{ paragraph|marked:cv.STORY_MARK }}</p>{% endfor %}
+  <div class="story__text" data-island="scroll-art">
+    {% for paragraph in cv.STORY %}
+    <div class="story__part">
+      <figure class="story__art not-read" data-art aria-hidden="true">{% with n=forloop.counter|stringformat:"d" %}{% include "partials/ink/story-"|add:n|add:".svg" %}{% endwith %}</figure>
+      <p>{{ paragraph|marked:cv.STORY_MARK }}</p>
+    </div>
+    {% endfor %}
   </div>
   <p class="story__outside">{{ cv.OUTSIDE }}</p>
   {% with photo=cv.OUTSIDE_PHOTO %}
@@ -72,6 +77,7 @@
 </section>
 
 <section class="section systems internals no-print" id="internals" aria-labelledby="internals-title">
+  <figure class="ink-aside not-read" data-island="scroll-art" data-art aria-hidden="true">{% include 'partials/ink/internals.svg' %}</figure>
   <h2 class="section__title" id="internals-title">În interiorul Windows</h2>
   <p class="internals__intro">{{ cv.INTERNALS_INTRO|smart }}</p>
   <div class="systems__grid">
@@ -114,6 +120,7 @@
 </section>
 
 <section class="section contact not-read" id="contact" aria-labelledby="contact-title">
+  <figure class="ink-aside not-read" data-island="scroll-art" data-art aria-hidden="true">{% include 'partials/ink/contact.svg' %}</figure>
   <h2 class="section__title" id="contact-title">Contact</h2>
   <p class="contact__line"><a href="mailto:{{ cv.EMAIL }}">{{ cv.EMAIL }}</a></p>
   <ul class="contact__links">
