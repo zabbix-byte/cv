@@ -11,13 +11,21 @@ Writes templates/partials/ink/<name>.svg:
 - skills, education and press, beside the title of those pages: a wall of tools, a stair of books
   up to the moon with two scrolls, newspapers flying off;
 - night, on Projects after the pipeline: ERP files sliding into a machine, pallets on a belt to a
-  warehouse, a truck leaving.
-No words, so every language uses the same drawings.
+  warehouse, a truck leaving;
+- step-1 to step-4, beside each piece of work in cv.ACHIEVEMENTS on the home page, in order, each in
+  its step's pen: a public building whose clock keeps going, with the servers behind it (IBM); a
+  planning board and a dress form (Inditex); a patched lighthouse and a fence that stands again
+  (the rebuild); scales weighing a feather against the stock, and an order waiting for its stamp
+  (Maat).
+No words, so every language uses the same drawings. New drawings go at the end of the build order:
+they share one seeded random, so the ones before them come out the same.
 
 app.css (.art, .art--ink) inks them and plays them on scroll (islands/scroll-art.ts): every
 element with --i prints in, in order; .draw lines are drawn; and while a drawing is on screen its
 loops run: .flicker (a flame, a lit window), .spin (gears), .swing (a spanner, a needle), .bob
-(things that float) and .slide (files, pallets, the truck).
+(things that float), .slide (files, pallets, the truck), .turn (a clock hand) and .sway (scales).
+The step drawings are played by pages/home.ts instead, one step at a time while the chapter is
+pinned.
 """
 import math
 import random
@@ -148,9 +156,10 @@ class Art:
         """A shape that prints in with the rest, then flickers while on screen."""
         self.add(f'<g class="flick"><path class="{cls} flicker" style="--c:{c}" d="{d}"/></g>')
 
-    def sky(self, moon_at, stars):
+    def sky(self, moon_at, stars, cls="y ln"):
+        """The moon (in the highlighter, or paper where another pen is the drawing's colour) and stars."""
         x, y, r = moon_at
-        self.path("y ln", moon(x, y, r))
+        self.path(cls, moon(x, y, r))
         self.path("ln2", " ".join(twinkle(*s) for s in stars))
 
     def ground(self, y, curl_at=None, flip=False):
@@ -644,6 +653,214 @@ def night():
     a.write()
 
 
+# ---- Home, "Work I'm proud of": one drawing per step, in that step's pen ------------------------
+# The moon is paper here, so the only colour in each drawing is its step's (app.css .step__art).
+PAPER_MOON = "ln node"
+
+
+def slanted(bl, br, tr, tl):
+    """Left and right edges of a leaning shape, as x at a given y."""
+    def side(a, b, y):
+        return lerp(a, b, (y - a[1]) / (b[1] - a[1]))[0]
+    return (lambda y: side(tl, bl, y)), (lambda y: side(tr, br, y))
+
+
+# ---- 1. IBM: a public building whose clock keeps going, the servers behind it, releases going out
+def step_ibm():
+    a = Art("step-1", 240, 200)
+    a.sky((212, 30, 11), [(176, 14, 2.5), (232, 66, 2), (132, 16, 2), (16, 24, 2.5), (46, 48, 2)], PAPER_MOON)
+    a.ground(186, curl_at=229)
+    # The steps, the columns, the pediment.
+    a.path("ln ln--bold node", poly([(14, 186), (150, 184), (149, 176), (15, 178)], 1), draw=True)
+    a.path("ln node", poly([(22, 178), (142, 176), (141, 169), (23, 171)], 0.8), draw=True)
+    for x in (38, 64, 102, 128):
+        lean = R.uniform(-2.5, 2.5)
+        a.path("ln node", poly([(x - 5, 170), (x + 5, 170), (x + 5 + lean, 106), (x - 5 + lean, 106)], 0.6), draw=True)
+        a.path("ln2", f"M{f(x - 1.5)} 166 L{f(x - 1.5 + lean)} 110 M{f(x + 1.5)} 166 L{f(x + 1.5 + lean)} 110")
+    a.path("d", poly([(75, 170), (91, 170), (91, 149), (83, 142), (75, 149)], 0.4))
+    a.path("ln node", poly([(22, 106), (146, 103), (146, 95), (22, 98)], 0.8), draw=True)
+    a.path("ln ln--bold node", poly([(16, 98), (152, 94), (86, 56)], 1.4), draw=True)
+    # The clock, its long hand going round.
+    a.path("y ln", circle(85, 81, 9.5))
+    a.path("ln", "M85 81 l-4.5 2.5")
+    a.loop("turn", [a.el("ln", "M85 81 V73.5")], ox="85px", oy="81px")
+    a.path("d", circle(85, 81, 1.4))
+    # The servers behind it, two lights blinking.
+    bl, br, tr, tl = (176, 186), (214, 185), (210, 98), (180, 100)
+    a.path("ln ln--bold node", poly([bl, br, tr, tl], 1.4), draw=True)
+    left, right = slanted(bl, br, tr, tl)
+    for k in range(7):
+        y0, y1 = 108 + 11 * k, 115 + 11 * k
+        unit = [(left(y0) + 4, y0), (right(y0) - 4, y0), (right(y1) - 4, y1), (left(y1) + 4, y1)]
+        led = circle(right(y0) - 9, y0 + 3.5, 1.5)
+        if k % 2 == 0:
+            a.group([a.el("d", poly(unit, 0.5)), a.el("node", led)])
+        else:
+            a.path("ln2", poly(unit, 0.5))
+            a.flicker("y", circle(right(y0) - 9, y0 + 3.5, 2), c=k)
+    # The cable to the building, a loop on the way.
+    a.path("ln", curve([(178, 174), (166, 177), (158, 169), (162, 161), (170, 165), (164, 175), (151, 180)]),
+           draw=True)
+    # Releases going out: sheets flying from the servers over to the building.
+    start, end = (184, 94), (136, 70)
+    a.path("ln2 dash", curve([(188, 96), (174, 80), (156, 72), (138, 72)]))
+    for k in range(3):
+        x, y = lerp(start, end, k * 0.32)
+        sheet = [
+            a.el("ln node", poly([(x, y), (x + 10, y - 1), (x + 11, y + 12), (x + 1, y + 13)], 0.3)),
+            a.el("ln2", f"M{f(x + 3)} {f(y + 4)} h5 M{f(x + 3)} {f(y + 7.5)} h4"),
+        ]
+        a.loop("slide", sheet, dx=f"{f(end[0] - x)}px", dy=f"{f(end[1] - y)}px", c=k)
+    a.write()
+
+
+# ---- 2. Inditex: a planning board on an easel, one workstream marked, a dress form beside it --
+def step_inditex():
+    a = Art("step-2", 240, 200)
+    a.sky((30, 28, 11), [(70, 14, 2.5), (128, 20, 2), (168, 12, 2.5), (228, 30, 2), (230, 124, 2)], PAPER_MOON)
+    a.ground(186, flip=True)
+    a.path("ln", poly([(46, 142), (34, 186)], 1, closed=False) + " " + poly([(132, 140), (144, 186)], 1, closed=False),
+           draw=True)
+    a.path("ln2", poly([(90, 142), (92, 186)], 0.8, closed=False))
+    a.path("ln ln--bold node", poly([(22, 142), (152, 138), (148, 50), (26, 54)], 1.6), draw=True)
+    a.path("ln node", poly([(80, 52), (98, 51), (98, 44), (80, 45)], 0.4))
+    a.path("d", circle(34, 61, 1.8) + " " + circle(140, 57, 1.8))
+    # Weeks across, one bar per workstream; the highlighter on one of them.
+    a.path("ln2 dash", " ".join(f"M{x} 64 L{x + 0.5} 132" for x in (56, 82, 108, 134)))
+    rows = [(36, 70, 70), (48, 98, 81), (62, 122, 92), (40, 84, 103), (90, 138, 114), (56, 104, 125)]
+    for k, (x0, x1, y) in enumerate(rows):
+        bar = poly([(x0, y - 2.6), (x1, y - 3), (x1, y + 2.6), (x0, y + 3)], 0.3)
+        if k == 2:
+            # Left open, so the highlighter under it shows through.
+            a.path("yband", f"M{x0 - 3} {y} L{x1 + 3} {f(y - 0.4)}", draw=True)
+            a.path("ln", bar)
+        else:
+            a.path("ln node", bar)
+    # The dress form, a tape measure hanging round its neck.
+    torso = [(178, 80), (184, 73), (196, 70), (208, 73), (214, 80), (211, 94), (206, 106), (210, 118), (213, 130),
+             (196, 135), (179, 130), (182, 118), (186, 106), (181, 94), (178, 80)]
+    a.path("ln ln--bold node", curve(torso) + " Z", draw=True)
+    a.path("ln2", curve([(196, 72), (194, 100), (197, 133)]) + " " + curve([(186, 106), (196, 109), (206, 106)]))
+    a.path("ln node", poly([(192, 70), (200, 70), (200, 62), (192, 62)], 0.3))
+    a.path("d", circle(196, 59, 3.2))
+    a.path("ln ln--bold", poly([(196, 135), (196, 170)], 0.6, closed=False))
+    a.path("ln", curve([(196, 170), (186, 178), (178, 186)]) + " " + curve([(196, 170), (206, 178), (214, 186)])
+           + " M196 170 V186")
+    strands = [((189, 72), (193, 71), (186, 122), (182, 121)), ((199, 71), (203, 72), (212, 114), (208, 115))]
+    ticks = []
+    for tl_, tr_, br_, bl_ in strands:
+        for t in (0.2, 0.34, 0.48, 0.62, 0.76, 0.9):
+            p = lerp(tl_, bl_, t)
+            ticks.append(f"M{pt(p)} L{pt(lerp(p, lerp(tr_, br_, t), 0.55))}")
+    tape = [a.el("ln node", poly(s, 0.3)) for s in strands] + [a.el("ln2", " ".join(ticks))]
+    a.loop("swing", tape, ox="196px", oy="70px", c=0)
+    # Scissors left on the ground.
+    a.path("ln", circle(158, 180, 3.2) + " " + circle(166, 182.5, 3.2)
+           + " M160.5 177.6 L180 168 M168.8 180.4 L181 172.4")
+    a.write()
+
+
+# ---- 3. The rebuild: a patched lighthouse that stays lit, and a fence of uptime: posts that had
+# fallen on one side, standing on the other, the steady stretch marked --------------------------
+def step_rebuild():
+    a = Art("step-3", 240, 200)
+    a.sky((206, 28, 11), [(166, 14, 2.5), (232, 62, 2), (128, 10, 2), (20, 16, 2.5)], PAPER_MOON)
+    a.ground(186, flip=True)
+    bl, br, tr, tl = (50, 186), (92, 185), (84, 84), (58, 86)
+    a.path("ln ln--bold node", poly([bl, br, tr, tl], 1.4), draw=True)
+    left, right = slanted(bl, br, tr, tl)
+    a.group([a.el("d", poly([(left(y0), y0), (right(y0), y0), (right(y0 - 10), y0 - 10), (left(y0 - 10), y0 - 10)],
+                            0.3)) for y0 in (148, 114)])
+    # A patch, stitched on.
+    a.path("ln node", poly([(57, 170), (72, 169), (71, 156), (58, 157)], 0.6))
+    a.path("ln2", " ".join(f"M{f(x - 1.8)} {f(y - 1.8)} l3.6 3.6 M{f(x - 1.8)} {f(y + 1.8)} l3.6 -3.6"
+                           for x, y in [(61, 156.6), (66, 156.3), (71.4, 160), (71.6, 165)]))
+    a.path("d", poly([(66, 186), (78, 186), (78, 175), (72, 170), (66, 175)], 0.3))
+    a.path("ln node", poly([(67, 124), (75, 124), (75, 132), (67, 132)], 0.3))
+    # The gallery, the lantern, the roof.
+    a.path("ln node", poly([(52, 86), (90, 84), (91, 79), (51, 81)], 0.6))
+    a.path("ln2", " ".join(f"M{x} {f(80.5 - (x - 52) * 0.05)} v-7" for x in range(54, 90, 6)))
+    a.path("ln", poly([(52, 73), (90, 71)], 0.4, closed=False))
+    a.path("ln node", poly([(60, 79), (80, 78), (79, 61), (61, 62)], 0.6), draw=True)
+    a.path("y ln", circle(70, 70, 5))
+    a.path("ln node", poly([(56, 62), (84, 61), (70, 46)], 0.8))
+    a.path("ln", "M70 46 V39")
+    a.path("d", circle(70, 37.5, 1.8))
+    # The beams, sweeping.
+    beams = a.el("ln2", "M80 67 L156 50 M80 73 L158 88 M60 67 L8 52 M60 73 L6 86")
+    a.loop("swing", [beams], ox="70px", oy="70px", c=0)
+    # A ladder still leaning on it.
+    a.path("ln", poly([(98, 186), (87, 112)], 0.6, closed=False) + " " + poly([(107, 186), (96, 112)], 0.6, closed=False))
+    a.path("ln2", " ".join(f"M{f(98 - (186 - y) * 0.149)} {y} h9" for y in range(178, 116, -10)))
+    # The fence: fallen and crooked posts first, then a steady run with its rails, marked.
+    a.path("yband", "M168 166 L231 165", draw=True)
+    a.path("ln", poly([(166, 167), (232, 166)], 0.5, closed=False) + " " + poly([(166, 177), (232, 176)], 0.5,
+                                                                                  closed=False))
+    a.path("ln2", poly([(118, 172), (132, 177)], 0.4, closed=False) + " " + poly([(140, 170), (153, 175)], 0.4,
+                                                                                    closed=False))
+    posts = []
+    for k in range(13):
+        x = 118 + k * 9
+        if k < 6:
+            h, lean = R.uniform(9, 20), R.uniform(-9, 9)
+            if k == 3:
+                posts.append(poly([(x - 6, 185), (x + 12, 184), (x + 12, 181), (x - 6, 182)], 0.3))
+                continue
+        else:
+            h, lean = 24 + R.uniform(-0.8, 0.8), R.uniform(-0.6, 0.6)
+        posts.append(poly([(x - 2, 186), (x + 2, 186), (x + 2 + lean, 186 - h), (x - 2 + lean, 186 - h)], 0.2))
+    a.group([a.el("ln node", d) for d in posts])
+    a.write()
+
+
+# ---- 4. Maat: scales that weigh a feather against the stock, the agent's speech bubble, and the
+# order waiting for its stamp, the check marked --------------------------------------------------
+def step_maat():
+    a = Art("step-4", 240, 200)
+    a.sky((30, 28, 11), [(70, 12, 2.5), (126, 16, 2), (150, 36, 2), (232, 104, 2), (14, 78, 2)], PAPER_MOON)
+    a.ground(186, flip=True)
+    a.path("ln ln--bold node", poly([(90, 186), (130, 185), (125, 177), (95, 178)], 0.8), draw=True)
+    a.path("ln ln--bold", poly([(110, 177), (110, 72)], 0.8, closed=False), draw=True)
+    a.path("ln2", curve(spiral(110, 58, 7, 1.2, start=math.pi / 2, sign=-1)))
+    barbs = " ".join(f"M{pt(p)} l{f(-5 + k * 0.6)} {f(-2 - k * 0.3)}" for k, p in
+                     enumerate([(59, 106), (60, 100), (62, 94), (64, 88), (67, 82)]))
+    beam = [
+        a.el("ln ln--bold", poly([(60, 72), (160, 68)], 1, closed=False)),
+        a.el("ln2", "M62 72 L46 112 M62 72 L78 112 M158 68 L142 108 M158 68 L174 108"),
+        a.el("ln node", "M42 112 Q62 126 82 112 Z"),
+        a.el("ln node", "M138 108 Q158 122 178 108 Z"),
+        # The feather.
+        a.el("ln node", curve([(58, 112), (54, 100), (56, 88), (64, 78), (71, 72), (69, 84), (66, 96), (62, 108),
+                               (58, 112)]) + " Z"),
+        a.el("ln2", curve([(58, 114), (60, 100), (64, 86), (71, 72)]) + " " + barbs),
+        # The stock.
+        a.el("ln node", poly([(146, 108), (170, 107), (170, 96), (146, 97)], 0.3) + " "
+             + poly([(151, 96), (165, 96), (165, 87), (151, 87)], 0.3)),
+        a.el("d", poly([(152, 107.6), (156, 107.5), (156, 96.6), (152, 96.7)], 0.1) + " "
+             + poly([(160, 107.4), (164, 107.3), (164, 96.4), (160, 96.5)], 0.1)),
+    ]
+    a.loop("sway", beam, ox="110px", oy="70px")
+    a.path("d", circle(110, 70, 3))
+    # The agent's bubble, typing.
+    bubble = poly([(168, 44), (226, 40), (228, 72), (186, 75), (176, 86), (178, 75), (170, 74)], 0.8)
+    dots = "".join(f'<path class="d flicker" style="--c:{k}" d="{circle(182 + k * 8, 66, 1.8)}"/>' for k in range(3))
+    a.add('<g class="g"><g class="bob" style="--c:1">' + a.el("ln node", bubble)
+          + a.el("ln2", "M178 52 h38 M178 58.5 h28") + dots + "</g></g>")
+    # The order on the ground, its check, and the stamp held over it.
+    a.path("ln node", poly([(162, 186), (232, 184), (224, 166), (168, 168)], 0.6), draw=True)
+    a.path("ln2", "M174 172 h20 M172 177 h16 M171 182 h22")
+    a.path("yband", "M201 176 L206 180.5 L219 170", draw=True)
+    stamp = [
+        a.el("ln node", circle(196, 124, 4.5)),
+        a.el("ln node", poly([(194, 128), (198, 128), (199, 139), (193, 139)], 0.2)),
+        a.el("ln ln--bold node", poly([(184, 139), (208, 138), (207, 146), (185, 147)], 0.4)),
+        a.el("d", poly([(186, 147), (206, 146), (206, 149.5), (186, 150.5)], 0.1)),
+    ]
+    a.loop("bob", stamp, c=0)
+    a.write()
+
+
 if __name__ == "__main__":
-    for build in (computer, rack, office, tower, books, skills, education, press, internals, contact, night):
+    for build in (computer, rack, office, tower, books, skills, education, press, internals, contact, night,
+                  step_ibm, step_inditex, step_rebuild, step_maat):
         build()

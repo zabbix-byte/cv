@@ -53,7 +53,7 @@ Instead: "more than 50 enterprise B2B clients" rather than names; a comma, a col
 
 ## Color Palette
 
-One accent: the highlighter. Yellow is the default pen; a set of three more (pink, green, blue) gives each employer its own colour: IBM yellow, Inditex pink, Valerdat green, Dataxip blue. On the home chapter the set marks one piece of work per step. Everything else is paper and ink.
+One accent: the highlighter. Yellow is the default pen; a set of three more (pink, green, blue) gives each employer its own colour: IBM yellow, Inditex pink, Valerdat green, Dataxip blue. On the home chapter the set marks one piece of work per step, on its number and in its drawing. Everything else is paper and ink.
 
 ### Primary Colors
 
@@ -127,11 +127,11 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 
 ## Motion
 
-- One orchestrated moment per page: on the home page, the name setting, the field of dots, then the highlighter drawn left to right across the tagline; on the inner pages, the drawing next to the title printing in once, mark by mark.
+- One orchestrated moment per page: on the home page, the name setting, the field of dots (a night sky that prints the portrait, only in the hero), then the highlighter drawn left to right across the tagline; on the inner pages, the drawing next to the title printing in once, mark by mark.
 - A highlight in the text below the fold is drawn once, left to right, when it scrolls into view. Apart from the drawings below, nothing else moves on its own.
 - On Projects, the before-and-now bars grow once, row by row, and the drawing beside each pipeline step prints in once when a third of it is on screen. A few of them keep one small loop going while they stay in view (a file travelling down the feed, contracts being checked, tools answering) and stop when they leave it.
-- The ink drawings (below) work the same way: each prints in once, line by line, when it scrolls into view, and keeps one or two small loops going while it is on screen: a flame or a lit window that flickers, gears that turn, a spanner that swings on its nail, a letter or a scroll that floats, pallets and a truck that move off.
-- Scroll-linked motion only where it explains something: the field rearranging from ERP rows to warehouses to a forecast to order lines as the story advances.
+- The ink drawings (below) work the same way: each prints in once, line by line, when it scrolls into view, and keeps one or two small loops going while it is on screen: a flame or a lit window that flickers, gears that turn, a spanner that swings on its nail, a letter or a scroll that floats, pallets and a truck that move off, a clock hand that goes round, scales that sway.
+- Scroll-linked motion only where it explains something: on wide screens the home chapter (Work I'm proud of) holds still while its four pieces of work take turns, each with its ink drawing on the right, printed in as its step comes up.
 - Motion that answers an action (opening, expanding, confirming) is welcome. No fade-and-slide on every section, no hover effects on every card.
 - Reduced motion is respected: everything is shown in its final state, nothing scrubs with scroll, the highlighter is simply there.
 - Timing from the tokens: 160, 240 and 600 ms, easing cubic-bezier(0.22, 1, 0.36, 1).
@@ -141,7 +141,7 @@ WCAG 2.1 contrast, measured: ink on paper 14.05:1, secondary ink on paper 6.82:1
 - Hand-built SVG from the subject: ledger rules with text sitting on them, dot fields (one dot per product in a warehouse), order lines, sheets of paper.
 - Draw from real content: role dates, the stack matrix, a real headline. Never invent figures.
 - Each inner page has one drawing next to its title, inline SVG coloured by the site's CSS so it follows dark mode: Experience a timeline of employers, Projects stock turning into a forecast, Research the first bytes of a Windows executable read by the highlighter. Skills, Education and Press use an ink drawing instead (below). Hidden in Quick read and in print.
-- Ink drawings, for the personal and the playful: hand-drawn night scenes with a pale moon (the one highlighter), lines that bow and lean, ground that ends in a curl, a few black-and-white stripes, no words. One beside each paragraph of the story on the home page (the first computer taken apart, a rack and a router, a tall office and a small house far away, a tower built block by block, books by candlelight), a window with a spider beside Inside Windows, a mailbox beside Contact, a wall of tools for Skills, a stair of books up to the moon for Education, newspapers flying off for Press, and on Projects, after the pipeline, the whole path as one night scene: ERP files sliding into a machine, pallets on a belt to a warehouse, a truck leaving. Never a character or a scene from a film. Hidden in Quick read and in print.
+- Ink drawings, for the personal and the playful: hand-drawn night scenes with a pale moon (the one highlighter; paper where the drawing belongs to a step with its own pen), lines that bow and lean, ground that ends in a curl, a few black-and-white stripes, no words. One beside each paragraph of the story on the home page (the first computer taken apart, a rack and a router, a tall office and a small house far away, a tower built block by block, books by candlelight), one beside each piece of work in the home chapter, in that step's pen (a public building whose clock keeps going, with the servers behind it; a planning board and a dress form; a patched lighthouse and a fence that stands again; scales weighing a feather against the stock, and an order waiting for its stamp), a window with a spider beside Inside Windows, a mailbox beside Contact, a wall of tools for Skills, a stair of books up to the moon for Education, newspapers flying off for Press, and on Projects, after the pipeline, the whole path as one night scene: ERP files sliding into a machine, pallets on a belt to a warehouse, a truck leaving. Never a character or a scene from a film. Hidden in Quick read and in print.
 - Projects also draws each step of the pipeline (rules, ingest, forecast, optimizer, platform, agents) beside its paragraph, and the CV's before-and-now figures as bars to scale, read from `cv.LEDGER`. The drawings' words come from `cv.PIPELINE_ART` in each language; the only figures in them are the ones the steps state. Hidden in Quick read and in print; the bars stay, finished.
 - Light palette for share images; dark only where the context is dark (the dark GitHub header).
 - No gradient washes, no glassmorphism, no grey drop shadows, no glows, no emoji, no stock or AI-generated pictures.
@@ -165,7 +165,7 @@ Lowercase "vi" in STIX Two Text over a highlighter stroke, with the dot of the i
 | GitHub README card | `/github.svg?theme=light|dark` (`services/github_card.py`), fonts from `build_card_fonts.py` | 880 wide, live totals |
 | GitHub header | `static/img/brand/github-header.png`, `github-header-dark.png` | 1280 x 320 |
 | Page-head drawings | `templates/partials/heads/{experience,projects,research}.svg` | inline SVG |
-| Ink drawings | `templates/partials/ink/` from `build_ink_art.py`: `story-1` to `story-5`, `internals`, `contact`, `skills`, `education`, `press`, `night` | inline SVG, 200 x 200 (night 640 x 220) |
+| Ink drawings | `templates/partials/ink/` from `build_ink_art.py`: `story-1` to `story-5`, `step-1` to `step-4`, `internals`, `contact`, `skills`, `education`, `press`, `night` | inline SVG, 200 x 200 (internals 220, steps 240, skills, education and press 260 wide; night 640 x 220) |
 | Pipeline drawings | `templates/partials/pipeline/{rules,ingest,forecast,optimizer,platform,agents}.svg` from `build_pipeline_art.py`, Django templates worded by `cv.PIPELINE_ART` | inline SVG, 320 x 240 |
 | Hero portrait | `static/img/portrait/` from `build_portrait.py`: a halftone, dots that grow with the shadows on paper and with the light in dark mode | 88 cells wide |
 | Photos | `static/img/prints/` from `build_prints.py`: printed in the one ink, with a positive for dark mode; Dataxip on the experience page, the home rack beside the story; hidden in Quick read and print | 720 wide WebP |

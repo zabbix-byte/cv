@@ -875,7 +875,7 @@ a.badge:hover,
   padding-inline: 0;
 }
 
-/* The WebGL field (island) is a fixed layer behind the hero and the story chapter. */
+/* The WebGL field (island) is a fixed layer behind the hero. */
 .sku-field {
   position: fixed;
   inset: 0;
@@ -1008,8 +1008,7 @@ a.badge:hover,
   counter-reset: step;
   max-width: 46rem;
 }
-/* Each piece of work has its own highlighter, on its number here and on its stroke in the field
-   behind (sku-field.tsx reads the same four colours). */
+/* Each piece of work has its own highlighter, on its number and in its drawing. */
 .step {
   --step-marker: var(--color-marker);
   counter-increment: step;
@@ -1017,6 +1016,10 @@ a.badge:hover,
   align-content: start;
   grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: 0.25rem 1rem;
+}
+/* The number (::before) keeps the first column to itself. */
+.step > * {
+  grid-column: 2;
 }
 .step:nth-child(2) {
   --step-marker: var(--color-marker-pink);
@@ -1062,6 +1065,30 @@ a.badge:hover,
   width: fit-content;
   max-width: 100%;
 }
+/* Its ink drawing (docs/brand-src/build_ink_art.py), in the step's pen: above the text on phones,
+   beside it on wider screens, and large on the right while the chapter is pinned. home.ts plays
+   it as its step comes up; the markup is the finished drawing. */
+.step__art {
+  grid-column: 2;
+  grid-row: 1;
+  width: 9rem;
+  margin: 0 0 0.75rem;
+  --art-marker: var(--step-marker);
+}
+@media (min-width: 640px) {
+  .chapter__steps {
+    max-width: 60rem;
+  }
+  .step {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 12rem;
+  }
+  .step__art {
+    grid-column: 3;
+    grid-row: 1 / span 4;
+    width: 100%;
+    margin: 0 0 0 1rem;
+  }
+}
 .chapter.is-pinned {
   min-height: 100svh;
   display: grid;
@@ -1070,10 +1097,17 @@ a.badge:hover,
 }
 .chapter.is-pinned .chapter__steps {
   grid-template-areas: "stack";
-  max-width: min(46rem, 44vw);
+  max-width: none;
 }
 .chapter.is-pinned .step {
   grid-area: stack;
+  grid-template-columns: 2.5rem minmax(0, 27rem) minmax(0, 1fr);
+}
+.chapter.is-pinned .step__art {
+  align-self: center;
+  justify-self: center;
+  width: min(100% - 3rem, 30rem);
+  margin: 0 0 0 3rem;
 }
 .chapter__progress {
   display: none;
@@ -1945,8 +1979,9 @@ a.badge:hover,
 .art .dot.ping {
   fill: var(--company-valerdat);
 }
+/* The highlighter, or the pen of the step a drawing belongs to (.step__art). */
 .art .y {
-  fill: var(--color-marker);
+  fill: var(--art-marker, var(--color-marker));
 }
 .art--ink .ln {
   stroke-width: 1.5;
@@ -1956,7 +1991,7 @@ a.badge:hover,
 }
 .art .yband {
   fill: none;
-  stroke: var(--color-marker);
+  stroke: var(--art-marker, var(--color-marker));
   stroke-width: 7;
   stroke-linecap: round;
 }
@@ -1969,7 +2004,9 @@ a.badge:hover,
   transform-box: fill-box;
   transform-origin: center;
 }
-.art .swing {
+.art .swing,
+.art .turn,
+.art .sway {
   transform-box: view-box;
   transform-origin: var(--ox) var(--oy);
 }
@@ -2050,6 +2087,20 @@ a.badge:hover,
   }
   .art-on.is-live .art .slide--slow {
     animation-duration: 6s;
+  }
+  .art-on.is-live .art .turn {
+    animation: art-spin 12s linear infinite;
+  }
+  .art-on.is-live .art .sway {
+    animation: art-sway 3.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes art-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
   }
 }
 @keyframes art-spin {

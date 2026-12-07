@@ -48,6 +48,7 @@
       <h3>{{ item.title }}</h3>
       <p>{{ item.text|smart }}</p>
       {% if item.machine %}<p class="machine">{{ item.machine }}</p>{% endif %}
+      <figure class="step__art" aria-hidden="true">{% with n=forloop.counter|stringformat:"d" %}{% include "partials/ink/step-"|add:n|add:".svg" %}{% endwith %}</figure>
     </li>
     {% endfor %}
   </ol>

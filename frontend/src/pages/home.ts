@@ -1,5 +1,5 @@
 // Home choreography. One orchestrated moment on load (the name), then scroll-linked work that
-// explains something: the chapter that turns ERP rows into a purchase order, the ledger marks,
+// explains something: the chapter of four pieces of work and their drawings, the ledger marks,
 // the path rail. Everything reverts on Quick read, reduced motion or a breakpoint change.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,16 +10,10 @@ import { MODE_EVENT } from "../core/mode";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-/** Which step of the chapter is showing, 0..3 with fractions in between (read by sku-field). */
-export const STAGE_EVENT = "sku:stage";
 export const STACK_EVENT = "stack:focus";
 
 const ease = "expo.out";
 let teardown: (() => void) | null = null;
-
-function emitStage(value: number) {
-  window.dispatchEvent(new CustomEvent<number>(STAGE_EVENT, { detail: value }));
-}
 
 function revealSplitTargets() {
   document.querySelectorAll<HTMLElement>("[data-split], [data-intro]").forEach((el) => {
@@ -56,7 +50,10 @@ function setup(): () => void {
       undo.push(heroIntro());
       ledgerMarks();
       pathRail();
-      if (wide) undo.push(chapterPinned());
+      // Undone in order: unpinning lets every drawing count again, then stopping clears them all.
+      const art = stepArt();
+      if (wide) undo.push(chapterPinned(art.show));
+      undo.push(art.stop);
       if (wide && hasFinePointer()) undo.push(magnetic());
 
       return () => {
@@ -86,7 +83,6 @@ function setup(): () => void {
   return () => {
     document.removeEventListener("click", onBadge);
     mm.revert();
-    emitStage(0);
   };
 }
 
@@ -135,11 +131,55 @@ function heroIntro() {
 }
 
 /**
- * The story chapter. Pinned on wide screens: steps take turns in one cell while the field
- * behind them rearranges (servers, a plan, uptime, a conversation). The stage goes out as
- * an event so the WebGL island stays decoupled from this file.
+ * The ink drawing of each step prints in once its step is on screen, and its loops run while it
+ * stays there. While the chapter is pinned the steps share one place, so only the step on show
+ * counts (show(i)); show(null) lets every step count again. The markup is the finished drawing:
+ * that is what stays without this (Quick read, print, reduced motion).
  */
-function chapterPinned() {
+function stepArt() {
+  const figures = gsap.utils.toArray<HTMLElement>(".chapter .step__art");
+  const inView = new Set<HTMLElement>();
+  let current: number | null = null;
+  const sync = () =>
+    figures.forEach((fig, i) => {
+      const live = inView.has(fig) && (current === null || current === i);
+      fig.classList.toggle("is-live", live);
+      if (live) fig.classList.add("is-seen");
+    });
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const fig = e.target as HTMLElement;
+        if (e.isIntersecting) inView.add(fig);
+        else inView.delete(fig);
+      }
+      sync();
+    },
+    { threshold: 0.3 },
+  );
+  figures.forEach((fig) => {
+    fig.classList.add("art-on");
+    io.observe(fig);
+  });
+  return {
+    show(i: number | null) {
+      if (i === current) return;
+      current = i;
+      sync();
+    },
+    stop() {
+      io.disconnect();
+      inView.clear();
+      figures.forEach((fig) => fig.classList.remove("art-on", "is-seen", "is-live"));
+    },
+  };
+}
+
+/**
+ * The story chapter. Pinned on wide screens: steps take turns in one cell, the text on the left
+ * and its drawing on the right, which plays when its step comes up.
+ */
+function chapterPinned(show: (step: number | null) => void) {
   const chapter = document.querySelector<HTMLElement>(".chapter");
   const steps = gsap.utils.toArray<HTMLElement>(".chapter .step");
   const bar = document.querySelector<HTMLElement>(".chapter__progress span");
@@ -172,16 +212,14 @@ function chapterPinned() {
   });
   tl.to({}, { duration: 0.5 }, last);
 
-  // The field holds layout i while step i reads, and morphs during the hand-over.
-  const stageAt = (t: number) => {
-    const i = Math.floor(t);
-    if (i >= last) return last;
-    const f = gsap.utils.clamp(0, 1, (t - i - 0.5) / 0.5);
-    return i + f * f * (3 - 2 * f);
-  };
-  tl.eventCallback("onUpdate", () => emitStage(stageAt(tl.time())));
+  // Step i comes in at i - 0.27: its drawing starts as it does.
+  show(0);
+  tl.eventCallback("onUpdate", () => show(gsap.utils.clamp(0, last, Math.floor(tl.time() + 0.27))));
 
-  return () => chapter.classList.remove("is-pinned");
+  return () => {
+    show(null);
+    chapter.classList.remove("is-pinned");
+  };
 }
 
 /** Each "now" figure gets the highlighter once, drawn left to right like a pen stroke. */
