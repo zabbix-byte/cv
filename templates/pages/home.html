@@ -86,7 +86,7 @@
     <article class="sheet sheet--{{ item.size }}" id="internals-{{ item.id }}" aria-labelledby="internals-{{ item.id }}-name">
       <h3 class="sheet__name" id="internals-{{ item.id }}-name"><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }}</a></h3>
       <p class="sheet__what">{{ item.what|smart }}</p>
-      <p class="sheet__result"><span class="mark">{{ item.tag }}</span></p>
+      <p class="sheet__result machine">{{ item.tag }}</p>
       <div class="sheet__how" data-island="system-sheet">
         <details>
           <summary>How it works</summary>

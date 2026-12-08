@@ -112,6 +112,11 @@
     </footer>
     {% endblock %}
 
+    <a class="button to-top no-print" href="#top" data-to-top>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 13.5V2.5M3.5 7 8 2.5 12.5 7"/></svg>
+      <span class="max-sm:sr-only">{{ ui.to_top }}</span>
+    </a>
+
     <script src="{% static 'js/tracker.js' %}" defer></script>
     {% block scripts %}{% endblock %}
   </body>

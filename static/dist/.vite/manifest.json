@@ -69,7 +69,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-B6_VFwe3.js",
+    "file": "assets/main-CFF7jqkO.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -85,7 +85,7 @@
       "src/islands/scroll-art.ts"
     ],
     "css": [
-      "assets/main-DuWzH0l2.css"
+      "assets/main-DMIF9zUz.css"
     ]
   },
   "src/pages/home.ts": {

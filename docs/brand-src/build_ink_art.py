@@ -4,9 +4,10 @@ that curls, a few stripes.
     python -X utf8 docs/brand-src/build_ink_art.py
 
 Writes templates/partials/ink/<name>.svg:
-- story-1 to story-5, beside each paragraph of cv.STORY on the home page, in order: the first
+- story-1 to story-4, beside each paragraph of cv.STORY on the home page, in order: the first
   computer taken apart; a server rack and a router; a tall office and a small house far away (the
-  first remote job); a tower built block by block; books by candlelight;
+  first remote job); a tower built block by block. (A fifth, books by candlelight, is still drawn
+  but no longer written: see books());
 - internals and contact, on the home page: a window with a spider, a mailbox;
 - skills, education and press, beside the title of those pages: a wall of tools, a stair of books
   up to the moon with two scrolls, newspapers flying off;
@@ -375,7 +376,8 @@ def books():
                                                                                      closed=False))
     a.path("d", poly([(166, 173), (181, 172.5), (173.5, 162)], 0.3))
     a.path("ln2", "M173 150v12")
-    a.write()
+    # Not written: the story has four parts now. It is still drawn, so the shared random reaches
+    # the drawings after it in the same state and they come out the same.
 
 
 # ---- Skills: a wall of tools, a spanner swinging on its nail, a bench below -------------------

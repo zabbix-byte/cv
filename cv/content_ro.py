@@ -22,8 +22,8 @@ PROFILE = [
     "construit o platformă de planificare la Inditex, iar la Valerdat am trecut de la Founding Engineer "
     "la CTO, conducând o echipă de până la 8 ingineri.",
 ]
-# Site only: each employer in the profile behind its own pen, the colours the home chapter and
-# the inner pages use for it.
+# Each employer in the profile behind its own pen, the colours the home chapter and the inner
+# pages use for it. The PDF sets the same phrases in bold.
 PROFILE_MARKS = [
     ("am ținut în funcțiune servicii publice la IBM", "ibm"),
     ("am construit o platformă de planificare la Inditex", "inditex"),
@@ -41,7 +41,8 @@ VALERDAT = {
     "org": "Valerdat",
     "url": "https://valerdat.com",
     "dates": "nov. 2021 – prezent",
-    # Site only: the phrase each block puts behind the highlighter (one per role or stage).
+    # The phrase each block puts behind the highlighter (one per role or stage), and in bold in the
+    # PDF: the result to take away, or what was built where there is no number.
     "mark": "de la 2 companii la peste 50 de clienți corporativi B2B",
     # Whole-tenure results sit under the company, so they don't read as CTO-only.
     "overview": [
@@ -100,7 +101,7 @@ VALERDAT = {
             "id": "founding",
             "title": "Founding Engineer",
             "dates": "nov. 2021 – oct. 2023",
-            "mark": "de la zero",
+            "mark": "Am construit de la zero nucleul platformei",
             "bullets": [
                 "Am construit de la zero nucleul platformei: backend-ul, aplicația web și infrastructura "
                 "cloud pe AWS.",
@@ -519,12 +520,11 @@ STORY = [
     "lucrează cu adevărat.",
     "De la sfârșitul lui 2021 lucrez la Valerdat, a cărei platformă ajută companiile să decidă ce "
     "să cumpere, și cât, pentru fiecare dintre depozitele lor. Am intrat ca Founding Engineer și "
-    "am construit-o de la primele linii de cod. Ca Tech Lead am reconstruit-o de la un capăt la "
-    "altul până a devenit fiabilă, iar astăzi, ca CTO, construiesc Maat, un agent AI cu care "
-    "achizitorii își descriu procesul de achiziții în limbaj natural și apoi îl automatizează.",
-    "Am început o licență în informatică la The Open University, dar munca nu-mi mai lăsa timp "
-    "pentru ea, așa că am pus-o în pauză. Între timp mă pregătesc pentru două certificări: "
-    "Databricks Data Engineer Professional și AWS Solutions Architect Professional.",
+    "am construit-o de la primele linii de cod, iar ca Tech Lead am reconstruit-o de la un capăt "
+    "la altul până a devenit fiabilă. În paralel urmam licența în informatică la The Open "
+    "University, pe care am pus-o în pauză când am devenit CTO. Astăzi construiesc Maat, un agent "
+    "AI cu care achizitorii își descriu procesul de achiziții în limbaj natural și apoi îl "
+    "automatizează.",
 ]
 # Site only: the phrase the story puts behind the highlighter.
 STORY_MARK = "să-l desfac ca să văd cum funcționează"

@@ -26,8 +26,8 @@ PROFILE = [
     "my own time. At work I've kept public services running at IBM, built a planning platform at "
     "Inditex, and at Valerdat went from founding engineer to CTO, leading a team of up to 8 engineers.",
 ]
-# Site only: each employer in the profile behind its own pen, the colours the home chapter and
-# the inner pages use for it.
+# Each employer in the profile behind its own pen, the colours the home chapter and the inner
+# pages use for it. The PDF sets the same phrases in bold.
 PROFILE_MARKS = [
     ("kept public services running at IBM", "ibm"),
     ("built a planning platform at Inditex", "inditex"),
@@ -45,7 +45,8 @@ VALERDAT = {
     "org": "Valerdat",
     "url": "https://valerdat.com",
     "dates": "Nov 2021 – Present",
-    # Site only: the phrase each block puts behind the highlighter (one per role or stage).
+    # The phrase each block puts behind the highlighter (one per role or stage), and in bold in the
+    # PDF: the result to take away, or what was built where there is no number.
     "mark": "from 2 companies to more than 50 enterprise B2B clients",
     # Whole-tenure results sit under the company, so they don't read as CTO-only.
     "overview": [
@@ -102,7 +103,7 @@ VALERDAT = {
             "id": "founding",
             "title": "Founding Engineer",
             "dates": "Nov 2021 – Oct 2023",
-            "mark": "from the ground up",
+            "mark": "Built the platform's core from the ground up",
             "bullets": [
                 "Built the platform's core from the ground up: the backend, the web app and the cloud "
                 "infrastructure on AWS.",
@@ -507,12 +508,10 @@ STORY = [
     "department uses every day taught me to design for the way people actually work.",
     "Since the end of 2021 I've been at Valerdat, whose platform helps companies decide what to "
     "buy, and how much, for each of their warehouses. I joined as founding engineer and built it "
-    "from the first lines. As technical lead I rebuilt it end to end until it was reliable, and "
-    "today, as CTO, I'm building Maat, an AI agent that lets buyers describe their purchasing "
-    "process in plain language and then automate it.",
-    "I started a Computer Science degree with The Open University, but work left me no time for "
-    "it, so I've put it on hold. In the meantime I'm preparing for two certifications: Databricks "
-    "Data Engineer Professional and AWS Solutions Architect Professional.",
+    "from the first lines, and as technical lead I rebuilt it end to end until it was reliable. In "
+    "parallel I was studying Computer Science with The Open University, a degree I put on hold "
+    "when I became CTO. Today I'm building Maat, an AI agent that lets buyers describe their "
+    "purchasing process in plain language and then automate it.",
 ]
 # Site only: the phrase the story puts behind the highlighter.
 STORY_MARK = "take it apart to see how it worked"

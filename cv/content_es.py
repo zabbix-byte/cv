@@ -22,8 +22,8 @@ PROFILE = [
     "plataforma de planificación en Inditex y en Valerdat he pasado de Founding Engineer a CTO, al "
     "frente de un equipo de hasta 8 ingenieros.",
 ]
-# Site only: each employer in the profile behind its own pen, the colours the home chapter and
-# the inner pages use for it.
+# Each employer in the profile behind its own pen, the colours the home chapter and the inner
+# pages use for it. The PDF sets the same phrases in bold.
 PROFILE_MARKS = [
     ("he mantenido en marcha servicios públicos en IBM", "ibm"),
     ("he construido una plataforma de planificación en Inditex", "inditex"),
@@ -41,7 +41,8 @@ VALERDAT = {
     "org": "Valerdat",
     "url": "https://valerdat.com",
     "dates": "nov. 2021 – actualidad",
-    # Site only: the phrase each block puts behind the highlighter (one per role or stage).
+    # The phrase each block puts behind the highlighter (one per role or stage), and in bold in the
+    # PDF: the result to take away, or what was built where there is no number.
     "mark": "de 2 empresas a más de 50 clientes empresariales B2B",
     # Whole-tenure results sit under the company, so they don't read as CTO-only.
     "overview": [
@@ -102,7 +103,7 @@ VALERDAT = {
             "id": "founding",
             "title": "Founding Engineer",
             "dates": "nov. 2021 – oct. 2023",
-            "mark": "desde cero",
+            "mark": "Construí el núcleo de la plataforma desde cero",
             "bullets": [
                 "Construí el núcleo de la plataforma desde cero: el backend, la aplicación web y la "
                 "infraestructura en la nube sobre AWS.",
@@ -523,12 +524,10 @@ STORY = [
     "diseñar para la forma en que la gente trabaja de verdad.",
     "Desde finales de 2021 estoy en Valerdat, cuya plataforma ayuda a las empresas a decidir qué "
     "comprar, y cuánto, para cada uno de sus almacenes. Entré como Founding Engineer y la construí "
-    "desde las primeras líneas. Como Tech Lead la rehíce de principio a fin hasta hacerla fiable, "
-    "y hoy, como CTO, estoy construyendo Maat, un agente de IA con el que los compradores "
-    "describen su proceso de compras en lenguaje natural y después lo automatizan.",
-    "Empecé un grado en Informática en The Open University, pero el trabajo no me dejaba tiempo, "
-    "así que lo he puesto en pausa. Mientras tanto me preparo para dos certificaciones: Databricks "
-    "Data Engineer Professional y AWS Solutions Architect Professional.",
+    "desde las primeras líneas, y como Tech Lead la rehíce de principio a fin hasta hacerla "
+    "fiable. En paralelo cursaba el grado en Informática de The Open University, que puse en "
+    "pausa cuando pasé a ser CTO. Hoy estoy construyendo Maat, un agente de IA con el que los "
+    "compradores describen su proceso de compras en lenguaje natural y después lo automatizan.",
 ]
 # Site only: the phrase the story puts behind the highlighter.
 STORY_MARK = "desmontarlo para ver cómo funcionaba"

@@ -52,6 +52,18 @@ pdfmetrics.registerFontFamily(_FONT, normal=_FONT, bold=_FONT_BOLD, italic=_FONT
 _BULLET_FONT = "Symbol"
 
 
+def bolded(text, phrases):
+    """Escape `text` for ReportLab, with each phrase in `phrases` in bold: the phrases the site puts
+    behind the highlighter (the `marked` filter), so paper and screen point at the same things.
+    `phrases` is one phrase, or a list of phrases or (phrase, company) pairs; any not in this text
+    are skipped."""
+    text = escape(text)
+    for item in [phrases] if isinstance(phrases, str) else phrases or ():
+        phrase = escape(item if isinstance(item, str) else item[0])
+        text = text.replace(phrase, f"<b>{phrase}</b>", 1)
+    return text
+
+
 class CVPDFGenerator:
     """Quiet, editorial two-page CV, in one language."""
 
@@ -211,21 +223,16 @@ class CVPDFGenerator:
         ]
 
     def _summary(self):
-        def bold_names(text):
-            text = escape(text)
-            for name in ("Valerdat", "Inditex", "IBM"):
-                text = text.replace(name, f"<b>{name}</b>", 1)
-            return text
-
         first, second = self.cv.PROFILE
+        marks = self.cv.PROFILE_MARKS
         press = escape(self.words["press"]) + " · ".join(
             f'<a href="{escape(url)}" color="#737373"><u>{escape(label)}</u></a>'
             for label, url, _ in self.cv.PRESS
         )
         return self._section_header("profile") + [
-            Paragraph(bold_names(first), self.styles["Summary"]),
+            Paragraph(bolded(first, marks), self.styles["Summary"]),
             Spacer(1, 2),
-            Paragraph(bold_names(second), self.styles["Summary"]),
+            Paragraph(bolded(second, marks), self.styles["Summary"]),
             Spacer(1, 3),
             Paragraph(press, self.styles["Tech"]),
             Spacer(1, 2),
@@ -247,36 +254,36 @@ class CVPDFGenerator:
         ]))
         return head
 
-    def _exp_entry(self, role, company, dates, bullets):
+    def _exp_entry(self, role, company, dates, bullets, mark=None):
         flow = [self._dated_row(f"{escape(role)} · {escape(company)}", dates)]
         for b in bullets:
-            flow.append(Paragraph(escape(b), self.styles["ExpBullet"], bulletText="•"))
+            flow.append(Paragraph(bolded(b, mark), self.styles["ExpBullet"], bulletText="•"))
         flow.append(Spacer(1, 5))
         return KeepTogether(flow)
 
-    def _stage(self, title, dates, bullets, lead=None):
+    def _stage(self, title, dates, bullets, mark=None, lead=None):
         """One Valerdat stage, kept on a single page; `lead` rows go above it (the company row)."""
         flow = list(lead or [])
         flow.append(self._dated_row(escape(title), dates, "Stage", 8, "StageDate"))
-        flow += [Paragraph(escape(b), self.styles["StageBullet"], bulletText="•") for b in bullets]
+        flow += [Paragraph(bolded(b, mark), self.styles["StageBullet"], bulletText="•") for b in bullets]
         return KeepTogether(flow)
 
     def _valerdat(self):
         # Whole-tenure results sit under the company row, so they don't read as CTO-only.
         v = self.cv.VALERDAT
         company = [self._dated_row(v["org"], v["dates"])]
-        company += [Paragraph(escape(b), self.styles["ExpBullet"], bulletText="•") for b in v["overview"]]
+        company += [Paragraph(bolded(b, v["mark"]), self.styles["ExpBullet"], bulletText="•") for b in v["overview"]]
         company.append(Spacer(1, 3))
         stages = []
         for i, stage in enumerate(v["stages"]):
             lead = company if i == 0 else None
-            stages.append(self._stage(stage["title"], stage["dates"], stage["bullets"], lead=lead))
+            stages.append(self._stage(stage["title"], stage["dates"], stage["bullets"], stage["mark"], lead=lead))
         return stages + [Spacer(1, 2)]
 
     def _experience(self):
         entries = [*self._valerdat()]
         for role in self.cv.ROLES:
-            entries.append(self._exp_entry(role["title"], role["org"], role["dates"], role["bullets"]))
+            entries.append(self._exp_entry(role["title"], role["org"], role["dates"], role["bullets"], role["mark"]))
         return self._section_header("experience") + entries
 
     def _skills_block(self):
