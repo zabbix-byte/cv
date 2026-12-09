@@ -5,6 +5,7 @@
 import {
   Fragment,
   StrictMode,
+  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -21,6 +22,20 @@ import { createRoot } from "react-dom/client";
 import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY, type Topic } from "./data";
 import { LangContext, loadDict, useTr, type Dict, type Langs } from "./i18n";
 import { PRACTICE } from "./practice";
+import {
+  BADGES,
+  BOSS_LIVES,
+  XP_LAB,
+  answer as gameAnswer,
+  boss as gameBoss,
+  lab as gameLab,
+  level,
+  newGame,
+  stars,
+  type Ctx,
+  type Game,
+  type GameEvent,
+} from "./game";
 import type { Diagram, Experiment, Practice } from "./practice/types";
 import "./study.css";
 
@@ -55,6 +70,9 @@ type Progress = {
   p: Record<number, boolean>;
   l: Record<number, boolean>;
   r: Record<string, boolean>;
+  /** a: the option chosen last time for each check (its index in the data, not on screen). */
+  a: Record<string, number>;
+  g: Game;
 };
 
 const MODE_NAME: Record<Mode, string> = { exam: "Examen", quick: "Práctica rápida", dom: "Práctica por dominio" };
@@ -193,6 +211,7 @@ const TABS: [string, string][] = [
   ["estudiar", "Estudiar"],
   ["recursos", "Recursos"],
   ["plan", "Plan"],
+  ["logros", "Logros"],
 ];
 
 function Header({ view }: { view: string }) {
@@ -786,26 +805,157 @@ const topicsOf = (n: number): FullTopic[] => (STUDY[n] ?? []).map((tp) => ({ ...
 /** Indexes in Q of the bank questions that check a topic, found by their concept. */
 const checksOf = (tp: FullTopic) => (tp.q ?? []).flatMap((k) => Q.flatMap((q, i) => (q.k === k ? [i] : [])));
 
+/** Every check and challenge key per domain, for the badges. */
+const KEYS_BY_DOMAIN: Record<number, string[]> = Object.fromEntries(
+  DOM.map((d) => [
+    d.n,
+    [...new Set(topicsOf(d.n).flatMap((tp, i) => [...checksOf(tp).map((qi) => "q-" + qi), ...(tp.r ?? []).map((_, j) => `c-${d.n}-${i}-${j}`)]))],
+  ]),
+);
+
+/** What practice reports to the game: an answer (with the option chosen), an experiment done, a boss result. */
+type Play = { answer: (key: string, orig: number, ok: boolean) => void; lab: (key: string) => void; boss: (dn: number, pct: number) => void };
+const PlayContext = createContext<Play>({ answer: () => {}, lab: () => {}, boss: () => {} });
+
+/** Level, XP, streak, days in a row and badges, under the header. */
+function Hud({ g }: { g: Game }) {
+  const l = level(g.xp);
+  const won = Object.keys(g.b).length;
+  return (
+    <div className="st-hud">
+      <div className="st-wrap st-hud__in">
+        <a className="st-hud__lvl" href="#logros" title="Ver logros">
+          <span className="st-num">Nv {l.n}</span> {l.name}
+        </a>
+        <span className="st-hud__xp" title={l.to == null ? "Nivel máximo" : `${l.to - g.xp} XP para el siguiente nivel`}>
+          <span className="st-hud__bar" style={{ "--w": l.frac } as CSSProperties} aria-hidden />
+          <span className="st-num">
+            {g.xp}
+            {l.to != null && `/${l.to}`} XP
+          </span>
+        </span>
+        <span className={"st-hud__chip" + (g.streak >= 3 ? " is-hot" : "")} title="Aciertos seguidos">
+          🔥 <span className="st-num">{g.streak}</span>
+        </span>
+        <span className="st-hud__chip" title="Días seguidos estudiando">
+          📅 <span className="st-num">{g.days}</span>
+        </span>
+        <a className="st-hud__chip" href="#logros" title="Medallas">
+          🏅 <span className="st-num">
+            {won}/{BADGES.length}
+          </span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+type Toast = { id: number; e: GameEvent };
+
+function Toasts({ list }: { list: Toast[] }) {
+  return (
+    <div className="st-toasts" role="status" aria-live="polite">
+      {list.map((t) => (
+        <p key={t.id} className={"st-toast is-" + t.e.kind}>
+          {t.e.text}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** Badges, stars per domain and the numbers of the game. */
+function Achievements({ st }: { st: Progress }) {
+  const g = st.g;
+  const l = level(g.xp);
+  const all = Object.values(KEYS_BY_DOMAIN).flat();
+  const right = new Set(all.filter((k) => g.w[k])).size;
+  return (
+    <main className="st-wrap st-main">
+      <h1 className="st-title st-title--sm">Logros</h1>
+      <p className="st-lead">
+        Nivel {l.n}, {l.name}: {g.xp} XP. Ganas {10} XP la primera vez que aciertas cada pregunta o reto, {XP_LAB} por
+        cada experimento hecho en Databricks y 50 por cada estrella nueva de un jefe.
+      </p>
+      <ul className="st-stats">
+        <li>
+          <b className="st-num">{right}</b> de {new Set(all).size} preguntas y retos acertados
+        </li>
+        <li>
+          <b className="st-num">{g.best}</b> mejor racha
+        </li>
+        <li>
+          <b className="st-num">{g.days}</b> días seguidos
+        </li>
+        <li>
+          <b className="st-num">{Object.keys(g.labs).length}</b> experimentos hechos
+        </li>
+      </ul>
+
+      <h2 className="st-h2">Jefes por dominio</h2>
+      <ol className="st-bosses">
+        {DOM.map((d) => {
+          const keys = KEYS_BY_DOMAIN[d.n] ?? [];
+          const done = keys.filter((k) => g.w[k]).length;
+          return (
+            <li key={d.n}>
+              <a href={"#estudiar-s" + d.n}>
+                <span className="st-num">S{d.n}</span> {d.es}
+              </a>
+              <span className="st-stars">
+                {"★".repeat(stars(g.boss[d.n]))}
+                <span className="st-stars__off">{"★".repeat(3 - stars(g.boss[d.n]))}</span>
+              </span>
+              <span className="st-num st-note">
+                {done}/{keys.length}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+      <h2 className="st-h2">Medallas</h2>
+      <ul className="st-badges">
+        {BADGES.map((b) => (
+          <li key={b.id} className={g.b[b.id] ? "is-won" : undefined}>
+            <span className="st-badges__icon" aria-hidden>
+              {g.b[b.id] ? "🏅" : "🔒"}
+            </span>
+            <span>
+              <b>{b.name}</b>
+              <span className="st-note">{b.desc}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
 /** One multiple-choice check answered in place: options shuffled, every reason shown on answering. */
 function Choice({
   stem,
   code,
   o,
+  saved,
   onAnswer,
   again = true,
 }: {
   stem: string;
   code?: string;
   o: [string, string][];
-  onAnswer?: (ok: boolean) => void;
+  /** The option chosen last time (index in o), shown as answered. */
+  saved?: number;
+  onAnswer?: (orig: number, ok: boolean) => void;
   again?: boolean;
 }) {
   const [order, setOrder] = useState(() => shuffle(o.map((_, k) => k)));
-  const [chosen, setChosen] = useState<number | null>(null);
+  const [chosen, setChosen] = useState<number | null>(() => (saved != null && saved < o.length ? order.indexOf(saved) : null));
+  const restored = saved != null && chosen != null && order[chosen] === saved;
   const pick = (pos: number) => {
     if (chosen != null) return;
     setChosen(pos);
-    onAnswer?.(order[pos] === 0);
+    onAnswer?.(order[pos], order[pos] === 0);
   };
   const ok = chosen != null && order[chosen] === 0;
 
@@ -844,6 +994,7 @@ function Choice({
       </ol>
       <div className="st-q__tools">
         {chosen != null && <span className={"st-try__verdict " + (ok ? "is-ok" : "is-bad")}>{ok ? "Acertaste" : "Fallaste"}</span>}
+        {restored && <span className="st-note st-try__saved">Tu respuesta guardada</span>}
         {chosen != null && again && (
           <button
             className="st-btn st-btn--sm"
@@ -861,7 +1012,7 @@ function Choice({
 }
 
 /** A notebook cell to copy into Databricks, and the steps to break it. */
-function Lab({ e }: { e: Experiment }) {
+function Lab({ e, done, onDone }: { e: Experiment; done: boolean; onDone: () => void }) {
   const [copied, setCopied] = useState(false);
   const copy = () => {
     navigator.clipboard?.writeText(e.code).then(
@@ -889,6 +1040,11 @@ function Lab({ e }: { e: Experiment }) {
           </li>
         ))}
       </ol>
+      <p className="st-row">
+        <button className={"st-btn st-btn--sm" + (done ? " is-on" : "")} aria-pressed={done} disabled={done} onClick={onDone}>
+          {done ? "Hecho en Databricks ✓" : `Lo he hecho en Databricks (+${XP_LAB} XP)`}
+        </button>
+      </p>
     </>
   );
 }
@@ -1012,14 +1168,15 @@ function Figure({ g }: { g: Diagram }) {
 }
 
 /** Checks, challenges and the experiment of a topic, below its notes. */
-function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: FullTopic; st: Progress; setSt: SetProgress }) {
+function TopicPractice({ dn, i, tp, st }: { dn: number; i: number; tp: FullTopic; st: Progress }) {
+  const play = useContext(PlayContext);
   const [missed, setMissed] = useState(false);
   const checks = checksOf(tp);
   const keys = [...checks.map((qi) => "q-" + qi), ...(tp.r ?? []).map((_, j) => `c-${dn}-${i}-${j}`)];
   if (!keys.length && !tp.e) return null;
   const right = keys.filter((k) => st.r[k]).length;
-  const record = (key: string) => (ok: boolean) => {
-    setSt((p) => ({ ...p, r: { ...p.r, [key]: ok } }));
+  const record = (key: string) => (orig: number, ok: boolean) => {
+    play.answer(key, orig, ok);
     if (!ok) setMissed(true);
   };
   const review = () => document.getElementById(`t-${dn}-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1035,7 +1192,7 @@ function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: Fu
         <>
           <h3>Comprueba: preguntas tipo examen</h3>
           {checks.map((qi) => (
-            <Choice key={qi} stem={Q[qi].q} code={Q[qi].code} o={Q[qi].o} onAnswer={record("q-" + qi)} />
+            <Choice key={qi} stem={Q[qi].q} code={Q[qi].code} o={Q[qi].o} saved={st.a["q-" + qi]} onAnswer={record("q-" + qi)} />
           ))}
         </>
       )}
@@ -1043,7 +1200,7 @@ function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: Fu
         <>
           <h3>Predice qué pasa</h3>
           {tp.r.map((c, j) => (
-            <Choice key={j} stem={c.q} code={c.code} o={c.o} onAnswer={record(`c-${dn}-${i}-${j}`)} />
+            <Choice key={j} stem={c.q} code={c.code} o={c.o} saved={st.a[`c-${dn}-${i}-${j}`]} onAnswer={record(`c-${dn}-${i}-${j}`)} />
           ))}
         </>
       )}
@@ -1058,7 +1215,7 @@ function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: Fu
         <>
           <h3>Experimento en Databricks Free Edition</h3>
           <p className="st-note">Cópialo en un notebook, predice cada resultado antes de ejecutar y luego rómpelo.</p>
-          <Lab e={tp.e} />
+          <Lab e={tp.e} done={!!st.g.labs[`e-${dn}-${i}`]} onDone={() => play.lab(`e-${dn}-${i}`)} />
         </>
       )}
     </div>
@@ -1067,8 +1224,10 @@ function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: Fu
 
 type QuizItem = { tp: number; stem: string; code?: string; o: [string, string][]; key: string };
 
-/** A short test over the topics of a domain marked as mastered. A topic under the pass mark loses the mark. */
+/** The domain's boss: one question at a time over the topics marked as mastered, with three lives.
+ * Finishing scores stars; a topic under the pass mark loses its mark. */
 function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetProgress }) {
+  const play = useContext(PlayContext);
   const topics = topicsOf(dn);
   const pool = (): QuizItem[] =>
     shuffle(
@@ -1084,77 +1243,113 @@ function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetPro
   const available = topics.some((tp, i) => st.t[`${dn}-${i}`] && (checksOf(tp).length || tp.r?.length));
   const [items, setItems] = useState<QuizItem[] | null>(null);
   const [round, setRound] = useState(0);
+  const [cur, setCur] = useState(0);
   const [ans, setAns] = useState<Record<number, boolean>>({});
   const [failed, setFailed] = useState<number[]>([]);
 
   const begin = () => {
     setItems(pool());
     setAns({});
+    setCur(0);
     setFailed([]);
     setRound((r) => r + 1);
   };
-  const answer = (k: number) => (ok: boolean) => {
+  const wrong = Object.values(ans).filter((x) => !x).length;
+  const lives = BOSS_LIVES - wrong;
+  const score = Object.values(ans).filter(Boolean).length;
+  const answered = Object.keys(ans).length;
+  const over = items != null && (lives <= 0 || answered === items.length);
+  const won = items != null && answered === items.length && lives > 0;
+  const pct = items?.length ? Math.round((score / items.length) * 100) : 0;
+  const best = st.g.boss[dn];
+
+  const answer = (k: number) => (orig: number, ok: boolean) => {
     if (!items) return;
+    play.answer(items[k].key, orig, ok);
     const next = { ...ans, [k]: ok };
     setAns(next);
-    if (Object.keys(next).length < items.length) return;
+    const nWrong = Object.values(next).filter((x) => !x).length;
+    const nScore = Object.values(next).filter(Boolean).length;
+    const finished = Object.keys(next).length === items.length;
+    if (nWrong < BOSS_LIVES && !finished) return;
+    const nPct = Math.round((nScore / items.length) * 100);
+    play.boss(dn, finished && nWrong < BOSS_LIVES ? nPct : Math.min(nPct, 69));
+    if (!finished || nWrong >= BOSS_LIVES) return;
     const low = [...new Set(items.map((x) => x.tp))].filter((t) => {
       const mine = items.flatMap((x, j) => (x.tp === t ? [next[j]] : []));
       return mine.filter(Boolean).length / mine.length < PASS;
     });
     setFailed(low);
-    setSt((p) => {
-      const t = { ...p.t };
-      low.forEach((i) => (t[`${dn}-${i}`] = false));
-      const r = { ...p.r };
-      items.forEach((x, j) => (r[x.key] = next[j]));
-      return { ...p, t, r };
-    });
+    if (low.length)
+      setSt((p) => {
+        const t = { ...p.t };
+        low.forEach((i) => (t[`${dn}-${i}`] = false));
+        return { ...p, t };
+      });
   };
 
-  const done = items != null && Object.keys(ans).length === items.length;
-  const score = Object.values(ans).filter(Boolean).length;
-
   return (
-    <section className="st-topic st-quiz" aria-labelledby={"quiz-" + dn}>
-      <h2 id={"quiz-" + dn}>Examen rápido de lo que has estudiado</h2>
+    <section className="st-topic st-boss" aria-labelledby={"quiz-" + dn}>
+      <div className="st-topic__head">
+        <h2 id={"quiz-" + dn}>Jefe final de S{dn}</h2>
+        <span className="st-stars" aria-label={`Mejor resultado: ${stars(best)} de 3 estrellas`}>
+          {"★".repeat(stars(best))}
+          <span className="st-stars__off">{"★".repeat(3 - stars(best))}</span>
+          {best != null && <span className="st-note"> mejor: {best}%</span>}
+        </span>
+      </div>
       {!available ? (
         <p className="st-note">
-          Marca como «Dominado» los temas con preguntas o retos y aquí te examino de ellos. Si un tema baja del{" "}
-          {Math.round(PASS * 100)}%, le quito la marca.
+          Marca como «Dominado» los temas que creas que sabes y enfréntate al jefe: preguntas y retos de esos temas,
+          uno a uno, con {BOSS_LIVES} vidas. 70% = ★, 85% = ★★, 100% = ★★★. Si un tema baja del {Math.round(PASS * 100)}%,
+          pierde la marca.
         </p>
       ) : !items ? (
         <p className="st-row">
           <button className="st-btn st-btn--ink" onClick={begin}>
-            Empezar examen rápido
+            Luchar contra el jefe
           </button>
         </p>
       ) : (
         <>
-          <p className="st-note">
-            {Object.keys(ans).length} de {items.length} respondidas
-          </p>
-          {items.map((x, j) => (
-            <Choice key={`${round}-${j}`} stem={x.stem} code={x.code} o={x.o} again={false} onAnswer={answer(j)} />
-          ))}
-          {done && (
-            <div className={"st-try__result" + (score / items.length >= PASS ? " is-ok" : " is-bad")}>
+          <div className="st-boss__bar">
+            <span className="st-lives" aria-label={`${Math.max(lives, 0)} vidas`}>
+              {"♥".repeat(Math.max(lives, 0))}
+              <span className="st-lives__off">{"♥".repeat(BOSS_LIVES - Math.max(lives, 0))}</span>
+            </span>
+            <span className="st-num">
+              {Math.min(cur + 1, items.length)} / {items.length}
+            </span>
+            <span className="st-boss__hp" style={{ "--w": 1 - answered / items.length } as CSSProperties} aria-hidden />
+          </div>
+          {!over || ans[cur] != null ? (
+            <Choice key={`${round}-${cur}`} stem={items[cur].stem} code={items[cur].code} o={items[cur].o} again={false} onAnswer={answer(cur)} />
+          ) : null}
+          {ans[cur] != null && !over && (
+            <p className="st-row">
+              <button className="st-btn st-btn--ink" onClick={() => setCur(cur + 1)}>
+                Siguiente
+              </button>
+            </p>
+          )}
+          {over && (
+            <div className={"st-try__result" + (won && pct >= PASS * 100 ? " is-ok" : " is-bad")}>
               <p>
-                <b>
-                  Nota: {score} de {items.length} ({Math.round((score / items.length) * 100)}%)
-                </b>
+                <b>{won ? (pct >= PASS * 100 ? `¡Jefe derrotado! ${"★".repeat(stars(pct))}` : "Has llegado al final, pero sin aprobar") : "Game over: sin vidas"}</b>
               </p>
-              {failed.length > 0 ? (
+              <p>
+                {score} de {items.length} ({pct}%).
+              </p>
+              {won && failed.length > 0 && (
                 <p>
                   Les he quitado la marca de «Dominado» a: {failed.map((i) => topics[i].t).join(", ")}. Repasa y vuelve a
                   intentarlo.
                 </p>
-              ) : (
-                <p>Todos los temas siguen como dominados.</p>
               )}
+              {!won && <p>Repasa los temas en los que has fallado y vuelve a intentarlo.</p>}
               <p className="st-row">
                 <button className="st-btn" onClick={begin}>
-                  Repetir con otro orden
+                  Revancha
                 </button>
               </p>
             </div>
@@ -1207,7 +1402,10 @@ function Study({
               <a href={"#estudiar-s" + x.n} aria-current={x.n === d.n ? "page" : undefined}>
                 <span className="st-num">S{x.n}</span>
                 <span className="st-doms__name">{x.es}</span>
-                <span className="st-num st-doms__pct">{pct(x.n)}%</span>
+                <span className="st-num st-doms__pct">
+                  {stars(st.g.boss[x.n]) > 0 && <span className="st-stars">{"★".repeat(stars(st.g.boss[x.n]))} </span>}
+                  {pct(x.n)}%
+                </span>
               </a>
             </li>
           ))}
@@ -1298,7 +1496,7 @@ function Study({
                   Buscar en la documentación
                 </a>
               </p>
-              <TopicPractice dn={d.n} i={i} tp={tp} st={st} setSt={setSt} />
+              <TopicPractice dn={d.n} i={i} tp={tp} st={st} />
             </section>
           );
         })}
@@ -1447,7 +1645,36 @@ function App() {
     return saved?.items?.every((it) => Q[it.i] && it.p.length === Q[it.i].o.length) ? saved : null;
   });
   const [view, setView] = useState(readView);
-  const [st, setSt] = useState<Progress>(() => ({ t: {}, p: {}, l: {}, r: {}, ...load<Partial<Progress>>(PROGRESS_KEY) }));
+  const [st, setSt] = useState<Progress>(() => {
+    const saved = { t: {}, p: {}, l: {}, r: {}, a: {}, ...load<Partial<Progress>>(PROGRESS_KEY) };
+    return { ...saved, g: saved.g ?? newGame(saved.r) };
+  });
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const toastId = useRef(0);
+  const notify = (events: GameEvent[]) => {
+    for (const e of events) {
+      const id = ++toastId.current;
+      setToasts((l) => [...l.slice(-3), { id, e }]);
+      setTimeout(() => setToasts((l) => l.filter((t) => t.id !== id)), e.kind === "xp" ? 1800 : 3500);
+    }
+  };
+  // Several game actions can happen in one click (a boss's last answer and its result), so each
+  // one starts from the latest game, not from this render's.
+  const live = useRef({ g: st.g, r: st.r });
+  const ctx = (): Ctx => ({ keysByDomain: KEYS_BY_DOMAIN, r: live.current.r });
+  const commit = (res: { g: Game; events: GameEvent[] }, extra?: (p: Progress) => Partial<Progress>) => {
+    live.current.g = res.g;
+    setSt((p) => ({ ...p, ...extra?.(p), g: res.g }));
+    notify(res.events);
+  };
+  const play: Play = {
+    answer: (key, orig, ok) => {
+      live.current.r = { ...live.current.r, [key]: ok };
+      commit(gameAnswer(live.current.g, key, ok, ctx()), (p) => ({ r: { ...p.r, [key]: ok }, a: { ...p.a, [key]: orig } }));
+    },
+    lab: (key) => commit(gameLab(live.current.g, key, ctx())),
+    boss: (dn, pct) => commit(gameBoss(live.current.g, dn, pct, ctx())),
+  };
   const [show, setShow] = useState<{ es: boolean; ro: boolean }>(() => ({ es: true, ro: true, ...load<{ es: boolean; ro: boolean }>(LANGS_KEY) }));
   const [dict, setDict] = useState<Dict | null>(null);
   useEffect(() => store(LANGS_KEY, show), [show]);
@@ -1495,16 +1722,21 @@ function App() {
     body = <Study view={view} st={st} setSt={setSt} practice={(n) => start("dom", n)} show={show} setShow={setShow} />;
   else if (view === "recursos") body = <Resources />;
   else if (view === "plan") body = <Plan st={st} setSt={setSt} />;
+  else if (view === "logros") body = <Achievements st={st} />;
   else if (!s) body = <Home onStart={start} />;
   else body = <Results s={s} home={() => setS(null)} again={() => start(s.mode, s.dom)} />;
 
   return (
     <LangContext.Provider value={langs}>
+      <PlayContext.Provider value={play}>
       <Header view={view} />
+      <Hud g={st.g} />
       {body}
+      <Toasts list={toasts} />
       <footer className="st-wrap st-foot">
         <p>Práctica no oficial. El progreso se guarda solo en este navegador.</p>
       </footer>
+      </PlayContext.Provider>
     </LangContext.Provider>
   );
 }

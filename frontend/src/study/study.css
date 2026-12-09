@@ -1310,3 +1310,209 @@ h2 .st-tr {
 .st-langs .st-note {
   margin: 0;
 }
+
+/* ---------- The game: HUD, toasts, boss, stars, badges ---------- */
+.st-hud {
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-bg-raised);
+  font-size: var(--primitive-size-sm);
+}
+.st-hud__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding-block: 0.45rem;
+}
+.st-hud a {
+  color: inherit;
+  text-decoration: none;
+}
+.st-hud__lvl {
+  font-weight: 600;
+}
+.st-hud__xp {
+  display: inline-flex;
+  flex: 1 1 8rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 8rem;
+}
+.st-hud__bar,
+.st-boss__hp {
+  flex: 1;
+  height: 0.55rem;
+  border-radius: 1px 3px 2px 4px;
+  background: linear-gradient(var(--color-marker-green), var(--color-marker-green)) no-repeat 0 0 /
+      calc(var(--w, 0) * 100%) 100%,
+    var(--color-bg-sunk);
+  transition: background-size 0.5s ease;
+}
+.st-hud__chip {
+  white-space: nowrap;
+}
+.st-hud__chip.is-hot {
+  padding: 0 0.3em;
+  border-radius: 1px 3px 2px 4px;
+  background: var(--color-marker-pink);
+  color: var(--color-ink);
+}
+
+.st-toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.st-toast {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+  background: var(--color-bg);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-sm);
+  animation: st-pop 0.35s ease-out;
+}
+.st-toast.is-xp {
+  background: var(--color-marker-green);
+  color: var(--color-ink);
+}
+.st-toast.is-level,
+.st-toast.is-badge {
+  background: var(--color-marker);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.st-toast.is-miss {
+  background: var(--color-marker-pink);
+  color: var(--color-ink);
+}
+@keyframes st-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-toast {
+    animation: none;
+  }
+  .st-hud__bar,
+  .st-boss__hp {
+    transition: none;
+  }
+}
+
+.st-try__saved {
+  align-self: center;
+  margin: 0;
+}
+
+.st-boss {
+  padding: 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.st-boss__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.st-boss__hp {
+  background: linear-gradient(var(--color-marker-pink), var(--color-marker-pink)) no-repeat 0 0 /
+      calc(var(--w, 0) * 100%) 100%,
+    var(--color-bg-sunk);
+}
+.st-lives {
+  color: var(--color-marker-pink);
+  font-size: 1.15em;
+  letter-spacing: 0.1em;
+  -webkit-text-stroke: 0.5px var(--color-ink);
+}
+.st-lives__off,
+.st-stars__off {
+  opacity: 0.25;
+  -webkit-text-stroke: 0;
+  color: var(--color-ink-2);
+}
+.st-stars {
+  color: var(--color-ink);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.st-h2 {
+  margin-top: 2rem;
+  font-size: var(--primitive-size-lg);
+}
+.st-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.st-stats li {
+  padding: 0.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  background: var(--color-bg-raised);
+}
+.st-stats b {
+  display: block;
+  font-size: var(--primitive-size-xl, 1.6rem);
+}
+.st-bosses,
+.st-badges {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.st-bosses li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.st-badges {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+.st-badges li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.75rem;
+  border: 1px dashed var(--color-rule);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+.st-badges li.is-won {
+  opacity: 1;
+  border: 1px solid var(--color-ink);
+  background: var(--color-bg-raised);
+  box-shadow: 3px 3px 0 var(--color-marker);
+}
+.st-badges__icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.st-badges .st-note {
+  display: block;
+  margin: 0.15rem 0 0;
+}
