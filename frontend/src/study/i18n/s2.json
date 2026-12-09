@@ -1,0 +1,1398 @@
+{
+"Ingesta y adquisición de datos": {
+"en": "Data ingestion and acquisition",
+"ro": "Ingestia și achiziția datelor"
+},
+"Auto Loader": {
+"en": "Auto Loader",
+"ro": "Auto Loader"
+},
+"`spark.readStream.format(\"cloudFiles\")` con `cloudFiles.format` y `cloudFiles.schemaLocation` (guarda el esquema inferido y su evolución).": {
+"en": "`spark.readStream.format(\"cloudFiles\")` with `cloudFiles.format` and `cloudFiles.schemaLocation` (stores the inferred schema and its evolution).",
+"ro": "`spark.readStream.format(\"cloudFiles\")` cu `cloudFiles.format` și `cloudFiles.schemaLocation` (salvează schema dedusă și evoluția ei)."
+},
+"Detección de ficheros: directory listing (por defecto) o file notification / file events (para volúmenes muy grandes de ficheros).": {
+"en": "File discovery: directory listing (default) or file notification / file events (for very large numbers of files).",
+"ro": "Detectarea fișierelor: directory listing (implicit) sau file notification / file events (pentru volume foarte mari de fișiere)."
+},
+"`cloudFiles.schemaEvolutionMode`: `addNewColumns` (por defecto: falla y evoluciona el esquema; al reiniciar continúa), `rescue` (no evoluciona ni falla; lo nuevo va a `_rescued_data`), `failOnNewColumns` y `none`.": {
+"en": "`cloudFiles.schemaEvolutionMode`: `addNewColumns` (default: fails and evolves the schema; continues on restart), `rescue` (does not evolve or fail; new data goes to `_rescued_data`), `failOnNewColumns` and `none`.",
+"ro": "`cloudFiles.schemaEvolutionMode`: `addNewColumns` (implicit: eșuează și evoluează schema; la repornire continuă), `rescue` (nu evoluează și nu eșuează; datele noi ajung în `_rescued_data`), `failOnNewColumns` și `none`."
+},
+"`_rescued_data` recoge columnas nuevas, tipos no coincidentes y diferencias de mayúsculas, en formato JSON.": {
+"en": "`_rescued_data` collects new columns, mismatched types and case differences, as JSON.",
+"ro": "`_rescued_data` colectează coloanele noi, tipurile nepotrivite și diferențele de majuscule/minuscule, în format JSON."
+},
+"`cloudFiles.schemaHints` fija tipos concretos sin declarar el esquema completo.": {
+"en": "`cloudFiles.schemaHints` sets specific types without declaring the full schema.",
+"ro": "`cloudFiles.schemaHints` fixează tipuri concrete fără a declara schema completă."
+},
+"Esquema en Auto Loader": {
+"en": "Schema in Auto Loader",
+"ro": "Schema în Auto Loader"
+},
+"Modos de detección": {
+"en": "Discovery modes",
+"ro": "Moduri de detectare"
+},
+"Qué hace _rescued_data (modo rescue)": {
+"en": "What _rescued_data does (rescue mode)",
+"ro": "Ce face _rescued_data (modul rescue)"
+},
+"La tabla se creó con id y name. El fichero b.json trae un campo email que no está en el esquema: no falla, no cambia el esquema y no se pierde. Acaba como JSON en la columna de rescate, junto con la ruta del fichero.": {
+"en": "The table was created with id and name. The file b.json has an email field that is not in the schema: it does not fail, does not change the schema and is not lost. It ends up as JSON in the rescue column, along with the file path.",
+"ro": "Tabelul a fost creat cu id și name. Fișierul b.json conține un câmp email care nu există în schemă: nu eșuează, nu modifică schema și nu se pierde. Ajunge ca JSON în coloana de rescue, împreună cu calea fișierului."
+},
+"id": {
+"en": "id",
+"ro": "id"
+},
+"_rescued_data": {
+"en": "_rescued_data",
+"ro": "_rescued_data"
+},
+"ana": {
+"en": "ana",
+"ro": "ana"
+},
+"NULL": {
+"en": "NULL",
+"ro": "NULL"
+},
+"luis": {
+"en": "luis",
+"ro": "luis"
+},
+"{\"email\":\"l@x.com\",\"_file_path\":\"/Volumes/.../b.json\"}": {
+"en": "{\"email\":\"l@x.com\",\"_file_path\":\"/Volumes/.../b.json\"}",
+"ro": "{\"email\":\"l@x.com\",\"_file_path\":\"/Volumes/.../b.json\"}"
+},
+"schemaEvolutionMode: qué pasa cuando aparece una columna nueva": {
+"en": "schemaEvolutionMode: what happens when a new column appears",
+"ro": "schemaEvolutionMode: ce se întâmplă când apare o coloană nouă"
+},
+"Modo": {
+"en": "Mode",
+"ro": "Mod"
+},
+"Esquema": {
+"en": "Schema",
+"ro": "Schemă"
+},
+"El stream": {
+"en": "The stream",
+"ro": "Stream-ul"
+},
+"Dato nuevo": {
+"en": "New data",
+"ro": "Date noi"
+},
+"addNewColumns (por defecto sin esquema)": {
+"en": "addNewColumns (default without schema)",
+"ro": "addNewColumns (implicit fără schemă)"
+},
+"Evoluciona": {
+"en": "Evolves",
+"ro": "Evoluează"
+},
+"Falla con UnknownFieldException; al reiniciar sigue con el esquema nuevo": {
+"en": "Fails with UnknownFieldException; on restart it continues with the new schema",
+"ro": "Eșuează cu UnknownFieldException; la repornire continuă cu schema nouă"
+},
+"Columna nueva": {
+"en": "New column",
+"ro": "Coloană nouă"
+},
+"rescue": {
+"en": "rescue",
+"ro": "rescue"
+},
+"Fijo": {
+"en": "Fixed",
+"ro": "Fixă"
+},
+"No falla": {
+"en": "Does not fail",
+"ro": "Nu eșuează"
+},
+"failOnNewColumns": {
+"en": "failOnNewColumns",
+"ro": "failOnNewColumns"
+},
+"Falla y no arranca hasta cambiar el esquema o quitar el fichero": {
+"en": "Fails and does not start until the schema is changed or the file is removed",
+"ro": "Eșuează și nu pornește până când se schimbă schema sau se elimină fișierul"
+},
+"Nada hasta arreglarlo": {
+"en": "Nothing until fixed",
+"ro": "Nimic până la remediere"
+},
+"none (por defecto con esquema)": {
+"en": "none (default with schema)",
+"ro": "none (implicit cu schemă)"
+},
+"Se ignora salvo que definas rescuedDataColumn": {
+"en": "Ignored unless you define rescuedDataColumn",
+"ro": "Ignorat, cu excepția cazului în care definești rescuedDataColumn"
+},
+"Cómo descubre ficheros nuevos": {
+"en": "How it discovers new files",
+"ro": "Cum descoperă fișiere noi"
+},
+"Directory listing (por defecto)": {
+"en": "Directory listing (default)",
+"ro": "Directory listing (implicit)"
+},
+"Lista el directorio en cada micro-batch": {
+"en": "Lists the directory on every micro-batch",
+"ro": "Listează directorul la fiecare micro-batch"
+},
+"Arranca rápido, sin permisos extra": {
+"en": "Starts fast, no extra permissions",
+"ro": "Pornește rapid, fără permisiuni suplimentare"
+},
+"Con decenas de millones de ficheros el listado domina el tiempo": {
+"en": "With tens of millions of files, listing dominates the time",
+"ro": "Cu zeci de milioane de fișiere, listarea domină timpul"
+},
+"File notification / file events": {
+"en": "File notification / file events",
+"ro": "File notification / file events"
+},
+"Se entera por eventos de la nube": {
+"en": "Learns about files through cloud events",
+"ro": "Află de fișiere prin evenimente din cloud"
+},
+"Más rápido y escalable; recomendado para la mayoría de cargas": {
+"en": "Faster and more scalable; recommended for most workloads",
+"ro": "Mai rapid și mai scalabil; recomandat pentru majoritatea volumelor de lucru"
+},
+"Se puede cambiar de modo al reiniciar sin perder exactly-once": {
+"en": "You can switch modes on restart without losing exactly-once",
+"ro": "Poți schimba modul la repornire fără a pierde exactly-once"
+},
+"Un stream de Auto Loader usa el modo por defecto (sin esquema declarado). Un productor añade el campo email a un JSON nuevo. ¿Qué ocurre?": {
+"en": "An Auto Loader stream uses the default mode (no declared schema). A producer adds the email field to a new JSON file. What happens?",
+"ro": "Un stream Auto Loader folosește modul implicit (fără schemă declarată). Un producător adaugă câmpul email într-un fișier JSON nou. Ce se întâmplă?"
+},
+"El stream falla con UnknownFieldException tras registrar la columna nueva; al reiniciar sigue con el esquema evolucionado": {
+"en": "The stream fails with UnknownFieldException after recording the new column; on restart it continues with the evolved schema",
+"ro": "Stream-ul eșuează cu UnknownFieldException după înregistrarea coloanei noi; la repornire continuă cu schema evoluată"
+},
+"Correcta. addNewColumns es el modo por defecto cuando no hay esquema: falla una vez y se recupera al reiniciar (por eso se recomienda ejecutarlo en un Job).": {
+"en": "Correct. addNewColumns is the default mode when there is no schema: it fails once and recovers on restart (which is why running it in a Job is recommended).",
+"ro": "Corect. addNewColumns este modul implicit când nu există schemă: eșuează o dată și își revine la repornire (de aceea se recomandă rularea într-un Job)."
+},
+"Sigue funcionando y email va a _rescued_data": {
+"en": "It keeps running and email goes to _rescued_data",
+"ro": "Continuă să ruleze și email ajunge în _rescued_data"
+},
+"Eso es el modo rescue, que hay que pedir explícitamente.": {
+"en": "That is rescue mode, which must be requested explicitly.",
+"ro": "Acesta este modul rescue, care trebuie cerut explicit."
+},
+"Ignora el campo en silencio": {
+"en": "It silently ignores the field",
+"ro": "Ignoră câmpul în tăcere"
+},
+"Ese es el comportamiento de none, no el modo por defecto.": {
+"en": "That is the behavior of none, not the default mode.",
+"ro": "Acesta este comportamentul lui none, nu al modului implicit."
+},
+"Falla y no vuelve a arrancar hasta cambiar el esquema a mano": {
+"en": "It fails and does not start again until the schema is changed manually",
+"ro": "Eșuează și nu mai pornește până când schema este schimbată manual"
+},
+"Eso describe failOnNewColumns. Con addNewColumns el reinicio funciona solo.": {
+"en": "That describes failOnNewColumns. With addNewColumns the restart works on its own.",
+"ro": "Aceasta descrie failOnNewColumns. Cu addNewColumns repornirea funcționează singură."
+},
+"Debes cumplir tres cosas: el stream nunca se para por columnas nuevas, el esquema de la tabla no cambia y no se pierde ningún dato. ¿Qué configuras?": {
+"en": "You must meet three requirements: the stream never stops because of new columns, the table schema does not change and no data is lost. What do you configure?",
+"ro": "Trebuie să îndeplinești trei condiții: stream-ul nu se oprește niciodată din cauza coloanelor noi, schema tabelului nu se schimbă și nu se pierde nicio dată. Ce configurezi?"
+},
+"cloudFiles.schemaEvolutionMode = rescue": {
+"en": "cloudFiles.schemaEvolutionMode = rescue",
+"ro": "cloudFiles.schemaEvolutionMode = rescue"
+},
+"Correcta. En rescue no se evoluciona el esquema, no se falla y lo nuevo se guarda como JSON en _rescued_data.": {
+"en": "Correct. In rescue the schema does not evolve, nothing fails and new data is stored as JSON in _rescued_data.",
+"ro": "Corect. În rescue schema nu evoluează, nimic nu eșuează, iar datele noi sunt salvate ca JSON în _rescued_data."
+},
+"cloudFiles.schemaEvolutionMode = none": {
+"en": "cloudFiles.schemaEvolutionMode = none",
+"ro": "cloudFiles.schemaEvolutionMode = none"
+},
+"none tampoco falla ni evoluciona, pero descarta lo nuevo salvo que definas rescuedDataColumn.": {
+"en": "none does not fail or evolve either, but it discards new data unless you define rescuedDataColumn.",
+"ro": "none nici el nu eșuează și nu evoluează, dar elimină datele noi dacă nu definești rescuedDataColumn."
+},
+"cloudFiles.schemaEvolutionMode = failOnNewColumns": {
+"en": "cloudFiles.schemaEvolutionMode = failOnNewColumns",
+"ro": "cloudFiles.schemaEvolutionMode = failOnNewColumns"
+},
+"Para el stream con cada columna nueva: justo lo que no quieres.": {
+"en": "It stops the stream on every new column: exactly what you do not want.",
+"ro": "Oprește stream-ul la fiecare coloană nouă: exact ce nu vrei."
+},
+"cloudFiles.schemaEvolutionMode = addNewColumns": {
+"en": "cloudFiles.schemaEvolutionMode = addNewColumns",
+"ro": "cloudFiles.schemaEvolutionMode = addNewColumns"
+},
+"Cambia el esquema de la tabla y además falla una vez.": {
+"en": "It changes the table schema and also fails once.",
+"ro": "Schimbă schema tabelului și, în plus, eșuează o dată."
+},
+"El bucket tiene 40 millones de ficheros y llegan 200.000 nuevos por hora. Cada micro-batch tarda casi todo el tiempo en listar. ¿Qué cambio ayuda más?": {
+"en": "The bucket has 40 million files and 200,000 new ones arrive per hour. Each micro-batch spends almost all its time listing. Which change helps most?",
+"ro": "Bucket-ul are 40 de milioane de fișiere și sosesc 200.000 noi pe oră. Fiecare micro-batch petrece aproape tot timpul listând. Ce schimbare ajută cel mai mult?"
+},
+"Pasar a file notification (file events) para descubrir ficheros por eventos": {
+"en": "Switch to file notification (file events) to discover files through events",
+"ro": "Trecerea la file notification (file events) pentru a descoperi fișierele prin evenimente"
+},
+"Correcta. Evita listar el directorio completo y escala mejor.": {
+"en": "Correct. It avoids listing the whole directory and scales better.",
+"ro": "Corect. Evită listarea întregului director și scalează mai bine."
+},
+"cloudFiles.maxFilesPerTrigger = 1": {
+"en": "cloudFiles.maxFilesPerTrigger = 1",
+"ro": "cloudFiles.maxFilesPerTrigger = 1"
+},
+"Reduce el trabajo por lote pero no el coste del listado.": {
+"en": "It reduces work per batch but not the listing cost.",
+"ro": "Reduce munca per lot, dar nu costul listării."
+},
+"Borrar el checkpoint para que reconstruya su índice": {
+"en": "Delete the checkpoint so it rebuilds its index",
+"ro": "Ștergerea checkpoint-ului pentru ca acesta să-și reconstruiască indexul"
+},
+"Reprocesaría los 40M de ficheros y no cambia cómo se descubren.": {
+"en": "It would reprocess the 40M files and does not change how they are discovered.",
+"ro": "Ar reprocesa cele 40M de fișiere și nu schimbă modul în care sunt descoperite."
+},
+"Cambiar a spark.read.json cada hora": {
+"en": "Switch to spark.read.json every hour",
+"ro": "Trecerea la spark.read.json în fiecare oră"
+},
+"Pierdes el seguimiento incremental de ficheros ya procesados.": {
+"en": "You lose incremental tracking of files already processed.",
+"ro": "Pierzi urmărirea incrementală a fișierelor deja procesate."
+},
+"El esquema dice id INT, pero un fichero trae id con el valor texto 12x y rescue está activo. ¿Qué pasa con ese dato?": {
+"en": "The schema says id INT, but a file has id with the text value 12x and rescue is enabled. What happens to that value?",
+"ro": "Schema spune id INT, dar un fișier are id cu valoarea text 12x, iar rescue este activ. Ce se întâmplă cu acea valoare?"
+},
+"No tumba el stream: el valor que no encaja se recoge en _rescued_data": {
+"en": "It does not break the stream: the value that does not fit is collected in _rescued_data",
+"ro": "Nu oprește stream-ul: valoarea care nu se potrivește este colectată în _rescued_data"
+},
+"Correcta. _rescued_data captura columnas que no están en el esquema, desajustes de tipo y de mayúsculas.": {
+"en": "Correct. _rescued_data captures columns missing from the schema, type mismatches and case mismatches.",
+"ro": "Corect. _rescued_data captează coloanele care lipsesc din schemă, nepotrivirile de tip și de majuscule/minuscule."
+},
+"El stream falla siempre con un error de cast": {
+"en": "The stream always fails with a cast error",
+"ro": "Stream-ul eșuează întotdeauna cu o eroare de cast"
+},
+"Con la columna de rescate habilitada los desajustes de tipo no lanzan error; solo el JSON corrupto sí.": {
+"en": "With the rescue column enabled, type mismatches do not raise an error; only corrupt JSON does.",
+"ro": "Cu coloana de rescue activată, nepotrivirile de tip nu generează eroare; doar JSON-ul corupt o face."
+},
+"Auto Loader cambia el tipo de id a STRING en el esquema": {
+"en": "Auto Loader changes the type of id to STRING in the schema",
+"ro": "Auto Loader schimbă tipul lui id în STRING în schemă"
+},
+"En rescue el esquema no evoluciona.": {
+"en": "In rescue the schema does not evolve.",
+"ro": "În rescue schema nu evoluează."
+},
+"La fila se descarta sin dejar rastro": {
+"en": "The row is dropped without a trace",
+"ro": "Rândul este eliminat fără urmă"
+},
+"Se rescata, no se descarta.": {
+"en": "It is rescued, not dropped.",
+"ro": "Este salvat (rescued), nu eliminat."
+},
+"Antes de ejecutar el paso 3, escribe qué columnas esperas en cada tabla y si algún modo falla.": {
+"en": "Before running step 3, write down which columns you expect in each table and whether any mode fails.",
+"ro": "Înainte de a rula pasul 3, notează ce coloane te aștepți să apară în fiecare tabel și dacă vreun mod eșuează."
+},
+"Ejecuta todo. Mira al_rescue (columna _rescued_data con el email) y al_addNewColumns (columna email nueva). ¿Falló la primera ejecución de addNewColumns?": {
+"en": "Run everything. Look at al_rescue (the _rescued_data column with the email) and al_addNewColumns (new email column). Did the first run of addNewColumns fail?",
+"ro": "Rulează totul. Uită-te la al_rescue (coloana _rescued_data cu email-ul) și la al_addNewColumns (coloana email nouă). A eșuat prima rulare a lui addNewColumns?"
+},
+"Rómpelo: repite el experimento con failOnNewColumns. Tras fallar, reinicia sin tocar nada: ¿arranca? Luego borra b.json de la carpeta in y reinicia.": {
+"en": "Break it: repeat the experiment with failOnNewColumns. After it fails, restart without touching anything: does it start? Then delete b.json from the in folder and restart.",
+"ro": "Strică-l: repetă experimentul cu failOnNewColumns. După ce eșuează, repornește fără a modifica nimic: pornește? Apoi șterge b.json din folderul in și repornește."
+},
+"Prueba un tipo incorrecto: escribe c.json con {\"id\":\"12x\",\"name\":\"eva\"} y vuelve a ejecutar run(\"rescue\"). Mira _rescued_data.": {
+"en": "Try a wrong type: write c.json with {\"id\":\"12x\",\"name\":\"eva\"} and run run(\"rescue\") again. Look at _rescued_data.",
+"ro": "Încearcă un tip greșit: scrie c.json cu {\"id\":\"12x\",\"name\":\"eva\"} și rulează din nou run(\"rescue\"). Uită-te la _rescued_data."
+},
+"Esta Free Edition usa serverless: por eso el trigger es availableNow. File notification no se prueba aquí (los volúmenes no admiten notificaciones sin file events).": {
+"en": "This Free Edition uses serverless: that is why the trigger is availableNow. File notification is not tested here (volumes do not support notifications without file events).",
+"ro": "Acest Free Edition folosește serverless: de aceea trigger-ul este availableNow. File notification nu se testează aici (volumes nu acceptă notificări fără file events)."
+},
+"Limpia: DROP TABLE workspace.default.al_rescue, workspace.default.al_addNewColumns (una a una) y DROP VOLUME workspace.default.dp_lab.": {
+"en": "Clean up: DROP TABLE workspace.default.al_rescue, workspace.default.al_addNewColumns (one at a time) and DROP VOLUME workspace.default.dp_lab.",
+"ro": "Curăță: DROP TABLE workspace.default.al_rescue, workspace.default.al_addNewColumns (pe rând) și DROP VOLUME workspace.default.dp_lab."
+},
+"Formatos y buses de mensajes (Kafka, Kinesis, Pub/Sub, Iceberg)": {
+"en": "Formats and message buses (Kafka, Kinesis, Pub/Sub, Iceberg)",
+"ro": "Formate și message buses (Kafka, Kinesis, Pub/Sub, Iceberg)"
+},
+"Kafka: `key` y `value` son binarios. Usa `CAST(value AS STRING)` y luego `from_json` o `parse_json`. Opciones: `kafka.bootstrap.servers`, `subscribe`, `startingOffsets`.": {
+"en": "Kafka: `key` and `value` are binary. Use `CAST(value AS STRING)` and then `from_json` or `parse_json`. Options: `kafka.bootstrap.servers`, `subscribe`, `startingOffsets`.",
+"ro": "Kafka: `key` și `value` sunt binare. Folosește `CAST(value AS STRING)` și apoi `from_json` sau `parse_json`. Opțiuni: `kafka.bootstrap.servers`, `subscribe`, `startingOffsets`."
+},
+"Formatos de lectura batch y streaming: Delta, Parquet, JSON, CSV, Iceberg, Avro y binaryFile.": {
+"en": "Batch and streaming read formats: Delta, Parquet, JSON, CSV, Iceberg, Avro and binaryFile.",
+"ro": "Formate de citire batch și streaming: Delta, Parquet, JSON, CSV, Iceberg, Avro și binaryFile."
+},
+"CDC incremental hacia tablas Delta o Iceberg con Lakeflow Pipelines (AUTO CDC). Unity Catalog admite tablas Iceberg gestionadas y lectura interoperable.": {
+"en": "Incremental CDC into Delta or Iceberg tables with Lakeflow Pipelines (AUTO CDC). Unity Catalog supports managed Iceberg tables and interoperable reads.",
+"ro": "CDC incremental către tabele Delta sau Iceberg cu Lakeflow Pipelines (AUTO CDC). Unity Catalog acceptă tabele Iceberg gestionate (managed) și citire interoperabilă."
+},
+"Kafka": {
+"en": "Kafka",
+"ro": "Kafka"
+},
+"Iceberg en Unity Catalog": {
+"en": "Iceberg in Unity Catalog",
+"ro": "Iceberg în Unity Catalog"
+},
+"De un mensaje Kafka a columnas útiles": {
+"en": "From a Kafka message to useful columns",
+"ro": "De la un mesaj Kafka la coloane utile"
+},
+"Sin el CAST, value es BINARY: ni se lee ni se parsea.": {
+"en": "Without the CAST, value is BINARY: it can be neither read nor parsed.",
+"ro": "Fără CAST, value este BINARY: nu poate fi nici citit, nici parsat."
+},
+"Topic Kafka": {
+"en": "Kafka topic",
+"ro": "Topic Kafka"
+},
+"key y value son bytes": {
+"en": "key and value are bytes",
+"ro": "key și value sunt bytes"
+},
+"readStream": {
+"en": "readStream",
+"ro": "readStream"
+},
+"format kafka + bootstrap.servers + subscribe": {
+"en": "format kafka + bootstrap.servers + subscribe",
+"ro": "format kafka + bootstrap.servers + subscribe"
+},
+"CAST(value AS STRING)": {
+"en": "CAST(value AS STRING)",
+"ro": "CAST(value AS STRING)"
+},
+"bytes a texto JSON": {
+"en": "bytes to JSON text",
+"ro": "bytes în text JSON"
+},
+"from_json / parse_json": {
+"en": "from_json / parse_json",
+"ro": "from_json / parse_json"
+},
+"texto a STRUCT o VARIANT": {
+"en": "text to STRUCT or VARIANT",
+"ro": "text în STRUCT sau VARIANT"
+},
+"Tabla Delta": {
+"en": "Delta table",
+"ro": "Tabel Delta"
+},
+"bronze": {
+"en": "bronze",
+"ro": "bronze"
+},
+"startingOffsets: ¿se respeta?": {
+"en": "startingOffsets: is it honored?",
+"ro": "startingOffsets: este respectat?"
+},
+"Primera vez (sin checkpoint)": {
+"en": "First time (no checkpoint)",
+"ro": "Prima dată (fără checkpoint)"
+},
+"startingOffsets = earliest: lee todo el histórico": {
+"en": "startingOffsets = earliest: reads the entire history",
+"ro": "startingOffsets = earliest: citește tot istoricul"
+},
+"startingOffsets = latest: solo lo nuevo": {
+"en": "startingOffsets = latest: only new data",
+"ro": "startingOffsets = latest: doar datele noi"
+},
+"Reinicio (con checkpoint)": {
+"en": "Restart (with checkpoint)",
+"ro": "Repornire (cu checkpoint)"
+},
+"Manda el offset guardado en el checkpoint": {
+"en": "The offset saved in the checkpoint takes precedence",
+"ro": "Offset-ul salvat în checkpoint are prioritate"
+},
+"Cambiar a earliest no hace nada": {
+"en": "Switching to earliest does nothing",
+"ro": "Schimbarea la earliest nu are niciun efect"
+},
+"Para backfill: checkpoint nuevo o lectura batch": {
+"en": "For a backfill: new checkpoint or batch read",
+"ro": "Pentru backfill: checkpoint nou sau citire batch"
+},
+"Lo que devuelve la fuente Kafka (columnas relevantes)": {
+"en": "What the Kafka source returns (relevant columns)",
+"ro": "Ce returnează sursa Kafka (coloane relevante)"
+},
+"Lo que se ve crudo son bytes en hexadecimal; hay que castear a STRING antes de parsear.": {
+"en": "What you see raw is bytes in hexadecimal; you must cast to STRING before parsing.",
+"ro": "Ceea ce vezi brut sunt bytes în hexazecimal; trebuie să faci cast la STRING înainte de parsare."
+},
+"key": {
+"en": "key",
+"ro": "key"
+},
+"value (binary)": {
+"en": "value (binary)",
+"ro": "value (binary)"
+},
+"{\"id\":1}": {
+"en": "{\"id\":1}",
+"ro": "{\"id\":1}"
+},
+"{\"id\":2}": {
+"en": "{\"id\":2}",
+"ro": "{\"id\":2}"
+},
+"Un stream lee un topic con startingOffsets latest. Para hacer backfill cambias a earliest y reinicias con el mismo checkpoint. No se procesa ningún mensaje antiguo. ¿Por qué?": {
+"en": "A stream reads a topic with startingOffsets latest. To backfill you switch to earliest and restart with the same checkpoint. No old message is processed. Why?",
+"ro": "Un stream citește un topic cu startingOffsets latest. Pentru backfill treci la earliest și repornești cu același checkpoint. Niciun mesaj vechi nu este procesat. De ce?"
+},
+"startingOffsets solo cuenta al arrancar sin checkpoint; al reiniciar mandan los offsets guardados": {
+"en": "startingOffsets only matters when starting without a checkpoint; on restart the saved offsets take precedence",
+"ro": "startingOffsets contează doar la pornirea fără checkpoint; la repornire au prioritate offset-urile salvate"
+},
+"Correcta. Para el backfill hace falta un checkpoint nuevo (o una lectura batch).": {
+"en": "Correct. A backfill needs a new checkpoint (or a batch read).",
+"ro": "Corect. Pentru backfill este nevoie de un checkpoint nou (sau de o citire batch)."
+},
+"Kafka borra los mensajes en cuanto un consumidor los lee": {
+"en": "Kafka deletes messages as soon as a consumer reads them",
+"ro": "Kafka șterge mesajele imediat ce un consumator le citește"
+},
+"La retención depende del topic, no del consumo.": {
+"en": "Retention depends on the topic, not on consumption.",
+"ro": "Retenția depinde de topic, nu de consum."
+},
+"Hay que castear value a STRING para que earliest funcione": {
+"en": "You have to cast value to STRING for earliest to work",
+"ro": "Trebuie să faci cast la STRING pe value pentru ca earliest să funcționeze"
+},
+"El CAST afecta al parseo, no a qué offsets se leen.": {
+"en": "The CAST affects parsing, not which offsets are read.",
+"ro": "CAST-ul afectează parsarea, nu ce offset-uri sunt citite."
+},
+"earliest solo existe para Kinesis": {
+"en": "earliest only exists for Kinesis",
+"ro": "earliest există doar pentru Kinesis"
+},
+"earliest es un valor válido de startingOffsets en Kafka.": {
+"en": "earliest is a valid startingOffsets value in Kafka.",
+"ro": "earliest este o valoare validă pentru startingOffsets în Kafka."
+},
+"Lees Kafka y aplicas from_json directamente sobre la columna value, sin más. ¿Qué ocurre?": {
+"en": "You read Kafka and apply from_json directly on the value column, nothing else. What happens?",
+"ro": "Citești din Kafka și aplici from_json direct pe coloana value, fără nimic altceva. Ce se întâmplă?"
+},
+"Falla: value es BINARY y from_json espera un STRING; hay que hacer CAST(value AS STRING)": {
+"en": "It fails: value is BINARY and from_json expects a STRING; you must do CAST(value AS STRING)",
+"ro": "Eșuează: value este BINARY, iar from_json așteaptă un STRING; trebuie să faci CAST(value AS STRING)"
+},
+"Correcta. key y value llegan siempre como arrays de bytes.": {
+"en": "Correct. key and value always arrive as byte arrays.",
+"ro": "Corect. key și value sosesc întotdeauna ca byte arrays."
+},
+"Funciona: Spark decodifica el binario como UTF-8 solo": {
+"en": "It works: Spark decodes the binary as UTF-8 on its own",
+"ro": "Funcționează: Spark decodează singur binarul ca UTF-8"
+},
+"No lo hace; el docs indica que se deserializan siempre como byte arrays y hay que castearlos.": {
+"en": "It does not; the docs say they are always deserialized as byte arrays and must be cast.",
+"ro": "Nu o face; documentația spune că sunt deserializate întotdeauna ca byte arrays și trebuie convertite prin cast."
+},
+"Funciona, pero solo si el topic tiene una partición": {
+"en": "It works, but only if the topic has one partition",
+"ro": "Funcționează, dar doar dacă topic-ul are o singură partiție"
+},
+"El número de particiones no cambia el tipo de value.": {
+"en": "The number of partitions does not change the type of value.",
+"ro": "Numărul de partiții nu schimbă tipul lui value."
+},
+"Falla porque from_json no existe en streaming": {
+"en": "It fails because from_json does not exist in streaming",
+"ro": "Eșuează pentru că from_json nu există în streaming"
+},
+"from_json funciona igual en streaming y en batch.": {
+"en": "from_json works the same in streaming and batch.",
+"ro": "from_json funcționează la fel în streaming și în batch."
+},
+"Quieres suscribirte a todos los topics cuyo nombre empieza por orders_. ¿Qué opción de Kafka usas?": {
+"en": "You want to subscribe to all topics whose name starts with orders_. Which Kafka option do you use?",
+"ro": "Vrei să te abonezi la toate topic-urile al căror nume începe cu orders_. Ce opțiune Kafka folosești?"
+},
+"subscribePattern con una regex Java, por ejemplo orders_.*": {
+"en": "subscribePattern with a Java regex, for example orders_.*",
+"ro": "subscribePattern cu un regex Java, de exemplu orders_.*"
+},
+"Correcta. Hay que indicar una sola de subscribe, subscribePattern o assign.": {
+"en": "Correct. You must specify only one of subscribe, subscribePattern or assign.",
+"ro": "Corect. Trebuie să specifici doar una dintre subscribe, subscribePattern sau assign."
+},
+"subscribe con el valor orders_*": {
+"en": "subscribe with the value orders_*",
+"ro": "subscribe cu valoarea orders_*"
+},
+"subscribe es una lista de nombres exactos separados por comas, no un patrón.": {
+"en": "subscribe is a comma-separated list of exact names, not a pattern.",
+"ro": "subscribe este o listă de nume exacte separate prin virgulă, nu un pattern."
+},
+"assign con el nombre del topic": {
+"en": "assign with the topic name",
+"ro": "assign cu numele topic-ului"
+},
+"assign recibe un JSON con topics y particiones concretas.": {
+"en": "assign takes a JSON with specific topics and partitions.",
+"ro": "assign primește un JSON cu topic-uri și partiții concrete."
+},
+"kafka.bootstrap.servers con el patrón": {
+"en": "kafka.bootstrap.servers with the pattern",
+"ro": "kafka.bootstrap.servers cu pattern-ul"
+},
+"Esa opción es la lista host:puerto de los brokers.": {
+"en": "That option is the host:port list of the brokers.",
+"ro": "Această opțiune este lista host:port a broker-ilor."
+},
+"Kafka no está disponible en Free Edition: no hay broker al que conectar. Se usa una tabla Delta como fuente para ver el mismo comportamiento de checkpoint.": {
+"en": "Kafka is not available in Free Edition: there is no broker to connect to. A Delta table is used as the source to see the same checkpoint behavior.",
+"ro": "Kafka nu este disponibil în Free Edition: nu există niciun broker la care să te conectezi. Se folosește un tabel Delta ca sursă pentru a vedea același comportament al checkpoint-ului."
+},
+"Ejecuta el bloque 1. Observa que value se imprime como bytes y que sin CAST a STRING from_json no se podría aplicar.": {
+"en": "Run block 1. Notice that value is printed as bytes and that without a CAST to STRING from_json could not be applied.",
+"ro": "Rulează blocul 1. Observă că value se afișează ca bytes și că fără CAST la STRING nu s-ar putea aplica from_json."
+},
+"Antes de ejecutar run(2), predice el recuento. Luego ejecuta run(0) con el mismo checkpoint: ¿aumenta el recuento? ¿Qué manda, la opción o el checkpoint?": {
+"en": "Before running run(2), predict the count. Then run run(0) with the same checkpoint: does the count increase? Which wins, the option or the checkpoint?",
+"ro": "Înainte de a rula run(2), prezice numărul de rânduri. Apoi rulează run(0) cu același checkpoint: crește numărul? Ce are prioritate, opțiunea sau checkpoint-ul?"
+},
+"Rómpelo a propósito: borra el checkpoint (dbutils.fs.rm(chk, True)), borra kdest y ejecuta run(0). Ahora sí se lee el histórico entero.": {
+"en": "Break it on purpose: delete the checkpoint (dbutils.fs.rm(chk, True)), delete kdest and run run(0). Now the entire history is read.",
+"ro": "Strică-l intenționat: șterge checkpoint-ul (dbutils.fs.rm(chk, True)), șterge kdest și rulează run(0). Acum se citește tot istoricul."
+},
+"Limpia: DROP TABLE workspace.default.kmsgs, DROP TABLE workspace.default.kdest y DROP VOLUME workspace.default.dp_lab.": {
+"en": "Clean up: DROP TABLE workspace.default.kmsgs, DROP TABLE workspace.default.kdest and DROP VOLUME workspace.default.dp_lab.",
+"ro": "Curăță: DROP TABLE workspace.default.kmsgs, DROP TABLE workspace.default.kdest și DROP VOLUME workspace.default.dp_lab."
+},
+"Lakeflow Connect (CDC gestionado)": {
+"en": "Lakeflow Connect (managed CDC)",
+"ro": "Lakeflow Connect (CDC gestionat)"
+},
+"Conectores gestionados para SQL Server, MySQL y PostgreSQL (además de SaaS como Salesforce o Workday).": {
+"en": "Managed connectors for SQL Server, MySQL and PostgreSQL (plus SaaS sources such as Salesforce or Workday).",
+"ro": "Conectori gestionați pentru SQL Server, MySQL și PostgreSQL (plus surse SaaS precum Salesforce sau Workday)."
+},
+"Arquitectura para bases de datos: un ingestion gateway extrae los cambios y un pipeline de ingesta gestionado escribe en streaming tables de Unity Catalog.": {
+"en": "Architecture for databases: an ingestion gateway extracts the changes and a managed ingestion pipeline writes to Unity Catalog streaming tables.",
+"ro": "Arhitectura pentru baze de date: un ingestion gateway extrage modificările, iar un pipeline de ingestie gestionat scrie în streaming tables din Unity Catalog."
+},
+"Requisitos en el origen: SQL Server con change tracking o CDC habilitado; MySQL con binlog; PostgreSQL con replicación lógica.": {
+"en": "Source requirements: SQL Server with change tracking or CDC enabled; MySQL with binlog; PostgreSQL with logical replication.",
+"ro": "Cerințe la sursă: SQL Server cu change tracking sau CDC activat; MySQL cu binlog; PostgreSQL cu replicare logică."
+},
+"Captura inserciones, actualizaciones y borrados sin código propio, y admite SCD1 o SCD2 en el destino.": {
+"en": "Captures inserts, updates and deletes without custom code, and supports SCD1 or SCD2 at the target.",
+"ro": "Captează inserări, actualizări și ștergeri fără cod propriu și acceptă SCD1 sau SCD2 la destinație."
+},
+"Lakeflow Connect": {
+"en": "Lakeflow Connect",
+"ro": "Lakeflow Connect"
+},
+"Arquitectura de un conector de base de datos": {
+"en": "Architecture of a database connector",
+"ro": "Arhitectura unui conector de bază de date"
+},
+"Los conectores de SaaS (Salesforce, Workday) no necesitan gateway ni staging: solo conexión, pipeline y tablas destino.": {
+"en": "SaaS connectors (Salesforce, Workday) need no gateway or staging: only a connection, a pipeline and target tables.",
+"ro": "Conectorii SaaS (Salesforce, Workday) nu au nevoie de gateway sau staging: doar conexiune, pipeline și tabele destinație."
+},
+"Base de datos origen": {
+"en": "Source database",
+"ro": "Baza de date sursă"
+},
+"SQL Server, MySQL, PostgreSQL": {
+"en": "SQL Server, MySQL, PostgreSQL",
+"ro": "SQL Server, MySQL, PostgreSQL"
+},
+"Ingestion gateway": {
+"en": "Ingestion gateway",
+"ro": "Ingestion gateway"
+},
+"job continuo que extrae los cambios": {
+"en": "continuous job that extracts the changes",
+"ro": "job continuu care extrage modificările"
+},
+"Staging": {
+"en": "Staging",
+"ro": "Staging"
+},
+"almacenamiento intermedio": {
+"en": "intermediate storage",
+"ro": "stocare intermediară"
+},
+"Pipeline de ingesta gestionado": {
+"en": "Managed ingestion pipeline",
+"ro": "Pipeline de ingestie gestionat"
+},
+"aplica los cambios": {
+"en": "applies the changes",
+"ro": "aplică modificările"
+},
+"Streaming tables en Unity Catalog": {
+"en": "Streaming tables in Unity Catalog",
+"ro": "Streaming tables în Unity Catalog"
+},
+"destino": {
+"en": "target",
+"ro": "destinație"
+},
+"Conector de base de datos vs. conector SaaS": {
+"en": "Database connector vs. SaaS connector",
+"ro": "Conector de bază de date vs. conector SaaS"
+},
+"Base de datos": {
+"en": "Database",
+"ro": "Bază de date"
+},
+"Ingestion gateway + staging": {
+"en": "Ingestion gateway + staging",
+"ro": "Ingestion gateway + staging"
+},
+"El gateway corre como tarea continua en su propio job": {
+"en": "The gateway runs as a continuous task in its own job",
+"ro": "Gateway-ul rulează ca task continuu în propriul job"
+},
+"Captura de cambios continua": {
+"en": "Continuous change capture",
+"ro": "Captare continuă a modificărilor"
+},
+"SaaS": {
+"en": "SaaS",
+"ro": "SaaS"
+},
+"Conexión + pipeline de ingesta + tablas destino": {
+"en": "Connection + ingestion pipeline + target tables",
+"ro": "Conexiune + pipeline de ingestie + tabele destinație"
+},
+"Sin gateway": {
+"en": "No gateway",
+"ro": "Fără gateway"
+},
+"Un equipo quiere replicar continuamente inserciones, actualizaciones y borrados de PostgreSQL a Unity Catalog, sin escribir código de CDC propio. ¿Qué elige?": {
+"en": "A team wants to continuously replicate inserts, updates and deletes from PostgreSQL to Unity Catalog, without writing custom CDC code. What do they choose?",
+"ro": "O echipă vrea să replice continuu inserări, actualizări și ștergeri din PostgreSQL în Unity Catalog, fără a scrie cod CDC propriu. Ce alege?"
+},
+"Lakeflow Connect con el conector gestionado de PostgreSQL": {
+"en": "Lakeflow Connect with the managed PostgreSQL connector",
+"ro": "Lakeflow Connect cu conectorul gestionat pentru PostgreSQL"
+},
+"Correcta. El gateway extrae los cambios y un pipeline de ingesta gestionado los escribe en streaming tables.": {
+"en": "Correct. The gateway extracts the changes and a managed ingestion pipeline writes them to streaming tables.",
+"ro": "Corect. Gateway-ul extrage modificările, iar un pipeline de ingestie gestionat le scrie în streaming tables."
+},
+"Un Auto Loader sobre un volcado diario de la base": {
+"en": "Auto Loader over a daily dump of the database",
+"ro": "Auto Loader peste un dump zilnic al bazei de date"
+},
+"Solo ve ficheros, no los cambios de la base, y no es CDC continuo.": {
+"en": "It only sees files, not the database changes, and it is not continuous CDC.",
+"ro": "Vede doar fișiere, nu modificările din baza de date, și nu este CDC continuu."
+},
+"Lakehouse Federation sobre la base": {
+"en": "Lakehouse Federation over the database",
+"ro": "Lakehouse Federation peste baza de date"
+},
+"Federation consulta en el sitio sin mover datos; no replica.": {
+"en": "Federation queries in place without moving data; it does not replicate.",
+"ro": "Federation interoghează datele pe loc, fără a le muta; nu replică."
+},
+"Un clean room con la base de datos": {
+"en": "A clean room with the database",
+"ro": "Un clean room cu baza de date"
+},
+"Los clean rooms son para colaboración con privacidad, no para ingesta.": {
+"en": "Clean rooms are for privacy-preserving collaboration, not for ingestion.",
+"ro": "Clean rooms sunt pentru colaborare cu protecția confidențialității, nu pentru ingestie."
+},
+"¿Qué componente extra tienen los conectores de base de datos que no tienen los de SaaS?": {
+"en": "What extra component do database connectors have that SaaS connectors do not?",
+"ro": "Ce componentă suplimentară au conectorii de baze de date pe care conectorii SaaS nu o au?"
+},
+"Un ingestion gateway con almacenamiento de staging": {
+"en": "An ingestion gateway with staging storage",
+"ro": "Un ingestion gateway cu stocare de staging"
+},
+"Correcta. El gateway corre como tarea continua en su propio job y captura los cambios.": {
+"en": "Correct. The gateway runs as a continuous task in its own job and captures the changes.",
+"ro": "Corect. Gateway-ul rulează ca task continuu în propriul job și captează modificările."
+},
+"Un SQL warehouse dedicado": {
+"en": "A dedicated SQL warehouse",
+"ro": "Un SQL warehouse dedicat"
+},
+"No forma parte de la arquitectura descrita.": {
+"en": "It is not part of the described architecture.",
+"ro": "Nu face parte din arhitectura descrisă."
+},
+"Un clean room central": {
+"en": "A central clean room",
+"ro": "Un clean room central"
+},
+"No tiene relación con la ingesta.": {
+"en": "It is unrelated to ingestion.",
+"ro": "Nu are legătură cu ingestia."
+},
+"Un foreign catalog": {
+"en": "A foreign catalog",
+"ro": "Un foreign catalog"
+},
+"Eso es de Lakehouse Federation, no de Lakeflow Connect.": {
+"en": "That belongs to Lakehouse Federation, not Lakeflow Connect.",
+"ro": "Aceasta ține de Lakehouse Federation, nu de Lakeflow Connect."
+},
+"Intentas probar un conector CDC de base de datos en Databricks Free Edition. ¿Qué te encuentras?": {
+"en": "You try a database CDC connector on Databricks Free Edition. What do you find?",
+"ro": "Încerci un conector CDC pentru baze de date în Databricks Free Edition. Ce descoperi?"
+},
+"No está soportado: su ingestion gateway corre en compute clásico y Free Edition solo tiene serverless": {
+"en": "It is not supported: its ingestion gateway runs on classic compute and Free Edition only has serverless",
+"ro": "Nu este acceptat: ingestion gateway-ul său rulează pe compute clasic, iar Free Edition are doar serverless"
+},
+"Correcta. La página de limitaciones de Free Edition lo indica expresamente.": {
+"en": "Correct. The Free Edition limitations page states this explicitly.",
+"ro": "Corect. Pagina de limitări Free Edition o menționează explicit."
+},
+"Funciona, pero solo con una tabla": {
+"en": "It works, but only with one table",
+"ro": "Funcționează, dar doar cu un singur tabel"
+},
+"No hay tal límite: el conector no se admite.": {
+"en": "There is no such limit: the connector is not supported.",
+"ro": "Nu există o astfel de limită: conectorul nu este acceptat."
+},
+"Funciona, pero con el gateway en el driver del notebook": {
+"en": "It works, but with the gateway on the notebook driver",
+"ro": "Funcționează, dar cu gateway-ul pe driver-ul notebook-ului"
+},
+"No existe esa opción.": {
+"en": "That option does not exist.",
+"ro": "Această opțiune nu există."
+},
+"Funciona igual que en un workspace de pago": {
+"en": "It works the same as in a paid workspace",
+"ro": "Funcționează la fel ca într-un workspace plătit"
+},
+"Free Edition tiene solo compute serverless.": {
+"en": "Free Edition only has serverless compute.",
+"ro": "Free Edition are doar compute serverless."
+},
+"OpenSharing, Clean Rooms y Lakehouse Federation": {
+"en": "OpenSharing, Clean Rooms and Lakehouse Federation",
+"ro": "OpenSharing, Clean Rooms și Lakehouse Federation"
+},
+"OpenSharing (antes Delta Sharing): `SHARE` → `ADD TABLE` → `RECIPIENT` → `GRANT SELECT ON SHARE`. No duplica datos.": {
+"en": "OpenSharing (formerly Delta Sharing): `SHARE` → `ADD TABLE` → `RECIPIENT` → `GRANT SELECT ON SHARE`. It does not duplicate data.",
+"ro": "OpenSharing (fost Delta Sharing): `SHARE` → `ADD TABLE` → `RECIPIENT` → `GRANT SELECT ON SHARE`. Nu duplică datele."
+},
+"D2D: el destinatario tiene Unity Catalog y se identifica con su sharing identifier. Databricks-to-Open: destinatario sin Databricks, con token o federación OIDC mediante un enlace de activación.": {
+"en": "D2D: the recipient has Unity Catalog and is identified by its sharing identifier. Databricks-to-Open: recipient without Databricks, using a token or OIDC federation through an activation link.",
+"ro": "D2D: destinatarul are Unity Catalog și este identificat prin sharing identifier. Databricks-to-Open: destinatar fără Databricks, cu token sau federare OIDC printr-un link de activare."
+},
+"Clean Rooms: colaboración con preservación de privacidad. Cada parte aporta tablas, solo se ejecutan notebooks aprobados y solo salen tablas de salida.": {
+"en": "Clean Rooms: privacy-preserving collaboration. Each party contributes tables, only approved notebooks run and only output tables leave.",
+"ro": "Clean Rooms: colaborare cu păstrarea confidențialității. Fiecare parte aduce tabele, rulează doar notebook-uri aprobate și ies doar tabele de ieșire (output tables)."
+},
+"Lakehouse Federation: consulta sin mover datos. `CREATE CONNECTION` guarda la credencial, `CREATE FOREIGN CATALOG` expone la base y se aplican GRANTs de Unity Catalog.": {
+"en": "Lakehouse Federation: query without moving data. `CREATE CONNECTION` stores the credential, `CREATE FOREIGN CATALOG` exposes the database and Unity Catalog GRANTs apply.",
+"ro": "Lakehouse Federation: interogare fără a muta datele. `CREATE CONNECTION` salvează credențialele, `CREATE FOREIGN CATALOG` expune baza de date și se aplică GRANT-urile din Unity Catalog."
+},
+"OpenSharing / Delta Sharing": {
+"en": "OpenSharing / Delta Sharing",
+"ro": "OpenSharing / Delta Sharing"
+},
+"Clean Rooms": {
+"en": "Clean Rooms",
+"ro": "Clean Rooms"
+},
+"Lakehouse Federation": {
+"en": "Lakehouse Federation",
+"ro": "Lakehouse Federation"
+},
+"Compartir una tabla con OpenSharing": {
+"en": "Sharing a table with OpenSharing",
+"ro": "Partajarea unui tabel cu OpenSharing"
+},
+"No hay copia de datos: el destinatario lee los datos vivos en modo solo lectura.": {
+"en": "There is no data copy: the recipient reads the live data in read-only mode.",
+"ro": "Nu există copiere de date: destinatarul citește datele live, în modul read-only."
+},
+"CREATE SHARE": {
+"en": "CREATE SHARE",
+"ro": "CREATE SHARE"
+},
+"contenedor de activos": {
+"en": "asset container",
+"ro": "container de active"
+},
+"ALTER SHARE ... ADD TABLE": {
+"en": "ALTER SHARE ... ADD TABLE",
+"ro": "ALTER SHARE ... ADD TABLE"
+},
+"qué se comparte": {
+"en": "what is shared",
+"ro": "ce se partajează"
+},
+"CREATE RECIPIENT": {
+"en": "CREATE RECIPIENT",
+"ro": "CREATE RECIPIENT"
+},
+"quién recibe": {
+"en": "who receives",
+"ro": "cine primește"
+},
+"GRANT SELECT ON SHARE": {
+"en": "GRANT SELECT ON SHARE",
+"ro": "GRANT SELECT ON SHARE"
+},
+"permiso": {
+"en": "permission",
+"ro": "permisiune"
+},
+"Databricks-to-Databricks vs. Databricks-to-Open": {
+"en": "Databricks-to-Databricks vs. Databricks-to-Open",
+"ro": "Databricks-to-Databricks vs. Databricks-to-Open"
+},
+"Databricks-to-Databricks (D2D)": {
+"en": "Databricks-to-Databricks (D2D)",
+"ro": "Databricks-to-Databricks (D2D)"
+},
+"Destinatario con workspace con Unity Catalog": {
+"en": "Recipient with a Unity Catalog workspace",
+"ro": "Destinatar cu workspace cu Unity Catalog"
+},
+"Sin token: se usa su sharing identifier": {
+"en": "No token: its sharing identifier is used",
+"ro": "Fără token: se folosește sharing identifier-ul său"
+},
+"Admite tablas, vistas, volúmenes, modelos y notebooks": {
+"en": "Supports tables, views, volumes, models and notebooks",
+"ro": "Acceptă tabele, views, volumes, modele și notebook-uri"
+},
+"Open sharing": {
+"en": "Open sharing",
+"ro": "Open sharing"
+},
+"Destinatario con Spark, pandas, Power BI u otro cliente": {
+"en": "Recipient with Spark, pandas, Power BI or another client",
+"ro": "Destinatar cu Spark, pandas, Power BI sau alt client"
+},
+"Token de larga duración o federación OIDC": {
+"en": "Long-lived token or OIDC federation",
+"ro": "Token de lungă durată sau federare OIDC"
+},
+"Solo tablas (Delta o Iceberg gestionadas) y vistas": {
+"en": "Tables only (managed Delta or Iceberg) and views",
+"ro": "Doar tabele (Delta sau Iceberg gestionate) și views"
+},
+"Tres formas de colaborar con datos de otros": {
+"en": "Three ways to collaborate with other people's data",
+"ro": "Trei moduri de a colabora cu datele altora"
+},
+"OpenSharing": {
+"en": "OpenSharing",
+"ro": "OpenSharing"
+},
+"Das acceso de lectura a tus datos": {
+"en": "You give read access to your data",
+"ro": "Oferi acces de citire la datele tale"
+},
+"El otro ve los datos": {
+"en": "The other party sees the data",
+"ro": "Cealaltă parte vede datele"
+},
+"Los datos se combinan en una sala central aislada": {
+"en": "Data is combined in an isolated central room",
+"ro": "Datele sunt combinate într-o cameră centrală izolată"
+},
+"Nadie ve las tablas del otro": {
+"en": "Nobody sees the other's tables",
+"ro": "Nimeni nu vede tabelele celuilalt"
+},
+"Solo se ejecutan notebooks aprobados por todos": {
+"en": "Only notebooks approved by everyone run",
+"ro": "Rulează doar notebook-uri aprobate de toți"
+},
+"Salen tablas de salida de solo lectura": {
+"en": "Read-only output tables leave",
+"ro": "Ies tabele de ieșire read-only"
+},
+"Consultas una base externa en el sitio": {
+"en": "You query an external database in place",
+"ro": "Interoghezi o bază de date externă pe loc"
+},
+"CREATE CONNECTION, luego CREATE FOREIGN CATALOG": {
+"en": "CREATE CONNECTION, then CREATE FOREIGN CATALOG",
+"ro": "CREATE CONNECTION, apoi CREATE FOREIGN CATALOG"
+},
+"Solo lectura": {
+"en": "Read-only",
+"ro": "Read-only"
+},
+"Un socio no usa Databricks y quiere leer una tabla tuya con pandas. ¿Cómo creas el destinatario?": {
+"en": "A partner does not use Databricks and wants to read one of your tables with pandas. How do you create the recipient?",
+"ro": "Un partener nu folosește Databricks și vrea să citească un tabel de-al tău cu pandas. Cum creezi destinatarul (recipient)?"
+},
+"Sin USING ID: es un destinatario de open sharing que se autentica con token o credencial OIDC": {
+"en": "Without USING ID: it is an open sharing recipient that authenticates with a token or OIDC credential",
+"ro": "Fără USING ID: este un recipient de open sharing care se autentifică cu token sau credențiale OIDC"
+},
+"Correcta. USING ID con un sharing identifier es para D2D, y requiere Unity Catalog en el otro lado.": {
+"en": "Correct. USING ID with a sharing identifier is for D2D, and requires Unity Catalog on the other side.",
+"ro": "Corect. USING ID cu un sharing identifier este pentru D2D și necesită Unity Catalog de cealaltă parte."
+},
+"Hay que pedirle su sharing identifier": {
+"en": "You have to ask for their sharing identifier",
+"ro": "Trebuie să le ceri sharing identifier-ul"
+},
+"Eso es solo para Databricks-to-Databricks.": {
+"en": "That is only for Databricks-to-Databricks.",
+"ro": "Aceasta este doar pentru Databricks-to-Databricks."
+},
+"Debe crear primero un workspace de Databricks": {
+"en": "They must first create a Databricks workspace",
+"ro": "Trebuie să creeze mai întâi un workspace Databricks"
+},
+"Open sharing existe justo para quien no usa Databricks.": {
+"en": "Open sharing exists precisely for those who do not use Databricks.",
+"ro": "Open sharing există tocmai pentru cei care nu folosesc Databricks."
+},
+"Hay que copiar la tabla a un bucket del socio": {
+"en": "You have to copy the table to a bucket owned by the partner",
+"ro": "Trebuie să copiezi tabelul într-un bucket al partenerului"
+},
+"OpenSharing no replica datos.": {
+"en": "OpenSharing does not replicate data.",
+"ro": "OpenSharing nu replică datele."
+},
+"Un banco y una aseguradora quieren saber cuántos clientes comparten sin que ninguno vea las tablas del otro. ¿Qué usan?": {
+"en": "A bank and an insurer want to know how many customers they share without either seeing the other's tables. What do they use?",
+"ro": "O bancă și o companie de asigurări vor să afle câți clienți au în comun, fără ca vreuna să vadă tabelele celeilalte. Ce folosesc?"
+},
+"Correcta. Cada parte aporta tablas a una sala central aislada, se ejecutan notebooks aprobados y solo salen tablas de salida.": {
+"en": "Correct. Each party contributes tables to an isolated central room, approved notebooks run and only output tables leave.",
+"ro": "Corect. Fiecare parte aduce tabele într-o cameră centrală izolată, rulează notebook-uri aprobate și ies doar tabele de ieșire."
+},
+"OpenSharing con un share por cada lado": {
+"en": "OpenSharing with one share per side",
+"ro": "OpenSharing cu câte un share pentru fiecare parte"
+},
+"Cada parte vería los datos de la otra.": {
+"en": "Each party would see the other's data.",
+"ro": "Fiecare parte ar vedea datele celeilalte."
+},
+"Lakehouse Federation entre sus metastores": {
+"en": "Lakehouse Federation between their metastores",
+"ro": "Lakehouse Federation între metastore-urile lor"
+},
+"Federation lee una base externa, no resuelve privacidad entre empresas.": {
+"en": "Federation reads an external database; it does not solve privacy between companies.",
+"ro": "Federation citește o bază de date externă; nu rezolvă confidențialitatea între companii."
+},
+"Un MERGE entre las dos tablas": {
+"en": "A MERGE between the two tables",
+"ro": "Un MERGE între cele două tabele"
+},
+"Exigiría que una de las partes tuviera acceso completo a la otra.": {
+"en": "It would require one party to have full access to the other.",
+"ro": "Ar necesita ca una dintre părți să aibă acces complet la cealaltă."
+},
+"Quieres consultar una PostgreSQL de producción desde Databricks, sin copiar datos y con permisos de Unity Catalog. ¿Cuál es la secuencia correcta?": {
+"en": "You want to query a production PostgreSQL from Databricks, without copying data and with Unity Catalog permissions. What is the correct sequence?",
+"ro": "Vrei să interoghezi un PostgreSQL de producție din Databricks, fără a copia date și cu permisiuni Unity Catalog. Care este secvența corectă?"
+},
+"CREATE CONNECTION, CREATE FOREIGN CATALOG USING CONNECTION y GRANT sobre el catálogo": {
+"en": "CREATE CONNECTION, CREATE FOREIGN CATALOG USING CONNECTION and GRANT on the catalog",
+"ro": "CREATE CONNECTION, CREATE FOREIGN CATALOG USING CONNECTION și GRANT pe catalog"
+},
+"Correcta. La conexión guarda la credencial, el foreign catalog expone la base y los GRANTs gobiernan el acceso (solo lectura).": {
+"en": "Correct. The connection stores the credential, the foreign catalog exposes the database and the GRANTs govern access (read-only).",
+"ro": "Corect. Conexiunea salvează credențialele, foreign catalog-ul expune baza de date, iar GRANT-urile controlează accesul (read-only)."
+},
+"CREATE SHARE y GRANT SELECT ON SHARE": {
+"en": "CREATE SHARE and GRANT SELECT ON SHARE",
+"ro": "CREATE SHARE și GRANT SELECT ON SHARE"
+},
+"Eso comparte tus datos de Unity Catalog con otros.": {
+"en": "That shares your Unity Catalog data with others.",
+"ro": "Aceasta partajează datele tale din Unity Catalog cu alții."
+},
+"Auto Loader apuntando al JDBC": {
+"en": "Auto Loader pointing at the JDBC source",
+"ro": "Auto Loader îndreptat spre sursa JDBC"
+},
+"Auto Loader lee ficheros en almacenamiento, no bases JDBC.": {
+"en": "Auto Loader reads files in storage, not JDBC databases.",
+"ro": "Auto Loader citește fișiere din storage, nu baze de date JDBC."
+},
+"CREATE FOREIGN CATALOG sin conexión": {
+"en": "CREATE FOREIGN CATALOG without a connection",
+"ro": "CREATE FOREIGN CATALOG fără conexiune"
+},
+"El foreign catalog se crea sobre una conexión existente.": {
+"en": "The foreign catalog is created on top of an existing connection.",
+"ro": "Foreign catalog-ul se creează peste o conexiune existentă."
+},
+"Intentas escribir una fila en una tabla de un foreign catalog de Lakehouse Federation. ¿Qué pasa?": {
+"en": "You try to write a row to a table in a Lakehouse Federation foreign catalog. What happens?",
+"ro": "Încerci să scrii un rând într-un tabel dintr-un foreign catalog Lakehouse Federation. Ce se întâmplă?"
+},
+"Falla: la federación es de solo lectura": {
+"en": "It fails: federation is read-only",
+"ro": "Eșuează: federation este read-only"
+},
+"Correcta. La documentación indica que el soporte de escritura es no soportado (read-only).": {
+"en": "Correct. The documentation says write support is not supported (read-only).",
+"ro": "Corect. Documentația spune că suportul pentru scriere nu este disponibil (read-only)."
+},
+"Funciona y escribe en la base remota": {
+"en": "It works and writes to the remote database",
+"ro": "Funcționează și scrie în baza de date remotă"
+},
+"Las consultas federadas son solo lectura.": {
+"en": "Federated queries are read-only.",
+"ro": "Interogările federate sunt doar în citire (read-only)."
+},
+"Se escribe en una copia local en Delta": {
+"en": "It writes to a local copy in Delta",
+"ro": "Scrie într-o copie locală în Delta"
+},
+"Federation no mantiene copias.": {
+"en": "Federation does not keep copies.",
+"ro": "Federation nu păstrează copii."
+},
+"Funciona si tienes USE CONNECTION": {
+"en": "It works if you have USE CONNECTION",
+"ro": "Funcționează dacă ai USE CONNECTION"
+},
+"Ese privilegio no habilita escritura.": {
+"en": "That privilege does not enable writing.",
+"ro": "Acest privilegiu nu permite scrierea."
+},
+"Clean Rooms no está soportado en Free Edition. Para el resto no hay confirmación documentada: ejecuta el bloque en un notebook SQL o en el editor y anota cada error.": {
+"en": "Clean Rooms is not supported in Free Edition. For the rest there is no documented confirmation: run the block in a SQL notebook or the editor and note each error.",
+"ro": "Clean Rooms nu este acceptat în Free Edition. Pentru restul nu există confirmare documentată: rulează blocul într-un notebook SQL sau în editor și notează fiecare eroare."
+},
+"Predice antes: que paso fallará primero (CREATE SHARE, ADD TABLE o CREATE RECIPIENT)?": {
+"en": "Predict first: which step will fail first (CREATE SHARE, ADD TABLE or CREATE RECIPIENT)?",
+"ro": "Prezice mai întâi: care pas va eșua primul (CREATE SHARE, ADD TABLE sau CREATE RECIPIENT)?"
+},
+"Si funciona, mira qué columnas devuelve DESCRIBE RECIPIENT y compáralas con lo que necesitaría un destinatario D2D (un sharing identifier).": {
+"en": "If it works, look at which columns DESCRIBE RECIPIENT returns and compare them with what a D2D recipient would need (a sharing identifier).",
+"ro": "Dacă funcționează, uită-te ce coloane returnează DESCRIBE RECIPIENT și compară-le cu ce ar necesita un recipient D2D (un sharing identifier)."
+},
+"Rómpelo: intenta añadir al share una vista temporal o una tabla de otro tipo y mira el mensaje.": {
+"en": "Break it: try adding a temporary view or a table of another type to the share and look at the message.",
+"ro": "Strică-l: încearcă să adaugi în share un temporary view sau un tabel de alt tip și uită-te la mesaj."
+},
+"Limpia: DROP RECIPIENT dp_recipient, DROP SHARE dp_share y DROP TABLE workspace.default.share_demo.": {
+"en": "Clean up: DROP RECIPIENT dp_recipient, DROP SHARE dp_share and DROP TABLE workspace.default.share_demo.",
+"ro": "Curăță: DROP RECIPIENT dp_recipient, DROP SHARE dp_share și DROP TABLE workspace.default.share_demo."
+},
+"Auto Loader ingests from a bucket that already contains 40 million files and receives about 200,000 new files per hour. Each micro-batch now spends most of its time listing the input directory. What change best addresses this?": {
+"es": "Auto Loader ingiere desde un bucket que ya contiene 40 millones de ficheros y recibe unos 200.000 ficheros nuevos por hora. Cada micro-batch dedica ahora casi todo su tiempo a listar el directorio de entrada. ¿Qué cambio lo resuelve mejor?",
+"ro": "Auto Loader ingerează dintr-un bucket care conține deja 40 de milioane de fișiere și primește aproximativ 200.000 de fișiere noi pe oră. Fiecare micro-batch petrece acum cea mai mare parte a timpului listând directorul de intrare. Ce schimbare rezolvă cel mai bine problema?"
+},
+"Switch Auto Loader from directory listing mode to file notification mode (cloudFiles.useNotifications = true, or managed file events) so new files are discovered from cloud events.": {
+"es": "Cambiar Auto Loader del modo directory listing al modo file notification (cloudFiles.useNotifications = true, o file events gestionados) para que los ficheros nuevos se descubran a partir de eventos de la nube.",
+"ro": "Treci Auto Loader de la modul directory listing la modul file notification (cloudFiles.useNotifications = true sau file events gestionate) astfel încât fișierele noi să fie descoperite din evenimente din cloud."
+},
+"Correcta. El modo de notificación evita listar el directorio completo y escala a grandes volúmenes de ficheros.": {
+"en": "Correct. Notification mode avoids listing the whole directory and scales to very large numbers of files.",
+"ro": "Corect. Modul notification evită listarea întregului director și scalează la volume mari de fișiere."
+},
+"Set cloudFiles.maxFilesPerTrigger to 1.": {
+"es": "Establecer cloudFiles.maxFilesPerTrigger a 1.",
+"ro": "Setează cloudFiles.maxFilesPerTrigger la 1."
+},
+"Reduce el trabajo por lote pero no el coste del listado, y aumentaría la latencia.": {
+"en": "It reduces work per batch but not the listing cost, and it would increase latency.",
+"ro": "Reduce munca per lot, dar nu și costul listării, și ar crește latența."
+},
+"Replace Auto Loader with spark.read.json on the whole path every hour.": {
+"es": "Sustituir Auto Loader por spark.read.json sobre toda la ruta cada hora.",
+"ro": "Înlocuiește Auto Loader cu spark.read.json pe întreaga cale, în fiecare oră."
+},
+"Relee todo y pierde el seguimiento incremental de ficheros procesados.": {
+"en": "It rereads everything and loses incremental tracking of processed files.",
+"ro": "Recitește totul și pierde urmărirea incrementală a fișierelor procesate."
+},
+"Delete the checkpoint so Auto Loader rebuilds its file index.": {
+"es": "Borrar el checkpoint para que Auto Loader reconstruya su índice de ficheros.",
+"ro": "Șterge checkpoint-ul pentru ca Auto Loader să-și reconstruiască indexul de fișiere."
+},
+"Reprocesaría los 40M de ficheros y no cambia el modo de descubrimiento.": {
+"en": "It would reprocess the 40M files and does not change the discovery mode.",
+"ro": "Ar reprocesa cele 40M de fișiere și nu schimbă modul de descoperire."
+},
+"Auto Loader: directoryListing vs. fileNotification.": {
+"en": "Auto Loader: directoryListing vs. fileNotification.",
+"ro": "Auto Loader: directoryListing vs. fileNotification."
+},
+"A producer adds new JSON fields without notice. The bronze stream must never stop because of new columns, the table schema must stay fixed, and no data may be lost. Which Auto Loader configuration meets the requirement?": {
+"es": "Un productor añade campos JSON nuevos sin avisar. El stream bronze nunca debe pararse por columnas nuevas, el esquema de la tabla debe permanecer fijo y no se puede perder ningún dato. ¿Qué configuración de Auto Loader cumple el requisito?",
+"ro": "Un producător adaugă câmpuri JSON noi fără avertizare. Stream-ul bronze nu trebuie să se oprească niciodată din cauza coloanelor noi, schema tabelului trebuie să rămână fixă și nu se poate pierde nicio dată. Ce configurație Auto Loader îndeplinește cerința?"
+},
+"cloudFiles.schemaEvolutionMode = \"rescue\": the schema never evolves, the stream does not fail, and unexpected fields are captured as JSON in the _rescued_data column.": {
+"es": "cloudFiles.schemaEvolutionMode = \"rescue\": el esquema nunca evoluciona, el stream no falla y los campos inesperados se capturan como JSON en la columna _rescued_data.",
+"ro": "cloudFiles.schemaEvolutionMode = \"rescue\": schema nu evoluează niciodată, stream-ul nu eșuează, iar câmpurile neașteptate sunt captate ca JSON în coloana _rescued_data."
+},
+"Correcta. En modo rescue el esquema no cambia y los campos nuevos o con tipo inesperado se guardan en _rescued_data.": {
+"en": "Correct. In rescue mode the schema does not change and new or unexpectedly typed fields are stored in _rescued_data.",
+"ro": "Corect. În modul rescue schema nu se schimbă, iar câmpurile noi sau cu tip neașteptat sunt salvate în _rescued_data."
+},
+"The default addNewColumns mode.": {
+"es": "El modo addNewColumns por defecto.",
+"ro": "Modul implicit addNewColumns."
+},
+"addNewColumns detiene el stream (UnknownFieldException) y evoluciona el esquema; ambas cosas violan el requisito.": {
+"en": "addNewColumns stops the stream (UnknownFieldException) and evolves the schema; both violate the requirement.",
+"ro": "addNewColumns oprește stream-ul (UnknownFieldException) și evoluează schema; ambele încalcă cerința."
+},
+"cloudFiles.schemaEvolutionMode = \"none\" without a rescued data column.": {
+"es": "cloudFiles.schemaEvolutionMode = \"none\" sin columna de datos rescatados.",
+"ro": "cloudFiles.schemaEvolutionMode = \"none\" fără coloană de date rescued."
+},
+"Ignora los campos nuevos: se pierden datos.": {
+"en": "It ignores new fields: data is lost.",
+"ro": "Ignoră câmpurile noi: se pierd date."
+},
+"cloudFiles.schemaEvolutionMode = \"failOnNewColumns\".": {
+"es": "cloudFiles.schemaEvolutionMode = \"failOnNewColumns\".",
+"ro": "cloudFiles.schemaEvolutionMode = \"failOnNewColumns\"."
+},
+"Falla el stream ante columnas nuevas hasta que alguien actualice el esquema.": {
+"en": "The stream fails on new columns until someone updates the schema.",
+"ro": "Stream-ul eșuează la coloane noi până când cineva actualizează schema."
+},
+"Auto Loader: schemaEvolutionMode y columna _rescued_data.": {
+"en": "Auto Loader: schemaEvolutionMode and the _rescued_data column.",
+"ro": "Auto Loader: schemaEvolutionMode și coloana _rescued_data."
+},
+"A streaming query reads a Kafka topic with option(\"startingOffsets\", \"latest\"). To backfill, an engineer changes the option to \"earliest\" and restarts the query, but no historical messages are processed. Why?": {
+"es": "Una consulta de streaming lee un topic de Kafka con option(\"startingOffsets\", \"latest\"). Para hacer backfill, un ingeniero cambia la opción a \"earliest\" y reinicia la consulta, pero no se procesa ningún mensaje histórico. ¿Por qué?",
+"ro": "O interogare de streaming citește un topic Kafka cu option(\"startingOffsets\", \"latest\"). Pentru backfill, un inginer schimbă opțiunea la \"earliest\" și repornește interogarea, dar niciun mesaj istoric nu este procesat. De ce?"
+},
+"startingOffsets only applies when a query starts without a checkpoint; on restart the offsets stored in the checkpoint take precedence.": {
+"es": "startingOffsets solo se aplica cuando una consulta arranca sin checkpoint; al reiniciar, mandan los offsets almacenados en el checkpoint.",
+"ro": "startingOffsets se aplică doar când o interogare pornește fără checkpoint; la repornire au prioritate offset-urile stocate în checkpoint."
+},
+"Correcta. Una consulta con checkpoint existente continúa desde sus offsets guardados; para backfill hace falta un checkpoint nuevo (o una lectura batch).": {
+"en": "Correct. A query with an existing checkpoint continues from its saved offsets; a backfill needs a new checkpoint (or a batch read).",
+"ro": "Corect. O interogare cu checkpoint existent continuă de la offset-urile salvate; pentru backfill este nevoie de un checkpoint nou (sau de o citire batch)."
+},
+"Kafka deletes messages as soon as they are read by a consumer.": {
+"es": "Kafka borra los mensajes en cuanto un consumidor los lee.",
+"ro": "Kafka șterge mesajele imediat ce un consumator le citește."
+},
+"La retención en Kafka depende de la configuración del topic, no del consumo.": {
+"en": "Retention in Kafka depends on the topic configuration, not on consumption.",
+"ro": "Retenția în Kafka depinde de configurația topic-ului, nu de consum."
+},
+"The value column must be cast to STRING before earliest takes effect.": {
+"es": "La columna value debe castearse a STRING antes de que earliest surta efecto.",
+"ro": "Coloana value trebuie convertită prin cast la STRING înainte ca earliest să aibă efect."
+},
+"El CAST de value afecta al parseo, no a qué offsets se leen.": {
+"en": "The CAST on value affects parsing, not which offsets are read.",
+"ro": "CAST-ul pe value afectează parsarea, nu ce offset-uri sunt citite."
+},
+"earliest is only valid for Kinesis sources.": {
+"es": "earliest solo es válido para fuentes Kinesis.",
+"ro": "earliest este valid doar pentru surse Kinesis."
+},
+"Ingesta desde Kafka con Structured Streaming y prioridad del checkpoint.": {
+"en": "Kafka ingestion with Structured Streaming and checkpoint precedence.",
+"ro": "Ingestie din Kafka cu Structured Streaming și prioritatea checkpoint-ului."
+},
+"A company must continuously replicate inserts, updates and deletes from 120 tables in an on-premises SQL Server into Unity Catalog with minimal custom code. What is the recommended configuration?": {
+"es": "Una empresa debe replicar de forma continua inserts, updates y deletes de 120 tablas de un SQL Server on-premises a Unity Catalog con el mínimo de código propio. ¿Cuál es la configuración recomendada?",
+"ro": "O companie trebuie să replice continuu inserări, actualizări și ștergeri din 120 de tabele dintr-un SQL Server on-premises în Unity Catalog, cu cât mai puțin cod propriu. Care este configurația recomandată?"
+},
+"Enable change tracking or CDC on the source tables and create a Lakeflow Connect SQL Server connector (ingestion gateway plus managed ingestion pipeline) that writes to Unity Catalog streaming tables.": {
+"es": "Habilitar change tracking o CDC en las tablas de origen y crear un conector Lakeflow Connect para SQL Server (ingestion gateway más pipeline de ingesta gestionado) que escriba en streaming tables de Unity Catalog.",
+"ro": "Activează change tracking sau CDC pe tabelele sursă și creează un conector Lakeflow Connect pentru SQL Server (ingestion gateway plus pipeline de ingestie gestionat) care scrie în streaming tables din Unity Catalog."
+},
+"Correcta. Lakeflow Connect usa change tracking/CDC del origen y un gateway + pipeline gestionado para capturar inserts, updates y deletes sin código.": {
+"en": "Correct. Lakeflow Connect uses the source's change tracking/CDC and a gateway plus managed pipeline to capture inserts, updates and deletes with no code.",
+"ro": "Corect. Lakeflow Connect folosește change tracking/CDC din sursă și un gateway plus pipeline gestionat pentru a captura inserări, actualizări și ștergeri fără cod."
+},
+"Run a nightly JDBC full read of every table and overwrite the targets.": {
+"es": "Ejecutar cada noche una lectura JDBC completa de cada tabla y sobrescribir los destinos.",
+"ro": "Rulează în fiecare noapte o citire JDBC completă a fiecărui tabel și suprascrie destinațiile."
+},
+"No es continuo, es costoso y no propaga borrados de forma incremental.": {
+"en": "It is not continuous, it is costly and it does not propagate deletes incrementally.",
+"ro": "Nu este continuu, este costisitor și nu propagă ștergerile incremental."
+},
+"Configure Lakehouse Federation and query the tables in place.": {
+"es": "Configurar Lakehouse Federation y consultar las tablas en el sitio.",
+"ro": "Configurează Lakehouse Federation și interoghează tabelele pe loc."
+},
+"Federation consulta sin replicar; no construye una copia CDC en el lakehouse.": {
+"en": "Federation queries without replicating; it does not build a CDC copy in the lakehouse.",
+"ro": "Federation interoghează fără replicare; nu construiește o copie CDC în lakehouse."
+},
+"Export the tables as CSV to cloud storage and ingest them with Auto Loader.": {
+"es": "Exportar las tablas como CSV a almacenamiento en la nube e ingerirlas con Auto Loader.",
+"ro": "Exportă tabelele ca CSV în cloud storage și ingerează-le cu Auto Loader."
+},
+"Pierde la semántica de update/delete y requiere procesos de exportación propios.": {
+"en": "It loses update/delete semantics and requires custom export processes.",
+"ro": "Pierde semantica de update/delete și necesită procese de export proprii."
+},
+"Lakeflow Connect: CDC gestionado desde SQL Server, MySQL y PostgreSQL.": {
+"en": "Lakeflow Connect: managed CDC from SQL Server, MySQL and PostgreSQL.",
+"ro": "Lakeflow Connect: CDC gestionat din SQL Server, MySQL și PostgreSQL."
+},
+"A retailer must share a live, read-only Unity Catalog table with a logistics partner that does not use Databricks; the partner reads it from Python with pandas and from Power BI. Data must not be copied. What should the provider configure?": {
+"es": "Un minorista debe compartir una tabla de Unity Catalog en vivo y de solo lectura con un socio logístico que no usa Databricks; el socio la lee desde Python con pandas y desde Power BI. No se deben copiar los datos. ¿Qué debe configurar el proveedor?",
+"ro": "Un retailer trebuie să partajeze un tabel Unity Catalog live, doar în citire, cu un partener logistic care nu folosește Databricks; partenerul îl citește din Python cu pandas și din Power BI. Datele nu trebuie copiate. Ce trebuie să configureze furnizorul?"
+},
+"An OpenSharing share with a Databricks-to-Open recipient, giving the partner a credential (activation link or OIDC federation) for an open connector.": {
+"es": "Un share de OpenSharing con un destinatario Databricks-to-Open, entregando al socio una credencial (enlace de activación o federación OIDC) para un conector abierto.",
+"ro": "Un share OpenSharing cu un recipient Databricks-to-Open, oferind partenerului o credențială (link de activare sau federare OIDC) pentru un conector open."
+},
+"Correcta. Databricks-to-Open permite a clientes externos sin Databricks leer los datos compartidos sin duplicarlos.": {
+"en": "Correct. Databricks-to-Open lets external clients without Databricks read the shared data without duplicating it.",
+"ro": "Corect. Databricks-to-Open permite clienților externi fără Databricks să citească datele partajate fără a le duplica."
+},
+"A Databricks-to-Databricks (D2D) recipient using the partner's sharing identifier.": {
+"es": "Un destinatario Databricks-to-Databricks (D2D) con el sharing identifier del socio.",
+"ro": "Un recipient Databricks-to-Databricks (D2D) cu sharing identifier-ul partenerului."
+},
+"D2D requiere que el destinatario tenga un metastore de Unity Catalog, cosa que el socio no tiene.": {
+"en": "D2D requires the recipient to have a Unity Catalog metastore, which the partner does not have.",
+"ro": "D2D necesită ca destinatarul să aibă un metastore Unity Catalog, pe care partenerul nu îl are."
+},
+"A Clean Room with the partner as collaborator.": {
+"es": "Un Clean Room con el socio como colaborador.",
+"ro": "Un Clean Room cu partenerul ca și colaborator."
+},
+"Clean Rooms sirve para cómputo colaborativo con privacidad, no para dar acceso de lectura directo a una tabla.": {
+"en": "Clean Rooms is for privacy-preserving collaborative compute, not for giving direct read access to a table.",
+"ro": "Clean Rooms este pentru calcul colaborativ cu păstrarea confidențialității, nu pentru a oferi acces direct de citire la un tabel."
+},
+"A nightly export to CSV in a shared bucket.": {
+"es": "Una exportación nocturna a CSV en un bucket compartido.",
+"ro": "Un export nocturn în CSV într-un bucket partajat."
+},
+"Copia los datos y no es en vivo.": {
+"en": "It copies the data and is not live.",
+"ro": "Copiază datele și nu este live."
+},
+"OpenSharing: Databricks-to-Open vs. Databricks-to-Databricks.": {
+"en": "OpenSharing: Databricks-to-Open vs. Databricks-to-Databricks.",
+"ro": "OpenSharing: Databricks-to-Open vs. Databricks-to-Databricks."
+},
+"A bank and an insurer want to measure how many customers they have in common and compute aggregate overlap statistics. Neither party may see the other's raw rows, and only approved code may run. Which feature fits?": {
+"es": "Un banco y una aseguradora quieren medir cuántos clientes tienen en común y calcular estadísticas agregadas de solapamiento. Ninguna parte puede ver las filas en bruto de la otra y solo puede ejecutarse código aprobado. ¿Qué funcionalidad encaja?",
+"ro": "O bancă și o companie de asigurări vor să măsoare câți clienți au în comun și să calculeze statistici agregate de suprapunere. Nicio parte nu poate vedea rândurile brute ale celeilalte și poate rula doar cod aprobat. Ce funcționalitate se potrivește?"
+},
+"Databricks Clean Rooms: both parties add their tables, run approved notebooks, and receive only the permitted output tables.": {
+"es": "Databricks Clean Rooms: ambas partes añaden sus tablas, ejecutan notebooks aprobados y reciben solo las tablas de salida permitidas.",
+"ro": "Databricks Clean Rooms: ambele părți își adaugă tabelele, rulează notebook-uri aprobate și primesc doar tabelele de ieșire permise."
+},
+"Correcta. Clean Rooms ofrece colaboración con preservación de privacidad: ningún colaborador accede a los datos en bruto del otro.": {
+"en": "Correct. Clean Rooms offers privacy-preserving collaboration: no collaborator accesses the other's raw data.",
+"ro": "Corect. Clean Rooms oferă colaborare cu păstrarea confidențialității: niciun colaborator nu accesează datele brute ale celuilalt."
+},
+"OpenSharing each party's customer table with the other.": {
+"es": "Compartir con OpenSharing la tabla de clientes de cada parte con la otra.",
+"ro": "Partajarea cu OpenSharing a tabelului de clienți al fiecărei părți cu cealaltă."
+},
+"Daría acceso de lectura completo a los datos en bruto.": {
+"en": "It would give full read access to the raw data.",
+"ro": "Ar oferi acces complet de citire la datele brute."
+},
+"Lakehouse Federation from each workspace to the other's database.": {
+"es": "Lakehouse Federation desde cada workspace a la base de datos del otro.",
+"ro": "Lakehouse Federation de la fiecare workspace către baza de date a celuilalt."
+},
+"Expone los datos del otro y no restringe el código ejecutado.": {
+"en": "It exposes the other party's data and does not restrict the code that runs.",
+"ro": "Expune datele celeilalte părți și nu restricționează codul rulat."
+},
+"A shared catalog in a single metastore with SELECT granted to both.": {
+"es": "Un catálogo compartido en un único metastore con SELECT concedido a ambas partes.",
+"ro": "Un catalog partajat într-un singur metastore, cu SELECT acordat ambelor părți."
+},
+"Ambos verían todas las filas; no hay aislamiento ni aprobación de código.": {
+"en": "Both would see all the rows; there is no isolation or code approval.",
+"ro": "Ambele ar vedea toate rândurile; nu există izolare sau aprobare a codului."
+},
+"Clean Rooms para colaboración con preservación de privacidad.": {
+"en": "Clean Rooms for privacy-preserving collaboration.",
+"ro": "Clean Rooms pentru colaborare cu păstrarea confidențialității."
+},
+"Analysts must query a production PostgreSQL database in place, joined with lakehouse tables, without copying data. Access must be governed by Unity Catalog and the database credentials must never be exposed to analysts. What should the engineer set up?": {
+"es": "Los analistas deben consultar en el sitio una base de datos PostgreSQL de producción, combinándola con tablas del lakehouse, sin copiar datos. El acceso debe estar gobernado por Unity Catalog y las credenciales de la base nunca deben exponerse a los analistas. ¿Qué debe configurar el ingeniero?",
+"ro": "Analiștii trebuie să interogheze pe loc o bază de date PostgreSQL de producție, combinând-o cu tabele din lakehouse, fără a copia date. Accesul trebuie guvernat de Unity Catalog, iar credențialele bazei de date nu trebuie expuse niciodată analiștilor. Ce trebuie să configureze inginerul?"
+},
+"CREATE CONNECTION with the credentials (from secrets), CREATE FOREIGN CATALOG using that connection, then GRANT USE CATALOG / USE SCHEMA / SELECT to the analyst group.": {
+"es": "CREATE CONNECTION con las credenciales (desde secrets), CREATE FOREIGN CATALOG usando esa conexión y después GRANT USE CATALOG / USE SCHEMA / SELECT al grupo de analistas.",
+"ro": "CREATE CONNECTION cu credențialele (din secrets), CREATE FOREIGN CATALOG folosind acea conexiune, apoi GRANT USE CATALOG / USE SCHEMA / SELECT către grupul de analiști."
+},
+"Correcta. Lakehouse Federation guarda la credencial a nivel de conexión y gobierna el acceso al foreign catalog con permisos de UC.": {
+"en": "Correct. Lakehouse Federation stores the credential at the connection level and governs access to the foreign catalog with UC permissions.",
+"ro": "Corect. Lakehouse Federation stochează credențialele la nivel de conexiune și guvernează accesul la foreign catalog cu permisiuni UC."
+},
+"Give each analyst the JDBC URL and password to use spark.read.jdbc.": {
+"es": "Dar a cada analista la URL JDBC y la contraseña para usar spark.read.jdbc.",
+"ro": "Oferă fiecărui analist URL-ul JDBC și parola pentru a folosi spark.read.jdbc."
+},
+"Expone credenciales y elude el gobierno de Unity Catalog.": {
+"en": "It exposes credentials and bypasses Unity Catalog governance.",
+"ro": "Expune credențialele și ocolește guvernarea Unity Catalog."
+},
+"Configure a Lakeflow Connect pipeline to replicate the database.": {
+"es": "Configurar un pipeline de Lakeflow Connect para replicar la base de datos.",
+"ro": "Configurează un pipeline Lakeflow Connect pentru a replica baza de date."
+},
+"Replica los datos, justo lo que se quiere evitar.": {
+"en": "It replicates the data, exactly what you want to avoid.",
+"ro": "Replică datele, exact ce se dorește a se evita."
+},
+"Create an OpenSharing share on the PostgreSQL database.": {
+"es": "Crear un share de OpenSharing sobre la base de datos PostgreSQL.",
+"ro": "Creează un share OpenSharing pe baza de date PostgreSQL."
+},
+"OpenSharing comparte datos desde Unity Catalog, no desde una base PostgreSQL externa.": {
+"en": "OpenSharing shares data from Unity Catalog, not from an external PostgreSQL database.",
+"ro": "OpenSharing partajează date din Unity Catalog, nu dintr-o bază de date PostgreSQL externă."
+},
+"Lakehouse Federation: CREATE CONNECTION, CREATE FOREIGN CATALOG y permisos UC.": {
+"en": "Lakehouse Federation: CREATE CONNECTION, CREATE FOREIGN CATALOG and UC permissions.",
+"ro": "Lakehouse Federation: CREATE CONNECTION, CREATE FOREIGN CATALOG și permisiuni UC."
+}
+}

@@ -6,6 +6,7 @@ import {
   Fragment,
   StrictMode,
   useCallback,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -18,6 +19,7 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY, type Topic } from "./data";
+import { LangContext, loadDict, useTr, type Dict, type Langs } from "./i18n";
 import { PRACTICE } from "./practice";
 import type { Diagram, Experiment, Practice } from "./practice/types";
 import "./study.css";
@@ -25,6 +27,7 @@ import "./study.css";
 const LETTERS = "ABCD";
 const SESSION_KEY = "dep-sim-v1";
 const PROGRESS_KEY = "dep-study-v1";
+const LANGS_KEY = "dep-langs-v1";
 const PASS = 0.7;
 const EXAM_MINUTES = 120;
 const DOCS = "https://docs.databricks.com/aws/en/";
@@ -141,6 +144,40 @@ const searchUrl = (t: string) =>
 /** Text with `code` between backticks. */
 function Rich({ text }: { text: string }) {
   return <>{text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</>;
+}
+
+/** The English of a content string (the source when it is already English). */
+function En({ s }: { s: string }) {
+  return <Rich text={useTr(s).en} />;
+}
+
+/** The Spanish and Romanian of a content string, each on its own line, as the toggles say. */
+function Subs({ s }: { s: string }) {
+  const { en, es, ro, show } = useTr(s);
+  return (
+    <>
+      {show.es && es && es !== en && (
+        <span className="st-tr" lang="es" data-l="ES">
+          <Rich text={es} />
+        </span>
+      )}
+      {show.ro && ro && ro !== en && (
+        <span className="st-tr" lang="ro" data-l="RO">
+          <Rich text={ro} />
+        </span>
+      )}
+    </>
+  );
+}
+
+/** English first, the translations underneath. */
+function T({ s }: { s: string }) {
+  return (
+    <>
+      <En s={s} />
+      <Subs s={s} />
+    </>
+  );
 }
 
 function Out({ href, children }: { href: string; children: ReactNode }) {
@@ -321,6 +358,7 @@ function Sheet({ dref, title, children, bottom }: { dref: RefObject<HTMLDialogEl
 function Exam({ s, set, finish }: { s: Session; set: (s: Session) => void; finish: () => void }) {
   const [now, setNow] = useState(Date.now());
   const [translated, setTranslated] = useState(false);
+  const { dict } = useContext(LangContext);
   const submitRef = useRef<HTMLDialogElement>(null);
   const navRef = useRef<HTMLDialogElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -449,7 +487,18 @@ function Exam({ s, set, finish }: { s: Session; set: (s: Session) => void; finis
               <code>{q.code}</code>
             </pre>
           )}
-          {translated && <p className="st-q__es">{q.es}</p>}
+          {translated && (
+            <>
+              <p className="st-q__es" lang="es">
+                {q.es}
+              </p>
+              {dict?.[q.q]?.ro && (
+                <p className="st-q__es" lang="ro">
+                  {dict[q.q].ro}
+                </p>
+              )}
+            </>
+          )}
 
           <ol className="st-opts" lang="en">
             {item.p.map((orig, pos) => {
@@ -740,24 +789,19 @@ const checksOf = (tp: FullTopic) => (tp.q ?? []).flatMap((k) => Q.flatMap((q, i)
 /** One multiple-choice check answered in place: options shuffled, every reason shown on answering. */
 function Choice({
   stem,
-  es,
   code,
   o,
-  lang,
   onAnswer,
   again = true,
 }: {
   stem: string;
-  es?: string;
   code?: string;
   o: [string, string][];
-  lang?: string;
   onAnswer?: (ok: boolean) => void;
   again?: boolean;
 }) {
   const [order, setOrder] = useState(() => shuffle(o.map((_, k) => k)));
   const [chosen, setChosen] = useState<number | null>(null);
-  const [translated, setTranslated] = useState(false);
   const pick = (pos: number) => {
     if (chosen != null) return;
     setChosen(pos);
@@ -767,16 +811,15 @@ function Choice({
 
   return (
     <div className="st-try__q">
-      <p className="st-try__stem" lang={lang}>
-        {stem}
+      <p className="st-try__stem">
+        <T s={stem} />
       </p>
       {code && (
         <pre className="st-code">
           <code>{code}</code>
         </pre>
       )}
-      {translated && es && <p className="st-q__es">{es}</p>}
-      <ol className="st-opts" lang={lang}>
+      <ol className="st-opts">
         {order.map((orig, pos) => {
           const state = chosen == null ? "" : orig === 0 ? " is-ok" : chosen === pos ? " is-bad" : "";
           return (
@@ -784,10 +827,13 @@ function Choice({
               <button className={"st-opt" + state} aria-pressed={chosen === pos} onClick={() => pick(pos)}>
                 <span className="st-opt__l">{LETTERS[pos]}</span>
                 <span className="st-opt__t">
-                  <span className="st-opt__text">{o[orig][0]}</span>
+                  <span className="st-opt__text">
+                    <En s={o[orig][0]} />
+                  </span>
+                  <Subs s={o[orig][0]} />
                   {chosen != null && (
-                    <span className="st-opt__why" lang="es">
-                      {o[orig][1]}
+                    <span className="st-opt__why">
+                      <T s={o[orig][1]} />
                     </span>
                   )}
                 </span>
@@ -798,11 +844,6 @@ function Choice({
       </ol>
       <div className="st-q__tools">
         {chosen != null && <span className={"st-try__verdict " + (ok ? "is-ok" : "is-bad")}>{ok ? "Acertaste" : "Fallaste"}</span>}
-        {es && (
-          <button className={"st-btn st-btn--sm" + (translated ? " is-on" : "")} aria-pressed={translated} onClick={() => setTranslated(!translated)}>
-            {translated ? "Ocultar traducción" : "Ver en español"}
-          </button>
-        )}
         {chosen != null && again && (
           <button
             className="st-btn st-btn--sm"
@@ -844,7 +885,7 @@ function Lab({ e }: { e: Experiment }) {
       <ol className="st-list">
         {e.steps.map((s, j) => (
           <li key={j}>
-            <Rich text={s} />
+            <T s={s} />
           </li>
         ))}
       </ol>
@@ -863,11 +904,11 @@ function Figure({ g }: { g: Diagram }) {
         {g.n.map(([label, more], j) => (
           <li key={j}>
             <b>
-              <Rich text={label} />
+              <T s={label} />
             </b>
             {more && (
               <span>
-                <Rich text={more} />
+                <T s={more} />
               </span>
             )}
           </li>
@@ -880,11 +921,11 @@ function Figure({ g }: { g: Diagram }) {
         {g.n.map(([depth, label, more], j) => (
           <li key={j} className={depth ? undefined : "is-root"} style={{ "--depth": depth } as CSSProperties}>
             <b>
-              <Rich text={label} />
+              <T s={label} />
             </b>
             {more && (
               <span>
-                <Rich text={more} />
+                <T s={more} />
               </span>
             )}
           </li>
@@ -897,12 +938,12 @@ function Figure({ g }: { g: Diagram }) {
         {g.n.map(([label, v, more], j) => (
           <li key={j}>
             <span className="st-bars__label">
-              <Rich text={label} />
+              <T s={label} />
             </span>
             <span className="st-bars__bar" style={{ "--w": Math.max(0, Math.min(100, v)) / 100 } as CSSProperties} />
             {more && (
               <span className="st-bars__more">
-                <Rich text={more} />
+                <T s={more} />
               </span>
             )}
           </li>
@@ -917,7 +958,7 @@ function Figure({ g }: { g: Diagram }) {
             <tr>
               {g.cols.map((c, j) => (
                 <th key={j}>
-                  <Rich text={c} />
+                  <En s={c} />
                 </th>
               ))}
             </tr>
@@ -927,7 +968,7 @@ function Figure({ g }: { g: Diagram }) {
               <tr key={j} className={g.hl?.includes(j) ? "is-hl" : undefined}>
                 {r.map((c, m) => (
                   <td key={m}>
-                    <Rich text={c} />
+                    <En s={c} />
                   </td>
                 ))}
               </tr>
@@ -942,12 +983,12 @@ function Figure({ g }: { g: Diagram }) {
         {g.cols.map(([head, points], j) => (
           <div key={j}>
             <h4>
-              <Rich text={head} />
+              <T s={head} />
             </h4>
             <ul>
               {points.map((x, m) => (
                 <li key={m}>
-                  <Rich text={x} />
+                  <T s={x} />
                 </li>
               ))}
             </ul>
@@ -958,12 +999,12 @@ function Figure({ g }: { g: Diagram }) {
   return (
     <figure className="st-fig">
       <figcaption>
-        <Rich text={g.t} />
+        <T s={g.t} />
       </figcaption>
       {body}
       {g.note && (
         <p className="st-fig__note">
-          <Rich text={g.note} />
+          <T s={g.note} />
         </p>
       )}
     </figure>
@@ -994,7 +1035,7 @@ function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: Fu
         <>
           <h3>Comprueba: preguntas tipo examen</h3>
           {checks.map((qi) => (
-            <Choice key={qi} stem={Q[qi].q} es={Q[qi].es} code={Q[qi].code} o={Q[qi].o} lang="en" onAnswer={record("q-" + qi)} />
+            <Choice key={qi} stem={Q[qi].q} code={Q[qi].code} o={Q[qi].o} onAnswer={record("q-" + qi)} />
           ))}
         </>
       )}
@@ -1024,7 +1065,7 @@ function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: Fu
   );
 }
 
-type QuizItem = { tp: number; stem: string; es?: string; code?: string; o: [string, string][]; lang?: string; key: string };
+type QuizItem = { tp: number; stem: string; code?: string; o: [string, string][]; key: string };
 
 /** A short test over the topics of a domain marked as mastered. A topic under the pass mark loses the mark. */
 function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetProgress }) {
@@ -1034,7 +1075,7 @@ function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetPro
       topics.flatMap((tp, i) =>
         st.t[`${dn}-${i}`]
           ? [
-              ...checksOf(tp).map((qi) => ({ tp: i, stem: Q[qi].q, es: Q[qi].es, code: Q[qi].code, o: Q[qi].o, lang: "en", key: "q-" + qi })),
+              ...checksOf(tp).map((qi) => ({ tp: i, stem: Q[qi].q, code: Q[qi].code, o: Q[qi].o, key: "q-" + qi })),
               ...(tp.r ?? []).map((c, j) => ({ tp: i, stem: c.q, code: c.code, o: c.o, key: `c-${dn}-${i}-${j}` })),
             ]
           : [],
@@ -1094,7 +1135,7 @@ function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetPro
             {Object.keys(ans).length} de {items.length} respondidas
           </p>
           {items.map((x, j) => (
-            <Choice key={`${round}-${j}`} stem={x.stem} es={x.es} code={x.code} o={x.o} lang={x.lang} again={false} onAnswer={answer(j)} />
+            <Choice key={`${round}-${j}`} stem={x.stem} code={x.code} o={x.o} again={false} onAnswer={answer(j)} />
           ))}
           {done && (
             <div className={"st-try__result" + (score / items.length >= PASS ? " is-ok" : " is-bad")}>
@@ -1124,7 +1165,23 @@ function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetPro
   );
 }
 
-function Study({ view, st, setSt, practice }: { view: string; st: Progress; setSt: SetProgress; practice: (n: number) => void }) {
+type Show = { es: boolean; ro: boolean };
+
+function Study({
+  view,
+  st,
+  setSt,
+  practice,
+  show,
+  setShow,
+}: {
+  view: string;
+  st: Progress;
+  setSt: SetProgress;
+  practice: (n: number) => void;
+  show: Show;
+  setShow: (s: Show) => void;
+}) {
   const match = /^estudiar-s(\d+)$/.exec(view);
   const n = match ? Number(match[1]) : 1;
   const d = domain(n);
@@ -1167,6 +1224,15 @@ function Study({ view, st, setSt, practice }: { view: string; st: Progress; setS
             {d.es}. Lee cada tema, abre la documentación enlazada para ampliar y márcalo como dominado cuando puedas
             explicarlo sin mirar.
           </p>
+          <div className="st-row st-langs" role="group" aria-label="Traducciones bajo el inglés">
+            <span className="st-note">El examen es en inglés. Debajo:</span>
+            <button className={"st-btn st-btn--sm" + (show.es ? " is-on" : "")} aria-pressed={show.es} onClick={() => setShow({ ...show, es: !show.es })}>
+              Español
+            </button>
+            <button className={"st-btn st-btn--sm" + (show.ro ? " is-on" : "")} aria-pressed={show.ro} onClick={() => setShow({ ...show, ro: !show.ro })}>
+              Română
+            </button>
+          </div>
           <div className="st-row">
             <button className="st-btn st-btn--ink" onClick={() => practice(d.n)}>
               Practicar S{d.n} ({d.q} preguntas)
@@ -1189,7 +1255,9 @@ function Study({ view, st, setSt, practice }: { view: string; st: Progress; setS
           return (
             <section className="st-topic" key={key} aria-labelledby={"t-" + key}>
               <div className="st-topic__head">
-                <h2 id={"t-" + key}>{tp.t}</h2>
+                <h2 id={"t-" + key}>
+                  <T s={tp.t} />
+                </h2>
                 <label className="st-check">
                   <input type="checkbox" checked={!!st.t[key]} onChange={() => toggle(key)} />
                   Dominado
@@ -1198,7 +1266,7 @@ function Study({ view, st, setSt, practice }: { view: string; st: Progress; setS
               <ul className="st-list">
                 {tp.b.map((b, j) => (
                   <li key={j}>
-                    <Rich text={b} />
+                    <T s={b} />
                   </li>
                 ))}
               </ul>
@@ -1214,7 +1282,7 @@ function Study({ view, st, setSt, practice }: { view: string; st: Progress; setS
                   <ul className="st-list">
                     {tp.x.map((x, j) => (
                       <li key={j}>
-                        <Rich text={x} />
+                        <T s={x} />
                       </li>
                     ))}
                   </ul>
@@ -1380,6 +1448,18 @@ function App() {
   });
   const [view, setView] = useState(readView);
   const [st, setSt] = useState<Progress>(() => ({ t: {}, p: {}, l: {}, r: {}, ...load<Partial<Progress>>(PROGRESS_KEY) }));
+  const [show, setShow] = useState<{ es: boolean; ro: boolean }>(() => ({ es: true, ro: true, ...load<{ es: boolean; ro: boolean }>(LANGS_KEY) }));
+  const [dict, setDict] = useState<Dict | null>(null);
+  useEffect(() => store(LANGS_KEY, show), [show]);
+  useEffect(() => {
+    if (dict) return;
+    let live = true;
+    loadDict().then((d) => live && setDict(d), () => {});
+    return () => {
+      live = false;
+    };
+  }, [dict]);
+  const langs: Langs = { dict, ...show };
 
   useEffect(() => store(SESSION_KEY, s), [s]);
   useEffect(() => store(PROGRESS_KEY, st), [st]);
@@ -1403,23 +1483,29 @@ function App() {
     window.scrollTo(0, 0);
   }, []);
 
-  if (s && !s.done) return <Exam s={s} set={setS} finish={finish} />;
+  if (s && !s.done)
+    return (
+      <LangContext.Provider value={langs}>
+        <Exam s={s} set={setS} finish={finish} />
+      </LangContext.Provider>
+    );
 
   let body: ReactNode;
-  if (view.startsWith("estudiar")) body = <Study view={view} st={st} setSt={setSt} practice={(n) => start("dom", n)} />;
+  if (view.startsWith("estudiar"))
+    body = <Study view={view} st={st} setSt={setSt} practice={(n) => start("dom", n)} show={show} setShow={setShow} />;
   else if (view === "recursos") body = <Resources />;
   else if (view === "plan") body = <Plan st={st} setSt={setSt} />;
   else if (!s) body = <Home onStart={start} />;
   else body = <Results s={s} home={() => setS(null)} again={() => start(s.mode, s.dom)} />;
 
   return (
-    <>
+    <LangContext.Provider value={langs}>
       <Header view={view} />
       {body}
       <footer className="st-wrap st-foot">
         <p>Práctica no oficial. El progreso se guarda solo en este navegador.</p>
       </footer>
-    </>
+    </LangContext.Provider>
   );
 }
 

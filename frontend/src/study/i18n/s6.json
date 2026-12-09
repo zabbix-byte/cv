@@ -1,0 +1,1410 @@
+{
+"Seguridad y cumplimiento": {
+"en": "Security and compliance",
+"ro": "Securitate și conformitate"
+},
+"Mínimo privilegio y ACLs": {
+"en": "Least privilege and ACLs",
+"ro": "Privilegii minime și ACL-uri"
+},
+"Concede a grupos, no a usuarios, y al nivel más bajo que cubra la necesidad.": {
+"en": "Grant to groups, not users, and at the lowest level that covers the need.",
+"ro": "Acordă privilegii grupurilor, nu utilizatorilor, și la cel mai de jos nivel care acoperă nevoia."
+},
+"Usa service principals para jobs y CI/CD, no tokens personales.": {
+"en": "Use service principals for jobs and CI/CD, not personal tokens.",
+"ro": "Folosește service principals pentru jobs și CI/CD, nu tokenuri personale."
+},
+"Los recursos del workspace (jobs, clusters, notebooks, warehouses) tienen sus propias ACLs: CAN VIEW, CAN RUN, CAN MANAGE…": {
+"en": "Workspace resources (jobs, clusters, notebooks, warehouses) have their own ACLs: CAN VIEW, CAN RUN, CAN MANAGE…",
+"ro": "Resursele workspace-ului (jobs, clusters, notebooks, warehouses) au propriile ACL-uri: CAN VIEW, CAN RUN, CAN MANAGE…"
+},
+"Privilegios de Unity Catalog": {
+"en": "Unity Catalog privileges",
+"ro": "Privilegii Unity Catalog"
+},
+"Dos mundos de permisos, dos candados distintos": {
+"en": "Two permission worlds, two different locks",
+"ro": "Două lumi de permisiuni, două lacăte diferite"
+},
+"Poder lanzar un job no da acceso a sus tablas, y tener SELECT en una tabla no te deja editar el job que la lee.": {
+"en": "Being able to run a job does not give access to its tables, and having SELECT on a table does not let you edit the job that reads it.",
+"ro": "Faptul că poți rula un job nu îți dă acces la tabelele lui, iar SELECT pe un tabel nu îți permite să editezi jobul care îl citește."
+},
+"Datos (Unity Catalog)": {
+"en": "Data (Unity Catalog)",
+"ro": "Date (Unity Catalog)"
+},
+"`GRANT SELECT`, `EXECUTE`, `MODIFY`...": {
+"en": "`GRANT SELECT`, `EXECUTE`, `MODIFY`...",
+"ro": "`GRANT SELECT`, `EXECUTE`, `MODIFY`..."
+},
+"Sobre catálogo, esquema, tabla, vista, volumen, función": {
+"en": "On catalog, schema, table, view, volume, function",
+"ro": "Pe catalog, schemă, tabel, view, volum, funcție"
+},
+"Se hereda hacia abajo": {
+"en": "Inherited downward",
+"ro": "Se moștenește în jos"
+},
+"Decide qué datos puede leer una identidad": {
+"en": "Decides which data an identity can read",
+"ro": "Decide ce date poate citi o identitate"
+},
+"Recursos del workspace (ACLs)": {
+"en": "Workspace resources (ACLs)",
+"ro": "Resurse workspace (ACL-uri)"
+},
+"`CAN VIEW`, `CAN RUN`, `CAN MANAGE`...": {
+"en": "`CAN VIEW`, `CAN RUN`, `CAN MANAGE`...",
+"ro": "`CAN VIEW`, `CAN RUN`, `CAN MANAGE`..."
+},
+"Sobre jobs, clusters, notebooks, warehouses": {
+"en": "On jobs, clusters, notebooks, warehouses",
+"ro": "Pe jobs, clusters, notebooks, warehouses"
+},
+"Se asigna en cada recurso": {
+"en": "Assigned on each resource",
+"ro": "Se atribuie pe fiecare resursă"
+},
+"Decide quién puede ver, lanzar o editar el recurso": {
+"en": "Decides who can view, run or edit the resource",
+"ro": "Decide cine poate vedea, rula sau edita resursa"
+},
+"Receta de mínimo privilegio": {
+"en": "Least privilege recipe",
+"ro": "Rețeta privilegiilor minime"
+},
+"Grupo": {
+"en": "Group",
+"ro": "Grup"
+},
+"concede a grupos, no a personas": {
+"en": "grant to groups, not to people",
+"ro": "acordă privilegii grupurilor, nu persoanelor"
+},
+"Nivel más bajo": {
+"en": "Lowest level",
+"ro": "Cel mai de jos nivel"
+},
+"el objeto más pequeño que cubra la necesidad": {
+"en": "the smallest object that covers the need",
+"ro": "cel mai mic obiect care acoperă nevoia"
+},
+"Service principal": {
+"en": "Service principal",
+"ro": "Service principal"
+},
+"los jobs y el CI/CD corren con una identidad de máquina": {
+"en": "jobs and CI/CD run with a machine identity",
+"ro": "jobs și CI/CD rulează cu o identitate de mașină"
+},
+"Revisar": {
+"en": "Review",
+"ro": "Verifică"
+},
+"SHOW GRANTS para auditar": {
+"en": "SHOW GRANTS to audit",
+"ro": "SHOW GRANTS pentru audit"
+},
+"El job nocturno se creó con el token personal de Marta y corre como ella. Marta deja la empresa y su cuenta se desactiva. ¿Qué ocurre y cuál es la mejor práctica?": {
+"en": "The nightly job was created with Marta's personal token and runs as her. Marta leaves the company and her account is deactivated. What happens and what is the best practice?",
+"ro": "Jobul de noapte a fost creat cu tokenul personal al Martei și rulează ca ea. Marta pleacă din companie și contul ei este dezactivat. Ce se întâmplă și care este cea mai bună practică?"
+},
+"El job empieza a fallar. Hay que ejecutarlo como un service principal con los permisos mínimos necesarios": {
+"en": "The job starts failing. It must be run as a service principal with the minimum required permissions",
+"ro": "Jobul începe să eșueze. Trebuie rulat ca service principal cu permisiunile minime necesare"
+},
+"Correcta. Una identidad personal es un punto único de fallo. Los jobs de producción deben correr como service principal.": {
+"en": "Correct. A personal identity is a single point of failure. Production jobs must run as a service principal.",
+"ro": "Corect. O identitate personală este un single point of failure. Joburile de producție trebuie să ruleze ca service principal."
+},
+"Sigue funcionando: los permisos de datos están en la tabla, no en el usuario": {
+"en": "It keeps working: data permissions are on the table, not on the user",
+"ro": "Continuă să funcționeze: permisiunile pe date sunt pe tabel, nu pe utilizator"
+},
+"Los permisos se evalúan contra la identidad con la que corre el job. Si esa identidad desaparece, falla.": {
+"en": "Permissions are evaluated against the identity the job runs as. If that identity disappears, the job fails.",
+"ro": "Permisiunile se evaluează pe identitatea cu care rulează jobul. Dacă acea identitate dispare, jobul eșuează."
+},
+"Funciona, porque Unity Catalog reasigna el job al propietario del catálogo": {
+"en": "It works, because Unity Catalog reassigns the job to the catalog owner",
+"ro": "Funcționează, deoarece Unity Catalog realocă jobul către proprietarul catalogului"
+},
+"No existe reasignación automática.": {
+"en": "There is no automatic reassignment.",
+"ro": "Nu există realocare automată."
+},
+"Se arregla dándole CAN MANAGE al grupo de ingenieros sobre el job": {
+"en": "It is fixed by giving the engineers group CAN MANAGE on the job",
+"ro": "Se rezolvă acordând grupului de ingineri CAN MANAGE pe job"
+},
+"CAN MANAGE permite editar el job, pero no cambia la identidad de ejecución.": {
+"en": "CAN MANAGE allows editing the job, but it does not change the run-as identity.",
+"ro": "CAN MANAGE permite editarea jobului, dar nu schimbă identitatea de execuție."
+},
+"Un equipo de 40 personas rota cada trimestre. Para que lean `main.ventas.pedidos`, el administrador ejecuta 40 GRANT SELECT, uno por usuario. ¿Cuál es el problema y la solución?": {
+"en": "A team of 40 people rotates every quarter. So that they can read `main.ventas.pedidos`, the administrator runs 40 GRANT SELECT statements, one per user. What is the problem and the solution?",
+"ro": "O echipă de 40 de persoane se schimbă în fiecare trimestru. Pentru a citi `main.ventas.pedidos`, administratorul rulează 40 de GRANT SELECT, câte unul pe utilizator. Care este problema și soluția?"
+},
+"Es difícil de auditar y de mantener: se crea un grupo, se concede al grupo y se gestionan las altas y bajas en el grupo": {
+"en": "It is hard to audit and maintain: create a group, grant to the group, and manage joiners and leavers in the group",
+"ro": "Este greu de auditat și de întreținut: se creează un grup, se acordă privilegiul grupului și se gestionează intrările și ieșirile în grup"
+},
+"Correcta. Conceder a grupos hace que un cambio de plantilla no toque ningún GRANT.": {
+"en": "Correct. Granting to groups means a staff change does not touch any GRANT.",
+"ro": "Corect. Acordarea către grupuri face ca o schimbare de personal să nu atingă niciun GRANT."
+},
+"Ninguno: los GRANT individuales son más seguros que los de grupo": {
+"en": "None: individual GRANTs are more secure than group GRANTs",
+"ro": "Niciuna: GRANT-urile individuale sunt mai sigure decât cele de grup"
+},
+"Los GRANT por usuario solo multiplican el trabajo y los olvidos.": {
+"en": "Per-user GRANTs only multiply the work and the oversights.",
+"ro": "GRANT-urile per utilizator doar înmulțesc munca și omisiunile."
+},
+"Unity Catalog no permite más de 25 GRANT por tabla": {
+"en": "Unity Catalog does not allow more than 25 GRANTs per table",
+"ro": "Unity Catalog nu permite mai mult de 25 de GRANT-uri per tabel"
+},
+"No existe ese límite.": {
+"en": "That limit does not exist.",
+"ro": "Această limită nu există."
+},
+"Hay que dar SELECT a `account users` para simplificar": {
+"en": "SELECT must be given to `account users` to simplify",
+"ro": "Trebuie acordat SELECT lui `account users` pentru simplificare"
+},
+"Eso sería lo contrario del mínimo privilegio: lo lee toda la cuenta.": {
+"en": "That would be the opposite of least privilege: the whole account can read it.",
+"ro": "Ar fi opusul privilegiilor minime: îl poate citi tot account-ul."
+},
+"Ana tiene CAN RUN sobre un job que lee `finanzas.nomina`. Ana no tiene ningún permiso sobre esa tabla y el job corre con el service principal `sp_etl`, que sí lo tiene. ¿Qué ocurre cuando Ana lanza el job?": {
+"en": "Ana has CAN RUN on a job that reads `finanzas.nomina`. Ana has no permission on that table and the job runs as the service principal `sp_etl`, which does have it. What happens when Ana runs the job?",
+"ro": "Ana are CAN RUN pe un job care citește `finanzas.nomina`. Ana nu are nicio permisiune pe acel tabel, iar jobul rulează cu service principal `sp_etl`, care o are. Ce se întâmplă când Ana rulează jobul?"
+},
+"El job funciona: los datos se leen con la identidad con la que corre el job, y Ana solo necesita poder lanzarlo": {
+"en": "The job works: data is read with the identity the job runs as, and Ana only needs to be able to run it",
+"ro": "Jobul funcționează: datele se citesc cu identitatea cu care rulează jobul, iar Ana trebuie doar să îl poată rula"
+},
+"Correcta. CAN RUN es un permiso del recurso (job). El acceso a datos lo decide la identidad de ejecución.": {
+"en": "Correct. CAN RUN is a resource (job) permission. Data access is decided by the run-as identity.",
+"ro": "Corect. CAN RUN este o permisiune pe resursă (job). Accesul la date este decis de identitatea de execuție."
+},
+"Falla, porque Ana necesita SELECT sobre la tabla": {
+"en": "It fails, because Ana needs SELECT on the table",
+"ro": "Eșuează, deoarece Ana are nevoie de SELECT pe tabel"
+},
+"El acceso a la tabla se evalúa con la identidad del job, no con quien pulsa Ejecutar.": {
+"en": "Table access is evaluated with the job's identity, not with whoever clicks Run.",
+"ro": "Accesul la tabel se evaluează cu identitatea jobului, nu cu cea a persoanei care apasă Run."
+},
+"Falla, porque CAN RUN solo permite ver los resultados": {
+"en": "It fails, because CAN RUN only allows viewing the results",
+"ro": "Eșuează, deoarece CAN RUN permite doar vizualizarea rezultatelor"
+},
+"CAN RUN permite lanzar el job.": {
+"en": "CAN RUN allows running the job.",
+"ro": "CAN RUN permite rularea jobului."
+},
+"Funciona y además Ana hereda SELECT sobre la tabla": {
+"en": "It works and Ana also inherits SELECT on the table",
+"ro": "Funcționează și, în plus, Ana moștenește SELECT pe tabel"
+},
+"Lanzar un job no concede permisos de datos a nadie.": {
+"en": "Running a job does not grant data permissions to anyone.",
+"ro": "Rularea unui job nu acordă nimănui permisiuni pe date."
+},
+"ABAC con governed tags, row filters y column masks": {
+"en": "ABAC with governed tags, row filters and column masks",
+"ro": "ABAC cu governed tags, row filters și column masks"
+},
+"Las governed tags son tags con valores controlados y permisos de asignación. Son la base de las políticas ABAC.": {
+"en": "Governed tags are tags with controlled values and assignment permissions. They are the basis of ABAC policies.",
+"ro": "Governed tags sunt tag-uri cu valori controlate și permisiuni de atribuire. Sunt baza politicilor ABAC."
+},
+"Una política ABAC se define en catálogo o esquema y aplica una UDF de máscara o de filtro a toda columna o tabla que tenga cierta tag. Cubre tablas actuales y futuras.": {
+"en": "An ABAC policy is defined on a catalog or schema and applies a mask or filter UDF to every column or table that has a given tag. It covers current and future tables.",
+"ro": "O politică ABAC se definește pe un catalog sau o schemă și aplică un UDF de mascare sau de filtrare oricărei coloane sau oricărui tabel care are un anumit tag. Acoperă tabelele existente și viitoare."
+},
+"Column mask por tabla: `ALTER TABLE ... ALTER COLUMN c SET MASK f`. Row filter: `ALTER TABLE ... SET ROW FILTER f ON (col)`.": {
+"en": "Column mask per table: `ALTER TABLE ... ALTER COLUMN c SET MASK f`. Row filter: `ALTER TABLE ... SET ROW FILTER f ON (col)`.",
+"ro": "Column mask per tabel: `ALTER TABLE ... ALTER COLUMN c SET MASK f`. Row filter: `ALTER TABLE ... SET ROW FILTER f ON (col)`."
+},
+"Dentro de la UDF usa `is_account_group_member('grupo')` (grupos de cuenta). `is_member` solo mira grupos locales del workspace.": {
+"en": "Inside the UDF use `is_account_group_member('grupo')` (account groups). `is_member` only checks local workspace groups.",
+"ro": "În UDF folosește `is_account_group_member('grupo')` (grupuri de account). `is_member` verifică doar grupurile locale ale workspace-ului."
+},
+"ABAC": {
+"en": "ABAC",
+"ro": "ABAC"
+},
+"Row filters y column masks": {
+"en": "Row filters and column masks",
+"ro": "Row filters și column masks"
+},
+"Governed tags": {
+"en": "Governed tags",
+"ro": "Governed tags"
+},
+"Cómo llega una política ABAC a una columna": {
+"en": "How an ABAC policy reaches a column",
+"ro": "Cum ajunge o politică ABAC la o coloană"
+},
+"Se evalúa en cada lectura. Una tabla nueva con la columna etiquetada queda protegida sin tocarla.": {
+"en": "It is evaluated on every read. A new table with the tagged column is protected without touching it.",
+"ro": "Se evaluează la fiecare citire. Un tabel nou cu coloana etichetată este protejat fără a fi modificat."
+},
+"Governed tag": {
+"en": "Governed tag",
+"ro": "Governed tag"
+},
+"`pii = email` en la columna": {
+"en": "`pii = email` on the column",
+"ro": "`pii = email` pe coloană"
+},
+"Política en catálogo": {
+"en": "Policy on the catalog",
+"ro": "Politică pe catalog"
+},
+"`CREATE POLICY ... MATCH COLUMNS has_tag_value(...)`": {
+"en": "`CREATE POLICY ... MATCH COLUMNS has_tag_value(...)`",
+"ro": "`CREATE POLICY ... MATCH COLUMNS has_tag_value(...)`"
+},
+"Consulta": {
+"en": "Query",
+"ro": "Interogare"
+},
+"un usuario lee la tabla": {
+"en": "a user reads the table",
+"ro": "un utilizator citește tabelul"
+},
+"Evaluación": {
+"en": "Evaluation",
+"ro": "Evaluare"
+},
+"UC comprueba TO / EXCEPT y las tags": {
+"en": "UC checks TO / EXCEPT and the tags",
+"ro": "UC verifică TO / EXCEPT și tag-urile"
+},
+"UDF de máscara aplicada o valor real": {
+"en": "Mask UDF applied or real value",
+"ro": "UDF de mascare aplicat sau valoarea reală"
+},
+"La misma consulta, tres lectores (máscara de email)": {
+"en": "The same query, three readers (email mask)",
+"ro": "Aceeași interogare, trei cititori (mască de email)"
+},
+"Ejemplo con la UDF `regexp_replace(e, '^[^@]+', '***')`. Solo quien esté en la excepción ve el dato real.": {
+"en": "Example with the UDF `regexp_replace(e, '^[^@]+', '***')`. Only those in the exception see the real data.",
+"ro": "Exemplu cu UDF `regexp_replace(e, '^[^@]+', '***')`. Doar cei din excepție văd datele reale."
+},
+"usuario": {
+"en": "user",
+"ro": "utilizator"
+},
+"grupo": {
+"en": "group",
+"ro": "grup"
+},
+"email que ve": {
+"en": "email seen",
+"ro": "email văzut"
+},
+"privacy_officers": {
+"en": "privacy_officers",
+"ro": "privacy_officers"
+},
+"ana@acme.com": {
+"en": "ana@acme.com",
+"ro": "ana@acme.com"
+},
+"analysts": {
+"en": "analysts",
+"ro": "analysts"
+},
+"***@acme.com": {
+"en": "***@acme.com",
+"ro": "***@acme.com"
+},
+"eva": {
+"en": "eva",
+"ro": "eva"
+},
+"(ninguno)": {
+"en": "(none)",
+"ro": "(niciunul)"
+},
+"Máscara de columna vs. row filter vs. vista dinámica": {
+"en": "Column mask vs. row filter vs. dynamic view",
+"ro": "Column mask vs. row filter vs. dynamic view"
+},
+"Column mask": {
+"en": "Column mask",
+"ro": "Column mask"
+},
+"Cambia el VALOR de una columna": {
+"en": "Changes the VALUE of a column",
+"ro": "Schimbă VALOAREA unei coloane"
+},
+"`ALTER COLUMN c SET MASK f`": {
+"en": "`ALTER COLUMN c SET MASK f`",
+"ro": "`ALTER COLUMN c SET MASK f`"
+},
+"Una máscara por columna": {
+"en": "One mask per column",
+"ro": "O mască per coloană"
+},
+"Row filter": {
+"en": "Row filter",
+"ro": "Row filter"
+},
+"Quita FILAS completas": {
+"en": "Removes entire ROWS",
+"ro": "Elimină rânduri ÎNTREGI"
+},
+"`SET ROW FILTER f ON (col)`": {
+"en": "`SET ROW FILTER f ON (col)`",
+"ro": "`SET ROW FILTER f ON (col)`"
+},
+"La UDF devuelve BOOLEAN": {
+"en": "The UDF returns BOOLEAN",
+"ro": "UDF-ul returnează BOOLEAN"
+},
+"Vista dinámica": {
+"en": "Dynamic view",
+"ro": "Dynamic view"
+},
+"Objeto extra por tabla": {
+"en": "Extra object per table",
+"ro": "Obiect suplimentar per tabel"
+},
+"No protege la tabla base": {
+"en": "Does not protect the base table",
+"ro": "Nu protejează tabelul de bază"
+},
+"No se puede poner máscara a una vista": {
+"en": "A mask cannot be applied to a view",
+"ro": "Nu se poate aplica o mască pe un view"
+},
+"Tienes este filtro de filas pensado para devolver solo las filas con `department` NULL (la tabla tiene 4 filas y solo una lo es). ¿Qué devuelve `SELECT * FROM employees` con ANSI mode desactivado?": {
+"en": "You have this row filter meant to return only the rows with `department` NULL (the table has 4 rows and only one is). What does `SELECT * FROM employees` return with ANSI mode disabled?",
+"ro": "Ai acest row filter menit să returneze doar rândurile cu `department` NULL (tabelul are 4 rânduri și doar unul este). Ce returnează `SELECT * FROM employees` cu ANSI mode dezactivat?"
+},
+"Las 4 filas: el STRING no se puede convertir a INT, llega NULL a la función y `dept IS NULL` es true para todas": {
+"en": "All 4 rows: the STRING cannot be cast to INT, NULL reaches the function and `dept IS NULL` is true for all of them",
+"ro": "Toate cele 4 rânduri: STRING nu poate fi convertit la INT, NULL ajunge în funcție și `dept IS NULL` este true pentru toate"
+},
+"Correcta. Es el ejemplo de la documentación: el tipo del parámetro debe coincidir con la columna. Con ANSI mode activado fallaría con error en vez de devolver todo.": {
+"en": "Correct. It is the documentation example: the parameter type must match the column. With ANSI mode enabled it would fail with an error instead of returning everything.",
+"ro": "Corect. Este exemplul din documentație: tipul parametrului trebuie să corespundă coloanei. Cu ANSI mode activat ar eșua cu o eroare în loc să returneze tot."
+},
+"Solo la fila 91": {
+"en": "Only row 91",
+"ro": "Doar rândul 91"
+},
+"Esa sería la intención, pero el cast silencioso a NULL hace que pasen todas.": {
+"en": "That would be the intent, but the silent cast to NULL lets every row through.",
+"ro": "Aceasta ar fi intenția, dar cast-ul silențios la NULL lasă toate rândurile să treacă."
+},
+"Ninguna fila": {
+"en": "No rows",
+"ro": "Niciun rând"
+},
+"Devuelve filas cuando la UDF da true, y aquí da true para todas.": {
+"en": "It returns rows when the UDF returns true, and here it returns true for all of them.",
+"ro": "Returnează rânduri când UDF-ul dă true, iar aici dă true pentru toate."
+},
+"Un error de compilación al crear la función": {
+"en": "A compilation error when creating the function",
+"ro": "O eroare de compilare la crearea funcției"
+},
+"La función se crea bien, el problema aparece al evaluarla.": {
+"en": "The function is created fine; the problem appears when it is evaluated.",
+"ro": "Funcția se creează corect; problema apare la evaluare."
+},
+"Quieres enmascarar con una política ABAC la columna `email` en 600 tablas. Etiquetas las columnas con una tag normal (no gobernada) `pii = email` y creas la política con `MATCH COLUMNS has_tag_value('pii','email')`. ¿Qué es lo que la documentación exige?": {
+"en": "You want to mask the `email` column in 600 tables with an ABAC policy. You tag the columns with a regular (non-governed) tag `pii = email` and create the policy with `MATCH COLUMNS has_tag_value('pii','email')`. What does the documentation require?",
+"ro": "Vrei să maschezi coloana `email` în 600 de tabele cu o politică ABAC. Etichetezi coloanele cu un tag obișnuit (negovernat) `pii = email` și creezi politica cu `MATCH COLUMNS has_tag_value('pii','email')`. Ce cere documentația?"
+},
+"Que la tag sea una governed tag: las políticas ABAC se apoyan en governed tags": {
+"en": "That the tag be a governed tag: ABAC policies rely on governed tags",
+"ro": "Ca tag-ul să fie un governed tag: politicile ABAC se bazează pe governed tags"
+},
+"Correcta. Las governed tags tienen política de tag (quién las asigna y qué valores admiten) y son la base de ABAC.": {
+"en": "Correct. Governed tags have a tag policy (who assigns them and which values they allow) and are the basis of ABAC.",
+"ro": "Corect. Governed tags au o politică de tag (cine le atribuie și ce valori acceptă) și sunt baza ABAC."
+},
+"Nada especial: cualquier tag vale": {
+"en": "Nothing special: any tag works",
+"ro": "Nimic special: orice tag este bun"
+},
+"Una tag libre la puede cambiar cualquiera y no es la base de ABAC.": {
+"en": "A free-form tag can be changed by anyone and is not the basis of ABAC.",
+"ro": "Un tag liber poate fi schimbat de oricine și nu este baza ABAC."
+},
+"Que cada tabla tenga antes un `SET MASK` manual": {
+"en": "That each table first has a manual `SET MASK`",
+"ro": "Ca fiecare tabel să aibă mai întâi un `SET MASK` manual"
+},
+"Justo lo que ABAC evita.": {
+"en": "Exactly what ABAC avoids.",
+"ro": "Exact ceea ce evită ABAC."
+},
+"Que la política se cree en cada esquema por separado": {
+"en": "That the policy be created in each schema separately",
+"ro": "Ca politica să fie creată separat în fiecare schemă"
+},
+"Una política en el catálogo se aplica a los esquemas y tablas de ese ámbito.": {
+"en": "A policy on the catalog applies to the schemas and tables in that scope.",
+"ro": "O politică pe catalog se aplică schemelor și tabelelor din acel scope."
+},
+"Un analista aplica `ALTER TABLE vista_clientes ALTER COLUMN email SET MASK sec.mask_email` sobre una VISTA. ¿Qué dice la documentación sobre row filters y column masks de tabla?": {
+"en": "An analyst runs `ALTER TABLE vista_clientes ALTER COLUMN email SET MASK sec.mask_email` on a VIEW. What does the documentation say about table row filters and column masks?",
+"ro": "Un analist rulează `ALTER TABLE vista_clientes ALTER COLUMN email SET MASK sec.mask_email` pe un VIEW. Ce spune documentația despre row filters și column masks pe tabele?"
+},
+"No se pueden aplicar a una vista: se aplican a tablas": {
+"en": "They cannot be applied to a view: they apply to tables",
+"ro": "Nu se pot aplica pe un view: se aplică pe tabele"
+},
+"Correcta. La documentación lo lista como limitación. Lo habitual es proteger la tabla base.": {
+"en": "Correct. The documentation lists it as a limitation. The usual approach is to protect the base table.",
+"ro": "Corect. Documentația o listează ca limitare. Abordarea obișnuită este protejarea tabelului de bază."
+},
+"Funciona igual que en una tabla": {
+"en": "It works the same as on a table",
+"ro": "Funcționează la fel ca pe un tabel"
+},
+"La documentación dice que no se pueden aplicar a vistas.": {
+"en": "The documentation says they cannot be applied to views.",
+"ro": "Documentația spune că nu se pot aplica pe views."
+},
+"Funciona pero solo para el propietario de la vista": {
+"en": "It works but only for the view owner",
+"ro": "Funcționează, dar doar pentru proprietarul view-ului"
+},
+"No hay tal excepción.": {
+"en": "There is no such exception.",
+"ro": "Nu există o asemenea excepție."
+},
+"Funciona si la vista es materializada": {
+"en": "It works if the view is materialized",
+"ro": "Funcționează dacă view-ul este materializat"
+},
+"No cambia la limitación.": {
+"en": "It does not change the limitation.",
+"ro": "Nu schimbă limitarea."
+},
+"Quieres que privacy_officers vea el email real y el resto lo vea enmascarado, con una política ABAC. ¿Qué cláusula expresa la excepción?": {
+"en": "You want privacy_officers to see the real email and everyone else to see it masked, with an ABAC policy. Which clause expresses the exception?",
+"ro": "Vrei ca privacy_officers să vadă emailul real, iar ceilalți să-l vadă mascat, cu o politică ABAC. Ce clauză exprimă excepția?"
+},
+"`TO account users EXCEPT privacy_officers`": {
+"en": "`TO account users EXCEPT privacy_officers`",
+"ro": "`TO account users EXCEPT privacy_officers`"
+},
+"Correcta. TO fija a quién se aplica y EXCEPT enumera a quienes ven el dato sin modificar.": {
+"en": "Correct. TO sets who it applies to and EXCEPT lists those who see the data unmodified.",
+"ro": "Corect. TO stabilește cui se aplică, iar EXCEPT enumeră persoanele care văd datele nemodificate."
+},
+"`WHEN is_member('privacy_officers')`": {
+"en": "`WHEN is_member('privacy_officers')`",
+"ro": "`WHEN is_member('privacy_officers')`"
+},
+"WHEN filtra qué tablas del ámbito entran en la política mediante tags, no quién la sufre.": {
+"en": "WHEN filters which tables in scope enter the policy through tags, not who is affected by it.",
+"ro": "WHEN filtrează, prin tag-uri, ce tabele din scope intră în politică, nu cine este afectat de ea."
+},
+"`ON COLUMN privacy_officers`": {
+"en": "`ON COLUMN privacy_officers`",
+"ro": "`ON COLUMN privacy_officers`"
+},
+"ON COLUMN nombra el alias de la columna a enmascarar.": {
+"en": "ON COLUMN names the alias of the column to mask.",
+"ro": "ON COLUMN denumește aliasul coloanei de mascat."
+},
+"`USING COLUMNS (privacy_officers)`": {
+"en": "`USING COLUMNS (privacy_officers)`",
+"ro": "`USING COLUMNS (privacy_officers)`"
+},
+"USING COLUMNS pasa argumentos (columnas o literales) a la UDF.": {
+"en": "USING COLUMNS passes arguments (columns or literals) to the UDF.",
+"ro": "USING COLUMNS transmite argumente (coloane sau literali) către UDF."
+},
+"Predice antes de ejecutar: ¿qué ve tu usuario en `email`? Eres el único usuario y no estás en ningún grupo `privacy_officers`.": {
+"en": "Predict before running: what does your user see in `email`? You are the only user and you are not in any `privacy_officers` group.",
+"ro": "Prezice înainte de rulare: ce vede utilizatorul tău în `email`? Ești singurul utilizator și nu faci parte din niciun grup `privacy_officers`."
+},
+"Ejecuta y comprueba. Luego cambia la UDF para comparar `current_user() = 'tu-correo'` en lugar del grupo y vuelve a leer: ahora ves el dato real. Así simulas grupos con un solo usuario.": {
+"en": "Run it and check. Then change the UDF to compare `current_user() = 'tu-correo'` instead of the group and read again: now you see the real data. This is how you simulate groups with a single user.",
+"ro": "Rulează și verifică. Apoi schimbă UDF-ul ca să compare `current_user() = 'tu-correo'` în loc de grup și citește din nou: acum vezi datele reale. Așa simulezi grupuri cu un singur utilizator."
+},
+"Rómpelo: cambia el parámetro del row filter a `p INT` y vuelve a aplicarlo. Lee la tabla y observa. Compara con lo que dice la documentación sobre tipos que no coinciden.": {
+"en": "Break it: change the row filter parameter to `p INT` and apply it again. Read the table and observe. Compare with what the documentation says about mismatched types.",
+"ro": "Strică-l: schimbă parametrul row filter-ului în `p INT` și aplică-l din nou. Citește tabelul și observă. Compară cu ce spune documentația despre tipurile care nu corespund."
+},
+"Prueba `SELECT * FROM workspace.default.clientes VERSION AS OF 0` y observa. La documentación indica que el time travel no está soportado con filtros o máscaras de tabla.": {
+"en": "Try `SELECT * FROM workspace.default.clientes VERSION AS OF 0` and observe. The documentation states that time travel is not supported with table filters or masks.",
+"ro": "Încearcă `SELECT * FROM workspace.default.clientes VERSION AS OF 0` și observă. Documentația indică faptul că time travel nu este suportat cu filtre sau măști de tabel."
+},
+"Prueba aplicar `SET MASK` sobre una vista creada con `CREATE VIEW`. Observa el resultado.": {
+"en": "Try applying `SET MASK` to a view created with `CREATE VIEW`. Observe the result.",
+"ro": "Încearcă să aplici `SET MASK` pe un view creat cu `CREATE VIEW`. Observă rezultatul."
+},
+"ABAC (`CREATE POLICY` y governed tags): no he podido verificar que esté disponible en Free Edition. Si tu workspace muestra la sección de governed tags, prueba la política del ejemplo de la documentación. Si no, quédate con máscaras y filtros de tabla.": {
+"en": "ABAC (`CREATE POLICY` and governed tags): I could not verify that it is available in Free Edition. If your workspace shows the governed tags section, try the policy from the documentation example. If not, stick with table masks and filters.",
+"ro": "ABAC (`CREATE POLICY` și governed tags): nu am putut verifica dacă este disponibil în Free Edition. Dacă workspace-ul tău afișează secțiunea governed tags, încearcă politica din exemplul din documentație. Dacă nu, rămâi la măști și filtre de tabel."
+},
+"Limpia: `ALTER TABLE ... DROP ROW FILTER`, `ALTER COLUMN email DROP MASK`, `DROP TABLE` y `DROP FUNCTION` de las dos funciones.": {
+"en": "Clean up: `ALTER TABLE ... DROP ROW FILTER`, `ALTER COLUMN email DROP MASK`, `DROP TABLE` and `DROP FUNCTION` for both functions.",
+"ro": "Curăță: `ALTER TABLE ... DROP ROW FILTER`, `ALTER COLUMN email DROP MASK`, `DROP TABLE` și `DROP FUNCTION` pentru cele două funcții."
+},
+"Anonimización, pseudonimización y pipelines PII": {
+"en": "Anonymization, pseudonymization and PII pipelines",
+"ro": "Anonimizare, pseudonimizare și pipelines PII"
+},
+"Hashing con salt secreto (`sha2(concat(x, secret(...)), 256)`): determinista, permite joins y es pseudonimización (sigue siendo dato personal).": {
+"en": "Hashing with a secret salt (`sha2(concat(x, secret(...)), 256)`): deterministic, allows joins and is pseudonymization (it is still personal data).",
+"ro": "Hashing cu salt secret (`sha2(concat(x, secret(...)), 256)`): determinist, permite joins și este pseudonimizare (rămâne date personale)."
+},
+"Tokenización: un valor sustituto con tabla de correspondencia protegida (reversible para quien tenga acceso).": {
+"en": "Tokenization: a surrogate value with a protected mapping table (reversible for whoever has access).",
+"ro": "Tokenizare: o valoare surogat cu un tabel de corespondență protejat (reversibilă pentru cine are acces)."
+},
+"Supresión (eliminar el dato) y generalización (fecha → año, CP → provincia): se acercan a la anonimización.": {
+"en": "Suppression (removing the data) and generalization (date → year, postal code → province): they come close to anonymization.",
+"ro": "Suprimare (eliminarea datei) și generalizare (dată → an, cod poștal → provincie): se apropie de anonimizare."
+},
+"Pipelines PII: bronze restringido, tags en las columnas sensibles y máscaras de UC que se aplican en cualquier lectura, batch o streaming.": {
+"en": "PII pipelines: restricted bronze, tags on sensitive columns and UC masks that apply on any read, batch or streaming.",
+"ro": "Pipelines PII: bronze restricționat, tag-uri pe coloanele sensibile și măști UC care se aplică la orice citire, batch sau streaming."
+},
+"Curso: Databricks Data Privacy": {
+"en": "Course: Databricks Data Privacy",
+"ro": "Curs: Databricks Data Privacy"
+},
+"Un mismo email, cuatro tratamientos": {
+"en": "The same email, four treatments",
+"ro": "Același email, patru tratamente"
+},
+"Los valores hash son ilustrativos. La fila resaltada es la que cumple lo que pide el caso de examen.": {
+"en": "The hash values are illustrative. The highlighted row is the one that meets what the exam case asks for.",
+"ro": "Valorile hash sunt ilustrative. Rândul evidențiat este cel care îndeplinește cerința cazului de examen."
+},
+"técnica": {
+"en": "technique",
+"ro": "tehnică"
+},
+"valor guardado": {
+"en": "stored value",
+"ro": "valoare stocată"
+},
+"¿joins?": {
+"en": "joins?",
+"ro": "joins?"
+},
+"¿reversible?": {
+"en": "reversible?",
+"ro": "reversibil?"
+},
+"original": {
+"en": "original",
+"ro": "original"
+},
+"sha2 sin salt": {
+"en": "sha2 without salt",
+"ro": "sha2 fără salt"
+},
+"riesgo: diccionario de emails conocidos": {
+"en": "risk: dictionary of known emails",
+"ro": "risc: dicționar de emailuri cunoscute"
+},
+"sha2 + salt secreto": {
+"en": "sha2 + secret salt",
+"ro": "sha2 + salt secret"
+},
+"sí (determinista)": {
+"en": "yes (deterministic)",
+"ro": "da (determinist)"
+},
+"no sin el secreto; sigue siendo dato personal": {
+"en": "not without the secret; still personal data",
+"ro": "nu fără secret; rămâne date personale"
+},
+"uuid() por fila": {
+"en": "uuid() per row",
+"ro": "uuid() per rând"
+},
+"3f8a... distinto cada vez": {
+"en": "3f8a... different every time",
+"ro": "3f8a... diferit de fiecare dată"
+},
+"generalización": {
+"en": "generalization",
+"ro": "generalizare"
+},
+"acme.com": {
+"en": "acme.com",
+"ro": "acme.com"
+},
+"no identifica al cliente": {
+"en": "does not identify the customer",
+"ro": "nu identifică clientul"
+},
+"Anonimización vs. pseudonimización": {
+"en": "Anonymization vs. pseudonymization",
+"ro": "Anonimizare vs. pseudonimizare"
+},
+"Pseudonimización": {
+"en": "Pseudonymization",
+"ro": "Pseudonimizare"
+},
+"Hash con salt, tokenización": {
+"en": "Salted hash, tokenization",
+"ro": "Hash cu salt, tokenizare"
+},
+"Se puede volver a vincular con información adicional": {
+"en": "Can be re-linked with additional information",
+"ro": "Poate fi relegată cu informații suplimentare"
+},
+"Sigue siendo dato personal para GDPR": {
+"en": "Still personal data under GDPR",
+"ro": "Rămâne date personale conform GDPR"
+},
+"Permite joins consistentes": {
+"en": "Allows consistent joins",
+"ro": "Permite joins consistente"
+},
+"Anonimización": {
+"en": "Anonymization",
+"ro": "Anonimizare"
+},
+"Supresión, generalización, agregación": {
+"en": "Suppression, generalization, aggregation",
+"ro": "Suprimare, generalizare, agregare"
+},
+"No debe ser posible reidentificar": {
+"en": "Re-identification must not be possible",
+"ro": "Reidentificarea nu trebuie să fie posibilă"
+},
+"Sale del ámbito de datos personales si es de verdad irreversible": {
+"en": "Leaves the scope of personal data if it is truly irreversible",
+"ro": "Iese din sfera datelor personale dacă este cu adevărat ireversibilă"
+},
+"Suele perder la capacidad de unir por persona": {
+"en": "It usually loses the ability to join by person",
+"ro": "De obicei pierde capacitatea de a uni pe persoană"
+},
+"Pipeline con PII: quién ve qué": {
+"en": "Pipeline with PII: who sees what",
+"ro": "Pipeline cu PII: cine vede ce"
+},
+"La protección va en Unity Catalog, no en la herramienta de BI.": {
+"en": "Protection lives in Unity Catalog, not in the BI tool.",
+"ro": "Protecția se află în Unity Catalog, nu în instrumentul de BI."
+},
+"Bronze": {
+"en": "Bronze",
+"ro": "Bronze"
+},
+"esquema restringido, solo ingeniería": {
+"en": "restricted schema, engineering only",
+"ro": "schemă restricționată, doar engineering"
+},
+"Silver": {
+"en": "Silver",
+"ro": "Silver"
+},
+"columnas con governed tag `pii`": {
+"en": "columns with governed tag `pii`",
+"ro": "coloane cu governed tag `pii`"
+},
+"Máscara de UC": {
+"en": "UC mask",
+"ro": "Mască UC"
+},
+"se aplica en cada lectura": {
+"en": "applied on every read",
+"ro": "se aplică la fiecare citire"
+},
+"Analistas": {
+"en": "Analysts",
+"ro": "Analiști"
+},
+"batch y streaming, siempre enmascarado": {
+"en": "batch and streaming, always masked",
+"ro": "batch și streaming, mereu mascat"
+},
+"Un job calcula `sha2(email, 256)` sin salt y lo publica a analistas. Un analista tiene una lista de emails de clientes conocidos. ¿Qué puede hacer?": {
+"en": "A job computes `sha2(email, 256)` without salt and publishes it to analysts. An analyst has a list of known customer emails. What can they do?",
+"ro": "Un job calculează `sha2(email, 256)` fără salt și îl publică analiștilor. Un analist are o listă de emailuri ale unor clienți cunoscuți. Ce poate face?"
+},
+"Calcular el hash de su lista y cruzarla con la columna para reidentificar a esos clientes": {
+"en": "Compute the hash of their list and join it with the column to re-identify those customers",
+"ro": "Poate calcula hash-ul listei sale și o poate uni cu coloana pentru a reidentifica acei clienți"
+},
+"Correcta. Sin salt secreto, el hash es determinista y público: ataque de diccionario.": {
+"en": "Correct. Without a secret salt, the hash is deterministic and public: dictionary attack.",
+"ro": "Corect. Fără salt secret, hash-ul este determinist și public: atac de dicționar."
+},
+"Nada: SHA-256 es irreversible, por tanto el dato es anónimo": {
+"en": "Nothing: SHA-256 is irreversible, so the data is anonymous",
+"ro": "Nimic: SHA-256 este ireversibil, deci datele sunt anonime"
+},
+"Irreversible no equivale a anónimo: se puede recalcular el hash de candidatos.": {
+"en": "Irreversible does not mean anonymous: the hash of candidates can be recomputed.",
+"ro": "Ireversibil nu înseamnă anonim: hash-ul candidaților poate fi recalculat."
+},
+"Nada: los analistas no pueden ejecutar sha2": {
+"en": "Nothing: analysts cannot run sha2",
+"ro": "Nimic: analiștii nu pot rula sha2"
+},
+"Cualquiera puede ejecutar sha2.": {
+"en": "Anyone can run sha2.",
+"ro": "Oricine poate rula sha2."
+},
+"Solo puede reidentificar si es admin del workspace": {
+"en": "They can only re-identify if they are a workspace admin",
+"ro": "Pot reidentifica doar dacă sunt admin de workspace"
+},
+"No depende de permisos: basta con calcular el hash.": {
+"en": "It does not depend on permissions: computing the hash is enough.",
+"ro": "Nu depinde de permisiuni: este suficient să calculeze hash-ul."
+},
+"Pseudonimizas con `sha2(concat(email, secret('privacy','salt')), 256)` en la tabla A y con `uuid()` en la tabla B. ¿Qué pasa al unir A con B por esa columna?": {
+"en": "You pseudonymize with `sha2(concat(email, secret('privacy','salt')), 256)` in table A and with `uuid()` in table B. What happens when you join A with B on that column?",
+"ro": "Pseudonimizezi cu `sha2(concat(email, secret('privacy','salt')), 256)` în tabelul A și cu `uuid()` în tabelul B. Ce se întâmplă când unești A cu B pe acea coloană?"
+},
+"No casa ninguna fila: el uuid de B es distinto por fila y no coincide con el hash de A": {
+"en": "No rows match: the uuid in B is different per row and does not match the hash in A",
+"ro": "Niciun rând nu se potrivește: uuid-ul din B este diferit per rând și nu coincide cu hash-ul din A"
+},
+"Correcta. Para joins consistentes hay que aplicar la misma función determinista en todas las tablas.": {
+"en": "Correct. For consistent joins you must apply the same deterministic function in all tables.",
+"ro": "Corect. Pentru joins consistente trebuie aplicată aceeași funcție deterministă în toate tabelele."
+},
+"Casa todo, porque ambas son pseudonimizaciones": {
+"en": "Everything matches, because both are pseudonymizations",
+"ro": "Tot se potrivește, deoarece ambele sunt pseudonimizări"
+},
+"Cada técnica produce valores distintos.": {
+"en": "Each technique produces different values.",
+"ro": "Fiecare tehnică produce valori diferite."
+},
+"Casa solo para los emails repetidos": {
+"en": "Only repeated emails match",
+"ro": "Se potrivesc doar emailurile repetate"
+},
+"uuid() no repite valores ni siquiera para el mismo email.": {
+"en": "uuid() does not repeat values even for the same email.",
+"ro": "uuid() nu repetă valorile nici pentru același email."
+},
+"Falla con error por tipos incompatibles": {
+"en": "It fails with an error due to incompatible types",
+"ro": "Eșuează cu o eroare din cauza tipurilor incompatibile"
+},
+"Ambas son STRING: no hay error, simplemente no coinciden.": {
+"en": "Both are STRING: there is no error, they simply do not match.",
+"ro": "Ambele sunt STRING: nu există eroare, pur și simplu nu se potrivesc."
+},
+"Un equipo dice: 'Hemos aplicado hash con salt secreto, así que los datos ya son anónimos y salen del ámbito de GDPR'. ¿Es correcto?": {
+"en": "A team says: 'We applied a hash with a secret salt, so the data is now anonymous and out of GDPR scope'. Is that correct?",
+"ro": "O echipă spune: „Am aplicat hash cu salt secret, deci datele sunt acum anonime și ies din sfera GDPR”. Este corect?"
+},
+"No: es pseudonimización. Quien posea el secreto o información adicional puede vincular de nuevo, y sigue siendo dato personal": {
+"en": "No: it is pseudonymization. Whoever holds the secret or additional information can link it back, and it is still personal data",
+"ro": "Nu: este pseudonimizare. Cine deține secretul sau informații suplimentare poate relega datele, iar ele rămân date personale"
+},
+"Correcta. Los datos pseudonimizados siguen siendo personales.": {
+"en": "Correct. Pseudonymized data is still personal data.",
+"ro": "Corect. Datele pseudonimizate rămân date personale."
+},
+"Sí: el hash es irreversible": {
+"en": "Yes: the hash is irreversible",
+"ro": "Da: hash-ul este ireversibil"
+},
+"La clave es que se pueda volver a vincular con información adicional.": {
+"en": "The key is whether it can be re-linked with additional information.",
+"ro": "Esențial este dacă poate fi relegat cu informații suplimentare."
+},
+"Sí, si el salt tiene más de 16 caracteres": {
+"en": "Yes, if the salt is longer than 16 characters",
+"ro": "Da, dacă salt-ul are mai mult de 16 caractere"
+},
+"La longitud del salt no cambia la categoría legal.": {
+"en": "The salt length does not change the legal category.",
+"ro": "Lungimea salt-ului nu schimbă categoria legală."
+},
+"Sí, si además se guarda en bronze": {
+"en": "Yes, if it is also stored in bronze",
+"ro": "Da, dacă este stocat și în bronze"
+},
+"Dónde se guarde no cambia la clasificación.": {
+"en": "Where it is stored does not change the classification.",
+"ro": "Locul de stocare nu schimbă clasificarea."
+},
+"Los analistas leen la tabla silver con una query batch y con una lectura streaming. La máscara de UC se definió sobre la columna de silver. ¿Qué ven en la lectura streaming?": {
+"en": "Analysts read the silver table with a batch query and with a streaming read. The UC mask was defined on the silver column. What do they see in the streaming read?",
+"ro": "Analiștii citesc tabelul silver cu o interogare batch și cu o citire streaming. Masca UC a fost definită pe coloana din silver. Ce văd în citirea streaming?"
+},
+"Valores enmascarados: la máscara se aplica al leer la tabla, sea batch o streaming, según el grupo": {
+"en": "Masked values: the mask applies when reading the table, batch or streaming, depending on the group",
+"ro": "Valori mascate: masca se aplică la citirea tabelului, batch sau streaming, în funcție de grup"
+},
+"Correcta. Es el enfoque recomendado: control en Unity Catalog para cualquier ruta de lectura.": {
+"en": "Correct. This is the recommended approach: control in Unity Catalog for any read path.",
+"ro": "Corect. Aceasta este abordarea recomandată: control în Unity Catalog pentru orice cale de citire."
+},
+"Valores reales, porque streaming no pasa por Unity Catalog": {
+"en": "Real values, because streaming does not go through Unity Catalog",
+"ro": "Valori reale, deoarece streaming nu trece prin Unity Catalog"
+},
+"Una lectura de la tabla sí pasa por Unity Catalog.": {
+"en": "Reading the table does go through Unity Catalog.",
+"ro": "O citire a tabelului trece prin Unity Catalog."
+},
+"Un error siempre: las máscaras no soportan streaming": {
+"en": "Always an error: masks do not support streaming",
+"ro": "Mereu o eroare: măștile nu suportă streaming"
+},
+"No es lo que plantea el diseño recomendado.": {
+"en": "That is not what the recommended design states.",
+"ro": "Nu aceasta este ce prevede designul recomandat."
+},
+"Valores reales hasta el siguiente micro-batch": {
+"en": "Real values until the next micro-batch",
+"ro": "Valori reale până la următorul micro-batch"
+},
+"No existe ese retraso.": {
+"en": "There is no such delay.",
+"ro": "Nu există o asemenea întârziere."
+},
+"Predice: ¿cuántas filas devuelve el join del paso 2?": {
+"en": "Predict: how many rows does the join in step 2 return?",
+"ro": "Prezice: câte rânduri returnează join-ul din pasul 2?"
+},
+"Rómpelo: en la tabla b cambia el salt o usa `uuid()` como clave y repite el join. Observa cuántas filas casan.": {
+"en": "Break it: in table b change the salt or use `uuid()` as the key and repeat the join. Observe how many rows match.",
+"ro": "Strică-l: în tabelul b schimbă salt-ul sau folosește `uuid()` drept cheie și repetă join-ul. Observă câte rânduri se potrivesc."
+},
+"Simula al atacante: calcula `sha2('ana@acme.com', 256)` y busca ese valor en la columna `sin_salt`. Intenta lo mismo contra `con_salt`.": {
+"en": "Simulate the attacker: compute `sha2('ana@acme.com', 256)` and look for that value in the `sin_salt` column. Try the same against `con_salt`.",
+"ro": "Simulează atacatorul: calculează `sha2('ana@acme.com', 256)` și caută acea valoare în coloana `sin_salt`. Încearcă același lucru pe `con_salt`."
+},
+"Para guardar el salt de verdad se usa `secret('scope','clave')` con un secret scope. En Free Edition no he verificado que puedas crearlo, así que aquí se deja literal solo para la práctica. No lo hagas en producción.": {
+"en": "To really store the salt you use `secret('scope','clave')` with a secret scope. In Free Edition I have not verified that you can create one, so here it is left as a literal for practice only. Do not do this in production.",
+"ro": "Pentru a stoca cu adevărat salt-ul se folosește `secret('scope','clave')` cu un secret scope. În Free Edition nu am verificat dacă poți crea unul, așa că aici este lăsat literal doar pentru exercițiu. Nu face asta în producție."
+},
+"Limpia: `DROP TABLE` de las dos tablas.": {
+"en": "Clean up: `DROP TABLE` both tables.",
+"ro": "Curăță: `DROP TABLE` pentru cele două tabele."
+},
+"Borrado GDPR (derecho al olvido)": {
+"en": "GDPR deletion (right to be forgotten)",
+"ro": "Ștergere GDPR (dreptul de a fi uitat)"
+},
+"1) `DELETE FROM t WHERE customer_id = ...`": {
+"en": "1) `DELETE FROM t WHERE customer_id = ...`",
+"ro": "1) `DELETE FROM t WHERE customer_id = ...`"
+},
+"2) Si hay deletion vectors: `REORG TABLE t APPLY (PURGE)` para reescribir los ficheros afectados.": {
+"en": "2) If there are deletion vectors: `REORG TABLE t APPLY (PURGE)` to rewrite the affected files.",
+"ro": "2) Dacă există deletion vectors: `REORG TABLE t APPLY (PURGE)` pentru a rescrie fișierele afectate."
+},
+"3) `VACUUM t` cuando pase la retención (`delta.deletedFileRetentionDuration`, 7 días por defecto).": {
+"en": "3) `VACUUM t` once the retention has passed (`delta.deletedFileRetentionDuration`, 7 days by default).",
+"ro": "3) `VACUUM t` după ce a trecut retenția (`delta.deletedFileRetentionDuration`, implicit 7 zile)."
+},
+"Para retenciones menores hace falta `spark.databricks.delta.retentionDurationCheck.enabled = false`, con riesgo para lectores y streams concurrentes y para el time travel.": {
+"en": "For shorter retentions you need `spark.databricks.delta.retentionDurationCheck.enabled = false`, with risk to concurrent readers and streams and to time travel.",
+"ro": "Pentru retenții mai mici este nevoie de `spark.databricks.delta.retentionDurationCheck.enabled = false`, cu risc pentru cititorii și stream-urile concurente și pentru time travel."
+},
+"Si hay CDF, borra también las versiones del change feed (gobernadas por la retención de logs).": {
+"en": "If CDF is on, also delete the change feed versions (governed by log retention).",
+"ro": "Dacă CDF este activ, șterge și versiunile din change feed (guvernate de retenția log-urilor)."
+},
+"GDPR con Delta y pipelines": {
+"en": "GDPR with Delta and pipelines",
+"ro": "GDPR cu Delta și pipelines"
+},
+"Borrado físico con deletion vectors": {
+"en": "Physical deletion with deletion vectors",
+"ro": "Ștergere fizică cu deletion vectors"
+},
+"Con DV, tras el DELETE las filas siguen físicamente en los ficheros actuales.": {
+"en": "With DVs, after the DELETE the rows are still physically in the current files.",
+"ro": "Cu DV, după DELETE rândurile rămân fizic în fișierele curente."
+},
+"marca filas (deletion vector). Los datos siguen en los ficheros": {
+"en": "marks rows (deletion vector). The data stays in the files",
+"ro": "marchează rândurile (deletion vector). Datele rămân în fișiere"
+},
+"reescribe ficheros sin las filas": {
+"en": "rewrites files without the rows",
+"ro": "rescrie fișierele fără rânduri"
+},
+"borra los ficheros antiguos pasada la retención": {
+"en": "deletes the old files once retention has passed",
+"ro": "șterge fișierele vechi după trecerea retenției"
+},
+"Hecho": {
+"en": "Done",
+"ro": "Gata"
+},
+"ya no hay copia, ni time travel": {
+"en": "no copy left, no time travel",
+"ro": "nu mai există copie, nici time travel"
+},
+"Qué sigue existiendo en cada paso (cliente 42)": {
+"en": "What still exists at each step (customer 42)",
+"ro": "Ce mai există la fiecare pas (clientul 42)"
+},
+"Retención por defecto de ficheros borrados: 7 días (`delta.deletedFileRetentionDuration`).": {
+"en": "Default retention of deleted files: 7 days (`delta.deletedFileRetentionDuration`).",
+"ro": "Retenția implicită a fișierelor șterse: 7 zile (`delta.deletedFileRetentionDuration`)."
+},
+"paso": {
+"en": "step",
+"ro": "pas"
+},
+"consulta normal": {
+"en": "normal query",
+"ro": "interogare normală"
+},
+"ficheros actuales": {
+"en": "current files",
+"ro": "fișiere curente"
+},
+"ficheros antiguos / time travel": {
+"en": "old files / time travel",
+"ro": "fișiere vechi / time travel"
+},
+"antes": {
+"en": "before",
+"ro": "înainte"
+},
+"visible": {
+"en": "visible",
+"ro": "vizibil"
+},
+"no visible": {
+"en": "not visible",
+"ro": "nevizibil"
+},
+"sí (marcado en el DV)": {
+"en": "yes (marked in the DV)",
+"ro": "da (marcat în DV)"
+},
+"REORG PURGE": {
+"en": "REORG PURGE",
+"ro": "REORG PURGE"
+},
+"sí (la versión anterior)": {
+"en": "yes (the previous version)",
+"ro": "da (versiunea anterioară)"
+},
+"VACUUM tras retención": {
+"en": "VACUUM after retention",
+"ro": "VACUUM după retenție"
+},
+"Más allá de la tabla bronze": {
+"en": "Beyond the bronze table",
+"ro": "Dincolo de tabelul bronze"
+},
+"DELETE + REORG + VACUUM": {
+"en": "DELETE + REORG + VACUUM",
+"ro": "DELETE + REORG + VACUUM"
+},
+"Streaming table": {
+"en": "Streaming table",
+"ro": "Streaming table"
+},
+"`skipChangeCommits`, borra aparte en la tabla derivada": {
+"en": "`skipChangeCommits`, delete separately in the derived table",
+"ro": "`skipChangeCommits`, șterge separat în tabelul derivat"
+},
+"Materialized view": {
+"en": "Materialized view",
+"ro": "Materialized view"
+},
+"se actualiza sola con el borrado de origen": {
+"en": "refreshes itself with the source deletion",
+"ro": "se actualizează singur odată cu ștergerea din sursă"
+},
+"Orígenes externos": {
+"en": "External sources",
+"ro": "Surse externe"
+},
+"Kafka, ficheros, BBDD: se borra allí también": {
+"en": "Kafka, files, databases: delete there as well",
+"ro": "Kafka, fișiere, baze de date: se șterge și acolo"
+},
+"Tabla con deletion vectors. Ejecutas `DELETE FROM clientes WHERE id = 42;` y un auditor lee los ficheros Parquet directamente del almacenamiento. ¿Qué encuentra?": {
+"en": "A table with deletion vectors. You run `DELETE FROM clientes WHERE id = 42;` and an auditor reads the Parquet files directly from storage. What do they find?",
+"ro": "Un tabel cu deletion vectors. Rulezi `DELETE FROM clientes WHERE id = 42;` și un auditor citește fișierele Parquet direct din storage. Ce găsește?"
+},
+"Las filas del cliente 42 siguen en los ficheros: el DELETE con DV solo las marca": {
+"en": "The rows of customer 42 are still in the files: DELETE with DVs only marks them",
+"ro": "Rândurile clientului 42 sunt încă în fișiere: DELETE cu DV doar le marchează"
+},
+"Correcta. Hace falta REORG ... APPLY (PURGE) y luego VACUUM.": {
+"en": "Correct. You need REORG ... APPLY (PURGE) and then VACUUM.",
+"ro": "Corect. Este nevoie de REORG ... APPLY (PURGE) și apoi de VACUUM."
+},
+"Nada: DELETE reescribe siempre los ficheros": {
+"en": "Nothing: DELETE always rewrites the files",
+"ro": "Nimic: DELETE rescrie întotdeauna fișierele"
+},
+"Con deletion vectors no los reescribe: solo marca.": {
+"en": "With deletion vectors it does not rewrite them: it only marks.",
+"ro": "Cu deletion vectors nu le rescrie: doar marchează."
+},
+"Los datos están cifrados y no se ven": {
+"en": "The data is encrypted and cannot be seen",
+"ro": "Datele sunt criptate și nu se pot vedea"
+},
+"El cifrado no tiene relación con el borrado.": {
+"en": "Encryption has no relation to deletion.",
+"ro": "Criptarea nu are legătură cu ștergerea."
+},
+"Solo están en la carpeta _delta_log": {
+"en": "They are only in the _delta_log folder",
+"ro": "Se află doar în folderul _delta_log"
+},
+"El log guarda metadatos, no filas.": {
+"en": "The log stores metadata, not rows.",
+"ro": "Log-ul stochează metadate, nu rânduri."
+},
+"Ejecutas DELETE y REORG ... APPLY (PURGE), y a continuación `VACUUM clientes;` con la configuración por defecto, el mismo día. ¿Se han borrado los ficheros antiguos?": {
+"en": "You run DELETE and REORG ... APPLY (PURGE), then `VACUUM clientes;` with the default configuration, the same day. Have the old files been deleted?",
+"ro": "Rulezi DELETE și REORG ... APPLY (PURGE), apoi `VACUUM clientes;` cu configurația implicită, în aceeași zi. Au fost șterse fișierele vechi?"
+},
+"No: VACUUM por defecto solo elimina ficheros con más de 7 días, así que el cliente aún se puede recuperar con time travel": {
+"en": "No: by default VACUUM only removes files older than 7 days, so the customer can still be recovered with time travel",
+"ro": "Nu: implicit VACUUM elimină doar fișierele mai vechi de 7 zile, deci clientul poate fi încă recuperat cu time travel"
+},
+"Correcta. Hay que esperar la retención o reducirla de forma consciente.": {
+"en": "Correct. You have to wait for the retention or reduce it deliberately.",
+"ro": "Corect. Trebuie să aștepți retenția sau s-o reduci în mod conștient."
+},
+"Sí: REORG PURGE ya los eliminó": {
+"en": "Yes: REORG PURGE already removed them",
+"ro": "Da: REORG PURGE le-a eliminat deja"
+},
+"REORG deja los ficheros antiguos en el almacenamiento hasta que VACUUM los quite.": {
+"en": "REORG leaves the old files in storage until VACUUM removes them.",
+"ro": "REORG lasă fișierele vechi în storage până când VACUUM le elimină."
+},
+"Sí: VACUUM sin parámetros usa 0 horas": {
+"en": "Yes: VACUUM without parameters uses 0 hours",
+"ro": "Da: VACUUM fără parametri folosește 0 ore"
+},
+"El valor por defecto es 7 días.": {
+"en": "The default value is 7 days.",
+"ro": "Valoarea implicită este de 7 zile."
+},
+"Falla siempre con error de retención": {
+"en": "It always fails with a retention error",
+"ro": "Eșuează mereu cu o eroare de retenție"
+},
+"No falla: simplemente no borra lo reciente.": {
+"en": "It does not fail: it simply does not delete recent files.",
+"ro": "Nu eșuează: pur și simplu nu șterge fișierele recente."
+},
+"Una solicitud GDPR es urgente. Un ingeniero ejecuta `VACUUM clientes RETAIN 0 HOURS`. Obtiene un error sobre la retención. ¿Por qué y qué riesgo tiene su arreglo?": {
+"en": "A GDPR request is urgent. An engineer runs `VACUUM clientes RETAIN 0 HOURS`. They get an error about retention. Why, and what risk does their fix carry?",
+"ro": "O solicitare GDPR este urgentă. Un inginer rulează `VACUUM clientes RETAIN 0 HOURS`. Primește o eroare legată de retenție. De ce și ce risc are remedierea lui?"
+},
+"Delta comprueba la retención mínima. Se puede desactivar con `spark.databricks.delta.retentionDurationCheck.enabled = false`, con riesgo para lectores y streams concurrentes y el time travel": {
+"en": "Delta checks the minimum retention. It can be disabled with `spark.databricks.delta.retentionDurationCheck.enabled = false`, with risk to concurrent readers and streams and to time travel",
+"ro": "Delta verifică retenția minimă. Poate fi dezactivată cu `spark.databricks.delta.retentionDurationCheck.enabled = false`, cu risc pentru cititorii și stream-urile concurente și pentru time travel"
+},
+"Correcta. Es la comprobación de seguridad de Delta; la documentación advierte del riesgo.": {
+"en": "Correct. It is Delta's safety check; the documentation warns about the risk.",
+"ro": "Corect. Este verificarea de siguranță a Delta; documentația avertizează asupra riscului."
+},
+"Porque VACUUM no admite la cláusula RETAIN": {
+"en": "Because VACUUM does not support the RETAIN clause",
+"ro": "Deoarece VACUUM nu suportă clauza RETAIN"
+},
+"RETAIN existe en VACUUM.": {
+"en": "RETAIN exists in VACUUM.",
+"ro": "RETAIN există în VACUUM."
+},
+"Porque la tabla es gestionada y no se puede vaciar": {
+"en": "Because the table is managed and cannot be vacuumed",
+"ro": "Deoarece tabelul este managed și nu poate fi curățat"
+},
+"No es lo que provoca ese error.": {
+"en": "That is not what causes that error.",
+"ro": "Nu aceasta provoacă acea eroare."
+},
+"Se arregla con `OPTIMIZE`": {
+"en": "It is fixed with `OPTIMIZE`",
+"ro": "Se rezolvă cu `OPTIMIZE`"
+},
+"OPTIMIZE compacta, no elimina ficheros antiguos.": {
+"en": "OPTIMIZE compacts; it does not delete old files.",
+"ro": "OPTIMIZE compactează; nu șterge fișierele vechi."
+},
+"Una streaming table lee de bronze con `readStream.table('bronze.users')`. Borras filas en bronze y la tabla falla en la siguiente ejecución. ¿Por qué?": {
+"en": "A streaming table reads from bronze with `readStream.table('bronze.users')`. You delete rows in bronze and the table fails on the next run. Why?",
+"ro": "Un streaming table citește din bronze cu `readStream.table('bronze.users')`. Ștergi rânduri în bronze, iar tabelul eșuează la următoarea rulare. De ce?"
+},
+"El stream espera solo appends y falla ante commits que borran. Se usa `skipChangeCommits` y se borra aparte en la tabla derivada": {
+"en": "The stream expects only appends and fails on commits that delete. You use `skipChangeCommits` and delete separately in the derived table",
+"ro": "Stream-ul așteaptă doar append-uri și eșuează la commit-uri care șterg. Se folosește `skipChangeCommits` și se șterge separat în tabelul derivat"
+},
+"Correcta. Con skipChangeCommits se ignoran los commits de borrado, así que el borrado en el destino es manual.": {
+"en": "Correct. With skipChangeCommits the delete commits are ignored, so deletion in the target is manual.",
+"ro": "Corect. Cu skipChangeCommits commit-urile de ștergere sunt ignorate, deci ștergerea în destinație este manuală."
+},
+"Porque bronze tiene demasiadas versiones": {
+"en": "Because bronze has too many versions",
+"ro": "Deoarece bronze are prea multe versiuni"
+},
+"No es la causa.": {
+"en": "That is not the cause.",
+"ro": "Aceasta nu este cauza."
+},
+"Porque los streams no pueden leer tablas con DV": {
+"en": "Because streams cannot read tables with DVs",
+"ro": "Deoarece stream-urile nu pot citi tabele cu DV"
+},
+"No es lo que dice la documentación.": {
+"en": "That is not what the documentation says.",
+"ro": "Nu aceasta spune documentația."
+},
+"Porque falta ejecutar VACUUM en el stream": {
+"en": "Because VACUUM has not been run on the stream",
+"ro": "Deoarece nu s-a rulat VACUUM pe stream"
+},
+"VACUUM no interviene en este error.": {
+"en": "VACUUM plays no part in this error.",
+"ro": "VACUUM nu intervine în această eroare."
+},
+"Predice: tras el DELETE, ¿aparece luis en `VERSION AS OF 1`? ¿Y en la versión actual?": {
+"en": "Predict: after the DELETE, does luis appear in `VERSION AS OF 1`? And in the current version?",
+"ro": "Prezice: după DELETE, apare luis în `VERSION AS OF 1`? Dar în versiunea curentă?"
+},
+"Ejecuta cada bloque y mira `DESCRIBE HISTORY` tras DELETE y tras REORG (operaciones y métricas).": {
+"en": "Run each block and look at `DESCRIBE HISTORY` after DELETE and after REORG (operations and metrics).",
+"ro": "Rulează fiecare bloc și uită-te la `DESCRIBE HISTORY` după DELETE și după REORG (operații și metrici)."
+},
+"Ejecuta `VACUUM ... DRY RUN` y observa si lista ficheros. Con la retención por defecto de 7 días, lo normal es que no haya nada que borrar todavía.": {
+"en": "Run `VACUUM ... DRY RUN` and observe whether it lists files. With the default 7-day retention, normally there is nothing to delete yet.",
+"ro": "Rulează `VACUUM ... DRY RUN` și observă dacă listează fișiere. Cu retenția implicită de 7 zile, de obicei nu există încă nimic de șters."
+},
+"Rómpelo: intenta `VACUUM ... RETAIN 0 HOURS`. Observa el error. Si decides probar `SET spark.databricks.delta.retentionDurationCheck.enabled = false`, hazlo solo en esta tabla de pruebas, y no he verificado que serverless en Free Edition permita cambiar esa configuración.": {
+"en": "Break it: try `VACUUM ... RETAIN 0 HOURS`. Observe the error. If you decide to try `SET spark.databricks.delta.retentionDurationCheck.enabled = false`, do it only on this test table, and I have not verified that serverless in Free Edition allows changing that configuration.",
+"ro": "Strică-l: încearcă `VACUUM ... RETAIN 0 HOURS`. Observă eroarea. Dacă decizi să încerci `SET spark.databricks.delta.retentionDurationCheck.enabled = false`, fă-o doar pe acest tabel de test; nu am verificat dacă serverless în Free Edition permite schimbarea acestei configurații."
+},
+"Si lo consigues, repite `VERSION AS OF 1` y observa. Es el efecto del time travel perdido.": {
+"en": "If you manage it, repeat `VERSION AS OF 1` and observe. That is the effect of lost time travel.",
+"ro": "Dacă reușești, repetă `VERSION AS OF 1` și observă. Acesta este efectul pierderii time travel."
+},
+"Limpia: `DROP TABLE workspace.default.gdpr_demo`.": {
+"en": "Clean up: `DROP TABLE workspace.default.gdpr_demo`.",
+"ro": "Curăță: `DROP TABLE workspace.default.gdpr_demo`."
+},
+"An organization has 600 tables, and new ones are created weekly. Any column tagged with the governed tag pii = email must be masked for everyone except the privacy_officers group, without editing each table. What should the engineer implement?": {
+"es": "Una organización tiene 600 tablas y cada semana se crean nuevas. Toda columna etiquetada con la governed tag pii = email debe enmascararse para todos excepto el grupo privacy_officers, sin editar cada tabla. ¿Qué debe implementar el ingeniero?",
+"ro": "O organizație are 600 de tabele și în fiecare săptămână se creează altele noi. Orice coloană etichetată cu governed tag pii = email trebuie mascată pentru toți, cu excepția grupului privacy_officers, fără a edita fiecare tabel. Ce trebuie să implementeze inginerul?"
+},
+"An ABAC policy defined at catalog (or schema) level that applies a column-mask UDF to columns matching the governed tag pii = email, excepting privacy_officers.": {
+"es": "Una política ABAC definida a nivel de catálogo (o esquema) que aplica una UDF de column mask a las columnas que coinciden con la governed tag pii = email, exceptuando a privacy_officers.",
+"ro": "O politică ABAC definită la nivel de catalog (sau schemă) care aplică un UDF de column mask coloanelor ce corespund governed tag pii = email, cu excepția privacy_officers."
+},
+"Correcta. Las políticas ABAC se evalúan sobre tags gobernadas y se aplican automáticamente a tablas actuales y futuras del ámbito.": {
+"en": "Correct. ABAC policies are evaluated on governed tags and are applied automatically to current and future tables in scope.",
+"ro": "Corect. Politicile ABAC se evaluează pe governed tags și se aplică automat tabelelor existente și viitoare din scope."
+},
+"ALTER TABLE ... ALTER COLUMN ... SET MASK on each of the 600 tables.": {
+"es": "ALTER TABLE ... ALTER COLUMN ... SET MASK en cada una de las 600 tablas.",
+"ro": "ALTER TABLE ... ALTER COLUMN ... SET MASK pe fiecare dintre cele 600 de tabele."
+},
+"No escala y no cubre tablas futuras.": {
+"en": "It does not scale and does not cover future tables.",
+"ro": "Nu scalează și nu acoperă tabelele viitoare."
+},
+"A dynamic view per table with CASE expressions.": {
+"es": "Una vista dinámica por tabla con expresiones CASE.",
+"ro": "Un dynamic view per tabel cu expresii CASE."
+},
+"Duplica objetos y no protege la tabla base.": {
+"en": "It duplicates objects and does not protect the base table.",
+"ro": "Duplică obiecte și nu protejează tabelul de bază."
+},
+"A free-form (non-governed) tag on each column.": {
+"es": "Una tag libre (no gobernada) en cada columna.",
+"ro": "Un tag liber (negovernat) pe fiecare coloană."
+},
+"Las tags no gobernadas no pueden usarse para políticas ABAC ni impiden que cualquiera las cambie.": {
+"en": "Non-governed tags cannot be used for ABAC policies and do not stop anyone from changing them.",
+"ro": "Tag-urile negovernate nu pot fi folosite pentru politici ABAC și nu împiedică pe nimeni să le schimbe."
+},
+"ABAC con governed tags para column masks a escala.": {
+"en": "ABAC with governed tags for column masks at scale.",
+"ro": "ABAC cu governed tags pentru column masks la scară largă."
+},
+"The following mask is applied to hr.employees.ssn. Members of the account-level group hr_admins still see masked values. What should be changed?": {
+"es": "La siguiente máscara se aplica a hr.employees.ssn. Los miembros del grupo de cuenta hr_admins siguen viendo valores enmascarados. ¿Qué hay que cambiar?",
+"ro": "Următoarea mască se aplică pe hr.employees.ssn. Membrii grupului de account hr_admins văd în continuare valori mascate. Ce trebuie schimbat?"
+},
+"Replace is_member with is_account_group_member('hr_admins'), which evaluates account-level groups used by Unity Catalog.": {
+"es": "Sustituir is_member por is_account_group_member('hr_admins'), que evalúa los grupos de cuenta usados por Unity Catalog.",
+"ro": "Înlocuiește is_member cu is_account_group_member('hr_admins'), care evaluează grupurile de account folosite de Unity Catalog."
+},
+"Correcta. is_member comprueba grupos locales del workspace; para grupos de cuenta (los de Unity Catalog) se usa is_account_group_member.": {
+"en": "Correct. is_member checks local workspace groups; for account groups (the Unity Catalog ones) use is_account_group_member.",
+"ro": "Corect. is_member verifică grupurile locale ale workspace-ului; pentru grupurile de account (cele din Unity Catalog) se folosește is_account_group_member."
+},
+"Grant SELECT on hr.employees to hr_admins again.": {
+"es": "Conceder de nuevo SELECT sobre hr.employees a hr_admins.",
+"ro": "Acordă din nou SELECT pe hr.employees lui hr_admins."
+},
+"El permiso SELECT no altera el resultado de la función de máscara.": {
+"en": "The SELECT privilege does not alter the result of the mask function.",
+"ro": "Privilegiul SELECT nu modifică rezultatul funcției de mascare."
+},
+"Replace the mask with a row filter.": {
+"es": "Sustituir la máscara por un row filter.",
+"ro": "Înlocuiește masca cu un row filter."
+},
+"Un row filter oculta filas, no enmascara columnas.": {
+"en": "A row filter hides rows, it does not mask columns.",
+"ro": "Un row filter ascunde rânduri, nu maschează coloane."
+},
+"Use current_user() = 'hr_admins'.": {
+"es": "Usar current_user() = 'hr_admins'.",
+"ro": "Folosește current_user() = 'hr_admins'."
+},
+"current_user devuelve el usuario, no un grupo.": {
+"en": "current_user returns the user, not a group.",
+"ro": "current_user returnează utilizatorul, nu un grup."
+},
+"Column masks y is_account_group_member().": {
+"en": "Column masks and is_account_group_member().",
+"ro": "Column masks și is_account_group_member()."
+},
+"Analysts must join customer activity across three tables by email, but must never see the email itself. Re-identification by analysts must not be possible, and joins must remain consistent across tables and over time. Which technique fits best?": {
+"es": "Los analistas deben unir la actividad de clientes en tres tablas por email, pero nunca deben ver el email. No debe ser posible que los analistas reidentifiquen, y los joins deben seguir siendo consistentes entre tablas y a lo largo del tiempo. ¿Qué técnica encaja mejor?",
+"ro": "Analiștii trebuie să unească activitatea clienților din trei tabele după email, dar nu trebuie să vadă niciodată emailul în sine. Reidentificarea de către analiști nu trebuie să fie posibilă, iar joins-urile trebuie să rămână consistente între tabele și în timp. Ce tehnică se potrivește cel mai bine?"
+},
+"Pseudonymization with a deterministic keyed hash, for example sha2(concat(email, secret('privacy', 'salt')), 256), applied consistently in every table.": {
+"es": "Pseudonimización con un hash determinista con clave, por ejemplo sha2(concat(email, secret('privacy', 'salt')), 256), aplicado de forma consistente en todas las tablas.",
+"ro": "Pseudonimizare cu un hash determinist cu cheie, de exemplu sha2(concat(email, secret('privacy', 'salt')), 256), aplicat consistent în toate tabelele."
+},
+"Correcta. Un hash determinista con salt secreto produce el mismo token para el mismo email (joins consistentes) sin exponerlo; sigue siendo dato personal pseudonimizado según GDPR.": {
+"en": "Correct. A deterministic hash with a secret salt produces the same token for the same email (consistent joins) without exposing it; it remains pseudonymized personal data under GDPR.",
+"ro": "Corect. Un hash determinist cu salt secret produce același token pentru același email (joins consistente) fără a-l expune; rămâne date personale pseudonimizate conform GDPR."
+},
+"Replace each email with a random uuid() per row.": {
+"es": "Sustituir cada email por un uuid() aleatorio por fila.",
+"ro": "Înlocuiește fiecare email cu un uuid() aleatoriu per rând."
+},
+"Rompe los joins: el mismo email tendría tokens distintos.": {
+"en": "It breaks joins: the same email would get different tokens.",
+"ro": "Strică joins-urile: același email ar primi tokenuri diferite."
+},
+"Generalize email to its domain only.": {
+"es": "Generalizar el email a solo su dominio.",
+"ro": "Generalizează emailul doar la domeniul său."
+},
+"Pierde la capacidad de identificar al cliente para el join.": {
+"en": "It loses the ability to identify the customer for the join.",
+"ro": "Pierde capacitatea de a identifica clientul pentru join."
+},
+"sha2(email, 256) without a salt.": {
+"es": "sha2(email, 256) sin salt.",
+"ro": "sha2(email, 256) fără salt."
+},
+"Vulnerable a ataques de diccionario: los analistas podrían reidentificar emails conocidos.": {
+"en": "Vulnerable to dictionary attacks: analysts could re-identify known emails.",
+"ro": "Vulnerabil la atacuri de dicționar: analiștii ar putea reidentifica emailuri cunoscute."
+},
+"Anonimización y pseudonimización: hashing con salt, tokenización, generalización.": {
+"en": "Anonymization and pseudonymization: salted hashing, tokenization, generalization.",
+"ro": "Anonimizare și pseudonimizare: hashing cu salt, tokenizare, generalizare."
+},
+"Raw events with PII are ingested continuously by a streaming pipeline. Data engineers need the raw values; analysts must only ever see masked values in batch and streaming reads. What is the recommended design with Unity Catalog?": {
+"es": "Eventos en bruto con PII se ingieren continuamente mediante un pipeline de streaming. Los data engineers necesitan los valores reales; los analistas solo deben ver valores enmascarados en lecturas batch y streaming. ¿Cuál es el diseño recomendado con Unity Catalog?",
+"ro": "Evenimente brute cu PII sunt ingerate continuu printr-un pipeline de streaming. Data engineers au nevoie de valorile reale; analiștii trebuie să vadă doar valori mascate în citiri batch și streaming. Care este designul recomandat cu Unity Catalog?"
+},
+"Keep bronze in a restricted schema, tag PII columns in silver with governed tags, and enforce masks (ABAC policy or column masks) in Unity Catalog so every read path is masked according to group membership.": {
+"es": "Mantener bronze en un esquema restringido, etiquetar las columnas PII en silver con governed tags y aplicar las máscaras (política ABAC o column masks) en Unity Catalog para que toda ruta de lectura quede enmascarada según la pertenencia a grupos.",
+"ro": "Păstrează bronze într-o schemă restricționată, etichetează coloanele PII din silver cu governed tags și aplică măștile (politică ABAC sau column masks) în Unity Catalog, astfel încât orice cale de citire să fie mascată în funcție de apartenența la grupuri."
+},
+"Correcta. Las máscaras de UC se aplican en tiempo de lectura independientemente del motor o modo, y el acceso a bronze se restringe con permisos.": {
+"en": "Correct. UC masks are applied at read time regardless of engine or mode, and access to bronze is restricted with privileges.",
+"ro": "Corect. Măștile UC se aplică la momentul citirii, indiferent de engine sau mod, iar accesul la bronze se restricționează cu privilegii."
+},
+"Mask the data in the BI tool layer only.": {
+"es": "Enmascarar los datos solo en la capa de la herramienta de BI.",
+"ro": "Maschează datele doar la nivelul instrumentului de BI."
+},
+"Cualquier acceso por notebook, SQL o API vería los datos en bruto.": {
+"en": "Any access via notebook, SQL or API would see the raw data.",
+"ro": "Orice acces prin notebook, SQL sau API ar vedea datele brute."
+},
+"Write two physical copies of every table, one masked and one raw, with the same permissions.": {
+"es": "Escribir dos copias físicas de cada tabla, una enmascarada y otra en bruto, con los mismos permisos.",
+"ro": "Scrie două copii fizice ale fiecărui tabel, una mascată și una brută, cu aceleași permisiuni."
+},
+"Duplica almacenamiento y lógica, y con los mismos permisos no protege nada.": {
+"en": "It duplicates storage and logic, and with the same permissions it protects nothing.",
+"ro": "Duplică stocarea și logica, iar cu aceleași permisiuni nu protejează nimic."
+},
+"Rely on analysts not selecting PII columns.": {
+"es": "Confiar en que los analistas no seleccionen las columnas PII.",
+"ro": "Te bazezi pe faptul că analiștii nu selectează coloanele PII."
+},
+"No es un control técnico.": {
+"en": "It is not a technical control.",
+"ro": "Nu este un control tehnic."
+},
+"Pipelines PII en batch y streaming con controles de Unity Catalog.": {
+"en": "PII pipelines in batch and streaming with Unity Catalog controls.",
+"ro": "Pipelines PII în batch și streaming cu controale Unity Catalog."
+},
+"A GDPR erasure request requires that a customer's rows be physically removed from a Delta table that has deletion vectors enabled. Which sequence achieves physical removal?": {
+"es": "Una solicitud de borrado GDPR exige eliminar físicamente las filas de un cliente de una tabla Delta con deletion vectors habilitados. ¿Qué secuencia logra el borrado físico?",
+"ro": "O solicitare de ștergere GDPR cere eliminarea fizică a rândurilor unui client dintr-un tabel Delta cu deletion vectors activați. Ce secvență realizează ștergerea fizică?"
+},
+"DELETE the rows, run REORG TABLE ... APPLY (PURGE) to rewrite the files that contain soft-deleted rows, then VACUUM once the retention period (delta.deletedFileRetentionDuration) has passed.": {
+"es": "Hacer DELETE de las filas, ejecutar REORG TABLE ... APPLY (PURGE) para reescribir los ficheros que contienen filas borradas lógicamente y, pasado el periodo de retención (delta.deletedFileRetentionDuration), ejecutar VACUUM.",
+"ro": "Rulează DELETE pe rânduri, apoi REORG TABLE ... APPLY (PURGE) pentru a rescrie fișierele care conțin rânduri șterse logic, apoi VACUUM după trecerea perioadei de retenție (delta.deletedFileRetentionDuration)."
+},
+"Correcta. Con deletion vectors, DELETE solo marca filas; REORG ... APPLY (PURGE) reescribe los ficheros y VACUUM elimina los antiguos tras la retención.": {
+"en": "Correct. With deletion vectors, DELETE only marks rows; REORG ... APPLY (PURGE) rewrites the files and VACUUM removes the old ones after retention.",
+"ro": "Corect. Cu deletion vectors, DELETE doar marchează rândurile; REORG ... APPLY (PURGE) rescrie fișierele, iar VACUUM le elimină pe cele vechi după retenție."
+},
+"DELETE the rows; the data is physically gone immediately.": {
+"es": "Hacer DELETE de las filas; los datos desaparecen físicamente de inmediato.",
+"ro": "Rulează DELETE pe rânduri; datele dispar fizic imediat."
+},
+"Los datos siguen en ficheros antiguos (time travel) y, con DV, incluso en los ficheros actuales.": {
+"en": "The data remains in old files (time travel) and, with DVs, even in the current files.",
+"ro": "Datele rămân în fișierele vechi (time travel) și, cu DV, chiar și în fișierele curente."
+},
+"DELETE, then immediately VACUUM ... RETAIN 0 HOURS after setting spark.databricks.delta.retentionDurationCheck.enabled = false, with deletion vectors still pending.": {
+"es": "Hacer DELETE y, de inmediato, VACUUM ... RETAIN 0 HOURS tras establecer spark.databricks.delta.retentionDurationCheck.enabled = false, con los deletion vectors aún pendientes.",
+"ro": "Rulează DELETE și imediat VACUUM ... RETAIN 0 HOURS după setarea spark.databricks.delta.retentionDurationCheck.enabled = false, cu deletion vectors încă nepurjate."
+},
+"Sin REORG los ficheros con DV siguen referenciados y VACUUM no los borra; además RETAIN 0 puede romper lectores y streams concurrentes.": {
+"en": "Without REORG the files with DVs are still referenced and VACUUM does not delete them; also RETAIN 0 can break concurrent readers and streams.",
+"ro": "Fără REORG fișierele cu DV sunt încă referențiate și VACUUM nu le șterge; în plus, RETAIN 0 poate strica cititorii și stream-urile concurente."
+},
+"DROP the table and recreate it from a backup.": {
+"es": "Hacer DROP de la tabla y recrearla desde una copia de seguridad.",
+"ro": "Rulează DROP pe tabel și recrează-l dintr-un backup."
+},
+"Desproporcionado y la copia de seguridad también contendría al cliente.": {
+"en": "Disproportionate, and the backup would also contain the customer.",
+"ro": "Disproporționat, iar backup-ul ar conține și el clientul."
+},
+"Borrado GDPR: DELETE + REORG PURGE + VACUUM y retentionDurationCheck.": {
+"en": "GDPR deletion: DELETE + REORG PURGE + VACUUM and retentionDurationCheck.",
+"ro": "Ștergere GDPR: DELETE + REORG PURGE + VACUUM și retentionDurationCheck."
+}
+}

@@ -1281,3 +1281,32 @@ button.st-opt:hover {
     transition: none;
   }
 }
+
+/* Translations under the English: the exam is in English, these are support. */
+.st-tr {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.88em;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+.st-tr::before {
+  content: attr(data-l);
+  margin-right: 0.45em;
+  font-family: var(--font-machine);
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+h2 .st-tr {
+  font-size: 0.6em;
+}
+.st-langs {
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.st-langs .st-note {
+  margin: 0;
+}

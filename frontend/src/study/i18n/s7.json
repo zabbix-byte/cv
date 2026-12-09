@@ -1,0 +1,702 @@
+{
+"Gobierno del dato": {
+"en": "Data governance",
+"ro": "Guvernanța datelor"
+},
+"Herencia de permisos en Unity Catalog": {
+"en": "Permission inheritance in Unity Catalog",
+"ro": "Moștenirea permisiunilor în Unity Catalog"
+},
+"Jerarquía: metastore → catálogo → esquema → tabla, vista, volumen, función o modelo.": {
+"en": "Hierarchy: metastore → catalog → schema → table, view, volume, function or model.",
+"ro": "Ierarhie: metastore → catalog → schemă → tabel, view, volum, funcție sau model."
+},
+"Un privilegio concedido en un nivel se hereda a todos los objetos hijos, actuales y futuros.": {
+"en": "A privilege granted at one level is inherited by all child objects, current and future.",
+"ro": "Un privilegiu acordat la un nivel se moștenește de toate obiectele copil, existente și viitoare."
+},
+"Para leer hace falta `USE CATALOG` + `USE SCHEMA` + `SELECT`.": {
+"en": "To read you need `USE CATALOG` + `USE SCHEMA` + `SELECT`.",
+"ro": "Pentru a citi sunt necesare `USE CATALOG` + `USE SCHEMA` + `SELECT`."
+},
+"El modelo es aditivo: no existe DENY y un REVOKE en un hijo no anula lo heredado del padre. Para excluir una tabla, muévela o concede a nivel de tabla.": {
+"en": "The model is additive: there is no DENY, and a REVOKE on a child does not cancel what is inherited from the parent. To exclude a table, move it or grant at table level.",
+"ro": "Modelul este aditiv: nu există DENY, iar un REVOKE pe un copil nu anulează ce este moștenit de la părinte. Pentru a exclude un tabel, mută-l sau acordă privilegii la nivel de tabel."
+},
+"El propietario (`OWNER`) tiene todos los privilegios. `MANAGE` permite gestionar permisos sin ser propietario.": {
+"en": "The owner (`OWNER`) has all privileges. `MANAGE` allows managing grants without being the owner.",
+"ro": "Proprietarul (`OWNER`) are toate privilegiile. `MANAGE` permite gestionarea grants fără a fi proprietar."
+},
+"Gestionar privilegios": {
+"en": "Manage privileges",
+"ro": "Gestionarea privilegiilor"
+},
+"La jerarquía de Unity Catalog y hacia dónde viaja un GRANT": {
+"en": "The Unity Catalog hierarchy and where a GRANT travels",
+"ro": "Ierarhia Unity Catalog și încotro se propagă un GRANT"
+},
+"Un privilegio concedido en un nivel se aplica a todos los objetos hijos, actuales y futuros.": {
+"en": "A privilege granted at one level applies to all child objects, current and future.",
+"ro": "Un privilegiu acordat la un nivel se aplică tuturor obiectelor copil, existente și viitoare."
+},
+"metastore": {
+"en": "metastore",
+"ro": "metastore"
+},
+"los privilegios del metastore NO se heredan (salvo READ METADATA)": {
+"en": "metastore privileges are NOT inherited (except READ METADATA)",
+"ro": "privilegiile de metastore NU se moștenesc (cu excepția READ METADATA)"
+},
+"catalog `sales`": {
+"en": "catalog `sales`",
+"ro": "catalog `sales`"
+},
+"`GRANT SELECT` aquí baja a todo lo de abajo": {
+"en": "`GRANT SELECT` here flows down to everything below",
+"ro": "`GRANT SELECT` aici coboară la tot ce se află dedesubt"
+},
+"schema `sales.emea`": {
+"en": "schema `sales.emea`",
+"ro": "schemă `sales.emea`"
+},
+"creado después: también lo hereda": {
+"en": "created later: it inherits it too",
+"ro": "creată ulterior: îl moștenește și ea"
+},
+"table / view `orders`": {
+"en": "table / view `orders`",
+"ro": "tabel / view `orders`"
+},
+"hijo: recibe SELECT heredado": {
+"en": "child: receives inherited SELECT",
+"ro": "copil: primește SELECT moștenit"
+},
+"volume": {
+"en": "volume",
+"ro": "volum"
+},
+"hijo": {
+"en": "child",
+"ro": "copil"
+},
+"function": {
+"en": "function",
+"ro": "funcție"
+},
+"hijo (se invoca con EXECUTE)": {
+"en": "child (invoked with EXECUTE)",
+"ro": "copil (se apelează cu EXECUTE)"
+},
+"schema `sales.apac`": {
+"en": "schema `sales.apac`",
+"ro": "schemă `sales.apac`"
+},
+"otro hijo, mismas reglas": {
+"en": "another child, same rules",
+"ro": "alt copil, aceleași reguli"
+},
+"Qué necesita Laura para leer `sales.emea.orders`": {
+"en": "What Laura needs to read `sales.emea.orders`",
+"ro": "Ce are nevoie Laura pentru a citi `sales.emea.orders`"
+},
+"Los tres hacen falta. Con solo SELECT no basta.": {
+"en": "All three are required. SELECT alone is not enough.",
+"ro": "Toate trei sunt necesare. Doar SELECT nu este suficient."
+},
+"USE CATALOG": {
+"en": "USE CATALOG",
+"ro": "USE CATALOG"
+},
+"USE SCHEMA": {
+"en": "USE SCHEMA",
+"ro": "USE SCHEMA"
+},
+"¿puede leer?": {
+"en": "can it read?",
+"ro": "poate citi?"
+},
+"Intentar excluir una tabla de un GRANT de esquema": {
+"en": "Trying to exclude a table from a schema GRANT",
+"ro": "Încercarea de a exclude un tabel dintr-un GRANT pe schemă"
+},
+"`GRANT SELECT ON SCHEMA`": {
+"en": "`GRANT SELECT ON SCHEMA`",
+"ro": "`GRANT SELECT ON SCHEMA`"
+},
+"analysts lo reciben": {
+"en": "analysts receive it",
+"ro": "analysts îl primesc"
+},
+"`REVOKE ... ON TABLE salaries`": {
+"en": "`REVOKE ... ON TABLE salaries`",
+"ro": "`REVOKE ... ON TABLE salaries`"
+},
+"no quita lo heredado del padre": {
+"en": "does not remove what is inherited from the parent",
+"ro": "nu elimină ce este moștenit de la părinte"
+},
+"Analistas leen salaries": {
+"en": "Analysts read salaries",
+"ro": "Analiștii citesc salaries"
+},
+"sigue funcionando": {
+"en": "still works",
+"ro": "încă funcționează"
+},
+"Solución": {
+"en": "Solution",
+"ro": "Soluție"
+},
+"mover la tabla a otro esquema o conceder a nivel de tabla": {
+"en": "move the table to another schema or grant at table level",
+"ro": "mută tabelul în altă schemă sau acordă privilegii la nivel de tabel"
+},
+"`analysts` tiene `USE CATALOG` en `sales`, `USE SCHEMA` y `SELECT` en el esquema `sales.emea`. Hoy se crea la tabla `sales.emea.pedidos_2026` . ¿Puede leerla un analista?": {
+"en": "`analysts` has `USE CATALOG` on `sales`, and `USE SCHEMA` and `SELECT` on the schema `sales.emea`. Today the table `sales.emea.pedidos_2026` is created. Can an analyst read it?",
+"ro": "`analysts` are `USE CATALOG` pe `sales`, `USE SCHEMA` și `SELECT` pe schema `sales.emea`. Astăzi se creează tabelul `sales.emea.pedidos_2026` . Îl poate citi un analist?"
+},
+"Sí, sin ningún GRANT nuevo: SELECT concedido en el esquema se hereda a las tablas futuras": {
+"en": "Yes, with no new GRANT: SELECT granted on the schema is inherited by future tables",
+"ro": "Da, fără niciun GRANT nou: SELECT acordat pe schemă se moștenește de tabelele viitoare"
+},
+"Correcta. Un privilegio concedido en el padre se aplica a hijos actuales y futuros.": {
+"en": "Correct. A privilege granted on the parent applies to current and future children.",
+"ro": "Corect. Un privilegiu acordat pe părinte se aplică copiilor existenți și viitori."
+},
+"No, hay que volver a conceder SELECT sobre cada tabla nueva": {
+"en": "No, SELECT must be granted again on each new table",
+"ro": "Nu, SELECT trebuie acordat din nou pe fiecare tabel nou"
+},
+"La herencia incluye objetos creados después.": {
+"en": "Inheritance includes objects created later.",
+"ro": "Moștenirea include obiectele create ulterior."
+},
+"No, hasta que el creador de la tabla sea propietario del esquema": {
+"en": "No, not until the table creator is the schema owner",
+"ro": "Nu, până când creatorul tabelului devine proprietarul schemei"
+},
+"La propiedad no interviene en la lectura.": {
+"en": "Ownership plays no part in reading.",
+"ro": "Ownership nu intervine în citire."
+},
+"Solo después de ejecutar `REFRESH` sobre el esquema": {
+"en": "Only after running `REFRESH` on the schema",
+"ro": "Doar după rularea `REFRESH` pe schemă"
+},
+"No existe tal paso.": {
+"en": "There is no such step.",
+"ro": "Nu există un asemenea pas."
+},
+"Pedro es owner del esquema `ventas.eu`. Marta crea la tabla `ventas.eu.pedidos`, así que ella es su owner. ¿Qué relación tiene Pedro con esa tabla según la documentación?": {
+"en": "Pedro is the owner of schema `ventas.eu`. Marta creates the table `ventas.eu.pedidos`, so she is its owner. What is Pedro's relationship to that table according to the documentation?",
+"ro": "Pedro este owner al schemei `ventas.eu`. Marta creează tabelul `ventas.eu.pedidos`, deci ea este owner-ul lui. Ce relație are Pedro cu acel tabel conform documentației?"
+},
+"No es su owner (la propiedad no se hereda), pero obtiene `MANAGE` sobre ella por ser owner del padre": {
+"en": "He is not its owner (ownership is not inherited), but he gets `MANAGE` on it as owner of the parent",
+"ro": "Nu este owner-ul lui (ownership nu se moștenește), dar primește `MANAGE` pe el ca owner al părintelui"
+},
+"Correcta. La documentación dice que los owners de un objeto padre obtienen MANAGE sobre los hijos, no la propiedad.": {
+"en": "Correct. The documentation says that owners of a parent object get MANAGE on the children, not ownership.",
+"ro": "Corect. Documentația spune că owners ai unui obiect părinte primesc MANAGE pe copii, nu ownership."
+},
+"Es su owner, porque el owner del esquema es owner de todo lo que contiene": {
+"en": "He is its owner, because the schema owner owns everything it contains",
+"ro": "Este owner-ul lui, deoarece owner-ul schemei este owner al tot ce conține"
+},
+"La propiedad no se hereda.": {
+"en": "Ownership is not inherited.",
+"ro": "Ownership nu se moștenește."
+},
+"No tiene ninguna relación con la tabla hasta que Marta le conceda algo": {
+"en": "He has no relationship to the table until Marta grants him something",
+"ro": "Nu are nicio relație cu tabelul până când Marta îi acordă ceva"
+},
+"Obtiene MANAGE por herencia desde el padre.": {
+"en": "He gets MANAGE by inheritance from the parent.",
+"ro": "Primește MANAGE prin moștenire de la părinte."
+},
+"Tiene solo SELECT sobre la tabla": {
+"en": "He only has SELECT on the table",
+"ro": "Are doar SELECT pe tabel"
+},
+"No es lo que describe la documentación.": {
+"en": "That is not what the documentation describes.",
+"ro": "Nu aceasta descrie documentația."
+},
+"Quieres que `analysts` lea 3 de las 40 tablas de `finanzas.reporting` y que no vea el resto. ¿Qué es lo correcto?": {
+"en": "You want `analysts` to read 3 of the 40 tables in `finanzas.reporting` and not see the rest. What is correct?",
+"ro": "Vrei ca `analysts` să citească 3 din cele 40 de tabele din `finanzas.reporting` și să nu vadă restul. Ce este corect?"
+},
+"Dar `USE CATALOG` y `USE SCHEMA` y un `SELECT` solo sobre esas 3 tablas, sin SELECT a nivel de esquema": {
+"en": "Grant `USE CATALOG` and `USE SCHEMA` and a `SELECT` only on those 3 tables, with no SELECT at schema level",
+"ro": "Acordă `USE CATALOG` și `USE SCHEMA` și un `SELECT` doar pe acele 3 tabele, fără SELECT la nivel de schemă"
+},
+"Correcta. Conceder a nivel de tabla evita lo heredado, y los USE son necesarios igualmente.": {
+"en": "Correct. Granting at table level avoids what is inherited, and the USE privileges are still required.",
+"ro": "Corect. Acordarea la nivel de tabel evită ce se moștenește, iar privilegiile USE sunt oricum necesare."
+},
+"Dar SELECT en el esquema y REVOKE en las 37 tablas restantes": {
+"en": "Grant SELECT on the schema and REVOKE on the remaining 37 tables",
+"ro": "Acordă SELECT pe schemă și REVOKE pe celelalte 37 de tabele"
+},
+"Los REVOKE en el hijo no anulan lo heredado del padre.": {
+"en": "REVOKEs on the child do not cancel what is inherited from the parent.",
+"ro": "REVOKE-urile pe copil nu anulează ce este moștenit de la părinte."
+},
+"Dar solo SELECT en las 3 tablas, sin USE": {
+"en": "Grant only SELECT on the 3 tables, without USE",
+"ro": "Acordă doar SELECT pe cele 3 tabele, fără USE"
+},
+"Sin USE CATALOG y USE SCHEMA no se puede leer.": {
+"en": "Without USE CATALOG and USE SCHEMA you cannot read.",
+"ro": "Fără USE CATALOG și USE SCHEMA nu se poate citi."
+},
+"Hacerles owners del esquema y quitarles el resto": {
+"en": "Make them owners of the schema and remove the rest",
+"ro": "Fă-i owners ai schemei și elimină restul"
+},
+"Es mucho más privilegio del necesario.": {
+"en": "That is far more privilege than needed.",
+"ro": "Este mult mai mult privilegiu decât este necesar."
+},
+"El administrador ejecuta `GRANT USE SCHEMA ON CATALOG sales TO analysts;` (nótese ON CATALOG). ¿Qué efecto tiene?": {
+"en": "The administrator runs `GRANT USE SCHEMA ON CATALOG sales TO analysts;` (note ON CATALOG). What effect does it have?",
+"ro": "Administratorul rulează `GRANT USE SCHEMA ON CATALOG sales TO analysts;` (observă ON CATALOG). Ce efect are?"
+},
+"Concede USE SCHEMA sobre todos los esquemas del catálogo, actuales y futuros, por herencia": {
+"en": "It grants USE SCHEMA on all schemas in the catalog, current and future, by inheritance",
+"ro": "Acordă USE SCHEMA pe toate schemele din catalog, existente și viitoare, prin moștenire"
+},
+"Correcta. Es la forma de dar USE SCHEMA en bloque. Sigue haciendo falta SELECT para leer.": {
+"en": "Correct. It is the way to grant USE SCHEMA in bulk. SELECT is still needed to read.",
+"ro": "Corect. Este modul de a acorda USE SCHEMA în bloc. Tot este nevoie de SELECT pentru a citi."
+},
+"Da acceso de lectura a todas las tablas": {
+"en": "It gives read access to all tables",
+"ro": "Oferă acces de citire la toate tabelele"
+},
+"USE SCHEMA no es un permiso de lectura de datos.": {
+"en": "USE SCHEMA is not a data read privilege.",
+"ro": "USE SCHEMA nu este un privilegiu de citire a datelor."
+},
+"Falla: USE SCHEMA solo se concede sobre esquemas": {
+"en": "It fails: USE SCHEMA can only be granted on schemas",
+"ro": "Eșuează: USE SCHEMA se poate acorda doar pe scheme"
+},
+"Se puede conceder en el catálogo y se hereda.": {
+"en": "It can be granted on the catalog and is inherited.",
+"ro": "Se poate acorda pe catalog și se moștenește."
+},
+"Solo afecta a esquemas existentes hoy": {
+"en": "It only affects schemas that exist today",
+"ro": "Afectează doar schemele existente astăzi"
+},
+"La herencia incluye los futuros.": {
+"en": "Inheritance includes future ones.",
+"ro": "Moștenirea le include și pe cele viitoare."
+},
+"Predice: ¿aparecerá la tabla `nueva` con SELECT para `account users` sin haber ejecutado ningún GRANT sobre ella?": {
+"en": "Predict: will the table `nueva` show SELECT for `account users` without any GRANT having been run on it?",
+"ro": "Prezice: va apărea tabelul `nueva` cu SELECT pentru `account users` fără ca vreun GRANT să fi fost rulat pe el?"
+},
+"Ejecuta y compara el `SHOW GRANTS` de la tabla nueva. Fíjate si distingue lo concedido de forma directa de lo heredado.": {
+"en": "Run it and compare the `SHOW GRANTS` of the new table. Check whether it distinguishes what was granted directly from what is inherited.",
+"ro": "Rulează și compară `SHOW GRANTS` al tabelului nou. Verifică dacă face distincție între ce a fost acordat direct și ce este moștenit."
+},
+"Rómpelo: tras el REVOKE de `salarios`, vuelve a mirar el esquema. ¿Sigue el SELECT del esquema? Esa es la prueba de que no hay un deny por tabla.": {
+"en": "Break it: after the REVOKE on `salarios`, look at the schema again. Is the schema's SELECT still there? That is the proof that there is no per-table deny.",
+"ro": "Strică-l: după REVOKE pe `salarios`, uită-te din nou la schemă. Mai există SELECT-ul schemei? Aceasta este dovada că nu există deny per tabel."
+},
+"Aplica la solución: `REVOKE SELECT ON SCHEMA` y concede SELECT solo sobre `nueva`. Vuelve a mirar los grants.": {
+"en": "Apply the fix: `REVOKE SELECT ON SCHEMA` and grant SELECT only on `nueva`. Look at the grants again.",
+"ro": "Aplică soluția: `REVOKE SELECT ON SCHEMA` și acordă SELECT doar pe `nueva`. Uită-te din nou la grants."
+},
+"Con un solo usuario no puedes ver el fallo de permisos de otra persona. Solo has comprobado los grants registrados. Lo que no he podido verificar en Free Edition es el comportamiento real con un segundo usuario.": {
+"en": "With a single user you cannot see another person's permission failure. You have only checked the recorded grants. What I could not verify in Free Edition is the real behavior with a second user.",
+"ro": "Cu un singur utilizator nu poți vedea eșecul de permisiuni al altei persoane. Ai verificat doar grants înregistrate. Ceea ce nu am putut verifica în Free Edition este comportamentul real cu un al doilea utilizator."
+},
+"Limpia: `DROP SCHEMA workspace.gov_demo CASCADE`.": {
+"en": "Clean up: `DROP SCHEMA workspace.gov_demo CASCADE`.",
+"ro": "Curăță: `DROP SCHEMA workspace.gov_demo CASCADE`."
+},
+"Tags y comentarios para la descubribilidad": {
+"en": "Tags and comments for discoverability",
+"ro": "Tags și comentarii pentru discoverability"
+},
+"Comentarios: `COMMENT ON TABLE ... IS '...'` y comentarios de columna. Aparecen en Catalog Explorer y en la búsqueda.": {
+"en": "Comments: `COMMENT ON TABLE ... IS '...'` and column comments. They appear in Catalog Explorer and in search.",
+"ro": "Comentarii: `COMMENT ON TABLE ... IS '...'` și comentarii de coloană. Apar în Catalog Explorer și în căutare."
+},
+"Tags: `ALTER TABLE ... SET TAGS ('domain' = 'finance')` y `ALTER TABLE ... ALTER COLUMN c SET TAGS ('pii' = 'email')`.": {
+"en": "Tags: `ALTER TABLE ... SET TAGS ('domain' = 'finance')` and `ALTER TABLE ... ALTER COLUMN c SET TAGS ('pii' = 'email')`.",
+"ro": "Tags: `ALTER TABLE ... SET TAGS ('domain' = 'finance')` și `ALTER TABLE ... ALTER COLUMN c SET TAGS ('pii' = 'email')`."
+},
+"Consulta con SQL: `system.information_schema.catalog_tags`, `schema_tags`, `table_tags` y `column_tags`.": {
+"en": "Query with SQL: `system.information_schema.catalog_tags`, `schema_tags`, `table_tags` and `column_tags`.",
+"ro": "Interogare cu SQL: `system.information_schema.catalog_tags`, `schema_tags`, `table_tags` și `column_tags`."
+},
+"Tags": {
+"en": "Tags",
+"ro": "Tags"
+},
+"Comentarios": {
+"en": "Comments",
+"ro": "Comentarii"
+},
+"Comentario vs. tag vs. governed tag": {
+"en": "Comment vs. tag vs. governed tag",
+"ro": "Comentariu vs. tag vs. governed tag"
+},
+"Comentario": {
+"en": "Comment",
+"ro": "Comentariu"
+},
+"Texto libre para humanos": {
+"en": "Free text for humans",
+"ro": "Text liber pentru oameni"
+},
+"`COMMENT ON TABLE ... IS '...'`": {
+"en": "`COMMENT ON TABLE ... IS '...'`",
+"ro": "`COMMENT ON TABLE ... IS '...'`"
+},
+"Se ve en Catalog Explorer y se busca": {
+"en": "Shown in Catalog Explorer and searchable",
+"ro": "Se vede în Catalog Explorer și se poate căuta"
+},
+"No sirve para consultas estructuradas": {
+"en": "Not useful for structured queries",
+"ro": "Nu este util pentru interogări structurate"
+},
+"Tag": {
+"en": "Tag",
+"ro": "Tag"
+},
+"Par clave-valor": {
+"en": "Key-value pair",
+"ro": "Pereche cheie-valoare"
+},
+"`SET TAGS ('domain'='finance')`": {
+"en": "`SET TAGS ('domain'='finance')`",
+"ro": "`SET TAGS ('domain'='finance')`"
+},
+"Se consulta en `information_schema`": {
+"en": "Queried in `information_schema`",
+"ro": "Se interoghează în `information_schema`"
+},
+"Cualquiera con permiso puede asignar cualquier valor": {
+"en": "Anyone with permission can assign any value",
+"ro": "Oricine are permisiune poate atribui orice valoare"
+},
+"Tag con política: quién asigna y qué valores": {
+"en": "Tag with a policy: who assigns and which values",
+"ro": "Tag cu politică: cine atribuie și ce valori"
+},
+"Base de las políticas ABAC": {
+"en": "Basis of ABAC policies",
+"ro": "Baza politicilor ABAC"
+},
+"Nivel de cuenta": {
+"en": "Account level",
+"ro": "La nivel de account"
+},
+"Se ve con candado en la UI": {
+"en": "Shown with a lock in the UI",
+"ro": "Apare cu un lacăt în UI"
+},
+"Qué vista de information_schema responde a cada pregunta": {
+"en": "Which information_schema view answers each question",
+"ro": "Ce view din information_schema răspunde fiecărei întrebări"
+},
+"En `system.information_schema` ves los metadatos de todos los catálogos del metastore.": {
+"en": "In `system.information_schema` you see the metadata of all catalogs in the metastore.",
+"ro": "În `system.information_schema` vezi metadatele tuturor cataloagelor din metastore."
+},
+"pregunta de auditoría": {
+"en": "audit question",
+"ro": "întrebare de audit"
+},
+"vista": {
+"en": "view",
+"ro": "view"
+},
+"¿qué columnas tienen `pii`?": {
+"en": "which columns have `pii`?",
+"ro": "ce coloane au `pii`?"
+},
+"`column_tags`": {
+"en": "`column_tags`",
+"ro": "`column_tags`"
+},
+"¿qué tablas son del dominio finance?": {
+"en": "which tables belong to the finance domain?",
+"ro": "ce tabele aparțin domeniului finance?"
+},
+"`table_tags`": {
+"en": "`table_tags`",
+"ro": "`table_tags`"
+},
+"¿qué esquemas están etiquetados?": {
+"en": "which schemas are tagged?",
+"ro": "ce scheme sunt etichetate?"
+},
+"`schema_tags`": {
+"en": "`schema_tags`",
+"ro": "`schema_tags`"
+},
+"¿qué catálogos están etiquetados?": {
+"en": "which catalogs are tagged?",
+"ro": "ce cataloage sunt etichetate?"
+},
+"`catalog_tags`": {
+"en": "`catalog_tags`",
+"ro": "`catalog_tags`"
+},
+"Etiquetas con `ALTER TABLE main.crm.clientes SET TAGS ('pii' = 'email');` y buscas en `column_tags` las columnas con tag `pii`. ¿Qué obtienes?": {
+"en": "You tag with `ALTER TABLE main.crm.clientes SET TAGS ('pii' = 'email');` and search `column_tags` for columns with tag `pii`. What do you get?",
+"ro": "Etichetezi cu `ALTER TABLE main.crm.clientes SET TAGS ('pii' = 'email');` și cauți în `column_tags` coloanele cu tag `pii`. Ce obții?"
+},
+"Ninguna fila de esa tabla: esa sentencia etiqueta la TABLA. Debería aparecer en `table_tags`": {
+"en": "No rows for that table: that statement tags the TABLE. It should appear in `table_tags`",
+"ro": "Niciun rând pentru acel tabel: acea instrucțiune etichetează TABELUL. Ar trebui să apară în `table_tags`"
+},
+"Correcta. Para etiquetar una columna hay que usar `ALTER COLUMN c SET TAGS`.": {
+"en": "Correct. To tag a column you must use `ALTER COLUMN c SET TAGS`.",
+"ro": "Corect. Pentru a eticheta o coloană trebuie folosit `ALTER COLUMN c SET TAGS`."
+},
+"Todas las columnas de la tabla": {
+"en": "All the columns of the table",
+"ro": "Toate coloanele tabelului"
+},
+"Una tag de tabla no se propaga a sus columnas en estas vistas.": {
+"en": "A table tag does not propagate to its columns in these views.",
+"ro": "Un tag de tabel nu se propagă la coloanele sale în aceste views."
+},
+"Un error: `pii` es un nombre reservado": {
+"en": "An error: `pii` is a reserved name",
+"ro": "O eroare: `pii` este un nume rezervat"
+},
+"No existe esa reserva.": {
+"en": "There is no such reservation.",
+"ro": "Nu există o asemenea rezervare."
+},
+"La columna `email` automáticamente": {
+"en": "The `email` column automatically",
+"ro": "Coloana `email` în mod automat"
+},
+"Nada infiere la columna a partir del valor.": {
+"en": "Nothing infers the column from the value.",
+"ro": "Nimic nu deduce coloana din valoare."
+},
+"Quieres rellenar un informe de auditoría con todas las columnas `pii` y también ver quién cambió una tag la semana pasada. ¿Qué haces?": {
+"en": "You want to fill in an audit report with all `pii` columns and also see who changed a tag last week. What do you do?",
+"ro": "Vrei să completezi un raport de audit cu toate coloanele `pii` și să vezi și cine a schimbat un tag săptămâna trecută. Ce faci?"
+},
+"Consultas `column_tags` para el estado actual y las audit logs del sistema para el historial de cambios": {
+"en": "Query `column_tags` for the current state and the system audit logs for the change history",
+"ro": "Interoghezi `column_tags` pentru starea curentă și audit logs din system pentru istoricul modificărilor"
+},
+"Correcta. Las vistas dan el estado actual. El historial de acciones se saca de los registros de auditoría.": {
+"en": "Correct. The views give the current state. The history of actions comes from the audit logs.",
+"ro": "Corect. View-urile oferă starea curentă. Istoricul acțiunilor se obține din audit logs."
+},
+"Solo `column_tags`: guarda quién y cuándo": {
+"en": "Only `column_tags`: it stores who and when",
+"ro": "Doar `column_tags`: stochează cine și când"
+},
+"Refleja el estado, no el historial de cambios.": {
+"en": "It reflects state, not the change history.",
+"ro": "Reflectă starea, nu istoricul modificărilor."
+},
+"`DESCRIBE HISTORY` en cada tabla": {
+"en": "`DESCRIBE HISTORY` on each table",
+"ro": "`DESCRIBE HISTORY` pe fiecare tabel"
+},
+"Es el historial de operaciones Delta, no de tags.": {
+"en": "It is the Delta operations history, not tags.",
+"ro": "Este istoricul operațiilor Delta, nu al tag-urilor."
+},
+"`SHOW TBLPROPERTIES`": {
+"en": "`SHOW TBLPROPERTIES`",
+"ro": "`SHOW TBLPROPERTIES`"
+},
+"Las tags de UC no son propiedades de tabla.": {
+"en": "UC tags are not table properties.",
+"ro": "Tag-urile UC nu sunt table properties."
+},
+"Un ingeniero sin permiso de asignación sobre la governed tag `pii` ejecuta `ALTER TABLE t ALTER COLUMN c SET TAGS ('pii' = 'cualquiera')`. ¿Qué cabe esperar?": {
+"en": "An engineer without assign permission on the governed tag `pii` runs `ALTER TABLE t ALTER COLUMN c SET TAGS ('pii' = 'cualquiera')`. What should be expected?",
+"ro": "Un inginer fără permisiune de atribuire pe governed tag `pii` rulează `ALTER TABLE t ALTER COLUMN c SET TAGS ('pii' = 'cualquiera')`. La ce să te aștepți?"
+},
+"Falla: las governed tags tienen una política que limita quién las asigna y qué valores admiten": {
+"en": "It fails: governed tags have a policy that limits who can assign them and which values they accept",
+"ro": "Eșuează: governed tags au o politică ce limitează cine le poate atribui și ce valori acceptă"
+},
+"Correcta. Es la diferencia clave con una tag normal.": {
+"en": "Correct. That is the key difference from a regular tag.",
+"ro": "Corect. Aceasta este diferența cheie față de un tag obișnuit."
+},
+"Funciona: cualquier usuario puede etiquetar libremente": {
+"en": "It works: any user can tag freely",
+"ro": "Funcționează: orice utilizator poate eticheta liber"
+},
+"Eso aplica a tags no gobernadas.": {
+"en": "That applies to non-governed tags.",
+"ro": "Aceasta se aplică tag-urilor negovernate."
+},
+"Funciona pero la tag queda en cuarentena hasta que alguien la apruebe": {
+"en": "It works but the tag stays in quarantine until someone approves it",
+"ro": "Funcționează, dar tag-ul rămâne în carantină până când cineva îl aprobă"
+},
+"No hay flujo de aprobación así.": {
+"en": "There is no approval flow like that.",
+"ro": "Nu există un asemenea flux de aprobare."
+},
+"Funciona y sobrescribe las demás tags de la tabla": {
+"en": "It works and overwrites the other tags on the table",
+"ro": "Funcționează și suprascrie celelalte tag-uri ale tabelului"
+},
+"SET TAGS asigna esa tag, no borra otras.": {
+"en": "SET TAGS assigns that tag; it does not delete others.",
+"ro": "SET TAGS atribuie acel tag; nu le șterge pe celelalte."
+},
+"Predice: ¿cuántas filas devuelve cada SELECT de `column_tags` y `table_tags`?": {
+"en": "Predict: how many rows does each SELECT on `column_tags` and `table_tags` return?",
+"ro": "Prezice: câte rânduri returnează fiecare SELECT pe `column_tags` și `table_tags`?"
+},
+"Ejecuta y observa qué vista cambió al etiquetar la tabla frente a la columna.": {
+"en": "Run it and observe which view changed when tagging the table versus the column.",
+"ro": "Rulează și observă ce view s-a schimbat la etichetarea tabelului față de coloană."
+},
+"Prueba la misma consulta sobre `system.information_schema.column_tags`. No he verificado que tu usuario de Free Edition pueda leer el catálogo `system`. Si falla, quédate con `workspace.information_schema`.": {
+"en": "Try the same query on `system.information_schema.column_tags`. I have not verified that your Free Edition user can read the `system` catalog. If it fails, stick with `workspace.information_schema`.",
+"ro": "Încearcă aceeași interogare pe `system.information_schema.column_tags`. Nu am verificat dacă utilizatorul tău din Free Edition poate citi catalogul `system`. Dacă eșuează, rămâi la `workspace.information_schema`."
+},
+"Rómpelo: intenta crear una governed tag desde la UI de governed tags (no he verificado su disponibilidad en Free Edition) y asigna un valor no permitido para ver el rechazo.": {
+"en": "Break it: try creating a governed tag from the governed tags UI (I have not verified its availability in Free Edition) and assign a disallowed value to see the rejection.",
+"ro": "Strică-l: încearcă să creezi un governed tag din UI-ul governed tags (nu am verificat disponibilitatea în Free Edition) și atribuie o valoare nepermisă pentru a vedea respingerea."
+},
+"Limpia: `DROP TABLE workspace.default.clientes_tags`.": {
+"en": "Clean up: `DROP TABLE workspace.default.clientes_tags`.",
+"ro": "Curăță: `DROP TABLE workspace.default.clientes_tags`."
+},
+"The analysts group was granted SELECT on the catalog sales. A new schema sales.emea with new tables is created later. Analysts get a permission error when querying sales.emea.orders. Assuming no other grants, what is missing?": {
+"es": "Al grupo analysts se le concedió SELECT sobre el catálogo sales. Más tarde se crea un esquema nuevo sales.emea con tablas nuevas. Los analistas reciben un error de permisos al consultar sales.emea.orders. Suponiendo que no hay otros grants, ¿qué falta?",
+"ro": "Grupului analysts i s-a acordat SELECT pe catalogul sales. Ulterior se creează o schemă nouă sales.emea cu tabele noi. Analiștii primesc o eroare de permisiuni la interogarea sales.emea.orders. Presupunând că nu există alte grants, ce lipsește?"
+},
+"USE CATALOG on sales and USE SCHEMA on sales.emea (or on the catalog); SELECT is already inherited by current and future tables.": {
+"es": "USE CATALOG sobre sales y USE SCHEMA sobre sales.emea (o sobre el catálogo); SELECT ya se hereda a las tablas actuales y futuras.",
+"ro": "USE CATALOG pe sales și USE SCHEMA pe sales.emea (sau pe catalog); SELECT este deja moștenit de tabelele existente și viitoare."
+},
+"Correcta. SELECT se hereda hacia esquemas y tablas, incluidos los futuros, pero para acceder hacen falta USE CATALOG y USE SCHEMA.": {
+"en": "Correct. SELECT is inherited by schemas and tables, including future ones, but access requires USE CATALOG and USE SCHEMA.",
+"ro": "Corect. SELECT se moștenește către scheme și tabele, inclusiv cele viitoare, dar accesul necesită USE CATALOG și USE SCHEMA."
+},
+"SELECT must be granted again on every new table.": {
+"es": "Hay que volver a conceder SELECT en cada tabla nueva.",
+"ro": "SELECT trebuie acordat din nou pe fiecare tabel nou."
+},
+"Los privilegios concedidos en un nivel superior se heredan a objetos futuros.": {
+"en": "Privileges granted at a higher level are inherited by future objects.",
+"ro": "Privilegiile acordate la un nivel superior se moștenesc de obiectele viitoare."
+},
+"Analysts must become owners of the new schema.": {
+"es": "Los analistas deben convertirse en propietarios del esquema nuevo.",
+"ro": "Analiștii trebuie să devină proprietari ai schemei noi."
+},
+"La propiedad no es necesaria para leer.": {
+"en": "Ownership is not needed to read.",
+"ro": "Ownership nu este necesar pentru citire."
+},
+"The grant only applies to tables that existed at grant time.": {
+"es": "El grant solo se aplica a las tablas que existían cuando se concedió.",
+"ro": "Grant-ul se aplică doar tabelelor care existau în momentul acordării."
+},
+"La herencia de Unity Catalog incluye objetos creados después.": {
+"en": "Unity Catalog inheritance includes objects created later.",
+"ro": "Moștenirea din Unity Catalog include obiectele create ulterior."
+},
+"Modelo de herencia de permisos en Unity Catalog y privilegios USE.": {
+"en": "Permission inheritance model in Unity Catalog and USE privileges.",
+"ro": "Modelul de moștenire a permisiunilor în Unity Catalog și privilegiile USE."
+},
+"SELECT was granted on schema finance.reporting to the analysts group. One table in that schema, salaries, must not be readable by analysts. An engineer runs REVOKE SELECT ON TABLE finance.reporting.salaries FROM analysts, but analysts can still read it. Why, and what is the right fix?": {
+"es": "Se concedió SELECT sobre el esquema finance.reporting al grupo analysts. Una tabla de ese esquema, salaries, no debe ser legible por los analistas. Un ingeniero ejecuta REVOKE SELECT ON TABLE finance.reporting.salaries FROM analysts, pero los analistas aún pueden leerla. ¿Por qué, y cuál es la solución correcta?",
+"ro": "S-a acordat SELECT pe schema finance.reporting grupului analysts. Un tabel din acea schemă, salaries, nu trebuie să poată fi citit de analiști. Un inginer rulează REVOKE SELECT ON TABLE finance.reporting.salaries FROM analysts, dar analiștii îl pot citi în continuare. De ce și care este soluția corectă?"
+},
+"Unity Catalog privileges are additive and there is no deny: an inherited grant cannot be revoked on a child. Move salaries to a separate schema (or grant on individual tables instead of the schema).": {
+"es": "Los privilegios de Unity Catalog son aditivos y no existe DENY: un grant heredado no se puede revocar en un hijo. Mover salaries a un esquema aparte (o conceder sobre tablas individuales en lugar del esquema).",
+"ro": "Privilegiile Unity Catalog sunt aditive și nu există DENY: un grant moștenit nu poate fi revocat pe un copil. Mută salaries într-o schemă separată (sau acordă privilegii pe tabele individuale în loc de schemă)."
+},
+"Correcta. REVOKE en el hijo no anula un permiso heredado del padre; hay que reestructurar los permisos o mover la tabla.": {
+"en": "Correct. A REVOKE on the child does not cancel a permission inherited from the parent; you must restructure the grants or move the table.",
+"ro": "Corect. Un REVOKE pe copil nu anulează o permisiune moștenită de la părinte; trebuie restructurate grants sau mutat tabelul."
+},
+"The REVOKE takes effect only after the next metastore sync.": {
+"es": "El REVOKE solo surte efecto tras la próxima sincronización del metastore.",
+"ro": "REVOKE are efect abia după următoarea sincronizare a metastore-ului."
+},
+"Los cambios de permisos son inmediatos; no hay sincronización pendiente.": {
+"en": "Permission changes are immediate; there is no pending sync.",
+"ro": "Modificările de permisiuni sunt imediate; nu există sincronizare în așteptare."
+},
+"Use DENY SELECT ON TABLE.": {
+"es": "Usar DENY SELECT ON TABLE.",
+"ro": "Folosește DENY SELECT ON TABLE."
+},
+"Unity Catalog no tiene sentencia DENY.": {
+"en": "Unity Catalog has no DENY statement.",
+"ro": "Unity Catalog nu are instrucțiunea DENY."
+},
+"Transfer ownership of salaries to the analysts group.": {
+"es": "Transferir la propiedad de salaries al grupo analysts.",
+"ro": "Transferă ownership-ul tabelului salaries către grupul analysts."
+},
+"Daría a los analistas control total sobre la tabla.": {
+"en": "It would give analysts full control over the table.",
+"ro": "Ar oferi analiștilor control total asupra tabelului."
+},
+"Herencia de privilegios en Unity Catalog: modelo aditivo, sin DENY.": {
+"en": "Privilege inheritance in Unity Catalog: additive model, no DENY.",
+"ro": "Moștenirea privilegiilor în Unity Catalog: model aditiv, fără DENY."
+},
+"The governance team tags columns with the governed tag pii and adds comments to every table. They now need a SQL query that lists every column tagged pii across all catalogs for an audit report. Which source should they use?": {
+"es": "El equipo de gobierno etiqueta columnas con la governed tag pii y añade comentarios a cada tabla. Ahora necesitan una consulta SQL que liste todas las columnas etiquetadas pii en todos los catálogos para un informe de auditoría. ¿Qué fuente deben usar?",
+"ro": "Echipa de guvernanță etichetează coloane cu governed tag pii și adaugă comentarii la fiecare tabel. Acum au nevoie de o interogare SQL care să listeze toate coloanele etichetate pii din toate cataloagele pentru un raport de audit. Ce sursă ar trebui să folosească?"
+},
+"system.information_schema.column_tags, filtered on tag_name = 'pii'.": {
+"es": "system.information_schema.column_tags, filtrando por tag_name = 'pii'.",
+"ro": "system.information_schema.column_tags, filtrat după tag_name = 'pii'."
+},
+"Correcta. Las tags de Unity Catalog se exponen en information_schema (catalog_tags, schema_tags, table_tags, column_tags), consultables por SQL.": {
+"en": "Correct. Unity Catalog tags are exposed in information_schema (catalog_tags, schema_tags, table_tags, column_tags), queryable with SQL.",
+"ro": "Corect. Tag-urile Unity Catalog sunt expuse în information_schema (catalog_tags, schema_tags, table_tags, column_tags), interogabile cu SQL."
+},
+"DESCRIBE HISTORY on each table.": {
+"es": "DESCRIBE HISTORY en cada tabla.",
+"ro": "DESCRIBE HISTORY pe fiecare tabel."
+},
+"Muestra operaciones Delta, no tags de columna.": {
+"en": "It shows Delta operations, not column tags.",
+"ro": "Arată operații Delta, nu tag-uri de coloană."
+},
+"system.access.audit only.": {
+"es": "Solo system.access.audit.",
+"ro": "Doar system.access.audit."
+},
+"Registra acciones de asignación de tags, no el estado actual de forma directa.": {
+"en": "It records tag assignment actions, not the current state directly.",
+"ro": "Înregistrează acțiunile de atribuire a tag-urilor, nu starea curentă în mod direct."
+},
+"SHOW TBLPROPERTIES on each table.": {
+"es": "SHOW TBLPROPERTIES en cada tabla.",
+"ro": "SHOW TBLPROPERTIES pe fiecare tabel."
+},
+"Las tags de UC no son propiedades de tabla Delta.": {
+"en": "UC tags are not Delta table properties.",
+"ro": "Tag-urile UC nu sunt table properties Delta."
+},
+"Tags y comentarios para descubribilidad y su consulta vía information_schema.": {
+"en": "Tags and comments for discoverability and querying them via information_schema.",
+"ro": "Tags și comentarii pentru discoverability și interogarea lor prin information_schema."
+}
+}
