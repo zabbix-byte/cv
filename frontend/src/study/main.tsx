@@ -22,6 +22,7 @@ import { createRoot } from "react-dom/client";
 import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY, type Topic } from "./data";
 import { LangContext, loadDict, useTr, type Dict, type Langs } from "./i18n";
 import { PRACTICE } from "./practice";
+import { SCENE_OF, Scene } from "./scenes";
 import {
   BADGES,
   BOSS_LIVES,
@@ -1058,7 +1059,7 @@ function Figure({ g }: { g: Diagram }) {
     body = (
       <ol className="st-flow">
         {g.n.map(([label, more], j) => (
-          <li key={j}>
+          <li key={j} style={{ "--k": j } as CSSProperties}>
             <b>
               <T s={label} />
             </b>
@@ -1075,7 +1076,7 @@ function Figure({ g }: { g: Diagram }) {
     body = (
       <ul className="st-tree">
         {g.n.map(([depth, label, more], j) => (
-          <li key={j} className={depth ? undefined : "is-root"} style={{ "--depth": depth } as CSSProperties}>
+          <li key={j} className={depth ? undefined : "is-root"} style={{ "--depth": depth, "--k": j } as CSSProperties}>
             <b>
               <T s={label} />
             </b>
@@ -1092,7 +1093,7 @@ function Figure({ g }: { g: Diagram }) {
     body = (
       <ul className="st-bars">
         {g.n.map(([label, v, more], j) => (
-          <li key={j}>
+          <li key={j} style={{ "--k": j } as CSSProperties}>
             <span className="st-bars__label">
               <T s={label} />
             </span>
@@ -1121,7 +1122,7 @@ function Figure({ g }: { g: Diagram }) {
           </thead>
           <tbody>
             {g.rows.map((r, j) => (
-              <tr key={j} className={g.hl?.includes(j) ? "is-hl" : undefined}>
+              <tr key={j} className={g.hl?.includes(j) ? "is-hl" : undefined} style={{ "--k": j } as CSSProperties}>
                 {r.map((c, m) => (
                   <td key={m}>
                     <En s={c} />
@@ -1137,7 +1138,7 @@ function Figure({ g }: { g: Diagram }) {
     body = (
       <div className="st-compare">
         {g.cols.map(([head, points], j) => (
-          <div key={j}>
+          <div key={j} style={{ "--k": j } as CSSProperties}>
             <h4>
               <T s={head} />
             </h4>
@@ -1360,6 +1361,330 @@ function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetPro
   );
 }
 
+/* ======================= Lessons: cards that move to the right ======================= */
+
+type Card =
+  | { k: "intro" }
+  | { k: "point"; text: string; n: number; of: number }
+  | { k: "code" }
+  | { k: "fig"; g: Diagram }
+  | { k: "trap" }
+  | { k: "quiz"; key: string; stem: string; code?: string; o: [string, string][]; bank: boolean }
+  | { k: "lab" }
+  | { k: "end" };
+
+/** The cards of a topic: teaching cards with a question after every two, then the experiment. */
+function cardsOf(dn: number, i: number, tp: FullTopic): Card[] {
+  const teach: Card[] = [
+    ...tp.b.map((text, n) => ({ k: "point" as const, text, n: n + 1, of: tp.b.length })),
+    ...(tp.c ? [{ k: "code" as const }] : []),
+    ...(tp.g ?? []).map((g) => ({ k: "fig" as const, g })),
+    ...(tp.x?.length ? [{ k: "trap" as const }] : []),
+  ];
+  const quiz: Card[] = [
+    ...(tp.r ?? []).map((c, j) => ({ k: "quiz" as const, key: `c-${dn}-${i}-${j}`, stem: c.q, code: c.code, o: c.o, bank: false })),
+    ...checksOf(tp).map((qi) => ({ k: "quiz" as const, key: "q-" + qi, stem: Q[qi].q, code: Q[qi].code, o: Q[qi].o, bank: true })),
+  ];
+  const out: Card[] = [{ k: "intro" }];
+  let q = 0;
+  teach.forEach((c, j) => {
+    out.push(c);
+    if (j % 2 === 1 && q < quiz.length) out.push(quiz[q++]);
+  });
+  out.push(...quiz.slice(q));
+  if (tp.e) out.push({ k: "lab" });
+  out.push({ k: "end" });
+  return out;
+}
+
+/** A diagram card: the parts in English only, so the picture stays clean; translations on demand. */
+function FigCard({ g }: { g: Diagram }) {
+  const [tr, setTr] = useState(false);
+  return (
+    <div className={"ls-fig" + (tr ? " show-tr" : "")}>
+      <div className="st-row ls-fig__top">
+        <span className="ls-badge st-num">Picture it</span>
+        <button className={"st-btn st-btn--sm" + (tr ? " is-on" : "")} aria-pressed={tr} onClick={() => setTr(!tr)}>
+          {tr ? "Ocultar traducción" : "Ver traducción"}
+        </button>
+      </div>
+      <Figure g={g} />
+    </div>
+  );
+}
+
+const CONFETTI = Array.from({ length: 28 }, (_, k) => k);
+
+function Lesson({ dn, i, st, setSt, onClose }: { dn: number; i: number; st: Progress; setSt: SetProgress; onClose: () => void }) {
+  const play = useContext(PlayContext);
+  const topics = topicsOf(dn);
+  const tp = topics[i];
+  const cards = useState(() => cardsOf(dn, i, tp))[0];
+  const [at, setAt] = useState(0);
+  const [answered, setAnswered] = useState<Record<number, boolean>>({});
+  const startXp = useRef(st.g.xp);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const card = cards[at];
+  const blocked = card.k === "quiz" && answered[at] == null;
+  const quizzes = cards.flatMap((c, k) => (c.k === "quiz" ? [k] : []));
+  const right = quizzes.filter((k) => answered[k]).length;
+  const key = `${dn}-${i}`;
+  const scene = SCENE_OF[tp.t] ?? "pipeline";
+
+  const go = useCallback(
+    (to: number) => {
+      if (to < 0 || to >= cards.length) return;
+      if (to > at && cards[at].k === "quiz" && answered[at] == null) return;
+      setAt(to);
+    },
+    [at, answered, cards],
+  );
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") go(at + 1);
+      else if (e.key === "ArrowLeft") go(at - 1);
+      else if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [at, go, onClose]);
+
+  useEffect(() => {
+    document.body.classList.add("ls-open");
+    return () => document.body.classList.remove("ls-open");
+  }, []);
+
+  const onTouchStart = (e: TouchEvent) => {
+    if ((e.target as HTMLElement).closest(".st-code, .st-figtable")) return;
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const t = touch.current;
+    touch.current = null;
+    if (!t) return;
+    const dx = e.changedTouches[0].clientX - t.x;
+    const dy = e.changedTouches[0].clientY - t.y;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
+    go(dx < 0 ? at + 1 : at - 1);
+  };
+
+  const next = topics[i + 1] ? `#estudiar-s${dn}-l${i + 1}` : null;
+
+  const body = (c: Card, k: number) => {
+    const on = k === at;
+    switch (c.k) {
+      case "intro":
+        return (
+          <div className="ls-intro">
+            <Scene name={scene} play={on} />
+            <p className="st-q__meta">
+              S{dn} · Lesson {i + 1} of {topics.length}
+            </p>
+            <h2 className="ls-h">
+              <T s={tp.t} />
+            </h2>
+            <p className="st-note">
+              {tp.b.length} ideas · {(tp.g ?? []).length} diagramas · {quizzes.length} preguntas{tp.e ? " · 1 experimento" : ""}
+            </p>
+            <p className="ls-hint">Desliza o pulsa → para empezar</p>
+          </div>
+        );
+      case "point":
+        return (
+          <div className="ls-point">
+            <span className="ls-badge st-num">
+              Key idea {c.n}/{c.of}
+            </span>
+            <div className="ls-point__art">
+              <Scene name={scene} play={on} small />
+            </div>
+            <p className="ls-big">
+              <T s={c.text} />
+            </p>
+          </div>
+        );
+      case "code":
+        return (
+          <div className="ls-point">
+            <span className="ls-badge st-num">In code</span>
+            <pre className="st-code ls-code">
+              <code>{tp.c}</code>
+            </pre>
+          </div>
+        );
+      case "fig":
+        return <FigCard g={c.g} />;
+      case "trap":
+        return (
+          <div className="ls-trap">
+            <svg className="ls-warn" viewBox="0 0 60 54" aria-hidden="true">
+              <path d="M30 4 L56 50 H4 Z" />
+              <path d="M30 20 V34 M30 40 V42" />
+            </svg>
+            <h3 className="ls-h">Exam traps</h3>
+            <ul className="st-list">
+              {(tp.x ?? []).map((x, j) => (
+                <li key={j} style={{ "--k": j } as CSSProperties}>
+                  <T s={x} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      case "quiz":
+        return (
+          <div className="ls-quiz">
+            <span className="ls-badge st-num">{c.bank ? "Exam question" : "Predict what happens"}</span>
+            <Choice
+              stem={c.stem}
+              code={c.code}
+              o={c.o}
+              again={false}
+              onAnswer={(orig, ok) => {
+                play.answer(c.key, orig, ok);
+                setAnswered((a) => ({ ...a, [k]: ok }));
+              }}
+            />
+          </div>
+        );
+      case "lab":
+        return (
+          <div className="ls-lab">
+            <span className="ls-badge st-num">Try it in Databricks Free Edition</span>
+            <Lab e={tp.e!} done={!!st.g.labs[`e-${dn}-${i}`]} onDone={() => play.lab(`e-${dn}-${i}`)} />
+          </div>
+        );
+      case "end": {
+        const xp = st.g.xp - startXp.current;
+        return (
+          <div className="ls-end">
+            {on && (
+              <div className="ls-confetti" aria-hidden="true">
+                {CONFETTI.map((n) => (
+                  <i key={n} style={{ "--n": n } as CSSProperties} />
+                ))}
+              </div>
+            )}
+            <Scene name={scene} play={on} />
+            <h2 className="ls-h">Lesson complete</h2>
+            <ul className="st-stats">
+              <li>
+                <b className="st-num">+{xp}</b> XP
+              </li>
+              <li>
+                <b className="st-num">
+                  {right}/{quizzes.length}
+                </b>{" "}
+                aciertos
+              </li>
+              <li>
+                <b className="st-num">🔥 {st.g.streak}</b> racha
+              </li>
+            </ul>
+            <div className="st-row ls-end__btns">
+              <button className={"st-btn" + (st.t[key] ? " is-on" : "")} aria-pressed={!!st.t[key]} onClick={() => setSt((p) => ({ ...p, t: { ...p.t, [key]: !p.t[key] } }))}>
+                {st.t[key] ? "Dominado ✓" : "Marcar como dominado"}
+              </button>
+              {next ? (
+                <a className="st-btn st-btn--ink" href={next}>
+                  Siguiente lección →
+                </a>
+              ) : (
+                <a className="st-btn st-btn--ink" href={`#estudiar-s${dn}`} onClick={() => setTimeout(() => document.getElementById("quiz-" + dn)?.scrollIntoView({ behavior: "smooth" }), 50)}>
+                  Al jefe final →
+                </a>
+              )}
+              <button className="st-btn" onClick={onClose}>
+                Volver al mapa
+              </button>
+            </div>
+          </div>
+        );
+      }
+    }
+  };
+
+  return (
+    <div className="ls" role="dialog" aria-modal="true" aria-label={"Lesson: " + tp.t}>
+      <div className="ls-top">
+        <button className="st-btn st-btn--sm" onClick={onClose} aria-label="Cerrar lección">
+          ✕
+        </button>
+        <ol className="ls-dots" aria-label={`Tarjeta ${at + 1} de ${cards.length}`}>
+          {cards.map((c, k) => (
+            <li key={k} className={(k < at ? "is-done" : k === at ? "is-at" : "") + (c.k === "quiz" ? " is-q" : "") + (answered[k] === false ? " is-bad" : "")} />
+          ))}
+        </ol>
+        <span className="st-num ls-count">
+          {at + 1}/{cards.length}
+        </span>
+      </div>
+      <div className="ls-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div className="ls-track" style={{ "--at": at } as CSSProperties}>
+          {cards.map((c, k) => (
+            <section key={k} className={"ls-card" + (k === at ? " is-on" : "")} aria-hidden={k !== at} inert={k !== at}>
+              <div className="ls-card__in">{body(c, k)}</div>
+            </section>
+          ))}
+        </div>
+      </div>
+      <div className="ls-bottom">
+        <button className="st-btn" onClick={() => go(at - 1)} disabled={at === 0}>
+          ←
+        </button>
+        {card.k === "end" ? (
+          <button className="st-btn st-btn--ink" onClick={onClose}>
+            Terminar
+          </button>
+        ) : (
+          <button className={"st-btn st-btn--ink" + (card.k === "quiz" && answered[at] != null ? (answered[at] ? " ls-ok" : " ls-bad") : "")} onClick={() => go(at + 1)} disabled={blocked}>
+            {blocked ? "Responde para seguir" : at === 0 ? "Empezar →" : "Siguiente →"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The domain as a path of lessons, left to right, ending in the boss. */
+function LessonMap({ dn, st }: { dn: number; st: Progress }) {
+  const topics = topicsOf(dn);
+  return (
+    <div className="lm" role="list" aria-label="Lecciones del dominio">
+      {topics.map((tp, i) => {
+        const keys = [...checksOf(tp).map((qi) => "q-" + qi), ...(tp.r ?? []).map((_, j) => `c-${dn}-${i}-${j}`)];
+        const won = keys.filter((k) => st.g.w[k]).length;
+        const mastered = !!st.t[`${dn}-${i}`];
+        return (
+          <a key={i} role="listitem" className={"lm-node" + (mastered ? " is-done" : won ? " is-started" : "")} href={`#estudiar-s${dn}-l${i}`} style={{ "--k": i } as CSSProperties}>
+            <span className="lm-node__n st-num">{mastered ? "✓" : i + 1}</span>
+            <Scene name={SCENE_OF[tp.t] ?? "pipeline"} small />
+            <span className="lm-node__t">
+              <En s={tp.t} />
+            </span>
+            <span className="lm-node__bar" style={{ "--w": keys.length ? won / keys.length : 0 } as CSSProperties} aria-hidden />
+            <span className="st-note st-num">
+              {won}/{keys.length} · {mastered ? "Repasar" : won ? "Continuar" : "Empezar"}
+            </span>
+          </a>
+        );
+      })}
+      <a className="lm-node lm-boss" role="listitem" href={`#estudiar-s${dn}`} onClick={(e) => {
+        e.preventDefault();
+        document.getElementById("quiz-" + dn)?.scrollIntoView({ behavior: "smooth" });
+      }} style={{ "--k": topics.length } as CSSProperties}>
+        <span className="lm-node__n st-num">👑</span>
+        <span className="lm-node__t">Jefe final</span>
+        <span className="st-stars">
+          {"★".repeat(stars(st.g.boss[dn]))}
+          <span className="st-stars__off">{"★".repeat(3 - stars(st.g.boss[dn]))}</span>
+        </span>
+      </a>
+    </div>
+  );
+}
+
 type Show = { es: boolean; ro: boolean };
 
 function Study({
@@ -1377,10 +1702,12 @@ function Study({
   show: Show;
   setShow: (s: Show) => void;
 }) {
-  const match = /^estudiar-s(\d+)$/.exec(view);
+  const match = /^estudiar-s(\d+)(?:-l(\d+))?$/.exec(view);
   const n = match ? Number(match[1]) : 1;
   const d = domain(n);
   const topics = topicsOf(d.n);
+  const lesson = match?.[2] != null && topics[Number(match[2])] ? Number(match[2]) : null;
+  const [notes, setNotes] = useState(false);
   const toggle = (key: string) => setSt({ ...st, t: { ...st.t, [key]: !st.t[key] } });
   const pct = (m: number) => {
     const list = STUDY[m] ?? [];
@@ -1418,9 +1745,10 @@ function Study({
             Sección {d.n}: {d.w}% del examen, {d.q} preguntas
           </p>
           <h1 className="st-title st-title--sm">{d.en}</h1>
+          <LessonMap dn={d.n} st={st} />
           <p className="st-lead">
-            {d.es}. Lee cada tema, abre la documentación enlazada para ampliar y márcalo como dominado cuando puedas
-            explicarlo sin mirar.
+            {d.es}. Recorre el camino de izquierda a derecha: cada lección son tarjetas que pasas deslizando, con
+            dibujos, diagramas que se construyen solos y preguntas por el camino. Al final, el jefe.
           </p>
           <div className="st-row st-langs" role="group" aria-label="Traducciones bajo el inglés">
             <span className="st-note">El examen es en inglés. Debajo:</span>
@@ -1448,7 +1776,13 @@ function Study({
           </div>
         </header>
 
-        {topics.map((tp, i) => {
+        <p className="st-row">
+          <button className={"st-btn st-btn--sm" + (notes ? " is-on" : "")} aria-pressed={notes} onClick={() => setNotes(!notes)}>
+            {notes ? "Ocultar modo apuntes" : "Modo apuntes: todo en una página para repasar"}
+          </button>
+        </p>
+
+        {notes && topics.map((tp, i) => {
           const key = `${d.n}-${i}`;
           return (
             <section className="st-topic" key={key} aria-labelledby={"t-" + key}>
@@ -1501,6 +1835,9 @@ function Study({
           );
         })}
         <DomainQuiz key={d.n} dn={d.n} st={st} setSt={setSt} />
+        {lesson != null && (
+          <Lesson key={`${d.n}-${lesson}`} dn={d.n} i={lesson} st={st} setSt={setSt} onClose={() => (location.hash = "#estudiar-s" + d.n)} />
+        )}
         <p className="st-note">
           Los enlaces van a docs.databricks.com, versión AWS (las rutas de Azure y GCP son equivalentes). Si una página se
           ha movido, usa «Buscar en la documentación».
