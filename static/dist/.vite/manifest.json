@@ -6,8 +6,8 @@
       "_jsx-runtime-mofp_ORY.js"
     ]
   },
-  "_i18n-D2gr32eL.js": {
-    "file": "assets/i18n-D2gr32eL.js",
+  "_i18n-B_Qqk7CF.js": {
+    "file": "assets/i18n-B_Qqk7CF.js",
     "name": "i18n"
   },
   "_jsx-runtime-mofp_ORY.js": {
@@ -48,14 +48,14 @@
     ]
   },
   "src/islands/stack-matrix.tsx": {
-    "file": "assets/stack-matrix-DoN7iAxi.js",
+    "file": "assets/stack-matrix-Dmqm_Qxy.js",
     "name": "stack-matrix",
     "src": "src/islands/stack-matrix.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-mofp_ORY.js",
       "_dist-DKXqDwU7.js",
-      "_i18n-D2gr32eL.js"
+      "_i18n-B_Qqk7CF.js"
     ]
   },
   "src/islands/system-sheet.tsx": {
@@ -69,7 +69,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-CFF7jqkO.js",
+    "file": "assets/main-BfuyaAgx.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -98,23 +98,23 @@
     ]
   },
   "src/pages/walkthrough-charts.ts": {
-    "file": "assets/walkthrough-charts-_FmLePBs.js",
+    "file": "assets/walkthrough-charts-D5MFG6m9.js",
     "name": "walkthrough-charts",
     "src": "src/pages/walkthrough-charts.ts",
     "isDynamicEntry": true,
     "imports": [
       "_mode-740c7Wd_.js",
-      "_i18n-D2gr32eL.js"
+      "_i18n-B_Qqk7CF.js"
     ]
   },
   "src/pages/walkthrough.ts": {
-    "file": "assets/walkthrough-D25opFtR.js",
+    "file": "assets/walkthrough-nbYUkmHt.js",
     "name": "walkthrough",
     "src": "src/pages/walkthrough.ts",
     "isEntry": true,
     "imports": [
       "_mode-740c7Wd_.js",
-      "_i18n-D2gr32eL.js",
+      "_i18n-B_Qqk7CF.js",
       "_preload-helper-Ckz_jg57.js"
     ],
     "dynamicImports": [

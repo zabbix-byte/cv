@@ -433,8 +433,8 @@ ACHIEVEMENTS = [
 INTERNALS_INTRO = (
     "Totul a pornit de la cheat-urile pentru jocuri: am început să citesc memoria jocurilor cu Cheat "
     "Engine și am continuat pe măsură ce protecțiile anti-cheat deveneau tot mai dure. Driverele de "
-    "kernel, hook-urile, injectarea de DLL, overlay-urile și citirea memoriei sunt în continuare ce fac "
-    "în timpul liber și influențează felul în care gândesc sistemele pe care le construiesc la muncă."
+    "kernel, hook-urile, injectarea de DLL, overlay-urile și citirea memoriei sunt în continuare lucrurile "
+    "cu care mă ocup în timpul liber și influențează felul în care gândesc sistemele pe care le construiesc la muncă."
 )
 INTERNALS = [
     {

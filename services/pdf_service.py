@@ -21,7 +21,7 @@ from reportlab.platypus import (
     HRFlowable,
     KeepTogether,
 )
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_LEFT
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from django.http import HttpResponse
@@ -103,19 +103,11 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="Role", fontName=_FONT_BOLD, fontSize=10,
-            textColor=INK, leading=12,
+            textColor=INK, leading=12, spaceAfter=1,
         ))
         add(ParagraphStyle(
             name="Stage", fontName=_FONT_BOLD, fontSize=9.2,
-            textColor=INK, leading=12,
-        ))
-        add(ParagraphStyle(
-            name="Date", fontName=_FONT, fontSize=9,
-            textColor=INK, leading=12, alignment=TA_RIGHT,
-        ))
-        add(ParagraphStyle(
-            name="StageDate", fontName=_FONT_ITALIC, fontSize=8.6,
-            textColor=MUTED, leading=12, alignment=TA_RIGHT,
+            textColor=INK, leading=12, spaceAfter=1, leftIndent=8,
         ))
         add(ParagraphStyle(
             name="ExpBullet", fontName=_FONT, fontSize=9,
@@ -147,14 +139,6 @@ class CVPDFGenerator:
         ))
         add(ParagraphStyle(
             name="Tech", fontName=_FONT_ITALIC, fontSize=8.2,
-            textColor=MUTED, leading=11,
-        ))
-        add(ParagraphStyle(
-            name="EduTitle", fontName=_FONT_BOLD, fontSize=9.2,
-            textColor=INK, leading=12,
-        ))
-        add(ParagraphStyle(
-            name="EduMeta", fontName=_FONT, fontSize=8.8,
             textColor=MUTED, leading=11,
         ))
 
@@ -238,21 +222,19 @@ class CVPDFGenerator:
             Spacer(1, 2),
         ]
 
-    def _dated_row(self, left, dates, style="Role", indent=0, date_style="Date"):
-        head = Table(
-            [[Paragraph(left, self.styles[style]),
-              Paragraph(dates, self.styles[date_style])]],
-            colWidths=[self.content_width * 0.70, self.content_width * 0.30],
+    # The dates of a role (ink) and of a Valerdat stage (muted italic), set after the title.
+    DATES = {"Role": (_FONT, 9, "#171717"), "Stage": (_FONT_ITALIC, 8.6, "#737373")}
+
+    def _dated_row(self, left, dates, style="Role"):
+        """A role or stage and its dates on one line of text. Not a column of dates on the right:
+        PDF-to-text tools (pdfminer, and so many ATS parsers) read such a column out of order and
+        pin one role's dates on the next."""
+        face, size, colour = self.DATES[style]
+        return Paragraph(
+            f'{left}<font name="{face}" size="{size}" color="{colour}">&nbsp;&nbsp;·&nbsp;&nbsp;'
+            f'{escape(dates)}</font>',
+            self.styles[style],
         )
-        head.setStyle(TableStyle([
-            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("LEFTPADDING", (0, 0), (0, 0), indent),
-            ("LEFTPADDING", (1, 0), (1, 0), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-        ]))
-        return head
 
     def _exp_entry(self, role, company, dates, bullets, mark=None):
         flow = [self._dated_row(f"{escape(role)} · {escape(company)}", dates)]
@@ -264,7 +246,7 @@ class CVPDFGenerator:
     def _stage(self, title, dates, bullets, mark=None, lead=None):
         """One Valerdat stage, kept on a single page; `lead` rows go above it (the company row)."""
         flow = list(lead or [])
-        flow.append(self._dated_row(escape(title), dates, "Stage", 8, "StageDate"))
+        flow.append(self._dated_row(escape(title), dates, "Stage"))
         flow += [Paragraph(bolded(b, mark), self.styles["StageBullet"], bulletText="•") for b in bullets]
         return KeepTogether(flow)
 
@@ -317,13 +299,16 @@ class CVPDFGenerator:
         return self._section_header("projects") + [self._label_table(rows)]
 
     def _edu_block(self):
-        flow = self._section_header("education")
-        flow.append(Paragraph(escape(self.cv.EDUCATION), self.styles["EduTitle"]))
-        flow.append(Paragraph(escape(" · ".join(self.cv.CERTIFICATIONS)), self.styles["EduMeta"]))
+        """Labelled rows, like Skills, so the languages are found at a glance."""
+        w = self.words
         langs = " · ".join(f"{name} ({level})" for name, level in self.cv.LANGUAGES)
-        flow.append(Paragraph(escape(langs), self.styles["EduMeta"]))
-        flow.append(Paragraph(escape(self.cv.COURSES), self.styles["EduMeta"]))
-        return flow
+        rows = [
+            (escape(w["degree"]), escape(self.cv.EDUCATION)),
+            (escape(w["certifications"]), "<br/>".join(escape(c) for c in self.cv.CERTIFICATIONS)),
+            (escape(w["languages"]), escape(langs)),
+            (escape(w["courses"]), escape(self.cv.COURSES)),
+        ]
+        return self._section_header("education") + [self._label_table(rows)]
 
     def _bottom(self):
         flow = [Spacer(1, 2)]

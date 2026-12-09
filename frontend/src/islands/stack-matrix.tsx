@@ -82,12 +82,10 @@ function Matrix({ data }: { data: Data }) {
                     <th scope="row">{item}</th>
                     {data.places.map(([id]) => (
                       <td key={id}>
-                        {where.includes(id) ? (
+                        {where.includes(id) && (
                           <Tooltip label={w.toolAt(item, names[id])}>
                             <span className="matrix__dot" tabIndex={0} aria-label={w.usedAt(item, names[id])} />
                           </Tooltip>
-                        ) : (
-                          <span className="sr-only">{w.notUsed}</span>
                         )}
                       </td>
                     ))}

@@ -23,7 +23,7 @@
         <tr>
           <th scope="row">{{ item }}</th>
           {% for id, label in cv.PLACES %}
-          <td>{% if id in where %}<span class="matrix__dot" role="img" aria-label="{{ item }}: {{ ui.used_at }} {{ label }}"></span>{% else %}<span class="sr-only">{{ ui.not_used }}</span>{% endif %}</td>
+          <td>{% if id in where %}<span class="matrix__dot" role="img" aria-label="{{ item }}: {{ ui.used_at }} {{ label }}"></span>{% endif %}</td>
           {% endfor %}
         </tr>
         {% endfor %}

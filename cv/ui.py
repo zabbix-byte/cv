@@ -34,7 +34,6 @@ UI = {
         "matrix_caption": "Tools and where I used them",
         "tool": "Tool",
         "used_at": "used at",
-        "not_used": "not used",
     },
     "es": {
         "title": "Vasile Ovidiu Ichim · Ingeniería de software y liderazgo técnico",
@@ -61,7 +60,6 @@ UI = {
         "matrix_caption": "Herramientas y dónde las usé",
         "tool": "Herramienta",
         "used_at": "usado en",
-        "not_used": "sin uso",
     },
     "ro": {
         "title": "Vasile Ovidiu Ichim · Inginerie software și conducere tehnică",
@@ -88,15 +86,14 @@ UI = {
         "matrix_caption": "Instrumentele și unde le-am folosit",
         "tool": "Instrument",
         "used_at": "folosit la",
-        "not_used": "nefolosit",
     },
 }
 
 # How each language names itself, and its short form in the switcher.
 NAMES = {"en": ("English", "EN"), "es": ("Español", "ES"), "ro": ("Română", "RO")}
 
-# The PDF CV (services/pdf_service.py): its headings, the words before the press links, and the
-# name of the downloaded file.
+# The PDF CV (services/pdf_service.py): its headings, the labels of its education rows, the words
+# before the press links, and the name of the downloaded file.
 PDF = {
     "en": {
         "profile": "Profile",
@@ -105,6 +102,10 @@ PDF = {
         "skills": "Skills",
         "projects": "Featured Projects",
         "education": "Education & Languages",
+        "degree": "Degree",
+        "certifications": "Certifications",
+        "languages": "Languages",
+        "courses": "Courses",
         "file": "Vasile_Ovidiu_Ichim_CV.pdf",
     },
     "es": {
@@ -114,6 +115,10 @@ PDF = {
         "skills": "Habilidades",
         "projects": "Proyectos destacados",
         "education": "Formación e idiomas",
+        "degree": "Titulación",
+        "certifications": "Certificaciones",
+        "languages": "Idiomas",
+        "courses": "Cursos",
         "file": "Vasile_Ovidiu_Ichim_CV_ES.pdf",
     },
     "ro": {
@@ -123,6 +128,10 @@ PDF = {
         "skills": "Competențe",
         "projects": "Proiecte selectate",
         "education": "Educație și limbi",
+        "degree": "Studii universitare",
+        "certifications": "Certificări",
+        "languages": "Limbi",
+        "courses": "Cursuri",
         "file": "Vasile_Ovidiu_Ichim_CV_RO.pdf",
     },
 }
