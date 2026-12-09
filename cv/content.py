@@ -377,8 +377,8 @@ SYSTEMS = [
 # The PDF's Featured Projects. Game internals stay off the PDF; the site shows them (INTERNALS).
 FEATURED_PROJECTS = [
     ("Windows kernel drivers", "https://github.com/zabbix-byte/ztdriver",
-     "A kernel-mode driver in C++ with a user-mode library: it attaches to a process, finds its modules "
-     "and reads or writes its memory through IOCTL requests."),
+     "A kernel-mode driver in C++ and the user-mode library that talks to it over IOCTL: process and "
+     "module lookup, and memory access from kernel mode."),
     ("PyPulse", "https://github.com/zabbix-byte/PyPulse",
      "Open-source framework for desktop apps with a Python backend and a web interface, published on PyPI."),
     ("real-tars", "https://github.com/zabbix-byte/real-tars",
@@ -424,10 +424,10 @@ ACHIEVEMENTS = [
 
 # Site only: how I started, and what I still do in my own time. Facts come from each repo's code.
 INTERNALS_INTRO = (
-    "Game cheats are where it started: I began reading game memory with Cheat Engine and kept going "
-    "as anti-cheat protections got harder. Kernel drivers, hooks, DLL injection, overlays and memory "
-    "reading are still what I do in my own time, and they shape how I think about the systems I build "
-    "at work."
+    "It started with reverse engineering games: reading their memory with a memory scanner, then "
+    "going deeper as their protections got harder. Kernel drivers, hooks, DLL injection, overlays and "
+    "memory reading are still what I work on in my own time, and they shape how I think about the "
+    "systems I build at work."
 )
 INTERNALS = [
     {

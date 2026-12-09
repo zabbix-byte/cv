@@ -385,8 +385,8 @@ SYSTEMS = [
 # The PDF's Featured Projects. Game internals stay off the PDF; the site shows them (INTERNALS).
 FEATURED_PROJECTS = [
     ("Drivers de kernel para Windows", "https://github.com/zabbix-byte/ztdriver",
-     "Un driver en modo kernel escrito en C++ con una biblioteca en modo usuario: se adjunta a un "
-     "proceso, localiza sus módulos y lee o escribe su memoria mediante peticiones IOCTL."),
+     "Un driver en modo kernel escrito en C++ y la biblioteca en modo usuario que habla con él mediante "
+     "IOCTL: localiza procesos y módulos y accede a su memoria desde el kernel."),
     ("PyPulse", "https://github.com/zabbix-byte/PyPulse",
      "Framework de código abierto para aplicaciones de escritorio con backend en Python e interfaz web, "
      "publicado en PyPI."),
@@ -436,10 +436,10 @@ ACHIEVEMENTS = [
 
 # Site only: how I started, and what I still do in my own time. Facts come from each repo's code.
 INTERNALS_INTRO = (
-    "Todo comenzó con los cheats para videojuegos: empecé leyendo la memoria de los juegos con Cheat "
-    "Engine y seguí adelante a medida que las protecciones anti-cheat se endurecían. Los drivers de "
-    "kernel, los hooks, la inyección de DLL, los overlays y la lectura de memoria siguen siendo lo que "
-    "hago en mi tiempo libre, y marcan cómo pienso los sistemas que construyo en el trabajo."
+    "Todo empezó con la ingeniería inversa de videojuegos: leer su memoria con un escáner de memoria "
+    "y seguir profundizando a medida que sus protecciones se endurecían. Los drivers de kernel, los "
+    "hooks, la inyección de DLL, los overlays y la lectura de memoria siguen siendo lo que hago en mi "
+    "tiempo libre, y marcan cómo pienso los sistemas que construyo en el trabajo."
 )
 INTERNALS = [
     {

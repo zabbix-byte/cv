@@ -381,8 +381,8 @@ SYSTEMS = [
 # The PDF's Featured Projects. Game internals stay off the PDF; the site shows them (INTERNALS).
 FEATURED_PROJECTS = [
     ("Drivere de kernel pentru Windows", "https://github.com/zabbix-byte/ztdriver",
-     "Un driver în modul kernel, scris în C++, cu o bibliotecă în modul utilizator: se atașează la un "
-     "proces, îi găsește modulele și îi citește sau îi scrie memoria prin cereri IOCTL."),
+     "Un driver în modul kernel, scris în C++, și biblioteca în modul utilizator care comunică cu el prin "
+     "IOCTL: găsește procese și module și le accesează memoria din kernel."),
     ("PyPulse", "https://github.com/zabbix-byte/PyPulse",
      "Framework open-source pentru aplicații desktop cu backend în Python și interfață web, publicat pe PyPI."),
     ("real-tars", "https://github.com/zabbix-byte/real-tars",
@@ -431,10 +431,11 @@ ACHIEVEMENTS = [
 
 # Site only: how I started, and what I still do in my own time. Facts come from each repo's code.
 INTERNALS_INTRO = (
-    "Totul a pornit de la cheat-urile pentru jocuri: am început să citesc memoria jocurilor cu Cheat "
-    "Engine și am continuat pe măsură ce protecțiile anti-cheat deveneau tot mai dure. Driverele de "
-    "kernel, hook-urile, injectarea de DLL, overlay-urile și citirea memoriei sunt în continuare lucrurile "
-    "cu care mă ocup în timpul liber și influențează felul în care gândesc sistemele pe care le construiesc la muncă."
+    "Totul a pornit de la ingineria inversă a jocurilor: le citeam memoria cu un scanner de memorie "
+    "și am mers mai departe pe măsură ce protecțiile lor deveneau tot mai dure. Driverele de kernel, "
+    "hook-urile, injectarea de DLL, overlay-urile și citirea memoriei sunt în continuare lucrurile cu "
+    "care mă ocup în timpul liber și influențează felul în care gândesc sistemele pe care le "
+    "construiesc la muncă."
 )
 INTERNALS = [
     {
