@@ -1243,17 +1243,9 @@
 "es": "Un pipeline clasifica 5 millones de tickets de soporte con ai_query() contra un endpoint de model serving. Unos pocos tickets malformados hacen fallar toda la consulta. El equipo quiere que el lote termine y revisar después las filas fallidas. ¿Qué debe hacer?",
 "ro": "Un pipeline clasifică 5 milioane de tickets de suport cu ai_query() pe un endpoint de model serving. Câteva tickets malformate fac să eșueze întreaga interogare. Echipa vrea ca lotul să se termine și să inspecteze ulterior rândurile eșuate. Ce ar trebui să facă?"
 },
-"Call ai_query(endpoint, prompt, failOnError => false), which returns a struct with response and errorMessage, and route rows with a non-null errorMessage to a review table.": {
-"es": "Llamar a ai_query(endpoint, prompt, failOnError => false), que devuelve un struct con response y errorMessage, y enviar a una tabla de revisión las filas con errorMessage no nulo.",
-"ro": "Apelează ai_query(endpoint, prompt, failOnError => false), care returnează un struct cu response și errorMessage, și direcționează rândurile cu errorMessage nenul către un tabel de revizuire."
-},
 "Correcta. Con failOnError => false la función no aborta la consulta y devuelve el error por fila para tratarlo aparte.": {
 "en": "Correct. With failOnError => false the function does not abort the query and returns the error per row so it can be handled separately.",
 "ro": "Corect. Cu failOnError => false funcția nu oprește interogarea și returnează eroarea per rând, pentru a fi tratată separat."
-},
-"Rewrite the classification as a Python loop that calls the REST endpoint row by row.": {
-"es": "Reescribir la clasificación como un bucle Python que llama al endpoint REST fila a fila.",
-"ro": "Rescrie clasificarea ca o buclă Python care apelează endpoint-ul REST rând cu rând."
 },
 "Pierde la paralelización de la inferencia batch integrada en SQL y es mucho más lento.": {
 "en": "It loses the parallelization of batch inference built into SQL and is much slower.",
@@ -1299,10 +1291,6 @@
 "en": "It would drop rows without email (which must be kept) and would not stop the pipeline on negative amounts.",
 "ro": "Ar elimina rândurile fără email (care trebuie păstrate) și nu ar opri pipeline-ul la sume negative."
 },
-"EXPECT (email IS NOT NULL) ON VIOLATION FAIL UPDATE for the email rule, and plain EXPECT for the others.": {
-"es": "EXPECT (email IS NOT NULL) ON VIOLATION FAIL UPDATE para la regla de email, y EXPECT simple para las demás.",
-"ro": "EXPECT (email IS NOT NULL) ON VIOLATION FAIL UPDATE pentru regula de email și EXPECT simplu pentru celelalte."
-},
 "Invierte la semántica: pararía por emails nulos y dejaría pasar IDs nulos e importes negativos.": {
 "en": "It inverts the semantics: it would stop on null emails and let null IDs and negative amounts through.",
 "ro": "Inversează semantica: s-ar opri la email-uri nule și ar lăsa să treacă ID-uri nule și sume negative."
@@ -1323,17 +1311,9 @@
 "es": "Los registros inválidos no deben llegar a la tabla silver, pero deben conservarse en una tabla aparte para que el equipo de datos los revise y reprocese. Las expectativas deben seguir reportando métricas de calidad. ¿Cuál es el patrón recomendado en Lakeflow Pipelines?",
 "ro": "Înregistrările invalide nu trebuie să ajungă în tabelul silver, dar trebuie păstrate într-un tabel separat pentru ca echipa de date să le revizuiască și să le reproceseze. Expectations trebuie să raporteze în continuare metrici de calitate. Care este pattern-ul recomandat în Lakeflow Pipelines?"
 },
-"Quarantine pattern: compute an is_quarantined flag from the combined rules (for example NOT(rule1 AND rule2)) in an intermediate dataset, then define a silver table filtered on is_quarantined = false and a quarantine table filtered on true.": {
-"es": "Patrón de cuarentena: calcular un flag is_quarantined a partir de las reglas combinadas (por ejemplo NOT(regla1 AND regla2)) en un dataset intermedio, y definir una tabla silver filtrada por is_quarantined = false y una tabla de cuarentena filtrada por true.",
-"ro": "Pattern-ul quarantine: calculează un flag is_quarantined din regulile combinate (de exemplu NOT(regula1 AND regula2)) într-un dataset intermediar, apoi definește un tabel silver filtrat pe is_quarantined = false și un tabel de quarantine filtrat pe true."
-},
 "Correcta. Es el patrón de cuarentena documentado: un dataset con flag y dos destinos filtrados, conservando las métricas de expectativas.": {
 "en": "Correct. It is the documented quarantine pattern: a dataset with a flag and two filtered targets, keeping the expectation metrics.",
 "ro": "Corect. Este pattern-ul quarantine documentat: un dataset cu flag și două destinații filtrate, păstrând metricile expectations."
-},
-"Use expect_or_drop; dropped rows are written automatically to a quarantine table.": {
-"es": "Usar expect_or_drop; las filas descartadas se escriben automáticamente en una tabla de cuarentena.",
-"ro": "Folosește expect_or_drop; rândurile eliminate sunt scrise automat într-un tabel de quarantine."
 },
 "expect_or_drop descarta las filas sin guardarlas en ningún sitio.": {
 "en": "expect_or_drop drops rows without saving them anywhere.",
@@ -1363,25 +1343,13 @@
 "es": "Una consulta de deduplicación conserva la última versión de cada pedido con RANK() OVER (PARTITION BY order_id ORDER BY updated_at DESC) = 1. Algunos pedidos siguen apareciendo dos veces en la salida. ¿Cuál es la causa y la solución?",
 "ro": "O interogare de deduplicare păstrează ultima versiune a fiecărei comenzi cu RANK() OVER (PARTITION BY order_id ORDER BY updated_at DESC) = 1. Unele comenzi încă apar de două ori în rezultat. Care este cauza și soluția?"
 },
-"Ties on updated_at get the same rank; use ROW_NUMBER() with a deterministic tiebreaker (for example ORDER BY updated_at DESC, ingest_seq DESC).": {
-"es": "Los empates en updated_at reciben el mismo rank; usar ROW_NUMBER() con un desempate determinista (por ejemplo ORDER BY updated_at DESC, ingest_seq DESC).",
-"ro": "Egalitățile pe updated_at primesc același rank; folosește ROW_NUMBER() cu un tiebreaker determinist (de exemplu ORDER BY updated_at DESC, ingest_seq DESC)."
-},
 "Correcta. RANK asigna el mismo valor a empates; ROW_NUMBER garantiza una única fila y el desempate la hace determinista.": {
 "en": "Correct. RANK assigns the same value to ties; ROW_NUMBER guarantees a single row and the tiebreaker makes it deterministic.",
 "ro": "Corect. RANK atribuie aceeași valoare egalităților; ROW_NUMBER garantează un singur rând, iar tiebreaker-ul îl face determinist."
 },
-"Replace RANK with DENSE_RANK.": {
-"es": "Sustituir RANK por DENSE_RANK.",
-"ro": "Înlocuiește RANK cu DENSE_RANK."
-},
 "DENSE_RANK también asigna el mismo valor a empates.": {
 "en": "DENSE_RANK also assigns the same value to ties.",
 "ro": "DENSE_RANK atribuie și el aceeași valoare egalităților."
-},
-"Add DISTINCT to the outer SELECT.": {
-"es": "Añadir DISTINCT al SELECT externo.",
-"ro": "Adaugă DISTINCT în SELECT-ul exterior."
 },
 "Solo elimina filas idénticas en todas las columnas; las versiones empatadas difieren en otros campos.": {
 "en": "It only removes rows identical in all columns; the tied versions differ in other fields.",
@@ -1403,17 +1371,9 @@
 "es": "Para cada cliente, negocio quiere cada cambio de suscripción en el que el plan difiere del plan anterior del cliente, ordenado por change_ts. ¿Qué enfoque es el más eficiente en Spark SQL?",
 "ro": "Pentru fiecare client, business-ul vrea fiecare schimbare de abonament în care planul diferă de planul anterior al clientului, ordonate după change_ts. Care abordare este cea mai eficientă în Spark SQL?"
 },
-"Compute LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts) and keep rows where plan differs from the lagged value (or the lagged value is NULL).": {
-"es": "Calcular LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts) y conservar las filas donde plan difiere del valor desfasado (o el valor desfasado es NULL).",
-"ro": "Calculează LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts) și păstrează rândurile în care plan diferă de valoarea lagged (sau valoarea lagged este NULL)."
-},
 "Correcta. LAG accede a la fila anterior dentro de la partición en una sola pasada, sin self-join.": {
 "en": "Correct. LAG accesses the previous row within the partition in a single pass, with no self-join.",
 "ro": "Corect. LAG accesează rândul anterior din partiție într-o singură trecere, fără self-join."
-},
-"Self-join the table on customer_id and filter to the maximum earlier change_ts for each row.": {
-"es": "Hacer un self-join de la tabla por customer_id y filtrar por el change_ts anterior máximo de cada fila.",
-"ro": "Fă un self-join al tabelului pe customer_id și filtrează după change_ts-ul anterior maxim al fiecărui rând."
 },
 "Funciona, pero el self-join con filtro de máximo es mucho más costoso a escala.": {
 "en": "It works, but the self-join with a max filter is much more expensive at scale.",
@@ -1438,5 +1398,45 @@
 "Window functions analíticas: LAG/LEAD para detección de cambios.": {
 "en": "Analytic window functions: LAG/LEAD for change detection.",
 "ro": "Window functions analitice: LAG/LEAD pentru detectarea schimbărilor."
+},
+"Call ai_query(..., failOnError => false), which returns response and errorMessage, and route rows with an errorMessage to review.": {
+"es": "Llama a ai_query(..., failOnError => false), que devuelve response y errorMessage, y envía a revisión las filas con errorMessage.",
+"ro": "Apelează ai_query(..., failOnError => false), care returnează response și errorMessage, și direcționează spre revizuire rândurile cu errorMessage."
+},
+"Rewrite the classification as a Python loop that calls the REST endpoint row by row, catching exceptions for failures.": {
+"es": "Reescribe la clasificación como un bucle de Python que llama al endpoint REST fila a fila, capturando excepciones en los fallos.",
+"ro": "Rescrie clasificarea ca o buclă Python care apelează endpoint-ul REST rând cu rând, prinzând excepțiile pentru erori."
+},
+"CONSTRAINT has_email EXPECT (email IS NOT NULL) ON VIOLATION FAIL UPDATE for the email rule, and a plain EXPECT for the other two rules, since FAIL UPDATE reports every violating row.": {
+"es": "CONSTRAINT has_email EXPECT (email IS NOT NULL) ON VIOLATION FAIL UPDATE para la regla de email y un EXPECT simple para las otras dos, ya que FAIL UPDATE informa de cada fila infractora.",
+"ro": "CONSTRAINT has_email EXPECT (email IS NOT NULL) ON VIOLATION FAIL UPDATE pentru regula de email și un EXPECT simplu pentru celelalte două, deoarece FAIL UPDATE raportează fiecare rând care încalcă regula."
+},
+"Quarantine pattern: compute an is_quarantined flag in an intermediate dataset, then filter silver on false and a quarantine table on true.": {
+"es": "Patrón de cuarentena: calcula un indicador is_quarantined en un dataset intermedio y filtra silver en false y una tabla de cuarentena en true.",
+"ro": "Model de carantină: calculează un indicator is_quarantined într-un dataset intermediar, apoi filtrează silver pe false și un tabel de carantină pe true."
+},
+"Use expect_or_drop on every rule; the rows it drops are written automatically to a quarantine table that the pipeline creates for review.": {
+"es": "Usa expect_or_drop en cada regla; las filas que descarta se escriben automáticamente en una tabla de cuarentena que el pipeline crea para revisión.",
+"ro": "Folosește expect_or_drop pe fiecare regulă; rândurile eliminate sunt scrise automat într-un tabel de carantină creat de pipeline pentru revizuire."
+},
+"Ties on updated_at share rank 1; use ROW_NUMBER() with a tiebreaker such as ORDER BY updated_at DESC, ingest_seq DESC.": {
+"es": "Los empates en updated_at comparten el rango 1; usa ROW_NUMBER() con un desempate como ORDER BY updated_at DESC, ingest_seq DESC.",
+"ro": "Egalitățile pe updated_at împart rangul 1; folosește ROW_NUMBER() cu un departajator precum ORDER BY updated_at DESC, ingest_seq DESC."
+},
+"Replace RANK with DENSE_RANK, which gives each distinct updated_at value its own rank and so removes the duplicates.": {
+"es": "Sustituye RANK por DENSE_RANK, que da a cada valor distinto de updated_at su propio rango y así elimina los duplicados.",
+"ro": "Înlocuiește RANK cu DENSE_RANK, care atribuie fiecărei valori updated_at distincte propriul rang și astfel elimină duplicatele."
+},
+"Add DISTINCT to the outer SELECT so that each order_id is deduplicated in the final output.": {
+"es": "Añade DISTINCT al SELECT externo para que cada order_id quede deduplicado en la salida final.",
+"ro": "Adaugă DISTINCT la SELECT-ul exterior astfel încât fiecare order_id să fie deduplicat în rezultatul final."
+},
+"LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts); keep rows where plan differs from the lag or the lag is NULL.": {
+"es": "LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts); conserva las filas donde plan difiere del valor anterior o este es NULL.",
+"ro": "LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts); păstrează rândurile unde plan diferă de valoarea anterioară sau aceasta este NULL."
+},
+"Self-join the table on customer_id, filter to the maximum earlier change_ts for each row and then compare the two plans with a CASE expression.": {
+"es": "Autounión de la tabla por customer_id, filtra al change_ts anterior máximo de cada fila y compara los dos planes con una expresión CASE.",
+"ro": "Auto-join al tabelului pe customer_id, filtrează la change_ts anterior maxim pentru fiecare rând și apoi compară cele două planuri cu o expresie CASE."
 }
 }

@@ -90,11 +90,11 @@ spark.sql("SELECT workspace.default.con_iva(100) AS v").show()
 # 4) Sesión temporal: esto funciona aquí... pruébalo luego en el SQL editor
 spark.udf.register("iva_tmp", lambda p: p * 1.21, "double")
 spark.sql("SELECT iva_tmp(100) AS v").show()`,
-steps:["Antes de ejecutar el bloque 1, escribe en un comentario qué orden esperas. Luego compáralo.",
-"En el bloque 2, localiza ArrowEvalPython (Pandas UDF) y BatchEvalPython (Python UDF) en el plan.",
-"Rómpelo: cambia @F.udf(\"double\") por @F.udf(\"int\") y ejecuta otra vez. ¿Qué devuelve? ¿Hay error o no?",
-"Abre el SQL editor y ejecuta SELECT iva_tmp(100). Luego SELECT workspace.default.con_iva(100). ¿Por qué una funciona y la otra no?",
-"Limpia al acabar: DROP FUNCTION workspace.default.con_iva."]}},
+steps:["Antes de ejecutar el bloque 1, escribe en un comentario qué orden esperas. Luego compáralo con los tres tiempos impresos (el primero incluye el arranque de la sesión: repite el bloque 1 una segunda vez para comparar mejor).",
+"En el bloque 2, el plan impreso (`explain()`) es texto: busca en él las líneas `ArrowEvalPython` (Pandas UDF) y `BatchEvalPython` (Python UDF). La función nativa no genera ninguna de las dos.",
+"Rómpelo: cambia `@F.udf(\"double\")` por `@F.udf(\"int\")`, vuelve a ejecutar la celda de definición y luego `df.select(iva_py(\"precio\")).show(3)`. No hay error: la columna sale `NULL` porque el valor `float` no encaja en el tipo declarado. Vuelve a poner `\"double\"` al acabar.",
+"Abre el SQL editor (barra lateral, SQL Editor, con el SQL warehouse de Free Edition) y ejecuta `SELECT iva_tmp(100)`: falla porque la función solo existe en la sesión del notebook. Luego ejecuta `SELECT workspace.default.con_iva(100)`: funciona. ¿Por qué una sí y la otra no?",
+"Limpia al acabar, en una celda `%sql` o con `spark.sql(...)`: `DROP FUNCTION workspace.default.con_iva`. La función `iva_tmp` desaparece con la sesión."]}},
 
 "Declarative Automation Bundles (databricks.yml)": {
 g:[
@@ -177,9 +177,10 @@ except ModuleNotFoundError as e:
 steps:["PREDICE: ¿qué versión de requests verás? Ejecuta la celda y anótala.",
 "Abre el panel Environment (barra lateral del notebook), añade en Dependencies `requests==2.31.0` y pulsa Apply. El proceso Python se reinicia.",
 "Vuelve a ejecutar la celda. ¿Cambió la versión?",
-"Rómpelo: añade una dependencia inexistente, por ejemplo `paquete-que-no-existe-xyz`, y pulsa Apply. Mira los pip logs: el fallo ocurre al resolver el entorno, antes de ejecutar tu código.",
-"Limpia: quita las dependencias o usa Reset to defaults.",
-"Nota: en Free Edition no he podido verificar el despliegue de bundles ni jobs con `python_wheel_task`, por eso el experimento usa el entorno del notebook."]}},
+"Rómpelo: quita la dependencia anterior, añade una inexistente, por ejemplo `paquete-que-no-existe-xyz`, y pulsa Apply. Abre `pip logs` (parte inferior del panel Environment): el fallo ocurre al resolver el entorno, antes de ejecutar tu código.",
+"Rómpelo otra vez: quita la dependencia inexistente, añade `pyspark` y pulsa Apply. Observa el error de sesión en `pip logs`: no se debe instalar PySpark en serverless.",
+"Limpia: quita todas las dependencias añadidas o pulsa Reset to defaults (la flecha junto a Apply).",
+"Nota: este experimento usa el entorno del notebook; el despliegue de bundles y los jobs con `python_wheel_task` no están verificados en Free Edition."]}},
 
 "Lakeflow Pipelines: Streaming Tables vs. Materialized Views": {
 g:[
@@ -222,14 +223,20 @@ AS SELECT SUM(importe) AS total FROM workspace.default.pedidos_src;
 -- 3) Después del primer Run, vuelve al notebook y cambia la fuente
 INSERT INTO workspace.default.pedidos_src VALUES (4, 7);
 -- Run del pipeline y consulta: SELECT * FROM pedidos_st; SELECT * FROM total_mv;
--- UPDATE workspace.default.pedidos_src SET importe = 25 WHERE id = 2;
--- DELETE FROM workspace.default.pedidos_src WHERE id = 3;`,
-steps:["PREDICE: tras insertar el pedido 4 y ejecutar el pipeline, ¿qué filas tendrá `pedidos_st` y cuánto valdrá `total_mv`?",
-"Ejecuta el pipeline y compruébalo.",
-"Rómpelo: ejecuta el UPDATE y el DELETE de la fuente y vuelve a lanzar el pipeline. Predice antes qué hará cada dataset: la Streaming Table solo debería leer inserciones. Observa si falla, si ignora el cambio o cómo se comporta, y qué refleja la MV.",
-"Abre la ejecución del pipeline y mira si la MV se refrescó de forma incremental o completa (los detalles del refresco están en el evento de la actualización).",
-"Free Edition permite un pipeline activo por tipo: si ya tienes uno, detenlo o bórralo antes.",
-"Limpia: borra el pipeline (con sus datasets) y `DROP TABLE workspace.default.pedidos_src`."]}},
+-- UPDATE workspace.default.pedidos_src SET importe = 50 WHERE id = 2;
+-- DELETE FROM workspace.default.pedidos_src WHERE id = 3;
+
+-- 4) Para ver cómo se refrescó la MV (tras ejecutar el pipeline, con el mismo usuario que lo creó)
+-- SELECT timestamp, details:planning_information
+-- FROM event_log(TABLE(workspace.default.total_mv))
+-- WHERE event_type = 'planning_information' ORDER BY timestamp DESC;`,
+steps:["Free Edition permite un pipeline activo por tipo: si ya tienes uno de otro experimento, bórralo antes. Ejecuta los bloques 1 y 2 (bloque 1 en una celda `%sql` de un notebook).",
+"Crea el pipeline: Jobs & Pipelines > Create > ETL pipeline, elige como catálogo por defecto `workspace` y como esquema por defecto `default` (así los datasets se publican ahí), crea un fichero SQL y pega el bloque 2. Pulsa Run pipeline (primer update).",
+"PREDICE: tras insertar el pedido 4 (bloque 3, en el notebook) y ejecutar el pipeline otra vez, ¿qué filas tendrá `pedidos_st` y cuánto valdrá `total_mv`? Ejecuta y comprueba con `SELECT * FROM workspace.default.pedidos_st` y `SELECT * FROM workspace.default.total_mv` (esperado: 4 filas y total 42).",
+"Rómpelo: ejecuta en el notebook el `UPDATE` y el `DELETE` comentados y vuelve a lanzar el pipeline. Predice antes: la Streaming Table solo admite inserciones. Resultado esperado: el update falla en `pedidos_st` con un error de que la fuente tiene cambios (updates o deletes) que un stream no admite. Léelo en el panel inferior del pipeline (Event log o el detalle del error).",
+"Arréglalo: en la lista de datasets (pestaña Tables del panel inferior) selecciona `pedidos_st` y lanza un Full refresh de esa tabla (Run pipeline con Full refresh selection, o el menú junto al botón Run). Reprocesa la fuente actual: `pedidos_st` queda con los pedidos 1, 2 (importe 50) y 4. Comprueba también `total_mv` (esperado 67): la MV recalcula siempre contra el estado actual de la fuente.",
+"Abre la consulta del bloque 4 (`event_log`, event_type `planning_information`) y busca en `details` cómo se refrescó la MV (por ejemplo una técnica incremental o `COMPLETE_RECOMPUTE` con el motivo). En una tabla tan pequeña es normal que elija recálculo completo.",
+"Limpia: borra el pipeline (Jobs & Pipelines, menú del pipeline, Delete: borra sus datasets) y ejecuta `DROP TABLE workspace.default.pedidos_src`."]}},
 
 "AUTO CDC APIs (SCD Tipo 1 y Tipo 2)": {
 g:[
@@ -270,7 +277,8 @@ INSERT INTO workspace.default.cdc_src VALUES
  (123,NULL,NULL,'DELETE',6),
  (125,'Mercedes','Guadalajara','UPDATE',6),
  (125,'Mercedes','Mexicali','UPDATE',5),
- (123,'Isabel','Chihuahua','UPDATE',5)""")
+ (123,'Isabel','Chihuahua','UPDATE',5),
+ (126,'Lily','Cancun','INSERT',2)""")
 
 # --- Fichero Python del pipeline (Jobs & Pipelines > ETL pipeline) ---
 # from pyspark import pipelines as dp
@@ -287,13 +295,14 @@ INSERT INTO workspace.default.cdc_src VALUES
 #     apply_as_deletes=expr("operation = 'DELETE'"),
 #     except_column_list=["operation", "seq"],
 #     stored_as_scd_type=2)`,
-steps:["PREDICE el contenido final de `usuarios_scd2` (cuántas filas del 125 y qué `__START_AT`/`__END_AT`). Usa la tabla del diagrama.",
-"Pega el bloque Python comentado en el fichero del pipeline (sin los `#`), ejecuta y compara con `SELECT * FROM usuarios_scd2 ORDER BY userId, __START_AT`.",
-"Rómpelo 1: cambia a `stored_as_scd_type=1` y relanza (puede requerir full refresh de la tabla). ¿Qué desaparece?",
-"Rómpelo 2: añade `track_history_except_column_list=[\"city\"]` junto a SCD2 y relanza con full refresh. ¿Cuántas filas tiene ahora el 125?",
-"Rómpelo 3: pon `sequence_by=col(\"userId\")`. Observa cómo cambian los resultados por usar un orden que no es el de los cambios.",
-"La vista temporal (`@dp.temporary_view`) sirve de `source`: así lo hacen los ejemplos de la documentación de AUTO CDC.",
-"Limpia: borra el pipeline y `DROP TABLE workspace.default.cdc_src`."]}},
+steps:["Free Edition permite un pipeline activo por tipo: si ya tienes uno de otro experimento, bórralo antes. Ejecuta primero el bloque del notebook (crea `cdc_src` con 8 eventos: son los del diagrama más el alta del 126).",
+"PREDICE el contenido final de `usuarios_scd2` (cuántas filas del 125 y qué `__START_AT`/`__END_AT`). Usa la tabla SCD Tipo 2 del diagrama.",
+"Crea el pipeline: Jobs & Pipelines > Create > ETL pipeline, con catálogo por defecto `workspace` y esquema por defecto `default`, y un fichero Python. Pega el bloque comentado sin los `#` y pulsa Run pipeline. Compara con `SELECT * FROM workspace.default.usuarios_scd2 ORDER BY userId, __START_AT` (en el notebook o en el SQL editor).",
+"Rómpelo 1: no cambies la tabla existente. Añade al fichero una segunda tabla y un segundo flujo, copiando el bloque con `usuarios_scd1` en lugar de `usuarios_scd2` y `stored_as_scd_type=1`, y ejecuta. ¿Qué filas desaparecen respecto a la versión SCD2 (la 123 y las versiones antiguas)?",
+"Rómpelo 2: añade otra tabla `usuarios_scd2_city` (mismo flujo, `stored_as_scd_type=2`) con `track_history_except_column_list=[\"city\"]`. ¿Cuántas filas tiene ahora el 125 y qué `__START_AT` tiene?",
+"Rómpelo 3: crea `usuarios_mal` con `sequence_by=col(\"userId\")`. Todos los eventos de una misma clave quedan con la misma secuencia, así que el orden ya no es el de los cambios: observa qué ciudad conserva el 125 y qué pasa con el DELETE del 123.",
+"Nota: la vista temporal (`@dp.temporary_view`) hace de `source`; así lo hacen los ejemplos de la documentación de AUTO CDC.",
+"Limpia: borra el pipeline (Delete: elimina sus tablas) y ejecuta `DROP TABLE workspace.default.cdc_src`."]}},
 
 "Structured Streaming stateful": {
 g:[
@@ -348,13 +357,13 @@ spark.table("workspace.default.agg_store").orderBy("window").show(truncate=False
 
 # 2) Rómpelo: mismas ventanas pero con region como clave y EL MISMO checkpoint
 # arranca(["store_id", "region"], "workspace.default.agg_store")`,
-steps:["PREDICE antes de ejecutar el bloque 1: ¿qué ventanas verás en `agg_store`? Pista: el evento más reciente es 10:42 y el watermark es de 15 minutos.",
-"Ejecuta y compara. Tu predicción debe coincidir con la regla: la ventana sale cuando el watermark pasa su final.",
-"Cambia `modo=\"update\"` y usa un destino y un checkpoint nuevos. ¿Qué diferencia observas en las filas emitidas?",
-"Rómpelo: descomenta la llamada con `region` en las claves y el mismo checkpoint. Debe fallar por incompatibilidad con el estado guardado. Lee el mensaje de error.",
-"Arréglalo: repite con un checkpoint nuevo (`/Volumes/workspace/default/chk/agg2`).",
-"Nota: uso `availableNow` porque no he podido verificar los triggers continuos en serverless de Free Edition; si ves un error de trigger, lee el mensaje.",
-"Limpia: `DROP TABLE` de `ventas`, `agg_store` y `DROP VOLUME workspace.default.chk`."]}},
+steps:["PREDICE antes de ejecutar el bloque 1: ¿qué ventanas verás en `agg_store`? Pista: el evento más reciente es 10:42, el watermark es de 15 minutos (10:27) y las ventanas son de 10 minutos, así que solo se emiten las que terminan antes de 10:27.",
+"Ejecuta y compara. Tu predicción debe coincidir con la regla: la ventana sale cuando el watermark pasa su final (esperado: las ventanas 10:00 a 10:10 y 10:10 a 10:20; la de 10:20 a 10:30 y la de 10:40 a 10:50 no). Si la tabla sale vacía es normal: el watermark se calcula al final del batch y se aplica en el siguiente. Vuelve a llamar a `arranca([\"store_id\"], \"workspace.default.agg_store\")` con el mismo checkpoint y vuelve a mostrar la tabla.",
+"Modo update: llama a `arranca([\"store_id\"], \"workspace.default.agg_upd\", chk=\"/Volumes/workspace/default/chk/agg_upd\", modo=\"update\")` y muestra `agg_upd`. ¿Qué diferencia ves con `agg_store`? (esperado: salen las cuatro ventanas, también las que aún no han cerrado.)",
+"Rómpelo: descomenta la llamada con `region` en las claves (destino `agg_store` y checkpoint por defecto). Debe fallar por incompatibilidad con el estado guardado (o con el esquema de la tabla destino). Lee el mensaje de error completo.",
+"Arréglalo: repite la llamada con `region` pero con un destino nuevo (`workspace.default.agg_region`) y un checkpoint nuevo (`chk=\"/Volumes/workspace/default/chk/agg2\"`).",
+"Nota: en serverless solo se admiten los triggers `availableNow` y once; un `processingTime` daría error de trigger no soportado.",
+"Limpia: `DROP TABLE` (con `spark.sql(...)` o en una celda `%sql`) de `ventas`, `agg_store`, `agg_upd` y `agg_region`, y `DROP VOLUME workspace.default.chk` (borra también los checkpoints)."]}},
 
 "Lakeflow Jobs: If/else, For each, task values y cómputo": {
 g:[
@@ -395,9 +404,9 @@ steps:["En Jobs & Pipelines crea un job con la tarea 1 (`get_regions`, notebook 
 "Añade una tarea If/else `hay_filas` que dependa de `get_regions`: operando izquierdo `{{tasks.get_regions.values.row_count}}`, operador `>`, derecho `0`. PREDICE por qué rama irá.",
 "Añade un For each `por_region` que dependa de `hay_filas (true)`: Inputs `{{tasks.get_regions.values.regions}}`, tarea anidada = notebook 2 con parámetro `region` = `{{input}}`, concurrency 1.",
 "Ejecuta y mira la tabla de iteraciones. Luego sube concurrency a 4 y compara. En Free Edition el máximo es 5 tareas concurrentes por cuenta.",
-"Rómpelo: cambia el derecho de la condición a `100`. La rama true no se ejecutará. Mira cómo muestra el job run el resultado de la condición.",
-"Rómpelo 2: pon `{{tasks.get_regions.output.regions}}` en Inputs y observa el fallo.",
-"Limpia: borra el job."]}},
+"Rómpelo: cambia el operando derecho de la condición a `100` y ejecuta. La rama true no se ejecutará: en la vista Graph de la ejecución, `hay_filas` muestra el resultado de la comparación (false) y `por_region` aparece como no ejecutada (excluida).",
+"Vuelve a poner `0`. Rómpelo 2: pon `{{tasks.get_regions.output.regions}}` en Inputs y ejecuta: la referencia no existe y la ejecución falla; abre la tarea y lee el error.",
+"Limpia: borra el job (Jobs & Pipelines, menú del job, Delete) y los dos notebooks."]}},
 
 "Testing: transform, assertDataFrameEqual, assertSchemaEqual": {
 g:[
@@ -453,6 +462,6 @@ steps:["PREDICE antes del bloque 1: el orden de las filas es distinto, ¿pasa o 
 "Ejecuta. Luego prueba `assertDataFrameEqual(actual, expected, checkRowOrder=True)` y observa el mensaje.",
 "Rómpelo: cambia 121.0 por 120.0. Lee cómo muestra la diferencia el error.",
 "Rómpelo: descomenta `assertSchemaEqual(actual, expected)` con DataFrames. Anota el error y compáralo con la llamada correcta del paso 4.",
-"Rómpelo: cambia en `expected` el tipo de `total` a INT. ¿Qué assert lo detecta?",
+"Rómpelo: en `expected` cambia `total DOUBLE` por `total INT` y los valores `60.5` y `121.0` por `60` y `121` (si dejas decimales, `createDataFrame` falla antes de llegar al assert). Ejecuta los dos asserts: ¿cuál lo detecta y qué muestra el mensaje sobre el esquema?",
 "Limpia: no hay nada que borrar, todo vive en el notebook."]}},
 };

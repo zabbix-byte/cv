@@ -29,33 +29,33 @@ o:[["Liquid Clustering admite hasta 4 claves. Hay que elegir las de los filtros 
 ["No hay límite, pero ordena de izquierda a derecha","Hay un máximo de 4."],
 ["El límite es 1 clave","Se admiten hasta 4."],
 ["El límite es 32, el mismo que las estadísticas Delta","No es lo que dice la documentación."]]}],
-e:{code:`-- Free Edition. Small files y compactación sobre una tabla con Liquid Clustering.
-CREATE OR REPLACE TABLE workspace.default.hechos (date_key INT, store_key INT, importe DOUBLE)
-CLUSTER BY (date_key);
+e:{code:`# Notebook Python en Free Edition (serverless). Small files y compactación sobre una tabla con Liquid Clustering.
+spark.sql("DROP TABLE IF EXISTS workspace.default.hechos")
+spark.sql("CREATE TABLE workspace.default.hechos (date_key INT, store_key INT, importe DOUBLE) CLUSTER BY (date_key)")
 
--- 20 inserciones pequeñas = muchos ficheros pequeños
-INSERT INTO workspace.default.hechos VALUES (1, 1, 10.0);
-INSERT INTO workspace.default.hechos VALUES (2, 2, 20.0);
-INSERT INTO workspace.default.hechos VALUES (3, 1, 30.0);
--- (repite varias veces con valores distintos)
+# 20 inserciones pequeñas = al menos 20 ficheros pequeños
+for i in range(20):
+    spark.sql(f"INSERT INTO workspace.default.hechos VALUES ({i % 7 + 1}, {i % 3 + 1}, {i * 10.0})")
 
-DESCRIBE DETAIL workspace.default.hechos;     -- mira numFiles y clusteringColumns
-OPTIMIZE workspace.default.hechos;
-DESCRIBE DETAIL workspace.default.hechos;
+def detalle():
+    spark.sql("DESCRIBE DETAIL workspace.default.hechos").select("numFiles", "clusteringColumns").show(truncate=False)
 
-ALTER TABLE workspace.default.hechos CLUSTER BY (store_key, date_key);
-DESCRIBE DETAIL workspace.default.hechos;
-OPTIMIZE workspace.default.hechos FULL;
+detalle()                                                        # mira numFiles y clusteringColumns
+spark.sql("OPTIMIZE workspace.default.hechos").show(truncate=False)
+detalle()
 
--- romper: mezclar partitioning y clustering
-CREATE TABLE workspace.default.hechos_mal (a INT, b INT)
-PARTITIONED BY (a) CLUSTER BY (b);`,
-steps:["Predice `numFiles` antes y después de `OPTIMIZE`. Cada INSERT crea al menos un fichero.",
-"Ejecuta y compara. Si otro proceso de mantenimiento (por ejemplo Predictive Optimization) compacta antes que tú, el número puede no coincidir: no he verificado cómo se comporta en Free Edition.",
-"Mira `clusteringColumns` en `DESCRIBE DETAIL` antes y después del `ALTER TABLE ... CLUSTER BY`.",
-"Rómpelo: ejecuta el último CREATE TABLE (partitioned + clustered) y observa el error.",
-"Prueba también `CLUSTER BY` con 5 columnas y observa qué rechaza el motor.",
-"Limpia: `DROP TABLE` de `hechos` y de `hechos_mal` si llegó a crearse."]}},
+spark.sql("ALTER TABLE workspace.default.hechos CLUSTER BY (store_key, date_key)")
+detalle()
+spark.sql("OPTIMIZE workspace.default.hechos FULL").show(truncate=False)
+
+# romper: mezclar partitioning y clustering
+spark.sql("CREATE TABLE workspace.default.hechos_mal (a INT, b INT) PARTITIONED BY (a) CLUSTER BY (b)")`,
+steps:["Predice `numFiles` antes y después de `OPTIMIZE`: unos 20 antes (cada INSERT crea al menos un fichero) y muy pocos (probablemente 1) después, porque los datos son minúsculos. Cuando falle el último comando, el resto ya se habrá ejecutado.",
+"Ejecuta y compara las dos salidas de `detalle()`. Si otro proceso de mantenimiento (por ejemplo Predictive Optimization) compacta antes que tú, el número puede no coincidir: no he verificado cómo se comporta en Free Edition. Mira también el resultado del `OPTIMIZE`: `numFilesAdded` y `numFilesRemoved` en la columna `metrics`.",
+"Mira `clusteringColumns` antes y después del `ALTER TABLE ... CLUSTER BY`: cambia de `[date_key]` a `[store_key, date_key]` sin tocar `numFiles`. Después el `OPTIMIZE ... FULL` reagrupa los datos ya escritos; con tan pocos datos no verás cambio de tamaño, solo que el comando acepta `FULL`.",
+"Rómpelo: la última sentencia (partitioned + clustered) falla; observa el mensaje de error.",
+"Prueba también `spark.sql(\"CREATE TABLE workspace.default.hechos_5 (a INT, b INT, c INT, d INT, e INT) CLUSTER BY (a, b, c, d, e)\")` y observa qué rechaza el motor (el límite es 4 claves).",
+"Limpia con celdas Python: `spark.sql(\"DROP TABLE IF EXISTS workspace.default.hechos\")`, y lo mismo para `hechos_mal` y `hechos_5` (esas dos no se crean si fallan, el `IF EXISTS` evita el error)."]}},
 
 "Materialized Views + Unity Catalog Metric Views": {
 g:[
@@ -84,16 +84,17 @@ o:[["`CREATE VIEW ... WITH METRICS LANGUAGE YAML AS $$ ... $$`","Correcta. El YA
 ["`CREATE MATERIALIZED VIEW ... WITH METRICS`","Una materialized view es otro objeto."],
 ["`CREATE FUNCTION ... RETURNS METRIC`","No existe tal sintaxis."],
 ["`ALTER TABLE ... SET METRICS`","No existe."]]}],
-e:{code:`-- Free Edition. Puede requerir el SQL warehouse (la documentación pide runtime 17.3 o superior
--- para el ejemplo de creación): si el notebook serverless falla, prueba en el SQL editor.
-CREATE OR REPLACE TABLE workspace.default.ventas AS
+e:{code:`-- Free Edition: SQL editor (warehouse serverless) o celda %sql en un notebook serverless. Ejecuta sentencia a sentencia.
+-- La documentación pide runtime 17.3 o superior para metric views; si el notebook falla, prueba en el SQL editor.
+-- (Se llama ventas_mv para no pisar la tabla ventas del tema de Query Profile.)
+CREATE OR REPLACE TABLE workspace.default.ventas_mv AS
 SELECT * FROM VALUES ('A',100.0,50.0),('B',900.0,90.0) AS t(region, revenue, cost);
 
 CREATE OR REPLACE VIEW workspace.default.ventas_metrics
 WITH METRICS LANGUAGE YAML AS
 $$
 version: 1.1
-source: workspace.default.ventas
+source: workspace.default.ventas_mv
 fields:
   - name: region
     expr: region
@@ -104,11 +105,11 @@ $$;
 
 SELECT region, MEASURE(gross_margin) FROM workspace.default.ventas_metrics GROUP BY ALL;
 SELECT MEASURE(gross_margin) FROM workspace.default.ventas_metrics;`,
-steps:["Predice el margen de cada región y el total antes de ejecutar.",
-"Ejecuta las dos consultas. El total debería coincidir con (1000-140)/1000.",
-"Rómpelo: `SELECT * FROM workspace.default.ventas_metrics`. Luego `SELECT region, SUM(gross_margin) ...`. Observa los errores.",
-"Compara con `SELECT AVG((revenue-cost)/revenue) FROM workspace.default.ventas`.",
-"Si te da error el nombre de la clave `fields`, la documentación indica que el editor de la UI genera `dimensions` como equivalente: prueba esa palabra.",
-"Si quieres añadir una materialized view como source, no he verificado que Free Edition la permita en tu workspace.",
-"Limpia: `DROP VIEW` de la metric view y `DROP TABLE` de `ventas`."]}},
+steps:["Predice el margen de cada región (A 0,50 y B 0,90) y el total antes de ejecutar.",
+"Ejecuta las dos consultas. El total debería ser 0,86, es decir (1000-140)/1000, y no 0,70.",
+"Rómpelo: `SELECT * FROM workspace.default.ventas_metrics`. Luego `SELECT region, SUM(gross_margin) FROM workspace.default.ventas_metrics GROUP BY region`. Observa los errores: una metric view no admite `SELECT *` y las medidas se consultan con `MEASURE()`.",
+"Compara con `SELECT AVG((revenue-cost)/revenue) FROM workspace.default.ventas_mv`: da 0,70, el error de promediar ratios.",
+"Si te da error la clave `fields`, la documentación indica que `dimensions` se acepta como sinónimo por compatibilidad: prueba esa palabra.",
+"Si quieres usar una materialized view como `source`, no he verificado que Free Edition lo permita; sería crear la MV y apuntar `source` a ella.",
+"Limpia: `DROP VIEW workspace.default.ventas_metrics;` y `DROP TABLE workspace.default.ventas_mv;`."]}},
 };

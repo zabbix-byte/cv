@@ -50,11 +50,12 @@ spark.sql("""
 
 # 3) Antipatrón: traer 5 M filas al driver
 # pdf = spark.table("workspace.default.hechos_skew").toPandas()   # <- descomenta bajo tu propio riesgo`,
-steps:["PREDICE: ¿qué clave sale primero en el paso 1 y con qué proporción? Verifica.",
-"Abre el Query Profile de la consulta del paso 2 (enlace 'See query profile' en la celda) y localiza el nodo que más tiempo consume. Compara con la distribución del paso 1.",
-"Busca la pestaña Stages de la Spark UI: según la documentación no estará en serverless. Anótalo, porque en el examen sí se describe la Spark UI.",
-"Rómpelo (con cuidado): descomenta el `toPandas()` del paso 3. En serverless puede fallar por memoria o tardar mucho. Si falla, lee el error: es el síntoma del OOM del driver. Si no falla, prueba con `.limit(1000).toPandas()` y compara.",
-"Limpia: DROP TABLE workspace.default.hechos_skew; DROP TABLE workspace.default.dim_skew."]}},
+steps:["PREDICE: ¿qué clave sale primero en el paso 1 y con qué proporción? Debería ser la 0 con unos 4,5 millones de las 5 millones de filas (el 90% más las que caen en 0 al azar). Verifica.",
+"Abre el Query Profile de la consulta del paso 2 (enlace `See performance` bajo la celda o Query History en el menú Compute; el nombre exacto del enlace puede variar) y localiza el nodo que más tiempo consume. Como `dim_skew` es diminuta, Databricks la difundirá (broadcast) y el skew casi no se notará: eso es lo que pasa en la práctica y no un fallo del experimento. Compara con la distribución del paso 1.",
+"Busca la pestaña Stages de la Spark UI: según la documentación no estará en serverless (tampoco los logs de Spark). Anótalo, porque en el examen sí se describe la Spark UI.",
+"Opcional: lee tu propio histórico con `spark.sql(\"SELECT * FROM system.query.history ORDER BY start_time DESC LIMIT 5\").show()`. No está verificado que tu usuario de Free Edition pueda leer las system tables; si falla, anótalo.",
+"Rómpelo (con cuidado): descomenta el `toPandas()` del paso 3. Son 5 millones de filas y 2 columnas, unos 80 MB: lo normal es que funcione y no reproduzcas el OOM, que necesita volúmenes mucho mayores que el driver. El patrón peligroso es el mismo; compara con `.limit(1000).toPandas()` y piensa cuándo dejaría de caber.",
+"Limpia con una celda Python: `spark.sql(\"DROP TABLE workspace.default.hechos_skew\")` y `spark.sql(\"DROP TABLE workspace.default.dim_skew\")`."]}},
 "Job Repair y parameter overrides": {
 g:[
 {k:"flow",t:"Un job de 6 tasks y su reparación",n:[["Tasks 1 a 3","SUCCESS (2 h de trabajo), se reutilizan"],["Task 4","FAILED: `run_date` mal puesto"],["Tasks 5 y 6","omitidas por depender de la 4"],["Repair run","con `run_date` corregido"],["Se reejecutan","4, 5 y 6 desde el principio de cada task"]],note:"Una reparación reejecuta las tasks fallidas o canceladas y sus dependientes. Las que tuvieron éxito no se tocan."},
@@ -81,10 +82,11 @@ o:[["La reparación no hace las tasks idempotentes: conviene usar operaciones co
 ["Repair deshace automáticamente las escrituras de la task fallida","No hay rollback automático."],
 ["Es un bug de Delta que se arregla con VACUUM","Es consecuencia de reejecutar una escritura no idempotente."],
 ["Hay que habilitar CDF para evitar duplicados","El CDF no impide duplicados."]]}],
-e:{code:`# Pensado para Free Edition. Crea un job de 3 tasks desde la UI (Jobs & Pipelines > Create job), todas con cómputo serverless:
+e:{code:`# Pensado para Free Edition. Crea un job de 3 tasks desde la UI (Jobs & Pipelines > Create job > Job), todas con cómputo serverless:
 #
 # task_a (notebook)  ->  task_b (notebook, depende de a)  ->  task_c (notebook, depende de b)
-# Parámetro del job: fecha = "2026-01-01"
+# Parámetro del job (pestaña lateral Job parameters): fecha = 2026-01-01
+# Parámetro de CADA task de notebook: clave fecha, valor {{job.parameters.fecha}}
 #
 # Notebook de task_b:
 dbutils.widgets.text("fecha", "")
@@ -92,14 +94,16 @@ fecha = dbutils.widgets.get("fecha")
 print("procesando", fecha)
 assert fecha != "mala", "fecha invalida"   # falla si el parámetro vale "mala"
 #
-# Notebooks de task_a y task_c: un print cualquiera.
-# En la UI, enlaza el parámetro del job a los widgets de las tasks (parámetros de task con {{job.parameters.fecha}}).`,
-steps:["Ejecuta el job con `fecha = mala`. PREDICE el estado de cada task antes de mirar el resultado.",
-"En la vista de la ejecución, abre Repair run, cambia el parámetro `fecha` a un valor válido y confirma.",
-"Observa en la vista de matriz qué tasks se reejecutan y cuáles no. Mira el historial de la task_b: ¿cuántas ejecuciones tiene?",
-"Rómpelo: deja solo una task en el job y comprueba que Repair run deja de estar disponible (la documentación dice que solo para 2 o más tasks).",
+# Notebooks de task_a y task_c: basta una celda con print("a") y print("c").`,
+steps:["Crea los tres notebooks y el job como indica el código. Ejecútalo primero con `fecha = 2026-01-01` (Run now): las tres tasks deben pasar.",
+"Ahora lánzalo con `fecha = mala`: en la lista de runs usa la flecha junto a Run now, `Run now with different settings`, y cambia `fecha`. PREDICE el estado de cada task antes de mirar el resultado (`task_a` correcta, `task_b` fallida, `task_c` omitida por dependencia fallida).",
+"Antes de reparar, edita el notebook de `task_b` y cambia el `print` a `print(\"v2\", fecha)`. Así podrás comprobar qué versión del código se ejecuta en la reparación.",
+"En la página de esa ejecución pulsa `Repair run`, cambia el parámetro `fecha` a `2026-01-02` y confirma.",
+"Observa en la vista de matriz qué tasks se reejecutan (`task_b` y `task_c`) y cuáles no (`task_a`). Mira el `Repair history` de la run y la salida de `task_b`: ¿aparece `v2`? Debe aparecer, porque la reparación usa la configuración y el código actuales.",
+"Rómpelo: crea un segundo job con una sola task que falle y comprueba que `Repair run` no está disponible (la documentación dice que solo para 2 o más tasks): ahí solo queda `Run now`.",
 "Free Edition permite hasta 5 tasks concurrentes por cuenta: este experimento (3 tasks en cadena) cabe sin problema.",
-"Limpia: elimina el job."]}},
+"Opcional: consulta `system.lakeflow.job_run_timeline` para ver tus ejecuciones. No está verificado que Free Edition permita leer las system tables.",
+"Limpia: elimina los dos jobs (menú de tres puntos del job, `Delete job`) y los notebooks creados."]}},
 "CI/CD con bundles y Databricks Git folders": {
 g:[
 {k:"flow",t:"Pipeline de CI/CD con bundles",n:[["Merge a main","dispara CI"],["Tests","unitarios y de integración"],["`bundle validate -t prod`","detecta errores de configuración"],["`bundle deploy -t prod`","crea o actualiza recursos del target"],["`bundle run`","smoke test (opcional)"]],note:"Autenticación como service principal con OAuth, no con un token personal. `run` ejecuta lo ya desplegado."},
@@ -138,9 +142,10 @@ o:[["Una variable `catalog` con valor por defecto y override por target; el recu
 ["Dos ficheros databricks.yml, uno por entorno, con los recursos duplicados","Duplica y se desincroniza."],
 ["Escribir el nombre del catálogo fijo en el notebook y cambiarlo a mano antes de cada despliegue","Manual y propenso a errores."],
 ["Crear un solo target y cambiar el catálogo con una variable de entorno del clúster","Pierde la trazabilidad por target."]]}],
-e:{code:`# Free Edition: notebook. Los bundles exigen la CLI de Databricks, que no puedes instalar en serverless; el flujo real
-# se practica en tu máquina local con 'databricks bundle ...' contra tu workspace (no está verificado que Free Edition
-# permita la autenticación por CLI de forma completa: compruébalo). Plantilla mínima de databricks.yml:
+e:{code:`# NO es una celda de notebook: los bundles exigen la CLI de Databricks, que no puedes instalar en serverless.
+# El flujo real se practica en tu máquina local con 'databricks bundle ...' contra tu workspace (no está verificado que
+# Free Edition permita la autenticación por CLI: prueba 'databricks auth login --host https://<tu-workspace>').
+# En una carpeta local crea hola.py con dos líneas: '# Databricks notebook source' y 'print("hola")', y este databricks.yml:
 #
 # bundle:
 #   name: demo_bundle
@@ -154,7 +159,7 @@ e:{code:`# Free Edition: notebook. Los bundles exigen la CLI de Databricks, que 
 #       tasks:
 #         - task_key: t1
 #           notebook_task:
-#             notebook_path: ./hola.ipynb
+#             notebook_path: ./hola.py
 # targets:
 #   dev:
 #     mode: development
@@ -168,13 +173,14 @@ e:{code:`# Free Edition: notebook. Los bundles exigen la CLI de Databricks, que 
 #       host: https://<tu-workspace>
 #
 # Comandos:
+#   databricks auth login --host https://<tu-workspace>
 #   databricks bundle validate
 #   databricks bundle deploy -t dev
 #   databricks bundle run hola -t dev
 #   databricks bundle destroy -t dev`,
-steps:["PREDICE: tras `deploy -t dev`, ¿cómo se llama el job en el workspace? Compruébalo en Jobs & Pipelines (debería llevar un prefijo de desarrollo por usuario y estar pausado el schedule si lo hubiera).",
-"Rómpelo: ejecuta `databricks bundle run hola -t prod` antes de desplegar prod. ¿Qué error aparece y por qué?",
-"Introduce un error de YAML (por ejemplo, un `task_key` duplicado) y lanza `databricks bundle validate`: observa que lo detecta sin desplegar nada.",
-"Si no puedes autenticarte con la CLI en Free Edition, anótalo: no está verificado en la documentación. La alternativa es crear un job a mano y practicar `repair` y SDK (tema anterior).",
-"Limpia: `databricks bundle destroy -t dev`."]}},
+steps:["PREDICE: tras `deploy -t dev`, ¿cómo se llama el job en el workspace? Compruébalo en Jobs & Pipelines: debería llevar el prefijo `[dev tu_usuario]` y, si hubiera schedule, estar pausado.",
+"Rómpelo: ejecuta `databricks bundle run hola -t prod` antes de desplegar prod. Observa el error: el recurso aún no está desplegado en ese target. Despliega con `databricks bundle deploy -t prod` y repite: ahora corre. Mira que en prod el nombre usa `hola_prod` y no lleva prefijo.",
+"Introduce un error de YAML (por ejemplo, dos `task_key` iguales o una clave mal escrita) y lanza `databricks bundle validate`: observa que lo detecta sin desplegar nada.",
+"Si no puedes autenticarte con la CLI en Free Edition, anótalo: no está verificado en la documentación. La alternativa es crear un job a mano y practicar `Repair run` (tema anterior); la parte de bundles quedaría como teoría.",
+"Limpia: `databricks bundle destroy -t dev` y `databricks bundle destroy -t prod` (si desplegaste prod)."]}},
 };

@@ -31,8 +31,9 @@ o:[["`ALTER TABLE ... CLUSTER BY (region)`: cambia las claves sin reescribir la 
 ["Recrear la tabla con `PARTITIONED BY (region)` y copiar todo","Es caro y obliga a reescribir. No hace falta."],
 ["No se puede: las claves de clustering son inmutables","Se pueden modificar con ALTER TABLE."],
 ["Añadir `ZORDER BY (region)` sobre la tabla clusterizada","ZORDER no es compatible con liquid clustering."]]}],
-e:{code:`-- Free Edition: SQL editor o notebook.
-CREATE OR REPLACE TABLE workspace.default.eventos (customer_id INT, event_date DATE, valor DOUBLE)
+e:{code:`-- Free Edition: SQL editor o celda %sql. Ejecuta una sentencia cada vez (o selecciónala): un notebook solo muestra el resultado de la última.
+DROP TABLE IF EXISTS workspace.default.eventos;
+CREATE TABLE workspace.default.eventos (customer_id INT, event_date DATE, valor DOUBLE)
 CLUSTER BY (customer_id, event_date);
 
 INSERT INTO workspace.default.eventos
@@ -48,11 +49,11 @@ DESCRIBE DETAIL workspace.default.eventos;
 
 -- Rómpelo: mezclar con particionado
 CREATE OR REPLACE TABLE workspace.default.malo (id INT, d DATE) PARTITIONED BY (d) CLUSTER BY (id);`,
-steps:["PREDICE: ¿se puede cambiar `CLUSTER BY` con ALTER TABLE sin reescribir los datos? Ejecuta los dos DESCRIBE DETAIL y compara las claves de clustering que muestran.",
-"Ejecuta OPTIMIZE y mira en el resultado cuántos ficheros se añaden y se eliminan. Repite OPTIMIZE sin insertar nada: debería hacer poco o nada (es incremental).",
-"Ejecuta la última sentencia: observa el error al mezclar PARTITIONED BY con CLUSTER BY.",
-"Opcional: prueba `ALTER TABLE workspace.default.eventos CLUSTER BY AUTO`. La documentación dice que la selección automática requiere Predictive Optimization; si tu workspace lo rechaza, anota el mensaje, no está verificado que Free Edition lo soporte.",
-"Limpia: DROP TABLE workspace.default.eventos; DROP TABLE IF EXISTS workspace.default.malo."]}},
+steps:["PREDICE: ¿se puede cambiar `CLUSTER BY` con ALTER TABLE sin reescribir los datos? Ejecuta los dos `DESCRIBE DETAIL` y compara la columna `clusteringColumns` (y `numFiles`) de cada uno: las claves cambian, los ficheros no.",
+"Ejecuta `OPTIMIZE` y mira en la fila de resultado `metrics` cuántos ficheros se añaden y se eliminan (`numFilesAdded`, `numFilesRemoved`). Vuelve a ejecutar `OPTIMIZE` sin insertar nada: debería hacer poco o nada (es incremental). Puedes confirmarlo con `DESCRIBE HISTORY workspace.default.eventos`.",
+"Ejecuta la última sentencia: observa el error al mezclar `PARTITIONED BY` con `CLUSTER BY`.",
+"Opcional: prueba `ALTER TABLE workspace.default.eventos CLUSTER BY AUTO`. La documentación dice que la selección automática requiere tabla gestionada de Unity Catalog con Predictive Optimization; si tu workspace lo rechaza, anota el mensaje: no está verificado que Free Edition lo soporte.",
+"Limpia: `DROP TABLE workspace.default.eventos;` y `DROP TABLE IF EXISTS workspace.default.malo;` (la tabla `malo` no llega a crearse, el IF EXISTS evita el error)."]}},
 "Deletion vectors, Predictive Optimization y tablas gestionadas": {
 g:[
 {k:"flow",t:"Ciclo de vida de una fila borrada con deletion vectors",n:[["DELETE / UPDATE / MERGE","marca filas en un vector, sin reescribir el Parquet"],["Lecturas","leen el fichero y aplican el vector (coste extra)"],["OPTIMIZE o Predictive Optimization","reescribe y materializa los vectores"],["REORG ... APPLY (PURGE)","fuerza la reescritura de ficheros afectados"],["VACUUM","borra físicamente los ficheros viejos tras la retención"]],note:"OPTIMIZE no garantiza resolver todos los vectores (solo reescribe los ficheros candidatos). PURGE reescribe todos los ficheros con cambios de vectores. Los datos antiguos siguen en ficheros viejos hasta el VACUUM."},
@@ -74,8 +75,9 @@ o:[["Los datos antiguos pueden seguir en ficheros viejos hasta que haga VACUUM t
 ["Las 100 filas se han destruido físicamente de forma inmediata en todas las versiones","No: los ficheros anteriores siguen referenciados por versiones antiguas hasta VACUUM."],
 ["REORG falla porque DELETE ya ha reescrito todo","Con deletion vectors, DELETE no reescribe los ficheros."],
 ["Necesitas ejecutar ANALYZE TABLE para borrar los datos","ANALYZE recoge estadísticas, no borra datos."]]}],
-e:{code:`-- Free Edition: notebook o SQL editor.
-CREATE OR REPLACE TABLE workspace.default.dv_demo (id INT, v STRING)
+e:{code:`-- Free Edition: SQL editor o celda %sql. Ejecuta una sentencia cada vez: un notebook solo muestra el resultado de la última.
+DROP TABLE IF EXISTS workspace.default.dv_demo;
+CREATE TABLE workspace.default.dv_demo (id INT, v STRING)
 TBLPROPERTIES ('delta.enableDeletionVectors' = true);
 
 INSERT INTO workspace.default.dv_demo SELECT id, 'x' FROM range(100000);
@@ -90,12 +92,12 @@ DESCRIBE HISTORY workspace.default.dv_demo;   -- mira operationMetrics del MERGE
 OPTIMIZE workspace.default.dv_demo;
 REORG TABLE workspace.default.dv_demo APPLY (PURGE);
 DESCRIBE HISTORY workspace.default.dv_demo;`,
-steps:["PREDICE: tras el MERGE, ¿cuántos ficheros se han reescrito? Mira en DESCRIBE HISTORY las métricas `numTargetDeletionVectorsAdded`, `numTargetFilesRemoved` y `numTargetRowsCopied` del MERGE.",
-"Repite el experimento recreando la tabla con `'delta.enableDeletionVectors' = false`. Compara las mismas métricas: ¿qué cambia en filas copiadas?",
-"Ejecuta OPTIMIZE y después REORG ... APPLY (PURGE). Mira qué operaciones nuevas aparecen en el historial.",
-"Comprueba si puedes consultar la versión anterior con `SELECT count(*) FROM workspace.default.dv_demo VERSION AS OF 1` tras el PURGE. Time travel sigue funcionando hasta que se hace VACUUM.",
-"Free Edition: no está verificado que Predictive Optimization esté disponible. Si ves `ALTER ... ENABLE PREDICTIVE OPTIMIZATION` rechazado, anótalo y quédate con OPTIMIZE manual.",
-"Limpia: DROP TABLE workspace.default.dv_demo."]}},
+steps:["PREDICE: tras el MERGE, ¿cuántos ficheros se han reescrito? Ejecuta `DESCRIBE HISTORY` y, en la fila `MERGE`, abre la columna `operationMetrics`: mira `numTargetDeletionVectorsAdded`, `numTargetFilesRemoved` y `numTargetRowsCopied`. Con vectores deberías ver 0 filas copiadas y 0 ficheros eliminados.",
+"Repite el experimento cambiando la propiedad a `'delta.enableDeletionVectors' = false` (hazlo con `DROP TABLE IF EXISTS` antes de crear). Compara las mismas métricas: ahora se eliminan ficheros y suben las filas copiadas, porque se reescribe el Parquet.",
+"Vuelve a la versión con vectores, ejecuta `OPTIMIZE` y después `REORG TABLE ... APPLY (PURGE)`. Mira en el historial qué operaciones nuevas aparecen (`OPTIMIZE`, `REORG`). Si el `OPTIMIZE` ya reescribió el fichero, el `REORG` puede no hacer nada: es normal.",
+"Comprueba que puedes consultar la versión anterior tras el PURGE con `SELECT count(*) FROM workspace.default.dv_demo VERSION AS OF 1` (debe dar 100000: es la versión del INSERT, la 0 es el CREATE). Time travel sigue funcionando hasta que se hace VACUUM; con la retención por defecto de 7 días un `VACUUM` ahora no borraría nada, así que el borrado físico no se puede observar en este experimento.",
+"Predictive Optimization se activa por esquema o catálogo, no por tabla: `ALTER SCHEMA workspace.default ENABLE PREDICTIVE OPTIMIZATION`. No está verificado que Free Edition lo permita; si lo rechaza, anota el mensaje y quédate con `OPTIMIZE` manual.",
+"Limpia: `DROP TABLE workspace.default.dv_demo;`."]}},
 "Delta cache y Change Data Feed": {
 g:[
 {k:"table",t:"CDF de silver.customers tras 4 operaciones",cols:["id","name","_change_type","_commit_version"],rows:[["1","Ana","insert","1"],["2","Luis","insert","1"],["2","Luis","update_preimage","2"],["2","Luis M.","update_postimage","2"],["1","Ana","delete","3"]],hl:[3,4],note:"Para propagar el estado final: insert, update_postimage y delete, y la última versión por clave. La fila update_preimage es el valor anterior y se descarta. Versión 0 sería el CREATE TABLE."},
@@ -123,8 +125,10 @@ o:[["La instantánea actual de la tabla como inserts, y después los cambios pos
 ["Solo los cambios futuros, sin el estado actual","El stream arranca con el estado actual de la tabla como inserts."],
 ["Un error si no se pasa `startingVersion`","En streaming no es obligatorio."],
 ["Solo filas con `update_postimage`","En la primera ejecución son inserts de la instantánea."]]}],
-e:{code:`-- Free Edition: SQL editor o notebook.
-CREATE OR REPLACE TABLE workspace.default.clientes (id INT, nombre STRING)
+e:{code:`-- Free Edition: SQL editor o celda %sql. Ejecuta una sentencia cada vez: un notebook solo muestra el resultado de la última.
+-- DROP + CREATE (no CREATE OR REPLACE) para que las versiones empiecen en 0 en cada repetición.
+DROP TABLE IF EXISTS workspace.default.clientes;
+CREATE TABLE workspace.default.clientes (id INT, nombre STRING)
 TBLPROPERTIES ('delta.enableChangeDataFeed' = true);
 
 INSERT INTO workspace.default.clientes VALUES (1, 'Ana'), (2, 'Luis');   -- v1
@@ -138,17 +142,18 @@ SELECT * FROM table_changes('workspace.default.clientes', 1) ORDER BY _commit_ve
 SELECT * FROM table_changes('workspace.default.clientes', 1)
 WHERE _change_type != 'update_preimage' ORDER BY _commit_version, id;
 
--- 3) Rómpelo: pide una versión anterior a la activación
-CREATE OR REPLACE TABLE workspace.default.tarde (id INT);
+-- 3) Rómpelo: pide una versión anterior a la activación (v0 CREATE, v1 INSERT, v2 ALTER que activa el CDF)
+DROP TABLE IF EXISTS workspace.default.tarde;
+CREATE TABLE workspace.default.tarde (id INT);
 INSERT INTO workspace.default.tarde VALUES (1);
 ALTER TABLE workspace.default.tarde SET TBLPROPERTIES ('delta.enableChangeDataFeed' = true);
 SELECT * FROM table_changes('workspace.default.tarde', 1);`,
-steps:["Antes del paso 1, dibuja en papel la tabla de salida (cuántas filas y qué _change_type). Compárala con el resultado.",
-"En el paso 2, ¿qué pasa si olvidas excluir `update_preimage` y haces MERGE con todas las filas?",
-"Paso 3: observa el error al pedir una versión previa a la activación del CDF.",
+steps:["Antes del paso 1, dibuja en papel la tabla de salida (cuántas filas y qué `_change_type`; deberían ser 5). Compárala con el resultado.",
+"En el paso 2, razona qué pasaría si olvidas excluir `update_preimage` y haces MERGE con todas las filas: la fila `Luis` (valor viejo) llega con la misma clave que `Luis M.` y podría dejar el valor antiguo.",
+"Paso 3: observa el error al pedir una versión previa a la activación del CDF (el mensaje dice que no se registraron cambios para esa versión). Prueba también `table_changes('workspace.default.tarde', 2)` y comprueba que ya no falla.",
 "Nota: la documentación describe también un CDF automático (Databricks Runtime 19 o superior) que no requiere la propiedad. Aquí usamos la propiedad explícita, que es lo que se examina.",
-"Opcional: ejecuta la misma SELECT sobre una tabla dos veces y compara tiempos. En serverless no controlas la disk cache ni los tipos de worker, así que el efecto de la disk cache no se puede verificar en Free Edition: es solo teoría.",
-"Limpia: DROP TABLE de clientes y tarde en workspace.default."]}},
+"Disk cache: en serverless no controlas la disk cache ni los tipos de worker, y `df.cache()` y `CACHE TABLE` no están disponibles en el cómputo serverless, así que ese contraste no se puede probar en Free Edition: es solo teoría.",
+"Limpia: `DROP TABLE workspace.default.clientes;` y `DROP TABLE workspace.default.tarde;`."]}},
 "Query Profile y diagnóstico de rendimiento": {
 g:[
 {k:"tree",t:"Dónde mirar según el síntoma",n:[[0,"Consulta lenta"],[1,"Escanea demasiado","files pruned = 0"],[2,"Causa: función sobre la columna del filtro","Solución: filtro por rango"],[1,"Una tarea gigante","max muy por encima de la mediana, spill"],[2,"Causa: skew por claves calientes","Solución: AQE skew join, salting o aislar las claves"],[1,"Shuffle enorme de la tabla grande","SortMergeJoin con dimensión pequeña"],[2,"Causa: no se difunde la dimensión","Solución: BROADCAST o `autoBroadcastJoinThreshold`"]],note:"Síntoma, causa, solución: el formato de las preguntas."},
@@ -177,9 +182,10 @@ o:[["El min/max de cada fichero abarca todo el rango, así que ninguno se puede 
 ["Porque Databricks ignora las estadísticas por debajo de 100 GB","No existe tal umbral."],
 ["Porque falta `CACHE TABLE`","La caché no afecta al pruning."],
 ["Porque hay que usar un join broadcast","No hay join en el problema."]]}],
-e:{code:`# Notebook en Free Edition (serverless). El Query Profile se abre desde la celda: ver "See query profile".
+e:{code:`# Notebook Python en Free Edition (serverless). El Query Profile se abre desde el enlace bajo la celda ("See performance") o desde Query History.
 # Spark UI y logs de Spark NO están disponibles en serverless (según la documentación de limitaciones).
-spark.sql("CREATE OR REPLACE TABLE workspace.default.ventas (event_ts TIMESTAMP, v DOUBLE)")
+spark.sql("DROP TABLE IF EXISTS workspace.default.ventas")
+spark.sql("CREATE TABLE workspace.default.ventas (event_ts TIMESTAMP, v DOUBLE)")
 
 # 12 inserciones = 12 ficheros con rangos de fechas disjuntos (un mes cada uno)
 for m in range(1, 13):
@@ -191,11 +197,18 @@ for m in range(1, 13):
 # A: función sobre la columna
 spark.sql("SELECT count(*) FROM workspace.default.ventas WHERE date_format(event_ts,'yyyy-MM') = '2026-10'").show()
 # B: rango
-spark.sql("SELECT count(*) FROM workspace.default.ventas WHERE event_ts >= '2026-10-01' AND event_ts < '2026-11-01'").show()`,
-steps:["PREDICE: ¿cuál de A o B descartará ficheros? Abre el Query Profile de cada una y mira en el nodo Scan cuánta lectura se ha podado (indicador de filtro de datos podados).",
-"Rómpelo a propósito: reescribe B con `CAST(event_ts AS STRING) >= '2026-10'` y compara de nuevo.",
-"Si repites la misma consulta, el Query Profile no está disponible para consultas servidas desde la caché de resultados: cambia el LIMIT o el literal para esquivarla.",
+spark.sql("SELECT count(*) FROM workspace.default.ventas WHERE event_ts >= '2026-10-01' AND event_ts < '2026-11-01'").show()
+
+# C: estrategia de join. Mira el plan: BroadcastHashJoin frente a SortMergeJoin
+spark.range(5000000).createOrReplaceTempView("grande")
+spark.range(100).createOrReplaceTempView("pequena")
+spark.sql("SELECT /*+ BROADCAST(p) */ count(*) FROM grande g JOIN pequena p ON g.id = p.id").explain()
+spark.sql("SELECT /*+ MERGE(p) */ count(*) FROM grande g JOIN pequena p ON g.id = p.id").explain()`,
+steps:["PREDICE: ¿cuál de A o B descartará ficheros? Abre el Query Profile de cada una (enlace `See performance` bajo la celda, o menú Compute > Query history si no aparece) y en el nodo Scan de la tabla mira `Files pruned` frente a `Files read`. B debería leer 1 de 12 ficheros; A, los 12.",
+"Rómpelo a propósito: reescribe B con `CAST(event_ts AS STRING) >= '2026-10'` y compara de nuevo: vuelve a no podar.",
+"Si repites la misma consulta, el Query Profile puede no estar disponible porque se sirve de la caché de resultados: cambia el literal (por ejemplo '2026-09') para esquivarla.",
+"Parte C: lee los dos planes impresos. Con la pista `BROADCAST(p)` debe aparecer `BroadcastHashJoin`; con `MERGE(p)` aparece `SortMergeJoin` con un `Exchange` (shuffle) a cada lado. Ese `Exchange` de la tabla grande es el que evitas al difundir la dimensión. El skew y el spill no se pueden provocar de forma fiable aquí: son solo teoría.",
 "Los meses generados con rand() pueden solaparse un poco: no te fijes en cifras exactas, solo en cuál consulta poda más.",
 "Spark UI no existe en serverless: si no encuentras la pestaña Stages, es lo esperado. Usa el Query Profile.",
-"Limpia: DROP TABLE workspace.default.ventas."]}},
+"Limpia: `spark.sql(\"DROP TABLE workspace.default.ventas\")` (las vistas temporales `grande` y `pequena` desaparecen al terminar la sesión)."]}},
 };

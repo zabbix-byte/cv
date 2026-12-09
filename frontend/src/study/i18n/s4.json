@@ -867,10 +867,6 @@
 "es": "Finance necesita el coste a precio de lista por job de los últimos 30 días. Un ingeniero escribió la consulta de abajo, pero los costes salen varias veces superiores a lo esperado. ¿Qué falla?",
 "ro": "Departamentul financiar are nevoie de costul la preț de listă per job pentru ultimele 30 de zile. Un inginer a scris interogarea de mai jos, dar costurile ies de câteva ori mai mari decât se aștepta. Ce nu este în regulă?"
 },
-"list_prices keeps price history; the join must also match the price validity window (usage_start_time >= price_start_time and before price_end_time or price_end_time IS NULL), otherwise each usage row is multiplied by every historical price.": {
-"es": "list_prices guarda el histórico de precios; el join debe acotar también la ventana de vigencia del precio (usage_start_time >= price_start_time y antes de price_end_time o price_end_time IS NULL); si no, cada fila de uso se multiplica por todos los precios históricos.",
-"ro": "list_prices păstrează istoricul prețurilor; JOIN-ul trebuie să delimiteze și fereastra de valabilitate a prețului (usage_start_time >= price_start_time și înainte de price_end_time sau price_end_time IS NULL); altfel, fiecare rând de consum este multiplicat cu toate prețurile istorice."
-},
 "Correcta. Sin acotar por price_start_time/price_end_time el join duplica filas por cada precio histórico del SKU.": {
 "en": "Correct. Without bounding by price_start_time/price_end_time, the join duplicates rows for each historical price of the SKU.",
 "ro": "Corect. Fără delimitare după price_start_time/price_end_time, JOIN-ul duplică rânduri pentru fiecare preț istoric al SKU-ului."
@@ -882,10 +878,6 @@
 "usage_quantity ya está en la unidad del SKU (normalmente DBU).": {
 "en": "usage_quantity is already in the SKU unit (usually DBU).",
 "ro": "usage_quantity este deja în unitatea SKU-ului (de obicei DBU)."
-},
-"Job cost is stored only in system.lakeflow.job_run_timeline.": {
-"es": "El coste de un job solo se guarda en system.lakeflow.job_run_timeline.",
-"ro": "Costul unui job este stocat doar în system.lakeflow.job_run_timeline."
 },
 "job_run_timeline guarda ejecuciones y tiempos, no costes.": {
 "en": "job_run_timeline stores runs and timings, not costs.",
@@ -907,21 +899,13 @@
 "es": "La tabla main.finance.ledger se eliminó ayer. Seguridad debe identificar quién la borró, desde qué dirección IP y cuándo, usando datos gobernados en Unity Catalog. ¿Qué debe consultar?",
 "ro": "Tabelul main.finance.ledger a fost șters ieri. Echipa de securitate trebuie să identifice cine l-a șters, de la ce adresă IP și când, folosind date guvernate în Unity Catalog. Ce trebuie să interogheze?"
 },
-"system.access.audit filtered on service_name = 'unityCatalog', action_name = 'deleteTable' and the table name in request_params, reading user_identity, source_ip_address and event_time.": {
-"es": "system.access.audit filtrando service_name = 'unityCatalog', action_name = 'deleteTable' y el nombre de la tabla en request_params, leyendo user_identity, source_ip_address y event_time.",
-"ro": "system.access.audit filtrând după service_name = 'unityCatalog', action_name = 'deleteTable' și numele tabelului din request_params, citind user_identity, source_ip_address și event_time."
-},
 "Correcta. La tabla de auditoría registra las acciones sobre Unity Catalog con identidad, IP y momento.": {
 "en": "Correct. The audit table records Unity Catalog actions with identity, IP and timestamp.",
 "ro": "Corect. Tabelul de audit înregistrează acțiunile Unity Catalog cu identitate, IP și moment."
 },
-"system.query.history filtered on statement_text LIKE '%DROP TABLE%'.": {
-"es": "system.query.history filtrando statement_text LIKE '%DROP TABLE%'.",
-"ro": "system.query.history filtrând după statement_text LIKE '%DROP TABLE%'."
-},
-"Solo cubre sentencias ejecutadas en SQL warehouses/serverless compatibles; el borrado pudo hacerse por API, UI o un clúster.": {
-"en": "It only covers statements run on compatible SQL warehouses/serverless; the drop may have been done via API, UI or a cluster.",
-"ro": "Acoperă doar instrucțiunile rulate pe SQL warehouses/serverless compatibile; ștergerea poate fi făcută prin API, UI sau un cluster."
+"Solo cubre sentencias ejecutadas en SQL warehouses/serverless compatibles y no registra la IP de origen; el borrado pudo hacerse por API, UI o un clúster.": {
+"en": "It only covers statements run on compatible SQL warehouses/serverless and does not record the source IP; the drop may have been done via API, UI or a cluster.",
+"ro": "Acoperă doar instrucțiunile rulate pe SQL warehouses/serverless compatibile și nu înregistrează IP-ul sursă; ștergerea poate fi făcută prin API, UI sau un cluster."
 },
 "system.lakeflow.job_run_timeline.": {
 "es": "system.lakeflow.job_run_timeline.",
@@ -943,10 +927,6 @@
 "es": "Un ingeniero calcula la duración de las ejecuciones desde system.lakeflow.job_run_timeline con period_end_time - period_start_time por fila. Los jobs largos aparecen como muchas ejecuciones cortas con el mismo run_id. ¿Cómo debe calcularse la duración?",
 "ro": "Un inginer calculează durata execuțiilor din system.lakeflow.job_run_timeline cu period_end_time - period_start_time per rând. Joburile lungi apar ca multe execuții scurte cu același run_id. Cum trebuie calculată durata?"
 },
-"Long runs are split into time slices (rows per hour); aggregate per job_id and run_id using MIN(period_start_time) and MAX(period_end_time).": {
-"es": "Las ejecuciones largas se trocean en intervalos de tiempo (filas por hora); agrega por job_id y run_id usando MIN(period_start_time) y MAX(period_end_time).",
-"ro": "Execuțiile lungi sunt împărțite în intervale de timp (rânduri pe oră); agregă după job_id și run_id folosind MIN(period_start_time) și MAX(period_end_time)."
-},
 "Correcta. job_run_timeline trocea las ejecuciones largas en intervalos; hay que agregar por run_id.": {
 "en": "Correct. job_run_timeline splits long runs into intervals; you must aggregate by run_id.",
 "ro": "Corect. job_run_timeline împarte execuțiile lungi în intervale; trebuie să agregi după run_id."
@@ -967,10 +947,6 @@
 "en": "usage_quantity measures consumption (DBU), not execution time.",
 "ro": "usage_quantity măsoară consumul (DBU), nu timpul de execuție."
 },
-"The duplicates are a bug; deduplicate with DISTINCT run_id.": {
-"es": "Los duplicados son un bug; deduplicar con DISTINCT run_id.",
-"ro": "Duplicatele sunt un bug; deduplică cu DISTINCT run_id."
-},
 "No es un bug: es el diseño de la tabla, y DISTINCT perdería las fechas de inicio y fin.": {
 "en": "It is not a bug: it is the table's design, and DISTINCT would lose the start and end dates.",
 "ro": "Nu este un bug: este designul tabelului, iar DISTINCT ar pierde datele de început și sfârșit."
@@ -982,10 +958,6 @@
 "The team needs the number of records that failed each expectation per update in a Lakeflow Pipeline over the last 7 days, to build a quality trend. Where is this information available?": {
 "es": "El equipo necesita el número de registros que fallaron cada expectativa por actualización en un Lakeflow Pipeline durante los últimos 7 días, para construir una tendencia de calidad. ¿Dónde está disponible esta información?",
 "ro": "Echipa are nevoie de numărul de înregistrări care au eșuat la fiecare expectation per update într-un Lakeflow Pipeline în ultimele 7 zile, pentru a construi o tendință de calitate. Unde este disponibilă această informație?"
-},
-"In the pipeline event log (for example SELECT ... FROM event_log(TABLE(main.sales.silver_orders))), filtering event_type = 'flow_progress' and reading details:flow_progress.data_quality.expectations.": {
-"es": "En el event log del pipeline (por ejemplo SELECT ... FROM event_log(TABLE(main.sales.silver_orders))), filtrando event_type = 'flow_progress' y leyendo details:flow_progress.data_quality.expectations.",
-"ro": "În event log-ul pipeline-ului (de exemplu SELECT ... FROM event_log(TABLE(main.sales.silver_orders))), filtrând după event_type = 'flow_progress' și citind details:flow_progress.data_quality.expectations."
 },
 "Correcta. El event log registra por flujo las métricas de cada expectativa (passed/failed records).": {
 "en": "Correct. The event log records, per flow, the metrics of each expectation (passed/failed records).",
@@ -999,10 +971,6 @@
 "es": "En system.billing.usage para el pipeline.",
 "ro": "În system.billing.usage pentru pipeline."
 },
-"In the Spark UI SQL tab of the pipeline cluster.": {
-"es": "En la pestaña SQL de la Spark UI del clúster del pipeline.",
-"ro": "În fila SQL din Spark UI al clusterului pipeline-ului."
-},
 "Es efímero y no guarda métricas de expectativas por actualización.": {
 "en": "It is ephemeral and does not store expectation metrics per update.",
 "ro": "Este efemer și nu păstrează metrici de expectation per update."
@@ -1015,17 +983,9 @@
 "es": "El equipo de guardia debe ser notificado automáticamente cuando el gasto diario en DBU de cualquier workspace supere en más de un 40% la media de 30 días, sin construir un servicio propio. ¿Qué debe configurar el ingeniero?",
 "ro": "Echipa de gardă trebuie notificată automat când cheltuiala zilnică în DBU a oricărui workspace depășește cu mai mult de 40% media pe 30 de zile, fără a construi un serviciu propriu. Ce trebuie să configureze inginerul?"
 },
-"A Databricks SQL alert on a query over system.billing.usage that computes the ratio, with a condition > 1.4, a schedule, and a notification destination for the on-call team.": {
-"es": "Una alerta de Databricks SQL sobre una consulta a system.billing.usage que calcule el ratio, con condición > 1.4, una programación y un destino de notificación para el equipo de guardia.",
-"ro": "O alertă Databricks SQL pe o interogare peste system.billing.usage care calculează raportul, cu condiția > 1.4, o programare și o destinație de notificare pentru echipa de gardă."
-},
 "Correcta. Las alertas de Databricks evalúan una consulta programada y notifican a destinos (email, Slack, PagerDuty, webhook) al cumplirse la condición.": {
 "en": "Correct. Databricks alerts evaluate a scheduled query and notify destinations (email, Slack, PagerDuty, webhook) when the condition is met.",
 "ro": "Corect. Alertele Databricks evaluează o interogare programată și notifică destinații (email, Slack, PagerDuty, webhook) când condiția este îndeplinită."
-},
-"A notebook with a while True loop that polls billing and sends email via SMTP.": {
-"es": "Un notebook con un bucle while True que consulta la facturación y envía correo por SMTP.",
-"ro": "Un notebook cu o buclă while True care interoghează billing și trimite email prin SMTP."
 },
 "Es un servicio propio, frágil y consume cómputo permanentemente.": {
 "en": "It is a custom service, fragile, and consumes compute permanently.",
@@ -1051,17 +1011,9 @@
 "es": "Un pipeline de CI debe lanzar un Lakeflow Job existente tras el despliegue, esperar a que termine y hacer fallar la build si la ejecución no tuvo éxito. ¿Qué enfoque es el más adecuado?",
 "ro": "Un pipeline CI trebuie să lanseze un Lakeflow Job existent după deployment, să aștepte terminarea și să eșueze build-ul dacă execuția nu a reușit. Care abordare este cea mai potrivită?"
 },
-"Call run = w.jobs.run_now_and_wait(job_id=JOB_ID), then check run.state.result_state and exit with an error unless it is SUCCESS.": {
-"es": "Llamar a run = w.jobs.run_now_and_wait(job_id=JOB_ID), y luego comprobar run.state.result_state y salir con error salvo que sea SUCCESS.",
-"ro": "Apelează run = w.jobs.run_now_and_wait(job_id=JOB_ID), apoi verifică run.state.result_state și ieși cu eroare dacă nu este SUCCESS."
-},
 "Correcta. El SDK de Python lanza y espera la ejecución; la build decide según result_state.": {
 "en": "Correct. The Python SDK launches and waits for the run; the build decides based on result_state.",
 "ro": "Corect. Python SDK lansează și așteaptă execuția; build-ul decide în funcție de result_state."
-},
-"Call w.jobs.run_now(job_id=JOB_ID) and exit immediately.": {
-"es": "Llamar a w.jobs.run_now(job_id=JOB_ID) y salir inmediatamente.",
-"ro": "Apelează w.jobs.run_now(job_id=JOB_ID) și ieși imediat."
 },
 "No espera ni valida el resultado.": {
 "en": "It does not wait or validate the result.",
@@ -1086,5 +1038,53 @@
 "Monitorización programática: REST API, CLI y SDK de Python para Lakeflow Jobs.": {
 "en": "Programmatic monitoring: REST API, CLI and Python SDK for Lakeflow Jobs.",
 "ro": "Monitorizare programatică: REST API, CLI și Python SDK pentru Lakeflow Jobs."
+},
+"list_prices has price history; also join on the validity window (usage_start_time >= price_start_time and < price_end_time or NULL end).": {
+"es": "list_prices tiene historial de precios; une también por la ventana de validez (usage_start_time >= price_start_time y < price_end_time o fin NULL).",
+"ro": "list_prices conține istoric de prețuri; unește și pe fereastra de valabilitate (usage_start_time >= price_start_time și < price_end_time sau final NULL)."
+},
+"Job cost is stored only in system.lakeflow.job_run_timeline, so system.billing.usage cannot be joined to job runs without double counting.": {
+"es": "El coste de los jobs se guarda solo en system.lakeflow.job_run_timeline, así que system.billing.usage no puede unirse a las ejecuciones sin contar doble.",
+"ro": "Costul job-urilor este stocat doar în system.lakeflow.job_run_timeline, deci system.billing.usage nu poate fi unit cu rulările fără numărare dublă."
+},
+"system.access.audit, filtering action_name = 'deleteTable' and request_params, reading user_identity, source_ip_address, event_time.": {
+"es": "system.access.audit, filtrando action_name = 'deleteTable' y request_params, y leyendo user_identity, source_ip_address y event_time.",
+"ro": "system.access.audit, filtrând action_name = 'deleteTable' și request_params și citind user_identity, source_ip_address, event_time."
+},
+"system.query.history filtered on statement_text LIKE '%DROP TABLE%', reading executed_by, start_time and the client application.": {
+"es": "system.query.history filtrada por statement_text LIKE '%DROP TABLE%', leyendo executed_by, start_time y la aplicación cliente.",
+"ro": "system.query.history filtrat pe statement_text LIKE '%DROP TABLE%', citind executed_by, start_time și aplicația client."
+},
+"Long runs are split into hourly slices; aggregate per job_id and run_id with MIN(period_start_time) and MAX(period_end_time).": {
+"es": "Las ejecuciones largas se dividen en tramos horarios; agrega por job_id y run_id con MIN(period_start_time) y MAX(period_end_time).",
+"ro": "Rulările lungi sunt împărțite în felii orare; agregă pe job_id și run_id cu MIN(period_start_time) și MAX(period_end_time)."
+},
+"The duplicate rows per run are a platform bug; deduplicate with DISTINCT run_id and keep the row with the latest period_end_time.": {
+"es": "Las filas duplicadas por ejecución son un bug de la plataforma; deduplica con DISTINCT run_id y conserva la fila con el period_end_time más reciente.",
+"ro": "Rândurile duplicate per rulare sunt o eroare a platformei; deduplică cu DISTINCT run_id și păstrează rândul cu cel mai recent period_end_time."
+},
+"In the pipeline event log: event_type = 'flow_progress', field details:flow_progress.data_quality.expectations.": {
+"es": "En el event log del pipeline: event_type = 'flow_progress', campo details:flow_progress.data_quality.expectations.",
+"ro": "În event log-ul pipeline-ului: event_type = 'flow_progress', câmpul details:flow_progress.data_quality.expectations."
+},
+"In the Spark UI SQL tab of the pipeline cluster, in the metrics of the stage that applies the expectations to each update.": {
+"es": "En la pestaña SQL de la Spark UI del clúster del pipeline, en las métricas de la etapa que aplica las expectativas en cada actualización.",
+"ro": "În fila SQL din Spark UI a clusterului pipeline-ului, în metricile etapei care aplică expectations la fiecare actualizare."
+},
+"A Databricks SQL alert on a query over system.billing.usage computing the ratio, triggered at > 1.4 and notifying the on-call team.": {
+"es": "Una alerta de Databricks SQL sobre una consulta de system.billing.usage que calcula la ratio, se activa con > 1,4 y notifica al equipo de guardia.",
+"ro": "O alertă Databricks SQL pe o interogare peste system.billing.usage care calculează raportul, declanșată la > 1,4 și care notifică echipa de gardă."
+},
+"A notebook with a while True loop that polls system.billing.usage and sends an email via SMTP, running on an all-purpose cluster.": {
+"es": "Un notebook con un bucle while True que consulta system.billing.usage y envía un email por SMTP, ejecutándose en un clúster all-purpose.",
+"ro": "Un notebook cu o buclă while True care interoghează system.billing.usage și trimite un e-mail prin SMTP, rulând pe un cluster all-purpose."
+},
+"Call w.jobs.run_now_and_wait(job_id=JOB_ID) and exit with an error unless run.state.result_state is SUCCESS.": {
+"es": "Llama a w.jobs.run_now_and_wait(job_id=JOB_ID) y sal con error salvo que run.state.result_state sea SUCCESS.",
+"ro": "Apelează w.jobs.run_now_and_wait(job_id=JOB_ID) și ieși cu eroare dacă run.state.result_state nu este SUCCESS."
+},
+"Call w.jobs.run_now(job_id=JOB_ID) and exit immediately, because the run id is all the build needs to report success.": {
+"es": "Llama a w.jobs.run_now(job_id=JOB_ID) y sal de inmediato, porque el id de la ejecución es todo lo que el build necesita para informar del éxito.",
+"ro": "Apelează w.jobs.run_now(job_id=JOB_ID) și ieși imediat, deoarece id-ul rulării este tot ce are nevoie build-ul pentru a raporta succesul."
 }
 }

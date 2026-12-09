@@ -1,0 +1,1258 @@
+{
+ "A query computes a running total over a table with the rows (day, amount) = (1, 10), (2, 5), (2, 7), (3, 3). What does running_total return for the two rows with day = 2?": {
+  "es": "Una consulta calcula un total acumulado sobre una tabla con las filas (day, amount) = (1, 10), (2, 5), (2, 7), (3, 3). ¿Qué devuelve running_total para las dos filas con day = 2?",
+  "ro": "O interogare calculează un total cumulat pe un tabel cu rândurile (day, amount) = (1, 10), (2, 5), (2, 7), (3, 3). Ce returnează running_total pentru cele două rânduri cu day = 2?"
+ },
+ "22 for both rows": {
+  "es": "22 en las dos filas",
+  "ro": "22 pentru ambele rânduri"
+ },
+ "Correcta. Con ORDER BY y sin marco explícito, el marco por defecto es RANGE hasta la fila actual y las filas empatadas en day (peers) entran juntas: 10 + 5 + 7 = 22.": {
+  "en": "Correct. With ORDER BY and no explicit frame, the default frame is RANGE up to the current row, so rows tied on day (peers) are included together: 10 + 5 + 7 = 22.",
+  "ro": "Corect. Cu ORDER BY și fără cadru explicit, cadrul implicit este RANGE până la rândul curent, deci rândurile egale pe day (peers) intră împreună: 10 + 5 + 7 = 22."
+ },
+ "15 for the first row and 22 for the second": {
+  "es": "15 en la primera fila y 22 en la segunda",
+  "ro": "15 pentru primul rând și 22 pentru al doilea"
+ },
+ "Eso sería un marco ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, que cuenta fila a fila. El marco por defecto es RANGE y agrupa los empates.": {
+  "en": "That would be a ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW frame, which counts row by row. The default frame is RANGE and groups ties.",
+  "ro": "Asta ar fi un cadru ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, care numără rând cu rând. Cadrul implicit este RANGE și grupează egalitățile."
+ },
+ "5 for the first row and 7 for the second": {
+  "es": "5 en la primera fila y 7 en la segunda",
+  "ro": "5 pentru primul rând și 7 pentru al doilea"
+ },
+ "Eso sería una suma por día (PARTITION BY day). Sin PARTITION BY el acumulado recorre todos los días.": {
+  "en": "That would be a per-day sum (PARTITION BY day). Without PARTITION BY the running total spans all days.",
+  "ro": "Asta ar fi o sumă pe zi (PARTITION BY day). Fără PARTITION BY totalul cumulat parcurge toate zilele."
+ },
+ "25 for both rows": {
+  "es": "25 en las dos filas",
+  "ro": "25 pentru ambele rânduri"
+ },
+ "25 es el total de toda la tabla e incluiría el día 3. El marco por defecto termina en la fila actual y sus peers, no al final de la partición.": {
+  "en": "25 is the total of the whole table and would include day 3. The default frame ends at the current row and its peers, not at the end of the partition.",
+  "ro": "25 este totalul întregului tabel și ar include ziua 3. Cadrul implicit se termină la rândul curent și peers, nu la sfârșitul partiției."
+ },
+ "Marco por defecto de ventana: RANGE y empates (peers)": {
+  "en": "Default window frame: RANGE and ties (peers)",
+  "ro": "Cadrul implicit al ferestrei: RANGE și egalități (peers)"
+ },
+ "An engineer wants every row to show the latest status of its order, but the query returns on each row the status of that same row. What is the cleanest fix?": {
+  "es": "Un ingeniero quiere que cada fila muestre el último estado de su pedido, pero la consulta devuelve en cada fila el estado de esa misma fila. ¿Cuál es la corrección más limpia?",
+  "ro": "Un inginer vrea ca fiecare rând să arate ultima stare a comenzii sale, dar interogarea returnează pe fiecare rând starea acelui rând. Care este cea mai curată remediere?"
+ },
+ "Add ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING to the window": {
+  "es": "Añadir ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING a la ventana",
+  "ro": "Adăugarea ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING la fereastră"
+ },
+ "Correcta. Con ORDER BY el marco por defecto acaba en la fila actual, así que LAST_VALUE devuelve la propia fila; ampliar el marco hasta UNBOUNDED FOLLOWING abarca toda la partición.": {
+  "en": "Correct. With ORDER BY the default frame ends at the current row, so LAST_VALUE returns the row itself; widening the frame to UNBOUNDED FOLLOWING covers the whole partition.",
+  "ro": "Corect. Cu ORDER BY cadrul implicit se termină la rândul curent, deci LAST_VALUE returnează chiar rândul; extinderea cadrului până la UNBOUNDED FOLLOWING acoperă toată partiția."
+ },
+ "Change the window to ORDER BY ts DESC and keep LAST_VALUE, so the newest row comes first": {
+  "es": "Cambiar la ventana a ORDER BY ts DESC y mantener LAST_VALUE, de modo que la fila más reciente quede primero",
+  "ro": "Schimbarea ferestrei la ORDER BY ts DESC și păstrarea LAST_VALUE, astfel încât cel mai recent rând să fie primul"
+ },
+ "Con DESC el marco sigue terminando en la fila actual, así que LAST_VALUE sigue devolviendo la propia fila (y ahora el orden está invertido).": {
+  "en": "With DESC the frame still ends at the current row, so LAST_VALUE still returns the row itself (and the order is now reversed).",
+  "ro": "Cu DESC cadrul se termină tot la rândul curent, deci LAST_VALUE returnează în continuare rândul însuși (iar ordinea este acum inversată)."
+ },
+ "Replace LAST_VALUE with LEAD(status) over the same window": {
+  "es": "Sustituir LAST_VALUE por LEAD(status) sobre la misma ventana",
+  "ro": "Înlocuirea LAST_VALUE cu LEAD(status) pe aceeași fereastră"
+ },
+ "LEAD solo devuelve la fila siguiente, no la última de la partición, y da NULL en la última fila.": {
+  "en": "LEAD only returns the next row, not the last one of the partition, and gives NULL on the last row.",
+  "ro": "LEAD returnează doar rândul următor, nu ultimul din partiție, și dă NULL pe ultimul rând."
+ },
+ "Replace the window with GROUP BY order_id and select MAX(status)": {
+  "es": "Sustituir la ventana por GROUP BY order_id y seleccionar MAX(status)",
+  "ro": "Înlocuirea ferestrei cu GROUP BY order_id și selectarea MAX(status)"
+ },
+ "MAX(status) da el mayor valor alfabético, no el más reciente, y GROUP BY colapsa las filas perdiendo el detalle por evento.": {
+  "en": "MAX(status) gives the alphabetically highest value, not the latest one, and GROUP BY collapses the rows, losing the per-event detail.",
+  "ro": "MAX(status) dă cea mai mare valoare alfabetic, nu cea mai recentă, iar GROUP BY comprimă rândurile și pierde detaliul pe eveniment."
+ },
+ "LAST_VALUE y el marco de ventana por defecto": {
+  "en": "LAST_VALUE and the default window frame",
+  "ro": "LAST_VALUE și cadrul implicit al ferestrei"
+ },
+ "For each category, a report must list every product whose revenue is among the three highest distinct revenue values of that category, keeping all products that tie on those values. Which query does this in a single statement?": {
+  "es": "Para cada categoría, un informe debe listar todos los productos cuyo revenue está entre los tres valores distintos más altos de esa categoría, conservando todos los productos empatados en esos valores. ¿Qué consulta lo hace en una sola sentencia?",
+  "ro": "Pentru fiecare categorie, un raport trebuie să listeze toate produsele al căror revenue se află printre cele trei valori distincte cele mai mari din categoria respectivă, păstrând toate produsele egale pe aceste valori. Ce interogare face asta într-o singură instrucțiune?"
+ },
+ "SELECT * FROM products QUALIFY DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3": {
+  "es": "SELECT * FROM products QUALIFY DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3",
+  "ro": "SELECT * FROM products QUALIFY DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3"
+ },
+ "Correcta. DENSE_RANK no deja huecos tras un empate: los valores 100, 100, 90, 80 reciben 1, 1, 2, 3, así que se conservan los tres valores distintos con todos sus empates.": {
+  "en": "Correct. DENSE_RANK leaves no gaps after a tie: the values 100, 100, 90, 80 get 1, 1, 2, 3, so the three distinct values are kept with all their ties.",
+  "ro": "Corect. DENSE_RANK nu lasă goluri după o egalitate: valorile 100, 100, 90, 80 primesc 1, 1, 2, 3, deci cele trei valori distincte sunt păstrate cu toate egalitățile."
+ },
+ "SELECT * FROM products QUALIFY ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3": {
+  "es": "SELECT * FROM products QUALIFY ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3",
+  "ro": "SELECT * FROM products QUALIFY ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3"
+ },
+ "ROW_NUMBER devuelve exactamente 3 filas por categoría y corta los productos empatados que quedan en la posición 4 o posteriores.": {
+  "en": "ROW_NUMBER returns exactly 3 rows per category and cuts off tied products that fall at position 4 or later.",
+  "ro": "ROW_NUMBER returnează exact 3 rânduri pe categorie și taie produsele egale care ajung pe poziția 4 sau mai departe."
+ },
+ "SELECT * FROM products QUALIFY RANK() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3": {
+  "es": "SELECT * FROM products QUALIFY RANK() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3",
+  "ro": "SELECT * FROM products QUALIFY RANK() OVER (PARTITION BY category ORDER BY revenue DESC) <= 3"
+ },
+ "RANK deja huecos tras un empate (1, 1, 3, 4): con los valores 100, 100, 90, 80 el tercer valor distinto (80) queda fuera.": {
+  "en": "RANK leaves gaps after a tie (1, 1, 3, 4): with the values 100, 100, 90, 80 the third distinct value (80) is left out.",
+  "ro": "RANK lasă goluri după o egalitate (1, 1, 3, 4): cu valorile 100, 100, 90, 80 a treia valoare distinctă (80) rămâne în afară."
+ },
+ "SELECT * FROM products WHERE revenue IN (SELECT DISTINCT revenue FROM products ORDER BY revenue DESC LIMIT 3)": {
+  "es": "SELECT * FROM products WHERE revenue IN (SELECT DISTINCT revenue FROM products ORDER BY revenue DESC LIMIT 3)",
+  "ro": "SELECT * FROM products WHERE revenue IN (SELECT DISTINCT revenue FROM products ORDER BY revenue DESC LIMIT 3)"
+ },
+ "Toma los tres valores más altos de toda la tabla, no de cada categoría, y no usa ventana por categoría.": {
+  "en": "It takes the three highest values of the whole table, not of each category, and uses no per-category window.",
+  "ro": "Ia cele mai mari trei valori din tot tabelul, nu din fiecare categorie, și nu folosește o fereastră pe categorie."
+ },
+ "Top-N por grupo: DENSE_RANK vs RANK vs ROW_NUMBER con QUALIFY": {
+  "en": "Top-N per group: DENSE_RANK vs RANK vs ROW_NUMBER with QUALIFY",
+  "ro": "Top-N pe grup: DENSE_RANK vs RANK vs ROW_NUMBER cu QUALIFY"
+ },
+ "A query should return the orders of customers that are not in the blocked list, but it returns no rows even though most customers are not blocked. The blocked table contains one row with a NULL customer_id. What is the best fix?": {
+  "es": "Una consulta debe devolver los pedidos de clientes que no están en la lista de bloqueados, pero no devuelve ninguna fila aunque la mayoría de clientes no están bloqueados. La tabla blocked contiene una fila con customer_id NULL. ¿Cuál es la mejor corrección?",
+  "ro": "O interogare trebuie să returneze comenzile clienților care nu se află în lista de blocați, dar nu returnează niciun rând, deși majoritatea clienților nu sunt blocați. Tabelul blocked conține un rând cu customer_id NULL. Care este cea mai bună remediere?"
+ },
+ "Use a LEFT ANTI JOIN between orders and blocked on customer_id": {
+  "es": "Usar un LEFT ANTI JOIN entre orders y blocked por customer_id",
+  "ro": "Folosirea unui LEFT ANTI JOIN între orders și blocked pe customer_id"
+ },
+ "Correcta. Con un NULL en la subconsulta, NOT IN nunca da TRUE (resulta UNKNOWN) y no sale ninguna fila; el anti-join compara por igualdad y el NULL no coincide con nada.": {
+  "en": "Correct. With a NULL in the subquery, NOT IN never evaluates to TRUE (it is UNKNOWN) and no row comes out; the anti-join compares by equality and the NULL matches nothing.",
+  "ro": "Corect. Cu un NULL în subinterogare, NOT IN nu dă niciodată TRUE (rezultă UNKNOWN) și nu iese niciun rând; anti-join compară prin egalitate, iar NULL nu se potrivește cu nimic."
+ },
+ "Add DISTINCT to the subquery so the blocked list has no duplicates": {
+  "es": "Añadir DISTINCT a la subconsulta para que la lista de bloqueados no tenga duplicados",
+  "ro": "Adăugarea DISTINCT în subinterogare pentru ca lista de blocați să nu aibă duplicate"
+ },
+ "DISTINCT deja el NULL en el resultado, así que NOT IN sigue dando UNKNOWN para todas las filas.": {
+  "en": "DISTINCT leaves the NULL in the result, so NOT IN still gives UNKNOWN for every row.",
+  "ro": "DISTINCT lasă NULL în rezultat, deci NOT IN dă în continuare UNKNOWN pentru toate rândurile."
+ },
+ "Replace NOT IN with an INNER JOIN on customer_id and select the orders columns": {
+  "es": "Sustituir NOT IN por un INNER JOIN por customer_id y seleccionar las columnas de orders",
+  "ro": "Înlocuirea NOT IN cu un INNER JOIN pe customer_id și selectarea coloanelor din orders"
+ },
+ "Un inner join devuelve justo los pedidos de clientes bloqueados: lo contrario de lo que se pide.": {
+  "en": "An inner join returns exactly the orders of blocked customers, the opposite of what is asked.",
+  "ro": "Un inner join returnează exact comenzile clienților blocați, opusul a ceea ce se cere."
+ },
+ "Cast customer_id to STRING on both sides of the comparison": {
+  "es": "Convertir customer_id a STRING en ambos lados de la comparación",
+  "ro": "Conversia customer_id la STRING pe ambele părți ale comparației"
+ },
+ "El cast no elimina el NULL; la lógica de tres valores de NOT IN no cambia.": {
+  "en": "The cast does not remove the NULL; the three-valued logic of NOT IN does not change.",
+  "ro": "Conversia nu elimină NULL; logica cu trei valori a lui NOT IN nu se schimbă."
+ },
+ "NOT IN con NULL frente a LEFT ANTI JOIN": {
+  "en": "NOT IN with NULL versus LEFT ANTI JOIN",
+  "ro": "NOT IN cu NULL față de LEFT ANTI JOIN"
+ },
+ "A PySpark job joins orders to customers and then selects the join key. It raises an AnalysisException. What is the cause and the cleanest fix?": {
+  "es": "Un job de PySpark une orders con customers y luego selecciona la clave del join. Lanza una AnalysisException. ¿Cuál es la causa y la corrección más limpia?",
+  "ro": "Un job PySpark unește orders cu customers și apoi selectează cheia de join. Se aruncă o AnalysisException. Care este cauza și cea mai curată remediere?"
+ },
+ "customer_id is ambiguous; join on the column name (on=\"customer_id\") to keep one copy": {
+  "es": "customer_id es ambiguo; unir por el nombre de columna (on=\"customer_id\") para conservar una sola copia",
+  "ro": "customer_id este ambiguu; se unește după numele coloanei (on=\"customer_id\") pentru a păstra o singură copie"
+ },
+ "Correcta. Un join con expresión conserva las dos columnas customer_id y select(\"customer_id\") no sabe cuál elegir; unir por nombre de columna deja una sola.": {
+  "en": "Correct. A join with an expression keeps both customer_id columns and select(\"customer_id\") cannot pick one; joining on the column name leaves a single one.",
+  "ro": "Corect. Un join cu expresie păstrează ambele coloane customer_id, iar select(\"customer_id\") nu poate alege una; unirea după numele coloanei lasă una singură."
+ },
+ "The inner join type is not valid with an expression condition; use how=\"left\" instead": {
+  "es": "El tipo inner no es válido con una condición de expresión; usar how=\"left\"",
+  "ro": "Tipul inner nu este valid cu o condiție de tip expresie; se folosește how=\"left\""
+ },
+ "inner admite condiciones de expresión sin problema; cambiar a left no resuelve la ambigüedad de la columna.": {
+  "en": "inner works fine with an expression condition; switching to left does not solve the column ambiguity.",
+  "ro": "inner funcționează fără probleme cu o condiție de tip expresie; trecerea la left nu rezolvă ambiguitatea coloanei."
+ },
+ "The join produced a Cartesian product; add .repartition(\"customer_id\") before the join": {
+  "es": "El join produjo un producto cartesiano; añadir .repartition(\"customer_id\") antes del join",
+  "ro": "Join-ul a produs un produs cartezian; se adaugă .repartition(\"customer_id\") înaintea join-ului"
+ },
+ "La condición de igualdad evita el producto cartesiano, y repartition solo cambia la distribución física, no los nombres de columna.": {
+  "en": "The equality condition avoids a Cartesian product, and repartition only changes the physical distribution, not column names.",
+  "ro": "Condiția de egalitate evită produsul cartezian, iar repartition schimbă doar distribuția fizică, nu numele coloanelor."
+ },
+ "Spark cannot resolve the column until the DataFrames are cached; call orders.cache() first": {
+  "es": "Spark no puede resolver la columna hasta que los DataFrames están en caché; llamar antes a orders.cache()",
+  "ro": "Spark nu poate rezolva coloana până când DataFrame-urile sunt în cache; se apelează întâi orders.cache()"
+ },
+ "La resolución de nombres ocurre en el análisis del plan y no depende de la caché.": {
+  "en": "Name resolution happens when the plan is analysed and does not depend on caching.",
+  "ro": "Rezolvarea numelor are loc la analiza planului și nu depinde de cache."
+ },
+ "Join por nombre de columna y columnas ambiguas en PySpark": {
+  "en": "Joining on a column name and ambiguous columns in PySpark",
+  "ro": "Join după numele coloanei și coloane ambigue în PySpark"
+ },
+ "A join between a 2 TB fact table and a dimension table that is 40 MB after filters is slow because the fact table is shuffled. The dimension exceeds the default broadcast threshold. Which change most directly removes the shuffle of the fact table?": {
+  "es": "Un join entre una tabla de hechos de 2 TB y una dimensión de 40 MB tras los filtros es lento porque se hace shuffle de la tabla de hechos. La dimensión supera el umbral de broadcast por defecto. ¿Qué cambio elimina más directamente el shuffle de la tabla de hechos?",
+  "ro": "Un join între un tabel de fapte de 2 TB și o dimensiune de 40 MB după filtre este lent deoarece tabelul de fapte este redistribuit (shuffle). Dimensiunea depășește pragul implicit de broadcast. Ce schimbare elimină cel mai direct shuffle-ul tabelului de fapte?"
+ },
+ "Wrap the dimension in broadcast() or add a BROADCAST hint": {
+  "es": "Envolver la dimensión en broadcast() o añadir una pista BROADCAST",
+  "ro": "Încadrarea dimensiunii în broadcast() sau adăugarea unui hint BROADCAST"
+ },
+ "Correcta. Forzar el broadcast de la tabla pequeña la envía a cada ejecutor, y la tabla de hechos se une en su sitio sin shuffle.": {
+  "en": "Correct. Forcing the broadcast of the small table sends it to every executor, and the fact table is joined in place without a shuffle.",
+  "ro": "Corect. Forțarea broadcast-ului tabelului mic îl trimite la fiecare executor, iar tabelul de fapte este unit pe loc, fără shuffle."
+ },
+ "Increase spark.sql.shuffle.partitions to 4000 so tasks are smaller": {
+  "es": "Subir spark.sql.shuffle.partitions a 4000 para que las tareas sean más pequeñas",
+  "ro": "Creșterea spark.sql.shuffle.partitions la 4000 pentru ca sarcinile să fie mai mici"
+ },
+ "Más particiones reparten el shuffle en tareas más pequeñas pero no lo eliminan.": {
+  "en": "More partitions spread the shuffle over smaller tasks but do not remove it.",
+  "ro": "Mai multe partiții distribuie shuffle-ul în sarcini mai mici, dar nu îl elimină."
+ },
+ "Broadcast the fact table instead of the dimension": {
+  "es": "Hacer broadcast de la tabla de hechos en lugar de la dimensión",
+  "ro": "Broadcast pentru tabelul de fapte în loc de dimensiune"
+ },
+ "Difundir 2 TB agotaría la memoria; se difunde siempre la tabla pequeña.": {
+  "en": "Broadcasting 2 TB would exhaust memory; the small table is the one that gets broadcast.",
+  "ro": "Un broadcast de 2 TB ar epuiza memoria; se transmite întotdeauna tabelul mic."
+ },
+ "Repartition both tables by the join key before the join": {
+  "es": "Reparticionar ambas tablas por la clave del join antes del join",
+  "ro": "Repartiționarea ambelor tabele după cheia de join înainte de join"
+ },
+ "Ese repartition es un shuffle explícito de las dos tablas, justo lo que se quiere evitar.": {
+  "en": "That repartition is an explicit shuffle of both tables, exactly what should be avoided.",
+  "ro": "Acea repartiționare este un shuffle explicit al ambelor tabele, exact ce trebuie evitat."
+ },
+ "Broadcast join de la tabla pequeña para evitar el shuffle": {
+  "en": "Broadcast join of the small table to avoid the shuffle",
+  "ro": "Broadcast join al tabelului mic pentru a evita shuffle-ul"
+ },
+ "A sort-merge join stage has one task that processes a single hot customer_id key for 40 minutes while the other tasks finish in seconds. With adaptive query execution (AQE) enabled, how does Spark mitigate this at runtime?": {
+  "es": "Una etapa de sort-merge join tiene una tarea que procesa una única clave customer_id muy frecuente durante 40 minutos mientras las demás terminan en segundos. Con la ejecución adaptativa de consultas (AQE) activada, ¿cómo lo mitiga Spark en tiempo de ejecución?",
+  "ro": "O etapă de sort-merge join are o sarcină care procesează timp de 40 de minute o singură cheie customer_id foarte frecventă, în timp ce celelalte sarcini se termină în secunde. Cu execuția adaptivă a interogărilor (AQE) activată, cum atenuează Spark problema în timpul rulării?"
+ },
+ "It splits the skewed shuffle partition into smaller sub-partitions and joins each one": {
+  "es": "Divide la partición de shuffle con skew en subparticiones más pequeñas y une cada una",
+  "ro": "Împarte partiția de shuffle înclinată în sub-partiții mai mici și unește fiecare"
+ },
+ "Correcta. La optimización de skew join de AQE detecta particiones desproporcionadas tras el shuffle y las divide, de modo que varias tareas se reparten la clave caliente.": {
+  "en": "Correct. AQE's skew join optimisation detects disproportionately large partitions after the shuffle and splits them, so several tasks share the hot key.",
+  "ro": "Corect. Optimizarea skew join din AQE detectează partițiile disproporționat de mari după shuffle și le împarte, astfel încât mai multe sarcini își împart cheia fierbinte."
+ },
+ "It adds a random salt column to the join key and rewrites the query automatically before execution": {
+  "es": "Añade una columna de sal aleatoria a la clave del join y reescribe la consulta automáticamente antes de ejecutarla",
+  "ro": "Adaugă o coloană aleatoare de salt la cheia de join și rescrie interogarea automat înainte de execuție"
+ },
+ "El salting es una técnica manual que cambia las claves y el esquema; AQE divide particiones sin reescribir claves.": {
+  "en": "Salting is a manual technique that changes keys and schema; AQE splits partitions without rewriting keys.",
+  "ro": "Salting este o tehnică manuală care schimbă cheile și schema; AQE împarte partițiile fără să rescrie cheile."
+ },
+ "It raises spark.sql.shuffle.partitions permanently for the cluster, so every later query is faster": {
+  "es": "Sube spark.sql.shuffle.partitions de forma permanente para el clúster, de modo que toda consulta posterior es más rápida",
+  "ro": "Crește permanent spark.sql.shuffle.partitions pentru cluster, astfel încât orice interogare ulterioară este mai rapidă"
+ },
+ "AQE reajusta el plan de la consulta en curso a partir de estadísticas en tiempo de ejecución; no modifica la configuración global.": {
+  "en": "AQE re-optimises the plan of the running query from runtime statistics; it does not change global configuration.",
+  "ro": "AQE reoptimizează planul interogării în curs pe baza statisticilor din timpul rulării; nu modifică configurația globală."
+ },
+ "It switches the join to a broadcast of the larger side to avoid the skew": {
+  "es": "Cambia el join a un broadcast del lado más grande para evitar el sesgo",
+  "ro": "Schimbă join-ul într-un broadcast al părții mai mari pentru a evita înclinarea"
+ },
+ "AQE solo puede difundir el lado pequeño; difundir el lado grande no es una estrategia válida.": {
+  "en": "AQE can only broadcast the small side; broadcasting the large side is not a valid strategy.",
+  "ro": "AQE poate transmite doar partea mică; broadcast-ul părții mari nu este o strategie validă."
+ },
+ "AQE: tratamiento automático del skew en joins": {
+  "en": "AQE: automatic skew handling in joins",
+  "ro": "AQE: tratarea automată a skew-ului în join-uri"
+ },
+ "A table promos has a discount column with the values 10, NULL, 20, NULL. What does this query return?": {
+  "es": "Una tabla promos tiene una columna discount con los valores 10, NULL, 20, NULL. ¿Qué devuelve esta consulta?",
+  "ro": "Un tabel promos are o coloană discount cu valorile 10, NULL, 20, NULL. Ce returnează această interogare?"
+ },
+ "a = 4, b = 2, c = 15.0": {
+  "es": "a = 4, b = 2, c = 15.0",
+  "ro": "a = 4, b = 2, c = 15.0"
+ },
+ "Correcta. COUNT(*) cuenta filas; COUNT(discount) y AVG(discount) ignoran los NULL: hay 2 valores y (10 + 20) / 2 = 15.": {
+  "en": "Correct. COUNT(*) counts rows; COUNT(discount) and AVG(discount) ignore NULLs: there are 2 values and (10 + 20) / 2 = 15.",
+  "ro": "Corect. COUNT(*) numără rânduri; COUNT(discount) și AVG(discount) ignoră NULL: sunt 2 valori și (10 + 20) / 2 = 15."
+ },
+ "a = 4, b = 4, c = 7.5": {
+  "es": "a = 4, b = 4, c = 7.5",
+  "ro": "a = 4, b = 4, c = 7.5"
+ },
+ "COUNT(discount) no cuenta los NULL, y AVG tampoco los trata como ceros.": {
+  "en": "COUNT(discount) does not count NULLs, and AVG does not treat them as zeros.",
+  "ro": "COUNT(discount) nu numără NULL, iar AVG nu îi tratează ca zerouri."
+ },
+ "a = 2, b = 2, c = 15.0": {
+  "es": "a = 2, b = 2, c = 15.0",
+  "ro": "a = 2, b = 2, c = 15.0"
+ },
+ "COUNT(*) cuenta todas las filas, incluidas las que tienen NULL: es 4.": {
+  "en": "COUNT(*) counts every row, including those with NULL: it is 4.",
+  "ro": "COUNT(*) numără toate rândurile, inclusiv cele cu NULL: este 4."
+ },
+ "a = 4, b = 2, c = 7.5": {
+  "es": "a = 4, b = 2, c = 7.5",
+  "ro": "a = 4, b = 2, c = 7.5"
+ },
+ "AVG ignora los NULL y divide entre 2, no entre 4, por lo que da 15.0.": {
+  "en": "AVG ignores NULLs and divides by 2, not by 4, so it gives 15.0.",
+  "ro": "AVG ignoră NULL și împarte la 2, nu la 4, deci dă 15.0."
+ },
+ "Agregaciones y NULL: COUNT(*) frente a COUNT(col) y AVG": {
+  "en": "Aggregates and NULL: COUNT(*) versus COUNT(col) and AVG",
+  "ro": "Agregări și NULL: COUNT(*) față de COUNT(col) și AVG"
+ },
+ "Clicks are sessionized with a 30-minute inactivity rule. For one user with clicks at 09:00, 09:10, 10:00 and 10:05, which session_id values does the query produce, in that order?": {
+  "es": "Los clics se sesionizan con una regla de 30 minutos de inactividad. Para un usuario con clics a las 09:00, 09:10, 10:00 y 10:05, ¿qué valores de session_id produce la consulta, en ese orden?",
+  "ro": "Clic-urile sunt împărțite în sesiuni cu o regulă de 30 de minute de inactivitate. Pentru un utilizator cu clic-uri la 09:00, 09:10, 10:00 și 10:05, ce valori session_id produce interogarea, în această ordine?"
+ },
+ "0, 0, 1, 1": {
+  "es": "0, 0, 1, 1",
+  "ro": "0, 0, 1, 1"
+ },
+ "Correcta. La primera fila tiene LAG NULL, la condición es NULL y el CASE cae en ELSE 0; solo 10:00 supera 09:10 + 30 min y abre sesión, y la suma acumulada da 0, 0, 1, 1.": {
+  "en": "Correct. The first row has a NULL LAG, the condition is NULL and the CASE falls to ELSE 0; only 10:00 exceeds 09:10 + 30 min and opens a session, and the running sum gives 0, 0, 1, 1.",
+  "ro": "Corect. Primul rând are LAG NULL, condiția este NULL și CASE cade pe ELSE 0; doar 10:00 depășește 09:10 + 30 min și deschide o sesiune, iar suma cumulată dă 0, 0, 1, 1."
+ },
+ "NULL, 0, 1, 1": {
+  "es": "NULL, 0, 1, 1",
+  "ro": "NULL, 0, 1, 1"
+ },
+ "El CASE tiene ELSE 0, así que el flag de la primera fila es 0 y no NULL.": {
+  "en": "The CASE has ELSE 0, so the flag of the first row is 0, not NULL.",
+  "ro": "CASE are ELSE 0, deci indicatorul primului rând este 0, nu NULL."
+ },
+ "1, 1, 2, 2": {
+  "es": "1, 1, 2, 2",
+  "ro": "1, 1, 2, 2"
+ },
+ "Eso numeraría desde 1 contando la primera fila como inicio de sesión, pero el CASE da 0 en ella.": {
+  "en": "That would number from 1 counting the first row as a session start, but the CASE gives 0 for it.",
+  "ro": "Asta ar număra de la 1, considerând primul rând început de sesiune, dar CASE dă 0 pentru el."
+ },
+ "0, 0, 1, 2": {
+  "es": "0, 0, 1, 2",
+  "ro": "0, 0, 1, 2"
+ },
+ "10:05 solo está 5 minutos después de 10:00, así que su flag es 0 y no abre otra sesión.": {
+  "en": "10:05 is only 5 minutes after 10:00, so its flag is 0 and it does not open another session.",
+  "ro": "10:05 este la doar 5 minute după 10:00, deci indicatorul lui este 0 și nu deschide altă sesiune."
+ },
+ "Sesionización con LAG y SUM acumulada": {
+  "en": "Sessionization with LAG and a running SUM",
+  "ro": "Sesionizare cu LAG și SUM cumulat"
+ },
+ "A VARIANT column holds the JSON {\"id\": 1, \"coupon\": null}. What does this query return?": {
+  "es": "Una columna VARIANT contiene el JSON {\"id\": 1, \"coupon\": null}. ¿Qué devuelve esta consulta?",
+  "ro": "O coloană VARIANT conține JSON-ul {\"id\": 1, \"coupon\": null}. Ce returnează această interogare?"
+ },
+ "a = true, b = false, c = true": {
+  "es": "a = true, b = false, c = true",
+  "ro": "a = true, b = false, c = true"
+ },
+ "Correcta. Un null JSON es un NULL codificado en el VARIANT: is_variant_null da true e IS NULL da false; una ruta inexistente (region) da un NULL SQL y IS NULL da true.": {
+  "en": "Correct. A JSON null is a NULL encoded inside the VARIANT: is_variant_null gives true and IS NULL gives false; a missing path (region) gives a SQL NULL and IS NULL gives true.",
+  "ro": "Corect. Un null JSON este un NULL codificat în VARIANT: is_variant_null dă true, iar IS NULL dă false; o cale inexistentă (region) dă un NULL SQL și IS NULL dă true."
+ },
+ "a = true, b = true, c = true": {
+  "es": "a = true, b = true, c = true",
+  "ro": "a = true, b = true, c = true"
+ },
+ "El null JSON está codificado como valor VARIANT, no como NULL SQL, así que v:coupon IS NULL da false.": {
+  "en": "The JSON null is encoded as a VARIANT value, not as a SQL NULL, so v:coupon IS NULL gives false.",
+  "ro": "Null-ul JSON este codificat ca valoare VARIANT, nu ca NULL SQL, deci v:coupon IS NULL dă false."
+ },
+ "a = false, b = true, c = true": {
+  "es": "a = false, b = true, c = true",
+  "ro": "a = false, b = true, c = true"
+ },
+ "is_variant_null detecta justo el null JSON codificado, así que a es true y b es false.": {
+  "en": "is_variant_null detects exactly the encoded JSON null, so a is true and b is false.",
+  "ro": "is_variant_null detectează exact null-ul JSON codificat, deci a este true și b este false."
+ },
+ "a = true, b = false, c = false": {
+  "es": "a = true, b = false, c = false",
+  "ro": "a = true, b = false, c = false"
+ },
+ "Una ruta que no existe devuelve un NULL SQL (de tipo VARIANT), por lo que v:region IS NULL es true.": {
+  "en": "A path that does not exist returns a SQL NULL (of type VARIANT), so v:region IS NULL is true.",
+  "ro": "O cale care nu există returnează un NULL SQL (de tip VARIANT), deci v:region IS NULL este true."
+ },
+ "VARIANT: null JSON frente a ruta inexistente (is_variant_null)": {
+  "en": "VARIANT: JSON null versus a missing path (is_variant_null)",
+  "ro": "VARIANT: null JSON față de o cale inexistentă (is_variant_null)"
+ },
+ "A query groups events by a field of a VARIANT column and fails at analysis time. What is the problem and the fix?": {
+  "es": "Una consulta agrupa eventos por un campo de una columna VARIANT y falla en el análisis. ¿Cuál es el problema y la corrección?",
+  "ro": "O interogare grupează evenimente după un câmp dintr-o coloană VARIANT și eșuează la analiză. Care este problema și remedierea?"
+ },
+ "A VARIANT value cannot be used for grouping; cast the field, for example payload:country::string, in SELECT and GROUP BY": {
+  "es": "Un valor VARIANT no se puede usar para agrupar; castear el campo, por ejemplo payload:country::string, en SELECT y GROUP BY",
+  "ro": "O valoare VARIANT nu poate fi folosită pentru grupare; se face cast câmpului, de exemplu payload:country::string, în SELECT și GROUP BY"
+ },
+ "Correcta. payload:country devuelve un VARIANT, y VARIANT no admite comparaciones, agrupaciones ni ordenaciones; con :: se convierte a un tipo concreto agrupable.": {
+  "en": "Correct. payload:country returns a VARIANT, and VARIANT does not support comparisons, grouping or ordering; :: converts it to a concrete groupable type.",
+  "ro": "Corect. payload:country returnează un VARIANT, iar VARIANT nu acceptă comparații, grupări sau sortări; :: îl convertește la un tip concret care poate fi grupat."
+ },
+ "The field is missing from the table schema; run schema_of_variant and ALTER TABLE ADD COLUMN country first": {
+  "es": "El campo no está en el esquema de la tabla; ejecutar schema_of_variant y ALTER TABLE ADD COLUMN country antes",
+  "ro": "Câmpul lipsește din schema tabelului; se rulează întâi schema_of_variant și ALTER TABLE ADD COLUMN country"
+ },
+ "Los campos de un VARIANT no se declaran en el esquema de la tabla; se acceden por ruta sin ningún ALTER.": {
+  "en": "The fields of a VARIANT are not declared in the table schema; they are read by path with no ALTER needed.",
+  "ro": "Câmpurile unui VARIANT nu sunt declarate în schema tabelului; se accesează prin cale, fără niciun ALTER."
+ },
+ "The colon operator is not valid in GROUP BY; use payload.country with dot notation there": {
+  "es": "El operador dos puntos no es válido en GROUP BY; usar payload.country con notación de punto",
+  "ro": "Operatorul două puncte nu este valid în GROUP BY; se folosește payload.country cu notație cu punct"
+ },
+ "La notación con punto es para STRUCT; en VARIANT el acceso a campos se hace con :, también en GROUP BY.": {
+  "en": "Dot notation is for STRUCT; in VARIANT fields are read with :, also in GROUP BY.",
+  "ro": "Notația cu punct este pentru STRUCT; în VARIANT câmpurile se citesc cu :, și în GROUP BY."
+ },
+ "Add the field to the table's partition columns before grouping on it": {
+  "es": "Añadir el campo a las columnas de partición de la tabla antes de agrupar por él",
+  "ro": "Adăugarea câmpului la coloanele de partiționare ale tabelului înainte de grupare"
+ },
+ "Un VARIANT no puede ser clave de partición, y agrupar por un campo no exige que esté particionado.": {
+  "en": "A VARIANT cannot be a partition key, and grouping by a field does not require it to be partitioned.",
+  "ro": "Un VARIANT nu poate fi cheie de partiționare, iar gruparea după un câmp nu cere ca acesta să fie partiționat."
+ },
+ "VARIANT no se puede agrupar ni comparar: castear el campo": {
+  "en": "VARIANT cannot be grouped or compared: cast the field",
+  "ro": "VARIANT nu poate fi grupat sau comparat: se face cast câmpului"
+ },
+ "Order 5 has items [{\"sku\": \"A\"}, {\"sku\": \"B\"}] and order 6 has items []. What does this query return?": {
+  "es": "El pedido 5 tiene items [{\"sku\": \"A\"}, {\"sku\": \"B\"}] y el pedido 6 tiene items []. ¿Qué devuelve esta consulta?",
+  "ro": "Comanda 5 are items [{\"sku\": \"A\"}, {\"sku\": \"B\"}], iar comanda 6 are items []. Ce returnează această interogare?"
+ },
+ "Two rows for order 5 (pos 0 with A, pos 1 with B) and no row for order 6": {
+  "es": "Dos filas para el pedido 5 (pos 0 con A, pos 1 con B) y ninguna para el pedido 6",
+  "ro": "Două rânduri pentru comanda 5 (pos 0 cu A, pos 1 cu B) și niciun rând pentru comanda 6"
+ },
+ "Correcta. variant_explode genera una fila por elemento del array, con pos desde 0; un array vacío no produce filas (para conservarlo existe variant_explode_outer).": {
+  "en": "Correct. variant_explode produces one row per array element, with pos starting at 0; an empty array produces no rows (variant_explode_outer exists to keep it).",
+  "ro": "Corect. variant_explode produce un rând pe element al array-ului, cu pos începând de la 0; un array gol nu produce rânduri (variant_explode_outer există pentru a-l păstra)."
+ },
+ "Two rows for order 5 and one row for order 6 with NULL pos and NULL sku": {
+  "es": "Dos filas para el pedido 5 y una fila para el pedido 6 con pos y sku NULL",
+  "ro": "Două rânduri pentru comanda 5 și un rând pentru comanda 6 cu pos și sku NULL"
+ },
+ "Esa fila de NULL la produce variant_explode_outer; variant_explode omite los arrays vacíos.": {
+  "en": "That row of NULLs is produced by variant_explode_outer; variant_explode skips empty arrays.",
+  "ro": "Acel rând cu NULL este produs de variant_explode_outer; variant_explode omite array-urile goale."
+ },
+ "One row per order, with sku as an array of strings": {
+  "es": "Una fila por pedido, con sku como array de cadenas",
+  "ro": "Un rând pe comandă, cu sku ca array de șiruri"
+ },
+ "variant_explode expande el array en varias filas; no agrega ni devuelve arrays.": {
+  "en": "variant_explode expands the array into several rows; it does not aggregate or return arrays.",
+  "ro": "variant_explode extinde array-ul în mai multe rânduri; nu agregă și nu returnează array-uri."
+ },
+ "An error, because variant_explode accepts only a VARIANT object and not an array": {
+  "es": "Un error, porque variant_explode solo acepta un objeto VARIANT y no un array",
+  "ro": "O eroare, deoarece variant_explode acceptă doar un obiect VARIANT, nu un array"
+ },
+ "variant_explode acepta tanto un objeto VARIANT como un array VARIANT.": {
+  "en": "variant_explode accepts both a VARIANT object and a VARIANT array.",
+  "ro": "variant_explode acceptă atât un obiect VARIANT, cât și un array VARIANT."
+ },
+ "variant_explode: una fila por elemento y arrays vacíos": {
+  "en": "variant_explode: one row per element and empty arrays",
+  "ro": "variant_explode: un rând pe element și array-uri goale"
+ },
+ "A bronze table stores raw events as STRING JSON. A silver step must expose them as VARIANT, keep running when a few records contain broken JSON, and let the team review those records later. What should the engineer do?": {
+  "es": "Una tabla bronze guarda eventos crudos como JSON en STRING. Un paso silver debe exponerlos como VARIANT, seguir ejecutándose cuando unos pocos registros traen JSON roto y permitir al equipo revisarlos después. ¿Qué debe hacer el ingeniero?",
+  "ro": "Un tabel bronze stochează evenimente brute ca JSON în STRING. Un pas silver trebuie să le expună ca VARIANT, să continue să ruleze când câteva înregistrări conțin JSON defect și să permită echipei să le revizuiască ulterior. Ce trebuie să facă inginerul?"
+ },
+ "Use try_parse_json(raw_json) and send rows with a NULL result but non-NULL raw_json to review": {
+  "es": "Usar try_parse_json(raw_json) y enviar a revisión las filas con resultado NULL pero raw_json no NULL",
+  "ro": "Folosirea try_parse_json(raw_json) și trimiterea la revizuire a rândurilor cu rezultat NULL, dar raw_json non-NULL"
+ },
+ "Correcta. try_parse_json devuelve NULL con JSON inválido en lugar de fallar, y comparar con raw_json permite aislar los registros rotos sin perderlos.": {
+  "en": "Correct. try_parse_json returns NULL for invalid JSON instead of failing, and comparing with raw_json isolates the broken records without losing them.",
+  "ro": "Corect. try_parse_json returnează NULL pentru JSON invalid în loc să eșueze, iar compararea cu raw_json izolează înregistrările defecte fără a le pierde."
+ },
+ "Use parse_json(raw_json) and add an expect_or_drop expectation on the result": {
+  "es": "Usar parse_json(raw_json) y añadir una expectativa expect_or_drop sobre el resultado",
+  "ro": "Folosirea parse_json(raw_json) și adăugarea unei expectații expect_or_drop pe rezultat"
+ },
+ "parse_json lanza un error ante JSON inválido: la expectativa nunca llega a evaluarse y la actualización falla.": {
+  "en": "parse_json raises an error on invalid JSON: the expectation is never evaluated and the update fails.",
+  "ro": "parse_json aruncă o eroare la JSON invalid: expectația nu ajunge să fie evaluată și actualizarea eșuează."
+ },
+ "Filter with raw_json LIKE '{%}' before calling parse_json": {
+  "es": "Filtrar con raw_json LIKE '{%}' antes de llamar a parse_json",
+  "ro": "Filtrarea cu raw_json LIKE '{%}' înainte de a apela parse_json"
+ },
+ "Una comprobación textual no valida el JSON (comas, comillas, llaves sin cerrar) y parse_json seguiría fallando, además de perder los registros.": {
+  "en": "A text check does not validate JSON (commas, quotes, unclosed braces), so parse_json would still fail, and the records would also be lost.",
+  "ro": "O verificare textuală nu validează JSON-ul (virgule, ghilimele, acolade neînchise), deci parse_json ar continua să eșueze, iar înregistrările s-ar pierde."
+ },
+ "Read the column with from_json and a STRUCT schema inferred from a sample of 1,000 records, then drop unparsed rows": {
+  "es": "Leer la columna con from_json y un esquema STRUCT inferido de una muestra de 1000 registros, y descartar las filas sin parsear",
+  "ro": "Citirea coloanei cu from_json și o schemă STRUCT dedusă dintr-un eșantion de 1000 de înregistrări, apoi eliminarea rândurilor neparsate"
+ },
+ "Fija un esquema rígido: los campos nuevos se pierden, justo lo que VARIANT evita, y no resuelve la revisión de registros rotos.": {
+  "en": "It fixes a rigid schema: new fields are lost, exactly what VARIANT avoids, and it does not handle reviewing the broken records.",
+  "ro": "Fixează o schemă rigidă: câmpurile noi se pierd, exact ce evită VARIANT, și nu rezolvă revizuirea înregistrărilor defecte."
+ },
+ "try_parse_json para convertir STRING a VARIANT sin romper el lote": {
+  "en": "try_parse_json to turn STRING into VARIANT without breaking the batch",
+  "ro": "try_parse_json pentru a transforma STRING în VARIANT fără a întrerupe lotul"
+ },
+ "A VARIANT payload contains a key named \"order.id\" with a literal dot, plus a nested object: {\"order.id\": \"A-17\", \"order\": {\"id\": \"B-99\"}}. Which expression returns A-17 as a STRING?": {
+  "es": "Un payload VARIANT contiene una clave llamada \"order.id\" con un punto literal, además de un objeto anidado: {\"order.id\": \"A-17\", \"order\": {\"id\": \"B-99\"}}. ¿Qué expresión devuelve A-17 como STRING?",
+  "ro": "Un payload VARIANT conține o cheie numită \"order.id\" cu un punct literal, plus un obiect imbricat: {\"order.id\": \"A-17\", \"order\": {\"id\": \"B-99\"}}. Care expresie returnează A-17 ca STRING?"
+ },
+ "payload:['order.id']::string": {
+  "es": "payload:['order.id']::string",
+  "ro": "payload:['order.id']::string"
+ },
+ "Correcta. La sintaxis ['campo'] escapa cualquier carácter especial del nombre, incluido el punto, y devuelve la clave literal \"order.id\".": {
+  "en": "Correct. The ['field'] syntax escapes any special character in the name, including the dot, and returns the literal key \"order.id\".",
+  "ro": "Corect. Sintaxa ['câmp'] escapează orice caracter special din nume, inclusiv punctul, și returnează cheia literală \"order.id\"."
+ },
+ "payload:order.id::string": {
+  "es": "payload:order.id::string",
+  "ro": "payload:order.id::string"
+ },
+ "Navega al objeto order y luego a su campo id: devuelve B-99.": {
+  "en": "It navigates to the order object and then to its id field: it returns B-99.",
+  "ro": "Navighează la obiectul order și apoi la câmpul id: returnează B-99."
+ },
+ "payload:`order.id`::string": {
+  "es": "payload:`order.id`::string",
+  "ro": "payload:`order.id`::string"
+ },
+ "Los backticks escapan espacios y dos puntos, pero no los puntos: el resultado es NULL.": {
+  "en": "Backticks escape spaces and colons, but not periods: the result is NULL.",
+  "ro": "Backtick-urile escapează spații și două puncte, dar nu puncte: rezultatul este NULL."
+ },
+ "variant_get(payload, '$.order.id', 'string')": {
+  "es": "variant_get(payload, '$.order.id', 'string')",
+  "ro": "variant_get(payload, '$.order.id', 'string')"
+ },
+ "La ruta $.order.id es la anidada, así que devuelve B-99; para la clave con punto haría falta $['order.id'].": {
+  "en": "The path $.order.id is the nested one, so it returns B-99; the dotted key would need $['order.id'].",
+  "ro": "Calea $.order.id este cea imbricată, deci returnează B-99; pentru cheia cu punct ar fi nevoie de $['order.id']."
+ },
+ "VARIANT: escapar claves con caracteres especiales con :['clave']": {
+  "en": "VARIANT: escaping keys with special characters using :['key']",
+  "ro": "VARIANT: escaparea cheilor cu caractere speciale folosind :['cheie']"
+ },
+ "Clickstream events arrive as JSON whose attributes change every few weeks as product teams add fields. Analysts need fast filters on individual fields without maintaining a schema. Which storage choice fits best?": {
+  "es": "Los eventos de clickstream llegan como JSON cuyos atributos cambian cada pocas semanas porque los equipos de producto añaden campos. Los analistas necesitan filtros rápidos sobre campos individuales sin mantener un esquema. ¿Qué opción de almacenamiento encaja mejor?",
+  "ro": "Evenimentele de clickstream sosesc ca JSON ale cărui atribute se schimbă la câteva săptămâni, pe măsură ce echipele de produs adaugă câmpuri. Analiștii au nevoie de filtre rapide pe câmpuri individuale fără a întreține o schemă. Ce opțiune de stocare se potrivește cel mai bine?"
+ },
+ "A VARIANT column loaded with parse_json, queried by path": {
+  "es": "Una columna VARIANT cargada con parse_json y consultada por ruta",
+  "ro": "O coloană VARIANT încărcată cu parse_json și interogată prin cale"
+ },
+ "Correcta. VARIANT guarda el JSON en un formato binario eficiente, admite campos cambiantes sin esquema fijo y se consulta rápido con rutas como payload:campo.": {
+  "en": "Correct. VARIANT stores JSON in an efficient binary format, handles changing fields without a fixed schema and is queried quickly with paths such as payload:field.",
+  "ro": "Corect. VARIANT stochează JSON într-un format binar eficient, acceptă câmpuri variabile fără schemă fixă și se interoghează rapid cu căi precum payload:câmp."
+ },
+ "A STRING column queried with get_json_object in every query": {
+  "es": "Una columna STRING consultada con get_json_object en cada consulta",
+  "ro": "O coloană STRING interogată cu get_json_object în fiecare interogare"
+ },
+ "Funciona sin esquema, pero reanaliza el texto JSON en cada consulta y es más lento; VARIANT evita ese coste.": {
+  "en": "It works without a schema, but it re-parses the JSON text on every query and is slower; VARIANT avoids that cost.",
+  "ro": "Funcționează fără schemă, dar reanalizează textul JSON la fiecare interogare și este mai lent; VARIANT evită acest cost."
+ },
+ "A STRUCT column whose schema is altered for every new field": {
+  "es": "Una columna STRUCT cuyo esquema se modifica con cada campo nuevo",
+  "ro": "O coloană STRUCT a cărei schemă se modifică pentru fiecare câmp nou"
+ },
+ "Exige mantenimiento continuo del esquema, justo lo que se quiere evitar.": {
+  "en": "It requires continuous schema maintenance, exactly what should be avoided.",
+  "ro": "Necesită întreținere continuă a schemei, exact ce trebuie evitat."
+ },
+ "A MAP<STRING, STRING> column with every value stored as text": {
+  "es": "Una columna MAP<STRING, STRING> con cada valor guardado como texto",
+  "ro": "O coloană MAP<STRING, STRING> cu fiecare valoare stocată ca text"
+ },
+ "Pierde los tipos y la anidación; hay que hacer casts y parseos manuales en cada consulta.": {
+  "en": "It loses types and nesting; every query needs manual casts and parsing.",
+  "ro": "Pierde tipurile și imbricarea; fiecare interogare cere cast-uri și parsări manuale."
+ },
+ "Cuándo usar VARIANT para JSON de forma variable": {
+  "en": "When to use VARIANT for JSON of variable shape",
+  "ro": "Când se folosește VARIANT pentru JSON cu formă variabilă"
+ },
+ "A team wants one combined list of every field and type that appears across today's events in a VARIANT column, to plan a silver model. Which query does this?": {
+  "es": "Un equipo quiere una lista combinada de todos los campos y tipos que aparecen en los eventos de hoy en una columna VARIANT, para planificar un modelo silver. ¿Qué consulta lo hace?",
+  "ro": "O echipă vrea o listă combinată cu toate câmpurile și tipurile care apar în evenimentele de azi dintr-o coloană VARIANT, pentru a planifica un model silver. Ce interogare face asta?"
+ },
+ "SELECT schema_of_variant_agg(payload) FROM bronze.events WHERE event_date = current_date()": {
+  "es": "SELECT schema_of_variant_agg(payload) FROM bronze.events WHERE event_date = current_date()",
+  "ro": "SELECT schema_of_variant_agg(payload) FROM bronze.events WHERE event_date = current_date()"
+ },
+ "Correcta. schema_of_variant_agg es una función de agregación que combina los esquemas de todos los valores del grupo en uno solo.": {
+  "en": "Correct. schema_of_variant_agg is an aggregate function that merges the schemas of all values in the group into one.",
+  "ro": "Corect. schema_of_variant_agg este o funcție de agregare care combină schemele tuturor valorilor din grup într-una singură."
+ },
+ "SELECT schema_of_variant(payload) FROM bronze.events WHERE event_date = current_date()": {
+  "es": "SELECT schema_of_variant(payload) FROM bronze.events WHERE event_date = current_date()",
+  "ro": "SELECT schema_of_variant(payload) FROM bronze.events WHERE event_date = current_date()"
+ },
+ "schema_of_variant devuelve el esquema de cada valor individual, una fila por evento, sin combinarlos.": {
+  "en": "schema_of_variant returns the schema of each individual value, one row per event, without merging them.",
+  "ro": "schema_of_variant returnează schema fiecărei valori individuale, un rând pe eveniment, fără a le combina."
+ },
+ "DESCRIBE TABLE bronze.events": {
+  "es": "DESCRIBE TABLE bronze.events",
+  "ro": "DESCRIBE TABLE bronze.events"
+ },
+ "Solo muestra que la columna es de tipo VARIANT; no lista los campos del contenido.": {
+  "en": "It only shows that the column is of type VARIANT; it does not list the fields of its content.",
+  "ro": "Arată doar că tipul coloanei este VARIANT; nu listează câmpurile conținutului."
+ },
+ "SELECT DISTINCT typeof(payload) FROM bronze.events WHERE event_date = current_date()": {
+  "es": "SELECT DISTINCT typeof(payload) FROM bronze.events WHERE event_date = current_date()",
+  "ro": "SELECT DISTINCT typeof(payload) FROM bronze.events WHERE event_date = current_date()"
+ },
+ "typeof devuelve el nombre del tipo (variant), no los campos ni sus tipos.": {
+  "en": "typeof returns the type name (variant), not the fields or their types.",
+  "ro": "typeof returnează numele tipului (variant), nu câmpurile sau tipurile lor."
+ },
+ "schema_of_variant_agg para descubrir el esquema combinado": {
+  "en": "schema_of_variant_agg to discover the combined schema",
+  "ro": "schema_of_variant_agg pentru a descoperi schema combinată"
+ },
+ "A batch job calls ai_query on a foundation model endpoint and must cap every response at 50 tokens with a temperature of 0.2. Where are these settings passed?": {
+  "es": "Un job batch llama a ai_query sobre un endpoint de modelo fundacional y debe limitar cada respuesta a 50 tokens con una temperatura de 0.2. ¿Dónde se pasan estos ajustes?",
+  "ro": "Un job batch apelează ai_query pe un endpoint de model fundamental și trebuie să limiteze fiecare răspuns la 50 de tokeni cu o temperatură de 0.2. Unde se transmit aceste setări?"
+ },
+ "In modelParameters, for example named_struct('max_tokens', 50, 'temperature', 0.2)": {
+  "es": "En modelParameters, por ejemplo named_struct('max_tokens', 50, 'temperature', 0.2)",
+  "ro": "În modelParameters, de exemplu named_struct('max_tokens', 50, 'temperature', 0.2)"
+ },
+ "Correcta. modelParameters es un struct de parámetros de generación (max_tokens, temperature...) que deben ser constantes, no dependientes de los datos.": {
+  "en": "Correct. modelParameters is a struct of generation parameters (max_tokens, temperature...) that must be constants, not data dependent.",
+  "ro": "Corect. modelParameters este un struct cu parametri de generare (max_tokens, temperature...) care trebuie să fie constante, nu dependente de date."
+ },
+ "In responseFormat, which defines the generation limits and sampling settings": {
+  "es": "En responseFormat, que define los límites de generación y el muestreo",
+  "ro": "În responseFormat, care definește limitele de generare și eșantionarea"
+ },
+ "responseFormat define el formato de salida (texto, objeto JSON o esquema), no los límites de generación.": {
+  "en": "responseFormat defines the output format (text, JSON object or schema), not the generation limits.",
+  "ro": "responseFormat definește formatul de ieșire (text, obiect JSON sau schemă), nu limitele de generare."
+ },
+ "As extra fields of the request, for example named_struct('prompt', body, 'max_tokens', 50)": {
+  "es": "Como campos extra de la request, por ejemplo named_struct('prompt', body, 'max_tokens', 50)",
+  "ro": "Ca și câmpuri suplimentare ale request-ului, de exemplu named_struct('prompt', body, 'max_tokens', 50)"
+ },
+ "Para un endpoint de modelos fundacionales la request debe ser un STRING; los parámetros del modelo van en modelParameters.": {
+  "en": "For a foundation model endpoint the request must be a STRING; model parameters go in modelParameters.",
+  "ro": "Pentru un endpoint de modele fundamentale request-ul trebuie să fie un STRING; parametrii modelului merg în modelParameters."
+ },
+ "In failOnError, which accepts a settings struct besides true and false": {
+  "es": "En failOnError, que acepta un struct de ajustes además de true y false",
+  "ro": "În failOnError, care acceptă un struct de setări pe lângă true și false"
+ },
+ "failOnError es un literal booleano que decide si los errores de endpoint abortan la consulta; no recibe ajustes de generación.": {
+  "en": "failOnError is a boolean literal that decides whether endpoint errors abort the query; it takes no generation settings.",
+  "ro": "failOnError este un literal boolean care decide dacă erorile endpoint-ului opresc interogarea; nu primește setări de generare."
+ },
+ "ai_query: modelParameters para max_tokens y temperature": {
+  "en": "ai_query: modelParameters for max_tokens and temperature",
+  "ro": "ai_query: modelParameters pentru max_tokens și temperature"
+ },
+ "A pipeline must extract the category and urgency of each ticket with a chat foundation model so that every response is parseable without brittle string handling. Which approach enforces the output structure?": {
+  "es": "Un pipeline debe extraer la categoría y la urgencia de cada ticket con un modelo fundacional de chat de modo que cada respuesta se pueda procesar sin manejo frágil de cadenas. ¿Qué enfoque fuerza la estructura de la salida?",
+  "ro": "Un pipeline trebuie să extragă categoria și urgența fiecărui tichet cu un model fundamental de chat, astfel încât fiecare răspuns să poată fi procesat fără manipulare fragilă a șirurilor. Ce abordare impune structura ieșirii?"
+ },
+ "Pass responseFormat with 'STRUCT<ticket:STRUCT<category:STRING, urgency:STRING>>'": {
+  "es": "Pasar responseFormat con 'STRUCT<ticket:STRUCT<category:STRING, urgency:STRING>>'",
+  "ro": "Transmiterea responseFormat cu 'STRUCT<ticket:STRUCT<category:STRING, urgency:STRING>>'"
+ },
+ "Correcta. responseFormat fuerza una salida estructurada (esquema DDL o JSON schema) en modelos fundacionales de chat.": {
+  "en": "Correct. responseFormat forces structured output (a DDL schema or a JSON schema) on chat foundation models.",
+  "ro": "Corect. responseFormat impune o ieșire structurată (schemă DDL sau JSON schema) pe modele fundamentale de chat."
+ },
+ "Ask for JSON in the prompt and parse the text afterwards with from_json and a fixed schema": {
+  "es": "Pedir JSON en el prompt y analizar el texto después con from_json y un esquema fijo",
+  "ro": "Cererea de JSON în prompt și parsarea textului ulterior cu from_json și o schemă fixă"
+ },
+ "El prompt no garantiza el formato: el modelo puede añadir texto fuera del esquema y from_json devolvería NULL.": {
+  "en": "The prompt does not guarantee the format: the model may add text outside the schema and from_json would return NULL.",
+  "ro": "Prompt-ul nu garantează formatul: modelul poate adăuga text în afara schemei, iar from_json ar returna NULL."
+ },
+ "Set failOnError => false so that malformed responses are rejected and logged per row": {
+  "es": "Poner failOnError => false para que las respuestas mal formadas se rechacen y registren por fila",
+  "ro": "Setarea failOnError => false pentru ca răspunsurile malformate să fie respinse și înregistrate pe rând"
+ },
+ "failOnError controla los errores del endpoint por fila; no valida la estructura de la respuesta.": {
+  "en": "failOnError controls per-row endpoint errors; it does not validate the structure of the response.",
+  "ro": "failOnError controlează erorile endpoint-ului pe rând; nu validează structura răspunsului."
+ },
+ "Pass the same DDL schema inside modelParameters": {
+  "es": "Pasar el mismo esquema DDL dentro de modelParameters",
+  "ro": "Transmiterea aceleiași scheme DDL în modelParameters"
+ },
+ "modelParameters son parámetros de generación como max_tokens o temperature; el formato se indica con responseFormat.": {
+  "en": "modelParameters are generation parameters such as max_tokens or temperature; the format is set with responseFormat.",
+  "ro": "modelParameters sunt parametri de generare precum max_tokens sau temperature; formatul se indică prin responseFormat."
+ },
+ "ai_query: responseFormat para salida estructurada": {
+  "en": "ai_query: responseFormat for structured output",
+  "ro": "ai_query: responseFormat pentru ieșire structurată"
+ },
+ "A team must label 3 million support emails as billing, bug, feature_request or other, with as little code as possible and no model endpoint to manage. Which choice fits best?": {
+  "es": "Un equipo debe etiquetar 3 millones de correos de soporte como billing, bug, feature_request u other, con el mínimo código posible y sin gestionar ningún endpoint de modelo. ¿Qué opción encaja mejor?",
+  "ro": "O echipă trebuie să eticheteze 3 milioane de e-mailuri de suport ca billing, bug, feature_request sau other, cu cât mai puțin cod și fără niciun endpoint de model de administrat. Ce opțiune se potrivește cel mai bine?"
+ },
+ "Call the task-specific function ai_classify on the email text with the four labels": {
+  "es": "Llamar a la función de tarea ai_classify sobre el texto del correo con las cuatro etiquetas",
+  "ro": "Apelarea funcției specifice ai_classify pe textul e-mailului cu cele patru etichete"
+ },
+ "Correcta. ai_classify es una función de tarea que clasifica texto según etiquetas dadas, sin endpoint propio ni ingeniería de prompts.": {
+  "en": "Correct. ai_classify is a task-specific function that classifies text against given labels, with no endpoint of your own and no prompt engineering.",
+  "ro": "Corect. ai_classify este o funcție specifică unei sarcini, care clasifică textul după etichete date, fără endpoint propriu și fără inginerie de prompturi."
+ },
+ "Call ai_summarize on each email and filter the summaries with LIKE": {
+  "es": "Llamar a ai_summarize sobre cada correo y filtrar los resúmenes con LIKE",
+  "ro": "Apelarea ai_summarize pe fiecare e-mail și filtrarea rezumatelor cu LIKE"
+ },
+ "ai_summarize genera resúmenes; no asigna etiquetas, y filtrar con LIKE sería frágil.": {
+  "en": "ai_summarize generates summaries; it does not assign labels, and filtering with LIKE would be brittle.",
+  "ro": "ai_summarize generează rezumate; nu atribuie etichete, iar filtrarea cu LIKE ar fi fragilă."
+ },
+ "Call ai_mask on each email with the four labels as entity types": {
+  "es": "Llamar a ai_mask sobre cada correo con las cuatro etiquetas como tipos de entidad",
+  "ro": "Apelarea ai_mask pe fiecare e-mail cu cele patru etichete ca tipuri de entitate"
+ },
+ "ai_mask oculta entidades sensibles del texto; no clasifica documentos.": {
+  "en": "ai_mask hides sensitive entities in text; it does not classify documents.",
+  "ro": "ai_mask ascunde entități sensibile din text; nu clasifică documente."
+ },
+ "Train a custom classifier, deploy it to model serving and call it with ai_query": {
+  "es": "Entrenar un clasificador propio, desplegarlo en model serving y llamarlo con ai_query",
+  "ro": "Antrenarea unui clasificator propriu, implementarea în model serving și apelarea cu ai_query"
+ },
+ "Funciona, pero exige entrenar, desplegar y mantener un endpoint: mucho más trabajo que una función de tarea.": {
+  "en": "It works, but it requires training, deploying and maintaining an endpoint: far more work than a task-specific function.",
+  "ro": "Funcționează, dar cere antrenare, implementare și întreținerea unui endpoint: mult mai multă muncă decât o funcție specifică."
+ },
+ "Funciones de IA de tarea (ai_classify) frente a ai_query": {
+  "en": "Task-specific AI functions (ai_classify) versus ai_query",
+  "ro": "Funcții AI specifice (ai_classify) față de ai_query"
+ },
+ "A job that runs as a service principal calls ai_query against a Foundation Model endpoint and fails with a permission error on the endpoint. The principal already has SELECT on the source table. What is the least-privilege fix?": {
+  "es": "Un job que se ejecuta como service principal llama a ai_query contra un endpoint de Foundation Model y falla con un error de permisos sobre el endpoint. El principal ya tiene SELECT sobre la tabla de origen. ¿Cuál es la corrección de mínimo privilegio?",
+  "ro": "Un job care rulează ca service principal apelează ai_query pe un endpoint Foundation Model și eșuează cu o eroare de permisiuni pe endpoint. Principalul are deja SELECT pe tabelul sursă. Care este remedierea cu privilegii minime?"
+ },
+ "Grant the service principal CAN QUERY on the serving endpoint": {
+  "es": "Conceder al service principal CAN QUERY sobre el endpoint de serving",
+  "ro": "Acordarea către service principal a CAN QUERY pe endpoint-ul de serving"
+ },
+ "Correcta. Para invocar un endpoint con ai_query basta el permiso CAN QUERY sobre ese endpoint.": {
+  "en": "Correct. Invoking an endpoint with ai_query only requires the CAN QUERY permission on that endpoint.",
+  "ro": "Corect. Pentru a invoca un endpoint cu ai_query este suficientă permisiunea CAN QUERY pe acel endpoint."
+ },
+ "Grant the service principal CAN MANAGE on the serving endpoint": {
+  "es": "Conceder al service principal CAN MANAGE sobre el endpoint de serving",
+  "ro": "Acordarea către service principal a CAN MANAGE pe endpoint-ul de serving"
+ },
+ "CAN MANAGE permite editar y eliminar el endpoint; concede mucho más de lo necesario.": {
+  "en": "CAN MANAGE allows editing and deleting the endpoint; it grants far more than needed.",
+  "ro": "CAN MANAGE permite editarea și ștergerea endpoint-ului; acordă mult mai mult decât este necesar."
+ },
+ "Grant ALL PRIVILEGES on the schema that holds the source table": {
+  "es": "Conceder ALL PRIVILEGES sobre el esquema que contiene la tabla de origen",
+  "ro": "Acordarea ALL PRIVILEGES pe schema care conține tabelul sursă"
+ },
+ "El fallo es de permisos sobre el endpoint, no sobre los datos, y ALL PRIVILEGES excede el mínimo privilegio.": {
+  "en": "The failure is about permissions on the endpoint, not on the data, and ALL PRIVILEGES exceeds least privilege.",
+  "ro": "Eșecul ține de permisiunile pe endpoint, nu pe date, iar ALL PRIVILEGES depășește privilegiul minim."
+ },
+ "Add the service principal to the workspace admins group": {
+  "es": "Añadir el service principal al grupo de administradores del workspace",
+  "ro": "Adăugarea service principal în grupul de administratori ai workspace-ului"
+ },
+ "Convertirlo en administrador resolvería el error pero concede acceso excesivo, contrario al mínimo privilegio.": {
+  "en": "Making it an admin would remove the error but grants excessive access, against least privilege.",
+  "ro": "Transformarea în administrator ar elimina eroarea, dar acordă acces excesiv, contrar privilegiului minim."
+ },
+ "ai_query: permiso CAN QUERY sobre el endpoint": {
+  "en": "ai_query: CAN QUERY permission on the endpoint",
+  "ro": "ai_query: permisiunea CAN QUERY pe endpoint"
+ },
+ "A daily pipeline classifies 8 million tickets with ai_query, but only about 5% of the tickets are new each day. Analysts query a view that wraps the ai_query call, and inference costs keep rising. What is the best change?": {
+  "es": "Un pipeline diario clasifica 8 millones de tickets con ai_query, pero solo un 5% de los tickets son nuevos cada día. Los analistas consultan una vista que envuelve la llamada a ai_query y el coste de inferencia no deja de subir. ¿Cuál es el mejor cambio?",
+  "ro": "Un pipeline zilnic clasifică 8 milioane de tichete cu ai_query, dar doar aproximativ 5% dintre tichete sunt noi în fiecare zi. Analiștii interoghează un view care încapsulează apelul ai_query, iar costurile de inferență continuă să crească. Care este cea mai bună schimbare?"
+ },
+ "Persist ai_query results in a table and process only new tickets": {
+  "es": "Guardar los resultados de ai_query en una tabla y procesar solo los tickets nuevos",
+  "ro": "Persistarea rezultatelor ai_query într-un tabel și procesarea doar a tichetelor noi"
+ },
+ "Correcta. Una vista se evalúa en cada consulta, así que cada lectura vuelve a llamar al endpoint; guardar el resultado y procesar solo lo nuevo paga la inferencia una vez por ticket.": {
+  "en": "Correct. A view is evaluated on every query, so every read calls the endpoint again; storing the result and processing only new rows pays for inference once per ticket.",
+  "ro": "Corect. Un view este evaluat la fiecare interogare, deci fiecare citire apelează din nou endpoint-ul; stocarea rezultatului și procesarea doar a celor noi plătește inferența o singură dată pe tichet."
+ },
+ "Keep the view and raise the provisioned throughput of the endpoint to absorb the daily load": {
+  "es": "Mantener la vista y subir el throughput aprovisionado del endpoint para absorber la carga diaria",
+  "ro": "Păstrarea view-ului și creșterea throughput-ului alocat endpoint-ului pentru a absorbi încărcarea zilnică"
+ },
+ "Más capacidad acelera las llamadas pero no evita repetirlas en cada consulta ni reduce su coste por token.": {
+  "en": "More capacity speeds up the calls but does not avoid repeating them on every query or reduce their per-token cost.",
+  "ro": "Mai multă capacitate accelerează apelurile, dar nu evită repetarea lor la fiecare interogare și nu reduce costul pe token."
+ },
+ "Add failOnError => false to the view definition and filter out rows with an errorMessage": {
+  "es": "Añadir failOnError => false a la definición de la vista y filtrar las filas con errorMessage",
+  "ro": "Adăugarea failOnError => false în definiția view-ului și filtrarea rândurilor cu errorMessage"
+ },
+ "Solo cambia cómo se tratan los errores del endpoint; las llamadas siguen siendo las mismas.": {
+  "en": "It only changes how endpoint errors are handled; the number of calls stays the same.",
+  "ro": "Schimbă doar tratarea erorilor endpoint-ului; numărul de apeluri rămâne același."
+ },
+ "Create a second view on top of the first so the results are cached": {
+  "es": "Crear una segunda vista encima de la primera para que se cacheen los resultados",
+  "ro": "Crearea unui al doilea view peste primul pentru ca rezultatele să fie puse în cache"
+ },
+ "Las vistas no guardan datos; encadenarlas vuelve a ejecutar la consulta completa, incluida la inferencia.": {
+  "en": "Views do not store data; stacking them re-runs the whole query, including the inference.",
+  "ro": "View-urile nu stochează date; înlănțuirea lor reexecută întreaga interogare, inclusiv inferența."
+ },
+ "ai_query: persistir resultados y procesar solo lo nuevo": {
+  "en": "ai_query: persist results and process only new rows",
+  "ro": "ai_query: persistarea rezultatelor și procesarea doar a rândurilor noi"
+ },
+ "A custom model serving endpoint expects the input features age and monthly_spend. The query below fails because the request is rejected. What should the engineer change?": {
+  "es": "Un endpoint de model serving personalizado espera las features de entrada age y monthly_spend. La consulta siguiente falla porque se rechaza la request. ¿Qué debe cambiar el ingeniero?",
+  "ro": "Un endpoint de model serving personalizat așteaptă caracteristicile de intrare age și monthly_spend. Interogarea de mai jos eșuează deoarece request-ul este respins. Ce trebuie să schimbe inginerul?"
+ },
+ "Rename the struct fields to age and monthly_spend so they match the endpoint's input features": {
+  "es": "Renombrar los campos del struct a age y monthly_spend para que coincidan con las features de entrada del endpoint",
+  "ro": "Redenumirea câmpurilor struct-ului în age și monthly_spend pentru a corespunde caracteristicilor de intrare ale endpoint-ului"
+ },
+ "Correcta. Con un endpoint de modelo personalizado, la request puede ser un STRUCT cuyos nombres de campo deben coincidir con los nombres de las features esperadas.": {
+  "en": "Correct. With a custom model endpoint, the request can be a STRUCT whose field names must match the names of the expected features.",
+  "ro": "Corect. Cu un endpoint de model personalizat, request-ul poate fi un STRUCT ale cărui nume de câmp trebuie să corespundă numelor caracteristicilor așteptate."
+ },
+ "Replace named_struct with CONCAT_WS(',', age, monthly_spend) to send a single string": {
+  "es": "Sustituir named_struct por CONCAT_WS(',', age, monthly_spend) para enviar una sola cadena",
+  "ro": "Înlocuirea named_struct cu CONCAT_WS(',', age, monthly_spend) pentru a trimite un singur șir"
+ },
+ "La request como STRING es para endpoints de modelos fundacionales o externos; un modelo con features espera columnas o un STRUCT por nombre.": {
+  "en": "A STRING request is for foundation or external model endpoints; a feature-based model expects columns or a STRUCT by name.",
+  "ro": "Request-ul ca STRING este pentru endpoint-uri de modele fundamentale sau externe; un model cu caracteristici așteaptă coloane sau un STRUCT după nume."
+ },
+ "Remove returnType, because it is not allowed on custom model endpoints": {
+  "es": "Quitar returnType, porque no se permite en endpoints de modelos personalizados",
+  "ro": "Eliminarea returnType, deoarece nu este permis pe endpoint-uri de modele personalizate"
+ },
+ "returnType es opcional en versiones recientes, pero está permitido en endpoints personalizados; no causa el rechazo.": {
+  "en": "returnType is optional in recent versions but allowed on custom endpoints; it does not cause the rejection.",
+  "ro": "returnType este opțional în versiunile recente, dar permis pe endpoint-uri personalizate; nu cauzează respingerea."
+ },
+ "Add failOnError => true so that columns are mapped to features by position": {
+  "es": "Añadir failOnError => true para que las columnas se asignen a las features por posición",
+  "ro": "Adăugarea failOnError => true pentru ca coloanele să fie mapate la caracteristici după poziție"
+ },
+ "failOnError solo decide cómo se tratan los errores del endpoint; no asigna columnas a features.": {
+  "en": "failOnError only decides how endpoint errors are handled; it does not map columns to features.",
+  "ro": "failOnError decide doar cum sunt tratate erorile endpoint-ului; nu mapează coloane la caracteristici."
+ },
+ "ai_query con modelos personalizados: STRUCT con nombres de feature": {
+  "en": "ai_query with custom models: STRUCT with feature names",
+  "ro": "ai_query cu modele personalizate: STRUCT cu numele caracteristicilor"
+ },
+ "A pipeline defines the table below. The source contains the rows (id, amount) = (1, -5), (NULL, 10) and (2, 3). Which rows are written to silver_orders?": {
+  "es": "Un pipeline define la tabla siguiente. El origen contiene las filas (id, amount) = (1, -5), (NULL, 10) y (2, 3). ¿Qué filas se escriben en silver_orders?",
+  "ro": "Un pipeline definește tabelul de mai jos. Sursa conține rândurile (id, amount) = (1, -5), (NULL, 10) și (2, 3). Ce rânduri sunt scrise în silver_orders?"
+ },
+ "Only (2, 3)": {
+  "es": "Only (2, 3)",
+  "ro": "Only (2, 3)"
+ },
+ "Correcta. expect_all_or_drop aplica cada regla del diccionario y descarta la fila que incumple cualquiera de ellas: (1, -5) rompe positive_amount y (NULL, 10) rompe valid_id.": {
+  "en": "Correct. expect_all_or_drop applies every rule in the dictionary and drops a row that violates any of them: (1, -5) breaks positive_amount and (NULL, 10) breaks valid_id.",
+  "ro": "Corect. expect_all_or_drop aplică fiecare regulă din dicționar și elimină rândul care încalcă oricare dintre ele: (1, -5) încalcă positive_amount, iar (NULL, 10) încalcă valid_id."
+ },
+ "(1, -5) and (2, 3)": {
+  "es": "(1, -5) and (2, 3)",
+  "ro": "(1, -5) and (2, 3)"
+ },
+ "(1, -5) incumple positive_amount y se descarta: basta con una regla incumplida.": {
+  "en": "(1, -5) violates positive_amount and is dropped: one violated rule is enough.",
+  "ro": "(1, -5) încalcă positive_amount și este eliminat: o singură regulă încălcată este suficientă."
+ },
+ "All three rows, with the failures recorded only in the metrics": {
+  "es": "All three rows, with the failures recorded only in the metrics",
+  "ro": "All three rows, with the failures recorded only in the metrics"
+ },
+ "Eso es lo que hace expect_all (warn). La variante _or_drop elimina las filas que incumplen.": {
+  "en": "That is what expect_all (warn) does. The _or_drop variant removes the violating rows.",
+  "ro": "Asta face expect_all (warn). Varianta _or_drop elimină rândurile care încalcă regulile."
+ },
+ "None of them, because the update fails on the first violation": {
+  "es": "None of them, because the update fails on the first violation",
+  "ro": "None of them, because the update fails on the first violation"
+ },
+ "Eso es expect_all_or_fail; con _or_drop la actualización no se detiene.": {
+  "en": "That is expect_all_or_fail; with _or_drop the update does not stop.",
+  "ro": "Asta este expect_all_or_fail; cu _or_drop actualizarea nu se oprește."
+ },
+ "expect_all_or_drop: se descarta la fila que incumple cualquier regla": {
+  "en": "expect_all_or_drop: a row violating any rule is dropped",
+  "ro": "expect_all_or_drop: rândul care încalcă orice regulă este eliminat"
+ },
+ "A data engineer must report, per expectation, how many records passed and failed in each pipeline update. Where does this information live?": {
+  "es": "Un ingeniero de datos debe informar, por expectativa, cuántos registros pasaron y fallaron en cada actualización del pipeline. ¿Dónde está esta información?",
+  "ro": "Un inginer de date trebuie să raporteze, pentru fiecare expectație, câte înregistrări au trecut și câte au eșuat în fiecare actualizare a pipeline-ului. Unde se află aceste informații?"
+ },
+ "In flow_progress events of the pipeline event log (data_quality.expectations)": {
+  "es": "En los eventos flow_progress del event log del pipeline (data_quality.expectations)",
+  "ro": "În evenimentele flow_progress din event log-ul pipeline-ului (data_quality.expectations)"
+ },
+ "Correcta. El event log guarda por flujo las métricas de cada expectativa: nombre, dataset, registros que pasan y registros que fallan.": {
+  "en": "Correct. The event log stores, per flow, the metrics of each expectation: name, dataset, passing records and failing records.",
+  "ro": "Corect. Event log-ul stochează, pe flux, metricile fiecărei expectații: nume, dataset, înregistrări care trec și înregistrări care eșuează."
+ },
+ "In the operationMetrics column of DESCRIBE HISTORY on each target table, one entry per update": {
+  "es": "En la columna operationMetrics de DESCRIBE HISTORY de cada tabla destino, una entrada por actualización",
+  "ro": "În coloana operationMetrics din DESCRIBE HISTORY a fiecărui tabel țintă, o intrare pe actualizare"
+ },
+ "operationMetrics recoge métricas de escritura Delta (filas insertadas, ficheros...), sin nombres de expectativas.": {
+  "en": "operationMetrics holds Delta write metrics (rows inserted, files...), with no expectation names.",
+  "ro": "operationMetrics conține metrici de scriere Delta (rânduri inserate, fișiere...), fără nume de expectații."
+ },
+ "In user_action events of the event log, one row per violated record with the failing values": {
+  "es": "En los eventos user_action del event log, una fila por registro incumplido con los valores que fallan",
+  "ro": "În evenimentele user_action din event log, un rând pe înregistrare încălcată, cu valorile care eșuează"
+ },
+ "user_action registra acciones de usuarios sobre el pipeline, y el event log no guarda registros individuales.": {
+  "en": "user_action records user actions on the pipeline, and the event log does not store individual records.",
+  "ro": "user_action înregistrează acțiunile utilizatorilor asupra pipeline-ului, iar event log-ul nu stochează înregistrări individuale."
+ },
+ "In the driver log4j output of the pipeline's compute, filtered by the expectation name": {
+  "es": "En la salida log4j del driver del cómputo del pipeline, filtrada por el nombre de la expectativa",
+  "ro": "În ieșirea log4j a driver-ului resursei de calcul a pipeline-ului, filtrată după numele expectației"
+ },
+ "El log del driver no es una fuente estructurada de métricas de calidad; las métricas de expectativas van al event log.": {
+  "en": "The driver log is not a structured source of quality metrics; expectation metrics go to the event log.",
+  "ro": "Log-ul driver-ului nu este o sursă structurată de metrici de calitate; metricile expectațiilor merg în event log."
+ },
+ "Métricas de expectativas en el event log (flow_progress)": {
+  "en": "Expectation metrics in the event log (flow_progress)",
+  "ro": "Metricile expectațiilor în event log (flow_progress)"
+ },
+ "A triggered pipeline has two independent streaming tables: orders_silver, with an expect_or_fail expectation, and clicks_silver, which does not depend on it. New data violates the expectation on orders_silver. What happens during this update?": {
+  "es": "Un pipeline triggered tiene dos streaming tables independientes: orders_silver, con una expectativa expect_or_fail, y clicks_silver, que no depende de ella. Los datos nuevos incumplen la expectativa de orders_silver. ¿Qué ocurre en esta actualización?",
+  "ro": "Un pipeline triggered are două streaming tables independente: orders_silver, cu o expectație expect_or_fail, și clicks_silver, care nu depinde de ea. Datele noi încalcă expectația din orders_silver. Ce se întâmplă în această actualizare?"
+ },
+ "The orders_silver flow fails and rolls back, while clicks_silver still updates independently": {
+  "es": "El flujo orders_silver falla y se revierte, mientras clicks_silver se actualiza igualmente",
+  "ro": "Fluxul orders_silver eșuează și este anulat, în timp ce clicks_silver se actualizează oricum"
+ },
+ "Correcta. En un pipeline triggered el fallo de un flujo revierte solo ese flujo; los demás flujos paralelos siguen actualizándose.": {
+  "en": "Correct. In a triggered pipeline the failure of one flow rolls back only that flow; the other parallel flows keep updating.",
+  "ro": "Corect. Într-un pipeline triggered eșecul unui flux anulează doar acel flux; celelalte fluxuri paralele continuă să se actualizeze."
+ },
+ "Both flows fail and roll back, because a pipeline update is a single atomic transaction": {
+  "es": "Los dos flujos fallan y se revierten, porque una actualización de pipeline es una única transacción atómica",
+  "ro": "Ambele fluxuri eșuează și sunt anulate, deoarece o actualizare de pipeline este o singură tranzacție atomică"
+ },
+ "Cada flujo tiene su propia transacción; el fallo de uno no hace fallar a los otros en modo triggered.": {
+  "en": "Each flow has its own transaction; the failure of one does not fail the others in triggered mode.",
+  "ro": "Fiecare flux are propria tranzacție; eșecul unuia nu le face pe celelalte să eșueze în modul triggered."
+ },
+ "orders_silver keeps the valid rows and drops the invalid ones, and the update finishes": {
+  "es": "orders_silver conserva las filas válidas y descarta las inválidas, y la actualización termina",
+  "ro": "orders_silver păstrează rândurile valide și elimină pe cele invalide, iar actualizarea se termină"
+ },
+ "Eso describe DROP ROW. FAIL UPDATE no descarta filas: hace fallar el flujo y revierte su escritura.": {
+  "en": "That describes DROP ROW. FAIL UPDATE does not drop rows: it fails the flow and rolls back its write.",
+  "ro": "Asta descrie DROP ROW. FAIL UPDATE nu elimină rânduri: face fluxul să eșueze și anulează scrierea lui."
+ },
+ "clicks_silver waits, paused, until orders_silver is fixed and re-run": {
+  "es": "clicks_silver espera en pausa hasta que orders_silver se corrija y se relance",
+  "ro": "clicks_silver așteaptă în pauză până când orders_silver este corectat și relansat"
+ },
+ "Los flujos independientes no esperan unos a otros; solo los dependientes se ven afectados.": {
+  "en": "Independent flows do not wait for each other; only dependent ones are affected.",
+  "ro": "Fluxurile independente nu se așteaptă între ele; doar cele dependente sunt afectate."
+ },
+ "FAIL UPDATE en pipeline triggered: solo falla el flujo afectado": {
+  "en": "FAIL UPDATE in a triggered pipeline: only the affected flow fails",
+  "ro": "FAIL UPDATE într-un pipeline triggered: eșuează doar fluxul afectat"
+ },
+ "An engineer adds a validation materialized view with an expect_or_fail expectation inside a pipeline, and other tables of the same pipeline read it. When validation fails in a triggered update, the downstream tables still refresh. How can the team prevent downstream processing when validation fails?": {
+  "es": "Un ingeniero añade una materialized view de validación con una expectativa expect_or_fail dentro de un pipeline, y otras tablas del mismo pipeline la leen. Cuando la validación falla en una actualización triggered, las tablas posteriores se refrescan igualmente. ¿Cómo puede el equipo evitar el procesamiento posterior cuando falla la validación?",
+  "ro": "Un inginer adaugă o materialized view de validare cu o expectație expect_or_fail într-un pipeline, iar alte tabele din același pipeline o citesc. Când validarea eșuează într-o actualizare triggered, tabelele din aval se reîmprospătează oricum. Cum poate echipa împiedica procesarea din aval când validarea eșuează?"
+ },
+ "Split validation and downstream tables into two pipelines chained by a Job task dependency": {
+  "es": "Separar validación y tablas posteriores en dos pipelines encadenados con una dependencia de tareas de un Job",
+  "ro": "Separarea validării și a tabelelor din aval în două pipeline-uri legate printr-o dependență de sarcini într-un Job"
+ },
+ "Correcta. Leer una tabla de validación no hace que otras esperen su resultado; una tarea de pipeline falla si su actualización falla, así que la dependencia entre tareas del job bloquea la tarea posterior.": {
+  "en": "Correct. Reading a validation table does not make others wait for its result; a pipeline task fails if its update fails, so the task dependency in the job blocks the downstream task.",
+  "ro": "Corect. Citirea unui tabel de validare nu face ca altele să-i aștepte rezultatul; o sarcină de pipeline eșuează dacă actualizarea ei eșuează, deci dependența dintre sarcinile job-ului blochează sarcina din aval."
+ },
+ "Change the validation to expect_or_drop so that downstream tables wait for clean rows only": {
+  "es": "Cambiar la validación a expect_or_drop para que las tablas posteriores esperen solo filas limpias",
+  "ro": "Schimbarea validării la expect_or_drop pentru ca tabelele din aval să aștepte doar rânduri curate"
+ },
+ "Drop solo elimina filas del propio dataset; no condiciona cuándo se actualizan los demás datasets.": {
+  "en": "Drop only removes rows from its own dataset; it does not control when other datasets update.",
+  "ro": "Drop elimină doar rânduri din propriul dataset; nu condiționează momentul în care se actualizează celelalte dataseturi."
+ },
+ "Read the validation table in the downstream tables with a STREAM() call to create a dependency": {
+  "es": "Leer la tabla de validación en las tablas posteriores con una llamada STREAM() para crear una dependencia",
+  "ro": "Citirea tabelului de validare în tabelele din aval cu un apel STREAM() pentru a crea o dependență"
+ },
+ "Leer un dataset, en batch o con STREAM(), no crea espera sobre el resultado de su validación.": {
+  "en": "Reading a dataset, in batch or with STREAM(), does not create a wait on its validation result.",
+  "ro": "Citirea unui dataset, în batch sau cu STREAM(), nu creează o așteptare pe rezultatul validării lui."
+ },
+ "Replace the validation view with a Delta CHECK constraint on the source table feeding the pipeline": {
+  "es": "Sustituir la vista de validación por una restricción CHECK de Delta en la tabla de origen que alimenta el pipeline",
+  "ro": "Înlocuirea view-ului de validare cu o constrângere CHECK Delta pe tabelul sursă care alimentează pipeline-ul"
+ },
+ "Un CHECK rechaza escrituras en la tabla de origen: cambia el contrato de quien la alimenta y no controla este pipeline.": {
+  "en": "A CHECK rejects writes to the source table: it changes the contract of whoever feeds it and does not control this pipeline.",
+  "ro": "Un CHECK respinge scrierile în tabelul sursă: schimbă contractul celui care îl alimentează și nu controlează acest pipeline."
+ },
+ "Expectativas no controlan la orquestación: separar pipelines con un Job": {
+  "en": "Expectations do not control orchestration: split pipelines with a Job",
+  "ro": "Expectațiile nu controlează orchestrarea: separarea pipeline-urilor cu un Job"
+ },
+ "Which of these pipeline expectation constraints is NOT allowed?": {
+  "es": "¿Cuál de estas restricciones de expectativa de un pipeline NO está permitida?",
+  "ro": "Care dintre aceste constrângeri de expectație ale unui pipeline NU este permisă?"
+ },
+ "CONSTRAINT valid_customer EXPECT (customer_id IN (SELECT id FROM dim_customer))": {
+  "es": "CONSTRAINT valid_customer EXPECT (customer_id IN (SELECT id FROM dim_customer))",
+  "ro": "CONSTRAINT valid_customer EXPECT (customer_id IN (SELECT id FROM dim_customer))"
+ },
+ "Correcta. Las restricciones no pueden contener subconsultas que lean otras tablas, funciones Python personalizadas ni llamadas externas; para validar integridad referencial se hace un join en el propio dataset.": {
+  "en": "Correct. Constraints cannot contain subqueries that read other tables, custom Python functions or external calls; referential integrity is checked with a join inside the dataset.",
+  "ro": "Corect. Constrângerile nu pot conține subinterogări care citesc alte tabele, funcții Python personalizate sau apeluri externe; integritatea referențială se verifică printr-un join în dataset."
+ },
+ "CONSTRAINT recent_order EXPECT (year(order_date) >= 2020)": {
+  "es": "CONSTRAINT recent_order EXPECT (year(order_date) >= 2020)",
+  "ro": "CONSTRAINT recent_order EXPECT (year(order_date) >= 2020)"
+ },
+ "Está permitida: las funciones SQL integradas se pueden usar en la condición.": {
+  "en": "It is allowed: built-in SQL functions can be used in the condition.",
+  "ro": "Este permisă: funcțiile SQL încorporate pot fi folosite în condiție."
+ },
+ "CONSTRAINT valid_status EXPECT (CASE WHEN type = 'ORDER' THEN status IN ('PENDING', 'DONE') ELSE true END)": {
+  "es": "CONSTRAINT valid_status EXPECT (CASE WHEN type = 'ORDER' THEN status IN ('PENDING', 'DONE') ELSE true END)",
+  "ro": "CONSTRAINT valid_status EXPECT (CASE WHEN type = 'ORDER' THEN status IN ('PENDING', 'DONE') ELSE true END)"
+ },
+ "Está permitida: una expresión CASE que evalúa a true o false es una condición válida.": {
+  "en": "It is allowed: a CASE expression that evaluates to true or false is a valid condition.",
+  "ro": "Este permisă: o expresie CASE care se evaluează la true sau false este o condiție validă."
+ },
+ "CONSTRAINT valid_dates EXPECT (start_date <= end_date AND end_date <= current_date())": {
+  "es": "CONSTRAINT valid_dates EXPECT (start_date <= end_date AND end_date <= current_date())",
+  "ro": "CONSTRAINT valid_dates EXPECT (start_date <= end_date AND end_date <= current_date())"
+ },
+ "Está permitida: combina columnas del propio registro con current_date().": {
+  "en": "It is allowed: it combines columns of the record itself with current_date().",
+  "ro": "Este permisă: combină coloane ale înregistrării însăși cu current_date()."
+ },
+ "Qué puede contener la condición de una expectativa": {
+  "en": "What an expectation condition can contain",
+  "ro": "Ce poate conține condiția unei expectații"
+ },
+ "A pipeline builds the quarantine flag from a dictionary of rules. What does quarantine_rules contain?": {
+  "es": "Un pipeline construye el flag de cuarentena a partir de un diccionario de reglas. ¿Qué contiene quarantine_rules?",
+  "ro": "Un pipeline construiește indicatorul de carantină dintr-un dicționar de reguli. Ce conține quarantine_rules?"
+ },
+ "NOT(pickup_zip IS NOT NULL AND dropoff_zip IS NOT NULL)": {
+  "es": "NOT(pickup_zip IS NOT NULL AND dropoff_zip IS NOT NULL)",
+  "ro": "NOT(pickup_zip IS NOT NULL AND dropoff_zip IS NOT NULL)"
+ },
+ "Correcta. join une las reglas con AND y format las envuelve en NOT(...): la fila va a cuarentena si incumple al menos una regla.": {
+  "en": "Correct. join links the rules with AND and format wraps them in NOT(...): a row goes to quarantine if it breaks at least one rule.",
+  "ro": "Corect. join leagă regulile cu AND, iar format le încadrează în NOT(...): rândul ajunge în carantină dacă încalcă cel puțin o regulă."
+ },
+ "NOT(pickup_zip IS NOT NULL) AND NOT(dropoff_zip IS NOT NULL)": {
+  "es": "NOT(pickup_zip IS NOT NULL) AND NOT(dropoff_zip IS NOT NULL)",
+  "ro": "NOT(pickup_zip IS NOT NULL) AND NOT(dropoff_zip IS NOT NULL)"
+ },
+ "Solo pondría en cuarentena las filas que incumplen las dos reglas a la vez; el código aplica un único NOT al conjunto.": {
+  "en": "It would quarantine only rows that break both rules at once; the code applies a single NOT to the whole group.",
+  "ro": "Ar pune în carantină doar rândurile care încalcă ambele reguli simultan; codul aplică un singur NOT întregului grup."
+ },
+ "NOT(pickup_zip IS NOT NULL OR dropoff_zip IS NOT NULL)": {
+  "es": "NOT(pickup_zip IS NOT NULL OR dropoff_zip IS NOT NULL)",
+  "ro": "NOT(pickup_zip IS NOT NULL OR dropoff_zip IS NOT NULL)"
+ },
+ "El código une con AND, no con OR; con OR solo se aislarían las filas que incumplen todas las reglas.": {
+  "en": "The code joins with AND, not OR; with OR only rows breaking every rule would be isolated.",
+  "ro": "Codul unește cu AND, nu cu OR; cu OR ar fi izolate doar rândurile care încalcă toate regulile."
+ },
+ "pickup_zip IS NOT NULL AND dropoff_zip IS NOT NULL": {
+  "es": "pickup_zip IS NOT NULL AND dropoff_zip IS NOT NULL",
+  "ro": "pickup_zip IS NOT NULL AND dropoff_zip IS NOT NULL"
+ },
+ "Falta el NOT: esa condición es true para las filas válidas y el flag quedaría invertido.": {
+  "en": "The NOT is missing: that condition is true for valid rows, so the flag would be inverted.",
+  "ro": "Lipsește NOT: acea condiție este true pentru rândurile valide, deci indicatorul ar fi inversat."
+ },
+ "Patrón de cuarentena: construir is_quarantined con NOT(reglas unidas por AND)": {
+  "en": "Quarantine pattern: building is_quarantined as NOT(rules joined by AND)",
+  "ro": "Modelul de carantină: construirea is_quarantined ca NOT(reguli unite prin AND)"
+ },
+ "The same 15 quality rules apply to 40 tables, and the governance team wants to change a rule without editing pipeline code. What is the recommended approach?": {
+  "es": "Las mismas 15 reglas de calidad se aplican a 40 tablas, y el equipo de gobierno quiere cambiar una regla sin editar el código del pipeline. ¿Cuál es el enfoque recomendado?",
+  "ro": "Aceleași 15 reguli de calitate se aplică la 40 de tabele, iar echipa de guvernanță vrea să schimbe o regulă fără a edita codul pipeline-ului. Care este abordarea recomandată?"
+ },
+ "Keep rules in a Delta table, load them into a dict and apply with expect_all": {
+  "es": "Guardar las reglas en una tabla Delta, cargarlas en un diccionario y aplicarlas con expect_all",
+  "ro": "Păstrarea regulilor într-un tabel Delta, încărcarea într-un dicționar și aplicarea cu expect_all"
+ },
+ "Correcta. Separar las definiciones de la lógica del pipeline permite reutilizarlas en muchos datasets, auditarlas y cambiarlas sin tocar el código fuente.": {
+  "en": "Correct. Separating the definitions from the pipeline logic lets you reuse them across many datasets, audit them and change them without touching the source code.",
+  "ro": "Corect. Separarea definițiilor de logica pipeline-ului permite reutilizarea lor în multe dataseturi, auditarea și modificarea lor fără a atinge codul sursă."
+ },
+ "Write SQL CONSTRAINT clauses whose conditions are read from a rules table at run time": {
+  "es": "Escribir cláusulas CONSTRAINT de SQL cuyas condiciones se leen de una tabla de reglas en tiempo de ejecución",
+  "ro": "Scrierea clauzelor CONSTRAINT SQL ale căror condiții sunt citite dintr-un tabel de reguli la rulare"
+ },
+ "SQL no admite cargar expectativas dinámicamente desde un fichero o tabla; esa carga solo es posible en Python.": {
+  "en": "SQL does not support loading expectations dynamically from a file or table; that loading is only possible in Python.",
+  "ro": "SQL nu acceptă încărcarea dinamică a expectațiilor dintr-un fișier sau tabel; o astfel de încărcare este posibilă doar în Python."
+ },
+ "Create a Delta CHECK constraint with ALTER TABLE on each target table and update them together": {
+  "es": "Crear una restricción CHECK de Delta con ALTER TABLE en cada tabla destino y actualizarlas todas a la vez",
+  "ro": "Crearea unei constrângeri CHECK Delta cu ALTER TABLE pe fiecare tabel țintă și actualizarea lor simultană"
+ },
+ "Un CHECK rechaza la escritura completa y no ofrece las acciones warn o drop ni las métricas de expectativas.": {
+  "en": "A CHECK rejects the whole write and offers neither the warn or drop actions nor expectation metrics.",
+  "ro": "Un CHECK respinge întreaga scriere și nu oferă nici acțiunile warn sau drop, nici metricile expectațiilor."
+ },
+ "Copy the CONSTRAINT lines into each dataset and keep them aligned by naming convention": {
+  "es": "Copiar las líneas CONSTRAINT en cada dataset y mantenerlas alineadas con una convención de nombres",
+  "ro": "Copierea liniilor CONSTRAINT în fiecare dataset și menținerea lor aliniată printr-o convenție de denumire"
+ },
+ "Duplica las reglas 40 veces; cada cambio exige editar y desplegar el código de todos los datasets.": {
+  "en": "It duplicates the rules 40 times; every change requires editing and deploying the code of every dataset.",
+  "ro": "Duplică regulile de 40 de ori; fiecare modificare cere editarea și implementarea codului tuturor dataseturilor."
+ },
+ "Expectativas reutilizables: reglas en una tabla y expect_all": {
+  "en": "Reusable expectations: rules in a table and expect_all",
+  "ro": "Expectații reutilizabile: reguli într-un tabel și expect_all"
+ },
+ "Marco por defecto de una ventana: con `ORDER BY` es `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, y las filas empatadas (peers) comparten valor. Por ejemplo, `SUM(x) OVER (ORDER BY dia)` da el mismo total a las filas con el mismo `dia`; con `ROWS BETWEEN ...` se cuenta fila a fila. Sin `ORDER BY` el marco es toda la partición.": {
+  "en": "Default window frame: with `ORDER BY` it is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, and tied rows (peers) share the value. For example, `SUM(x) OVER (ORDER BY dia)` gives the same total to rows with the same `dia`; with `ROWS BETWEEN ...` rows are counted one by one. Without `ORDER BY` the frame is the whole partition.",
+  "ro": "Cadrul implicit al unei ferestre: cu `ORDER BY` este `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, iar rândurile egale (peers) împart aceeași valoare. De exemplu, `SUM(x) OVER (ORDER BY dia)` dă același total rândurilor cu același `dia`; cu `ROWS BETWEEN ...` rândurile se numără unul câte unul. Fără `ORDER BY` cadrul este întreaga partiție."
+ },
+ "Por el marco por defecto, `LAST_VALUE(x) OVER (PARTITION BY k ORDER BY ts)` devuelve el valor de la fila actual. Para obtener el último de toda la partición añade `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.": {
+  "en": "Because of the default frame, `LAST_VALUE(x) OVER (PARTITION BY k ORDER BY ts)` returns the value of the current row. To get the last one of the whole partition add `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.",
+  "ro": "Din cauza cadrului implicit, `LAST_VALUE(x) OVER (PARTITION BY k ORDER BY ts)` returnează valoarea rândului curent. Pentru ultima valoare din întreaga partiție adaugă `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`."
+ },
+ "Top-N con empates: `DENSE_RANK() <= 3` devuelve los 3 valores distintos más altos con todos sus empates; `ROW_NUMBER() <= 3` devuelve exactamente 3 filas y `RANK() <= 3` puede quedarse corto porque deja huecos tras un empate (1, 1, 3, 4).": {
+  "en": "Top-N with ties: `DENSE_RANK() <= 3` returns the 3 highest distinct values with all their ties; `ROW_NUMBER() <= 3` returns exactly 3 rows and `RANK() <= 3` can fall short because it leaves gaps after a tie (1, 1, 3, 4).",
+  "ro": "Top-N cu egalități: `DENSE_RANK() <= 3` returnează cele mai mari 3 valori distincte cu toate egalitățile; `ROW_NUMBER() <= 3` returnează exact 3 rânduri, iar `RANK() <= 3` poate rămâne scurt pentru că lasă goluri după o egalitate (1, 1, 3, 4)."
+ },
+ "Sesionizar con `LAG`: marca el inicio de sesión con `CASE WHEN ts > LAG(ts) OVER (PARTITION BY u ORDER BY ts) + INTERVAL 30 MINUTES THEN 1 ELSE 0 END` y calcula `SUM(flag) OVER (PARTITION BY u ORDER BY ts)`. El NULL de la primera fila cae en el `ELSE 0`.": {
+  "en": "Sessionizing with `LAG`: flag the session start with `CASE WHEN ts > LAG(ts) OVER (PARTITION BY u ORDER BY ts) + INTERVAL 30 MINUTES THEN 1 ELSE 0 END` and compute `SUM(flag) OVER (PARTITION BY u ORDER BY ts)`. The NULL of the first row falls into the `ELSE 0`.",
+  "ro": "Sesionizare cu `LAG`: marchează începutul sesiunii cu `CASE WHEN ts > LAG(ts) OVER (PARTITION BY u ORDER BY ts) + INTERVAL 30 MINUTES THEN 1 ELSE 0 END` și calculează `SUM(flag) OVER (PARTITION BY u ORDER BY ts)`. NULL-ul primului rând cade pe `ELSE 0`."
+ },
+ "`x NOT IN (subconsulta)` no devuelve ninguna fila si la subconsulta contiene algún NULL (el resultado es UNKNOWN). Usa `LEFT ANTI JOIN` o `NOT EXISTS`, que comparan por igualdad.": {
+  "en": "`x NOT IN (subquery)` returns no rows if the subquery contains any NULL (the result is UNKNOWN). Use `LEFT ANTI JOIN` or `NOT EXISTS`, which compare by equality.",
+  "ro": "`x NOT IN (subinterogare)` nu returnează niciun rând dacă subinterogarea conține vreun NULL (rezultatul este UNKNOWN). Folosește `LEFT ANTI JOIN` sau `NOT EXISTS`, care compară prin egalitate."
+ },
+ "`COUNT(*)` cuenta filas; `COUNT(col)`, `SUM(col)` y `AVG(col)` ignoran los NULL. Ejemplo: con los valores 10, NULL, 20, NULL, `COUNT(*)` es 4, `COUNT(col)` es 2 y `AVG(col)` es 15.": {
+  "en": "`COUNT(*)` counts rows; `COUNT(col)`, `SUM(col)` and `AVG(col)` ignore NULLs. Example: with the values 10, NULL, 20, NULL, `COUNT(*)` is 4, `COUNT(col)` is 2 and `AVG(col)` is 15.",
+  "ro": "`COUNT(*)` numără rânduri; `COUNT(col)`, `SUM(col)` și `AVG(col)` ignoră NULL. Exemplu: cu valorile 10, NULL, 20, NULL, `COUNT(*)` este 4, `COUNT(col)` este 2 și `AVG(col)` este 15."
+ },
+ "En PySpark, `a.join(b, a.id == b.id)` conserva las dos columnas `id` y `select(\"id\")` da un error de ambigüedad; `a.join(b, \"id\")` deja una sola. Para forzar un broadcast usa `fact.join(broadcast(dim), \"k\")` o la pista `/*+ BROADCAST(dim) */`.": {
+  "en": "In PySpark, `a.join(b, a.id == b.id)` keeps both `id` columns and `select(\"id\")` raises an ambiguity error; `a.join(b, \"id\")` leaves a single one. To force a broadcast use `fact.join(broadcast(dim), \"k\")` or the `/*+ BROADCAST(dim) */` hint.",
+  "ro": "În PySpark, `a.join(b, a.id == b.id)` păstrează ambele coloane `id`, iar `select(\"id\")` dă o eroare de ambiguitate; `a.join(b, \"id\")` lasă una singură. Pentru a forța un broadcast folosește `fact.join(broadcast(dim), \"k\")` sau hint-ul `/*+ BROADCAST(dim) */`."
+ },
+ "Un `null` JSON dentro de un VARIANT es un NULL codificado en VARIANT: `is_variant_null(v:k)` da true y `v:k IS NULL` da false. Una ruta que no existe da un NULL SQL, y entonces `v:falta IS NULL` es true.": {
+  "en": "A JSON `null` inside a VARIANT is a NULL encoded in the VARIANT: `is_variant_null(v:k)` gives true and `v:k IS NULL` gives false. A path that does not exist gives a SQL NULL, so `v:missing IS NULL` is true.",
+  "ro": "Un `null` JSON în interiorul unui VARIANT este un NULL codificat în VARIANT: `is_variant_null(v:k)` dă true, iar `v:k IS NULL` dă false. O cale care nu există dă un NULL SQL, deci `v:lipsa IS NULL` este true."
+ },
+ "Un VARIANT no se puede usar en comparaciones, `GROUP BY`, `ORDER BY` ni operaciones de conjuntos, ni como clave de clustering o partición. Castea antes: `GROUP BY payload:country::string`.": {
+  "en": "A VARIANT cannot be used in comparisons, `GROUP BY`, `ORDER BY` or set operations, nor as a clustering or partition key. Cast first: `GROUP BY payload:country::string`.",
+  "ro": "Un VARIANT nu poate fi folosit în comparații, `GROUP BY`, `ORDER BY` sau operații pe mulțimi și nici drept cheie de clustering sau partiționare. Fă cast mai întâi: `GROUP BY payload:country::string`."
+ },
+ "`variant_explode(v)` es una función de tabla que devuelve `pos`, `key` y `value`: una fila por elemento de un array (con `key` NULL) o por clave de un objeto. Un array vacío no da filas (`variant_explode_outer` sí da una fila NULL). Úsala con `FROM t, LATERAL variant_explode(t.payload:items) AS i`.": {
+  "en": "`variant_explode(v)` is a table function that returns `pos`, `key` and `value`: one row per array element (with `key` NULL) or per object key. An empty array gives no rows (`variant_explode_outer` gives one NULL row). Use it with `FROM t, LATERAL variant_explode(t.payload:items) AS i`.",
+  "ro": "`variant_explode(v)` este o funcție de tabel care returnează `pos`, `key` și `value`: un rând pe element de array (cu `key` NULL) sau pe cheie de obiect. Un array gol nu dă rânduri (`variant_explode_outer` dă un rând NULL). Folosește-o cu `FROM t, LATERAL variant_explode(t.payload:items) AS i`."
+ },
+ "Los nombres de campo con caracteres especiales (espacios, puntos, dos puntos, corchetes) se escapan con `payload:['order.id']`. Los backticks no escapan los puntos y dan NULL. Una ruta `payload:order.id` navega a `order` y luego a `id`.": {
+  "en": "Field names with special characters (spaces, periods, colons, brackets) are escaped with `payload:['order.id']`. Backticks do not escape periods and give NULL. A path `payload:order.id` navigates to `order` and then to `id`.",
+  "ro": "Numele de câmp cu caractere speciale (spații, puncte, două puncte, paranteze) se escapează cu `payload:['order.id']`. Backtick-urile nu escapează punctele și dau NULL. O cale `payload:order.id` navighează la `order` și apoi la `id`."
+ },
+ "`schema_of_variant(v)` devuelve el esquema de cada valor (una fila por valor); `schema_of_variant_agg(v)` es un agregado que devuelve el esquema combinado de todos los valores, útil para descubrir los campos de una columna VARIANT.": {
+  "en": "`schema_of_variant(v)` returns the schema of each value (one row per value); `schema_of_variant_agg(v)` is an aggregate that returns the combined schema of all values, useful to discover the fields of a VARIANT column.",
+  "ro": "`schema_of_variant(v)` returnează schema fiecărei valori (un rând pe valoare); `schema_of_variant_agg(v)` este un agregat care returnează schema combinată a tuturor valorilor, util pentru a descoperi câmpurile unei coloane VARIANT."
+ },
+ "Para campos con claves que cambian, VARIANT (`parse_json` y rutas `col:campo`) evita mantener un esquema y es más rápido que guardar el JSON como STRING con `get_json_object`. Un STRUCT exige `ALTER TABLE` por cada campo nuevo.": {
+  "en": "For fields whose keys keep changing, VARIANT (`parse_json` and `col:field` paths) avoids maintaining a schema and is faster than storing the JSON as STRING with `get_json_object`. A STRUCT needs an `ALTER TABLE` for every new field.",
+  "ro": "Pentru câmpuri ale căror chei se schimbă mereu, VARIANT (`parse_json` și căi `col:câmp`) evită întreținerea unei scheme și este mai rapid decât stocarea JSON-ului ca STRING cu `get_json_object`. Un STRUCT cere `ALTER TABLE` pentru fiecare câmp nou."
+ },
+ "`modelParameters => named_struct('max_tokens', 100, 'temperature', 0.2)` ajusta la generación en `ai_query`. Los valores deben ser constantes. `responseFormat` solo define el formato de salida y `failOnError` solo controla los errores.": {
+  "en": "`modelParameters => named_struct('max_tokens', 100, 'temperature', 0.2)` tunes generation in `ai_query`. The values must be constants. `responseFormat` only defines the output format and `failOnError` only controls errors.",
+  "ro": "`modelParameters => named_struct('max_tokens', 100, 'temperature', 0.2)` ajustează generarea în `ai_query`. Valorile trebuie să fie constante. `responseFormat` definește doar formatul ieșirii, iar `failOnError` controlează doar erorile."
+ },
+ "La `request` de `ai_query` es un STRING para endpoints de modelos fundacionales o externos. Para un endpoint de modelo personalizado puede ser una columna o un STRUCT cuyos nombres de campo coinciden con las features, por ejemplo `request => named_struct('age', age, 'spend', spend)`.": {
+  "en": "The `request` of `ai_query` is a STRING for foundation or external model endpoints. For a custom model endpoint it can be a column or a STRUCT whose field names match the features, for example `request => named_struct('age', age, 'spend', spend)`.",
+  "ro": "`request` din `ai_query` este un STRING pentru endpoint-uri de modele fundamentale sau externe. Pentru un endpoint de model personalizat poate fi o coloană sau un STRUCT ai cărui nume de câmp corespund caracteristicilor, de exemplu `request => named_struct('age', age, 'spend', spend)`."
+ },
+ "`responseFormat` (solo para modelos fundacionales de chat) acepta un esquema DDL, por ejemplo `'STRUCT<ticket:STRUCT<category:STRING, urgency:STRING>>'`, o un JSON schema con `{\"type\": \"json_schema\", ...}`, y fuerza una salida estructurada.": {
+  "en": "`responseFormat` (only for chat foundation models) accepts a DDL schema, for example `'STRUCT<ticket:STRUCT<category:STRING, urgency:STRING>>'`, or a JSON schema with `{\"type\": \"json_schema\", ...}`, and forces structured output.",
+  "ro": "`responseFormat` (doar pentru modele fundamentale de chat) acceptă o schemă DDL, de exemplu `'STRUCT<ticket:STRUCT<category:STRING, urgency:STRING>>'`, sau un JSON schema cu `{\"type\": \"json_schema\", ...}` și impune o ieșire structurată."
+ },
+ "Quien ejecuta `ai_query` necesita el permiso CAN QUERY sobre el endpoint (no hace falta CAN MANAGE). Una vista o función que envuelve `ai_query` se evalúa en cada consulta y vuelve a llamar al endpoint: para no pagar la inferencia varias veces, guarda el resultado en una tabla y procesa solo las filas nuevas.": {
+  "en": "Whoever runs `ai_query` needs the CAN QUERY permission on the endpoint (CAN MANAGE is not needed). A view or function wrapping `ai_query` is evaluated on every query and calls the endpoint again: to avoid paying for inference repeatedly, store the result in a table and process only new rows.",
+  "ro": "Cine rulează `ai_query` are nevoie de permisiunea CAN QUERY pe endpoint (CAN MANAGE nu este necesar). Un view sau o funcție care încapsulează `ai_query` este evaluat(ă) la fiecare interogare și apelează din nou endpoint-ul: pentru a nu plăti inferența de mai multe ori, stochează rezultatul într-un tabel și procesează doar rândurile noi."
+ },
+ "Las funciones de tarea (`ai_classify`, `ai_extract`, `ai_summarize`, `ai_mask`) no requieren desplegar endpoints propios: `ai_classify(texto, '[\"billing\",\"bug\",\"other\"]')` clasifica según etiquetas y `ai_mask` oculta entidades sensibles. Usa `ai_query` cuando necesites un modelo o prompt propio.": {
+  "en": "Task-specific functions (`ai_classify`, `ai_extract`, `ai_summarize`, `ai_mask`) do not require deploying your own endpoints: `ai_classify(text, '[\"billing\",\"bug\",\"other\"]')` classifies against labels and `ai_mask` hides sensitive entities. Use `ai_query` when you need your own model or prompt.",
+  "ro": "Funcțiile specifice (`ai_classify`, `ai_extract`, `ai_summarize`, `ai_mask`) nu cer implementarea unor endpoint-uri proprii: `ai_classify(text, '[\"billing\",\"bug\",\"other\"]')` clasifică după etichete, iar `ai_mask` ascunde entități sensibile. Folosește `ai_query` când ai nevoie de un model sau prompt propriu."
+ },
+ "`expect_all`, `expect_all_or_drop` y `expect_all_or_fail` reciben un diccionario `{nombre: condición}`. Con `_or_drop` se descarta la fila que incumpla cualquiera de las reglas; con `_or_fail` falla la actualización. Solo Python agrupa expectativas así; SQL usa una cláusula `CONSTRAINT` por regla.": {
+  "en": "`expect_all`, `expect_all_or_drop` and `expect_all_or_fail` take a `{name: condition}` dictionary. With `_or_drop` a row that violates any rule is dropped; with `_or_fail` the update fails. Only Python groups expectations this way; SQL uses one `CONSTRAINT` clause per rule.",
+  "ro": "`expect_all`, `expect_all_or_drop` și `expect_all_or_fail` primesc un dicționar `{nume: condiție}`. Cu `_or_drop` este eliminat rândul care încalcă oricare dintre reguli; cu `_or_fail` actualizarea eșuează. Doar Python grupează astfel expectațiile; SQL folosește o clauză `CONSTRAINT` pe regulă."
+ },
+ "Las condiciones de una expectativa son SQL booleano y no pueden contener funciones Python personalizadas, llamadas externas ni subconsultas sobre otras tablas. Para validar contra otra tabla, haz un join en una consulta y aplica la expectativa al resultado.": {
+  "en": "Expectation conditions are boolean SQL and cannot contain custom Python functions, external calls or subqueries on other tables. To validate against another table, join in a query and apply the expectation to the result.",
+  "ro": "Condițiile unei expectații sunt SQL boolean și nu pot conține funcții Python personalizate, apeluri externe sau subinterogări pe alte tabele. Pentru a valida față de alt tabel, fă un join într-o interogare și aplică expectația rezultatului."
+ },
+ "Métricas: las expectativas warn y drop se registran en el event log, en los eventos `flow_progress`, bajo `data_quality.expectations` con `name`, `dataset`, `passed_records` y `failed_records`. Con `FAIL UPDATE` la actualización falla y no se registran métricas.": {
+  "en": "Metrics: warn and drop expectations are recorded in the event log, in `flow_progress` events, under `data_quality.expectations` with `name`, `dataset`, `passed_records` and `failed_records`. With `FAIL UPDATE` the update fails and no metrics are recorded.",
+  "ro": "Metrici: expectațiile warn și drop sunt înregistrate în event log, în evenimentele `flow_progress`, sub `data_quality.expectations` cu `name`, `dataset`, `passed_records` și `failed_records`. Cu `FAIL UPDATE` actualizarea eșuează și nu se înregistrează metrici."
+ },
+ "En un pipeline triggered, `expect_or_fail` revierte solo el flujo afectado y los flujos paralelos independientes siguen actualizándose; en uno continuous se detienen el flujo y sus dependientes. Una tabla de validación no impide que otras tablas se actualicen: para bloquear lo posterior, separa en dos pipelines y encadénalos en un Lakeflow Job con dependencia entre tareas.": {
+  "en": "In a triggered pipeline, `expect_or_fail` rolls back only the affected flow and independent parallel flows keep updating; in a continuous one the flow and its dependents stop. A validation table does not stop other tables from updating: to block what follows, split into two pipelines and chain them in a Lakeflow Job with a task dependency.",
+  "ro": "Într-un pipeline triggered, `expect_or_fail` anulează doar fluxul afectat, iar fluxurile paralele independente continuă să se actualizeze; într-unul continuous se opresc fluxul și dependentele lui. Un tabel de validare nu oprește actualizarea altor tabele: pentru a bloca ce urmează, separă în două pipeline-uri și leagă-le într-un Lakeflow Job cu dependență între sarcini."
+ },
+ "Reglas reutilizables: guarda las reglas (nombre, condición, etiqueta) en una tabla Delta o en un módulo Python, cárgalas en un diccionario y aplícalas con `@dp.expect_all_or_drop(get_rules('validity'))`. SQL no permite cargar expectativas dinámicamente desde un fichero.": {
+  "en": "Reusable rules: store the rules (name, condition, tag) in a Delta table or a Python module, load them into a dictionary and apply them with `@dp.expect_all_or_drop(get_rules('validity'))`. SQL does not allow loading expectations dynamically from a file.",
+  "ro": "Reguli reutilizabile: stochează regulile (nume, condiție, etichetă) într-un tabel Delta sau într-un modul Python, încarcă-le într-un dicționar și aplică-le cu `@dp.expect_all_or_drop(get_rules('validity'))`. SQL nu permite încărcarea dinamică a expectațiilor dintr-un fișier."
+ },
+ "Cuarentena en Python: `quarantine_rules = \"NOT({0})\".format(\" AND \".join(rules.values()))` construye `NOT(regla1 AND regla2)`; se añade como columna `is_quarantined` y se filtra con `is_quarantined = false` (válidos) y `= true` (cuarentena).": {
+  "en": "Quarantine in Python: `quarantine_rules = \"NOT({0})\".format(\" AND \".join(rules.values()))` builds `NOT(rule1 AND rule2)`; it is added as an `is_quarantined` column and filtered with `is_quarantined = false` (valid) and `= true` (quarantine).",
+  "ro": "Carantina în Python: `quarantine_rules = \"NOT({0})\".format(\" AND \".join(rules.values()))` construiește `NOT(regula1 AND regula2)`; se adaugă ca o coloană `is_quarantined` și se filtrează cu `is_quarantined = false` (valide) și `= true` (carantină)."
+ }
+}

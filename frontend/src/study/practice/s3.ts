@@ -38,7 +38,7 @@ o:[["Filas cuyo plan es igual al siguiente: no son los cambios respecto al anter
 ["Exactamente los mismos cambios que con LAG","LEAD y LAG miran filas distintas."],
 ["Un error porque LEAD no admite PARTITION BY","LEAD admite PARTITION BY y ORDER BY como cualquier ventana."],
 ["Los cambios, pero más rápido","No es el mismo resultado."]]}],
-e:{code:`-- Pega en el editor SQL o en un notebook (Free Edition). Datos propios, sin dependencias.
+e:{code:`-- Pega en un notebook SQL de Free Edition (una celda por bloque). Datos propios, sin dependencias.
 CREATE OR REPLACE TEMP VIEW orders AS
 SELECT * FROM VALUES
  (7,'10:00',1,'v1'),(7,'10:00',2,'v2'),(8,'09:00',1,'x') AS t(order_id, updated_at, ingest_seq, payload);
@@ -56,11 +56,12 @@ CREATE OR REPLACE TEMP VIEW subs AS
 SELECT * FROM VALUES (1,1,'basic'),(1,2,'basic'),(1,3,'pro'),(1,4,'pro'),(1,5,'basic') AS t(customer_id, change_ts, plan);
 SELECT * FROM (SELECT *, LAG(plan) OVER (PARTITION BY customer_id ORDER BY change_ts) AS prev FROM subs)
 WHERE NOT (plan <=> prev);`,
-steps:["Antes del paso 1, predice cuántas filas devuelve. Ejecútalo y compara.",
-"Ejecuta el paso 2: ¿qué fila del pedido 7 se queda y por qué?",
-"Rómpelo: cambia NOT (plan <=> prev) por plan <> prev en el paso 3. ¿Qué fila desaparece?",
-"Rómpelo otra vez: mueve la ventana a un WHERE en lugar de QUALIFY y lee el error.",
-"Limpia: las vistas son temporales y desaparecen con la sesión (DROP VIEW orders, subs si quieres)."]}},
+steps:["Usa un notebook SQL (o una celda `%sql`) y ejecuta cada bloque en su propia celda: primero las dos vistas temporales (`CREATE OR REPLACE TEMP VIEW`) y luego cada consulta por separado.",
+"Antes del paso 1, predice cuántas filas devuelve (el pedido 7 tiene dos filas empatadas en `updated_at`). Ejecútalo y compara (esperado: 3 filas).",
+"Ejecuta el paso 2: ¿qué fila del pedido 7 se queda y por qué? (esperado: 2 filas; la del pedido 7 es la de `ingest_seq` 2, por el desempate DESC).",
+"Rómpelo: cambia `NOT (plan <=> prev)` por `plan <> prev` en el paso 3. ¿Qué fila desaparece? (la primera de la partición, con `prev` NULL).",
+"Rómpelo otra vez: ejecuta `SELECT * FROM orders WHERE ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC) = 1` y lee el error: una función de ventana no puede ir en `WHERE`.",
+"Limpia: `DROP VIEW orders` y `DROP VIEW subs` (si no lo haces, desaparecen al terminar la sesión)."]}},
 
 "Tipo VARIANT": {
 g:[
@@ -104,11 +105,12 @@ FROM ev;
 -- ROMPELO: cambia try_variant_get por variant_get y ejecuta
 -- ROMPELO: parse_json('{ bad }')   frente a   try_parse_json('{ bad }')
 -- ROMPELO: payload:Device.os::string`,
-steps:["Predice cada fila del resultado antes de ejecutar: ¿first_sku de la segunda fila (items vacío)? ¿amount de la segunda?",
-"Cambia try_variant_get por variant_get y ejecuta: ¿qué error ves y en qué fila?",
-"Prueba parse_json('{ bad }') frente a try_parse_json('{ bad }').",
-"Prueba payload:Device.os::string y payload:items[0].sku sin cast. ¿Qué tipo devuelve sin ::?",
-"Limpia: DROP VIEW ev (es temporal, desaparece con la sesión)."]}},
+steps:["Usa un notebook SQL (o una celda `%sql`): primero la vista temporal y luego cada consulta en su propia celda.",
+"Predice cada fila del resultado antes de ejecutar: ¿`first_sku` de la segunda fila (items vacío)? ¿`amount` de la segunda? (esperado: NULL y NULL).",
+"Cambia `try_variant_get` por `variant_get` y ejecuta: ¿qué error ves y por qué? (la segunda fila trae `12.5abc`, que no se puede convertir a decimal).",
+"Ejecuta `SELECT parse_json('{ bad }')` (error) frente a `SELECT try_parse_json('{ bad }')` (NULL).",
+"Ejecuta `SELECT payload:Device.os::string FROM ev` (NULL: distingue mayúsculas) y `SELECT typeof(payload:items[0].sku) FROM ev`: sin `::` el resultado sigue siendo de tipo VARIANT.",
+"Limpia: `DROP VIEW ev` (es temporal, desaparece con la sesión)."]}},
 
 "Funciones de IA (ai_query)": {
 g:[
@@ -193,10 +195,10 @@ CREATE OR REFRESH STREAMING TABLE pagos_ok AS
 SELECT * FROM STREAM(pagos_flag) WHERE is_quarantined = false;
 CREATE OR REFRESH STREAMING TABLE pagos_quarantine AS
 SELECT * FROM STREAM(pagos_flag) WHERE is_quarantined = true;`,
-steps:["Ejecuta el bloque 1 en un notebook. Crea después un pipeline con el bloque 2 como fichero SQL y como destino el catálogo workspace y el esquema default.",
-"Predice cuántas filas tendrán pagos_silver, pagos_ok y pagos_quarantine, y ejecuta la actualización.",
-"Abre las métricas de calidad de pagos_silver en el pipeline y comprueba cuántas filas se descartaron. Busca la fila con payment_id NULL en pagos_quarantine.",
-"Rómpelo: añade CONSTRAINT non_negative EXPECT (amount >= 0) ON VIOLATION FAIL UPDATE a pagos_silver y relanza. ¿Se detiene? ¿Qué hay en la tabla después?",
-"Rómpelo otra vez: inserta una fila con amount NULL en pagos_raw y observa que no aparece ni en pagos_ok ni en pagos_quarantine.",
-"Limpia: elimina el pipeline (sus tablas se borran con él) y DROP TABLE workspace.default.pagos_raw."]}},
+steps:["Ejecuta el bloque 1 en un notebook SQL. Free Edition permite un pipeline activo por tipo: si ya tienes uno de otro experimento, bórralo. Crea el pipeline (Jobs & Pipelines > Create > ETL pipeline) con catálogo por defecto `workspace`, esquema por defecto `default` y un fichero SQL con el bloque 2.",
+"Predice cuántas filas tendrán `pagos_silver`, `pagos_ok` y `pagos_quarantine` (esperado: 3, 2 y 2), pulsa Run pipeline y comprueba con `SELECT * FROM workspace.default.<tabla>`.",
+"En el panel inferior del pipeline abre la pestaña Tables y pulsa View data quality en la columna Expectations de `pagos_silver`: comprueba cuántas filas incumplen `has_email` (se conservan) y `valid_id` (se descartan). Busca la fila con `payment_id` NULL en `pagos_quarantine`.",
+"Rómpelo 1: en el notebook ejecuta `INSERT INTO workspace.default.pagos_raw VALUES (6,'e@x',NULL)` y relanza el pipeline. Esa fila (con `amount` NULL) aparece en `pagos_silver` pero no en `pagos_ok` ni en `pagos_quarantine`: el flag es NULL y ambos filtros la descartan.",
+"Rómpelo 2: añade `CONSTRAINT non_negative EXPECT (amount >= 0) ON VIOLATION FAIL UPDATE` a `pagos_silver`, inserta `INSERT INTO workspace.default.pagos_raw VALUES (5,'d@x',-9.0)` y relanza. La actualización se detiene y se revierte: `pagos_silver` queda como estaba. (La fila ya procesada `4, -3.0` no vuelve a evaluarse porque una streaming table lee cada registro una sola vez.)",
+"Limpia: elimina el pipeline (Delete: sus tablas se borran con él) y ejecuta `DROP TABLE workspace.default.pagos_raw`."]}},
 };

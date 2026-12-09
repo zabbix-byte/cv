@@ -29,17 +29,18 @@ o:[["Concede USE SCHEMA sobre todos los esquemas del catálogo, actuales y futur
 ["Da acceso de lectura a todas las tablas","USE SCHEMA no es un permiso de lectura de datos."],
 ["Falla: USE SCHEMA solo se concede sobre esquemas","Se puede conceder en el catálogo y se hereda."],
 ["Solo afecta a esquemas existentes hoy","La herencia incluye los futuros."]]}],
-e:{code:`-- Free Edition: eres el único usuario, así que observamos los GRANT con SHOW GRANTS
--- y usamos 'account users' como grupo de prueba.
-CREATE SCHEMA IF NOT EXISTS workspace.gov_demo;
-CREATE OR REPLACE TABLE workspace.gov_demo.salarios AS SELECT 1 AS id, 5000 AS importe;
+e:{code:`-- Free Edition: SQL editor o celda %sql. Eres el único usuario, así que observamos los GRANT con SHOW GRANTS
+-- y usamos 'account users' como grupo de prueba. Ejecuta sentencia a sentencia (un notebook solo muestra el último resultado).
+DROP SCHEMA IF EXISTS workspace.gov_demo CASCADE;
+CREATE SCHEMA workspace.gov_demo;
+CREATE TABLE workspace.gov_demo.salarios AS SELECT 1 AS id, 5000 AS importe;
 
 GRANT USE SCHEMA ON SCHEMA workspace.gov_demo TO \`account users\`;
 GRANT SELECT ON SCHEMA workspace.gov_demo TO \`account users\`;
 SHOW GRANTS ON SCHEMA workspace.gov_demo;
 
 -- tabla creada DESPUÉS del grant
-CREATE OR REPLACE TABLE workspace.gov_demo.nueva AS SELECT 2 AS id;
+CREATE TABLE workspace.gov_demo.nueva AS SELECT 2 AS id;
 SHOW GRANTS ON TABLE workspace.gov_demo.nueva;
 
 -- intento de excluir salarios
@@ -47,11 +48,11 @@ REVOKE SELECT ON TABLE workspace.gov_demo.salarios FROM \`account users\`;
 SHOW GRANTS ON SCHEMA workspace.gov_demo;
 SHOW GRANTS ON TABLE workspace.gov_demo.salarios;`,
 steps:["Predice: ¿aparecerá la tabla `nueva` con SELECT para `account users` sin haber ejecutado ningún GRANT sobre ella?",
-"Ejecuta y compara el `SHOW GRANTS` de la tabla nueva. Fíjate si distingue lo concedido de forma directa de lo heredado.",
-"Rómpelo: tras el REVOKE de `salarios`, vuelve a mirar el esquema. ¿Sigue el SELECT del esquema? Esa es la prueba de que no hay un deny por tabla.",
-"Aplica la solución: `REVOKE SELECT ON SCHEMA` y concede SELECT solo sobre `nueva`. Vuelve a mirar los grants.",
-"Con un solo usuario no puedes ver el fallo de permisos de otra persona. Solo has comprobado los grants registrados. Lo que no he podido verificar en Free Edition es el comportamiento real con un segundo usuario.",
-"Limpia: `DROP SCHEMA workspace.gov_demo CASCADE`."]}},
+"Ejecuta y mira el resultado de `SHOW GRANTS ON TABLE workspace.gov_demo.nueva`: muestra todo lo que afecta a la tabla, también lo heredado. Fíjate en las columnas `objectType` y `objectKey` de la fila de `account users`: apuntan al esquema, no a la tabla, así que no es un grant directo. Lo mismo lo ves en Catalog Explorer, tabla `nueva`, pestaña `Permissions`, donde lo heredado se marca como tal.",
+"Rómpelo: tras el `REVOKE` de `salarios`, vuelve a ejecutar `SHOW GRANTS ON TABLE workspace.gov_demo.salarios`. ¿Sigue el SELECT heredado del esquema? Esa es la prueba de que no hay un deny por tabla.",
+"Aplica la solución: ejecuta `REVOKE SELECT ON SCHEMA` sobre `workspace.gov_demo` para `account users` (con el nombre del grupo entre backticks, como en el GRANT) y después `GRANT SELECT ON TABLE` sobre `workspace.gov_demo.nueva` para ese grupo. Vuelve a mirar los grants de `salarios` (ya no debe aparecer) y de `nueva` (aparece como directo).",
+"Con un solo usuario (administrador, que lo puede todo) no puedes ver el fallo de permisos de otra persona. Solo has comprobado los grants registrados. Lo que no he podido verificar en Free Edition es el comportamiento real con un segundo usuario.",
+"Limpia: `DROP SCHEMA workspace.gov_demo CASCADE;` (borra tablas y grants con ella)."]}},
 
 "Tags y comentarios para la descubribilidad": {
 g:[
@@ -74,22 +75,24 @@ o:[["Falla: las governed tags tienen una política que limita quién las asigna 
 ["Funciona: cualquier usuario puede etiquetar libremente","Eso aplica a tags no gobernadas."],
 ["Funciona pero la tag queda en cuarentena hasta que alguien la apruebe","No hay flujo de aprobación así."],
 ["Funciona y sobrescribe las demás tags de la tabla","SET TAGS asigna esa tag, no borra otras."]]}],
-e:{code:`-- Free Edition. Tags normales y comentarios, y su consulta.
-CREATE OR REPLACE TABLE workspace.default.clientes_tags (id INT, email STRING);
+e:{code:`-- Free Edition: SQL editor o celda %sql. Tags normales y comentarios, y su consulta. Ejecuta sentencia a sentencia.
+DROP TABLE IF EXISTS workspace.default.clientes_tags;
+CREATE TABLE workspace.default.clientes_tags (id INT, email STRING);
 COMMENT ON TABLE workspace.default.clientes_tags IS 'Clientes del CRM';
 ALTER TABLE workspace.default.clientes_tags
   ALTER COLUMN email SET TAGS ('pii' = 'email');
 
-SELECT * FROM workspace.information_schema.column_tags WHERE tag_name = 'pii';
-SELECT * FROM workspace.information_schema.table_tags;
+SELECT * FROM workspace.information_schema.column_tags WHERE schema_name = 'default' AND tag_name = 'pii';
+SELECT * FROM workspace.information_schema.table_tags WHERE schema_name = 'default';
 
 -- el error típico: etiquetar la tabla en vez de la columna
 ALTER TABLE workspace.default.clientes_tags SET TAGS ('pii' = 'email');
-SELECT * FROM workspace.information_schema.table_tags;
-SELECT * FROM workspace.information_schema.column_tags;`,
-steps:["Predice: ¿cuántas filas devuelve cada SELECT de `column_tags` y `table_tags`?",
-"Ejecuta y observa qué vista cambió al etiquetar la tabla frente a la columna.",
+SELECT * FROM workspace.information_schema.table_tags WHERE schema_name = 'default';
+SELECT * FROM workspace.information_schema.column_tags WHERE schema_name = 'default';`,
+steps:["Predice: ¿cuántas filas devuelve cada SELECT de `column_tags` y `table_tags` en cada momento? (primero 1 de columna y 0 de tabla; después 1 de tabla y 1 de columna).",
+"Ejecuta y observa qué vista cambió al etiquetar la tabla frente a la columna. Abre además Catalog Explorer, tabla `clientes_tags`: el comentario y las tags se ven en la pestaña `Overview` (las de columna, junto a la columna en `Columns`), y el comentario se puede buscar desde la barra de búsqueda del workspace.",
 "Prueba la misma consulta sobre `system.information_schema.column_tags`. No he verificado que tu usuario de Free Edition pueda leer el catálogo `system`. Si falla, quédate con `workspace.information_schema`.",
-"Rómpelo: intenta crear una governed tag desde la UI de governed tags (no he verificado su disponibilidad en Free Edition) y asigna un valor no permitido para ver el rechazo.",
-"Limpia: `DROP TABLE workspace.default.clientes_tags`."]}},
+"Quita una tag con `ALTER TABLE workspace.default.clientes_tags ALTER COLUMN email UNSET TAGS ('pii');` y comprueba que desaparece de `column_tags`.",
+"Governed tags: busca `Governed tags` en Catalog Explorer (o en el menú del catálogo). No he verificado que esté disponible en Free Edition, ni que puedas crearlas al ser una función de cuenta. Si la ves, crea una con valores permitidos y asigna un valor no permitido con `SET TAGS` para ver el rechazo; si no, la diferencia con una tag normal queda solo como teoría.",
+"Limpia: `DROP TABLE workspace.default.clientes_tags;`."]}},
 };

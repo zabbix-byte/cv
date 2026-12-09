@@ -1,0 +1,1150 @@
+{
+ "A team deploys the bundle below to prod. All three override sources are present on the machine that runs the command. Which warehouse_id does the deployment use?": {
+  "es": "Un equipo despliega el bundle de abajo en prod. Las tres fuentes de override existen en la máquina que ejecuta el comando. ¿Qué warehouse_id usa el despliegue?",
+  "ro": "O echipă implementează bundle-ul de mai jos în prod. Toate cele trei surse de override există pe mașina care rulează comanda. Ce warehouse_id folosește implementarea?"
+ },
+ "wh_env, because the BUNDLE_VAR_ environment variable outranks the overrides file and the target value": {
+  "es": "wh_env, porque la variable de entorno BUNDLE_VAR_ gana al fichero de overrides y al valor del target",
+  "ro": "wh_env, deoarece variabila de mediu BUNDLE_VAR_ are prioritate față de fișierul de override și de valoarea din target"
+ },
+ "Correcta. Orden: `--var`, variable de entorno `BUNDLE_VAR_`, fichero `variable-overrides.json`, `targets.<t>.variables` y `default`. Sin `--var`, manda la variable de entorno.": {
+  "en": "Correct. Order: `--var`, `BUNDLE_VAR_` environment variable, `variable-overrides.json` file, `targets.<t>.variables` and `default`. With no `--var`, the environment variable wins.",
+  "ro": "Corect. Ordinea: `--var`, variabila de mediu `BUNDLE_VAR_`, fișierul `variable-overrides.json`, `targets.<t>.variables` și `default`. Fără `--var`, câștigă variabila de mediu."
+ },
+ "wh_file, because the variable-overrides.json file is the most specific source for a target": {
+  "es": "wh_file, porque el fichero variable-overrides.json es la fuente más específica de un target",
+  "ro": "wh_file, deoarece fișierul variable-overrides.json este cea mai specifică sursă pentru un target"
+ },
+ "El fichero de overrides es la tercera fuente: lo superan `--var` y la variable de entorno.": {
+  "en": "The overrides file is the third source: both `--var` and the environment variable outrank it.",
+  "ro": "Fișierul de override este a treia sursă: îl depășesc `--var` și variabila de mediu."
+ },
+ "wh_prod, because values declared under targets.prod always apply when deploying with -t prod": {
+  "es": "wh_prod, porque los valores declarados en targets.prod siempre se aplican al desplegar con -t prod",
+  "ro": "wh_prod, deoarece valorile declarate în targets.prod se aplică întotdeauna la implementarea cu -t prod"
+ },
+ "El override del target es la cuarta fuente: cualquier variable de entorno o fichero de overrides lo supera.": {
+  "en": "The target override is the fourth source: any environment variable or overrides file outranks it.",
+  "ro": "Override-ul din target este a patra sursă: orice variabilă de mediu sau fișier de override îl depășește."
+ },
+ "wh_default, because variable defaults are resolved first and cannot be replaced after validation": {
+  "es": "wh_default, porque los defaults se resuelven primero y no se pueden reemplazar tras la validación",
+  "ro": "wh_default, deoarece valorile implicite se rezolvă primele și nu pot fi înlocuite după validare"
+ },
+ "El `default` es la última fuente, solo se usa si nada más define la variable.": {
+  "en": "The `default` is the last source and is used only when nothing else sets the variable.",
+  "ro": "`default` este ultima sursă și se folosește doar dacă nimic altceva nu definește variabila."
+ },
+ "Bundles: prioridad de variables (BUNDLE_VAR_ y overrides)": {
+  "en": "Bundles: variable precedence (BUNDLE_VAR_ and overrides)",
+  "ro": "Bundles: prioritatea variabilelor (BUNDLE_VAR_ și override-uri)"
+ },
+ "A release job must deploy a hotfix from the branch hotfix-12 to a target defined with mode: production and git.branch: main. Validation fails because the current branch does not match the target. The team lead approves a one-off exception that must not require editing databricks.yml. What should the engineer do?": {
+  "es": "Un job de release debe desplegar un hotfix desde la rama hotfix-12 a un target definido con mode: production y git.branch: main. La validación falla porque la rama actual no coincide con la del target. El responsable aprueba una excepción puntual que no debe exigir editar databricks.yml. ¿Qué debe hacer el ingeniero?",
+  "ro": "Un job de release trebuie să implementeze un hotfix din ramura hotfix-12 într-un target definit cu mode: production și git.branch: main. Validarea eșuează deoarece ramura curentă nu coincide cu cea din target. Responsabilul aprobă o excepție punctuală care nu trebuie să necesite editarea lui databricks.yml. Ce trebuie să facă inginerul?"
+ },
+ "Run databricks bundle deploy -t prod --force to override the Git branch validation for this deployment": {
+  "es": "Ejecutar databricks bundle deploy -t prod --force para saltarse la validación de la rama Git en este despliegue",
+  "ro": "Rulează databricks bundle deploy -t prod --force pentru a ignora validarea ramurii Git la această implementare"
+ },
+ "Correcta. En `mode: production` se valida que la rama actual coincida con `git.branch`, y `--force` anula esa comprobación.": {
+  "en": "Correct. With `mode: production` the current branch is validated against `git.branch`, and `--force` overrides that check.",
+  "ro": "Corect. Cu `mode: production` se validează că ramura curentă coincide cu `git.branch`, iar `--force` anulează această verificare."
+ },
+ "Run databricks bundle deploy -t prod --force-lock to bypass the branch check while keeping production mode": {
+  "es": "Ejecutar databricks bundle deploy -t prod --force-lock para saltarse la comprobación de rama manteniendo el modo producción",
+  "ro": "Rulează databricks bundle deploy -t prod --force-lock pentru a ocoli verificarea ramurii păstrând modul producție"
+ },
+ "`--force-lock` fuerza la adquisición del bloqueo de despliegue; no afecta a la validación de la rama Git.": {
+  "en": "`--force-lock` forces acquisition of the deployment lock; it does not affect the Git branch validation.",
+  "ro": "`--force-lock` forțează obținerea blocării implementării; nu afectează validarea ramurii Git."
+ },
+ "Run databricks bundle deploy -t prod --auto-approve so the branch mismatch is accepted without prompting": {
+  "es": "Ejecutar databricks bundle deploy -t prod --auto-approve para que la discrepancia de rama se acepte sin preguntar",
+  "ro": "Rulează databricks bundle deploy -t prod --auto-approve astfel încât diferența de ramură să fie acceptată fără confirmare"
+ },
+ "`--auto-approve` omite las confirmaciones interactivas (por ejemplo, al borrar recursos); no relaja la validación de producción.": {
+  "en": "`--auto-approve` skips interactive confirmations (for example when deleting resources); it does not relax the production validation.",
+  "ro": "`--auto-approve` sare peste confirmările interactive (de exemplu la ștergerea resurselor); nu relaxează validarea de producție."
+ },
+ "Temporarily switch the prod target to mode: development, deploy the hotfix and switch it back afterwards": {
+  "es": "Cambiar temporalmente el target prod a mode: development, desplegar el hotfix y devolverlo luego a su estado",
+  "ro": "Schimbă temporar targetul prod la mode: development, implementează hotfix-ul și îl readuce apoi la starea inițială"
+ },
+ "Exige editar `databricks.yml` (lo que se quería evitar) y development añade prefijos y pausa schedules, rompiendo producción.": {
+  "en": "It requires editing `databricks.yml` (which was to be avoided) and development adds prefixes and pauses schedules, breaking production.",
+  "ro": "Necesită editarea `databricks.yml` (ceea ce trebuia evitat), iar development adaugă prefixe și pune schedule-urile în pauză, stricând producția."
+ },
+ "Bundles: mode production, validación de rama y --force": {
+  "en": "Bundles: production mode, branch validation and --force",
+  "ro": "Bundles: mode production, validarea ramurii și --force"
+ },
+ "A bundle lives in the folder pipelines/. The jobs run notebooks from ../shared_notebooks, which sits outside the bundle root, and those notebooks must be uploaded to the workspace on every deploy. Which configuration achieves this?": {
+  "es": "Un bundle vive en la carpeta pipelines/. Los jobs ejecutan notebooks de ../shared_notebooks, que está fuera de la raíz del bundle, y esos notebooks deben subirse al workspace en cada despliegue. ¿Qué configuración lo logra?",
+  "ro": "Un bundle se află în folderul pipelines/. Joburile rulează notebook-uri din ../shared_notebooks, care este în afara rădăcinii bundle-ului, iar aceste notebook-uri trebuie încărcate în workspace la fiecare implementare. Ce configurație realizează asta?"
+ },
+ "Add ../shared_notebooks to the sync.paths list of databricks.yml": {
+  "es": "Añadir ../shared_notebooks a la lista sync.paths de databricks.yml",
+  "ro": "Adaugă ../shared_notebooks în lista sync.paths din databricks.yml"
+ },
+ "Correcta. `sync.paths` sincroniza carpetas adicionales, incluso fuera de la raíz del bundle.": {
+  "en": "Correct. `sync.paths` synchronizes additional folders, even ones outside the bundle root.",
+  "ro": "Corect. `sync.paths` sincronizează foldere suplimentare, chiar și din afara rădăcinii bundle-ului."
+ },
+ "Add ../shared_notebooks/*.py to the top-level include list of databricks.yml": {
+  "es": "Añadir ../shared_notebooks/*.py a la lista include de nivel superior de databricks.yml",
+  "ro": "Adaugă ../shared_notebooks/*.py în lista include de nivel superior din databricks.yml"
+ },
+ "`include` carga ficheros YAML de configuración adicionales; no sube notebooks ni código al workspace.": {
+  "en": "`include` loads additional YAML configuration files; it does not upload notebooks or code to the workspace.",
+  "ro": "`include` încarcă fișiere YAML de configurare suplimentare; nu încarcă notebook-uri sau cod în workspace."
+ },
+ "Add ../shared_notebooks to sync.include so the folder is added to the files that get uploaded": {
+  "es": "Añadir ../shared_notebooks a sync.include para sumarlo a los ficheros que se suben",
+  "ro": "Adaugă ../shared_notebooks în sync.include pentru a-l adăuga la fișierele încărcate"
+ },
+ "`sync.include` añade patrones de ficheros del propio árbol del bundle que se excluirían por defecto; para carpetas externas se usa `sync.paths`.": {
+  "en": "`sync.include` adds file patterns inside the bundle tree that would otherwise be excluded; external folders use `sync.paths`.",
+  "ro": "`sync.include` adaugă tipare de fișiere din arborele bundle-ului care altfel ar fi excluse; pentru foldere externe se folosește `sync.paths`."
+ },
+ "Declare the folder as an artifacts entry with type: whl and build it during deploy": {
+  "es": "Declarar la carpeta como entrada de artifacts con type: whl y compilarla en el despliegue",
+  "ro": "Declară folderul ca intrare în artifacts cu type: whl și îl construiește la implementare"
+ },
+ "`artifacts` compila paquetes (wheels), pero eso solo aplica si los notebooks se empaquetan; no sincroniza una carpeta de notebooks.": {
+  "en": "`artifacts` builds packages (wheels), which only helps if the notebooks are packaged; it does not sync a notebook folder.",
+  "ro": "`artifacts` construiește pachete (wheel-uri), dar asta ajută doar dacă notebook-urile sunt împachetate; nu sincronizează un folder de notebook-uri."
+ },
+ "Bundles: sync.paths para carpetas fuera de la raíz": {
+  "en": "Bundles: sync.paths for folders outside the root",
+  "ro": "Bundles: sync.paths pentru foldere din afara rădăcinii"
+ },
+ "A data engineer runs databricks bundle validate on the configuration below and it reports an error about the targets section. What is wrong?": {
+  "es": "Un ingeniero ejecuta databricks bundle validate sobre la configuración de abajo y obtiene un error en la sección targets. ¿Qué falla?",
+  "ro": "Un inginer rulează databricks bundle validate pe configurația de mai jos și primește o eroare în secțiunea targets. Ce este greșit?"
+ },
+ "Two targets are marked default: true, and only one target can be the default": {
+  "es": "Dos targets están marcados con default: true, y solo uno puede ser el predeterminado",
+  "ro": "Două targeturi sunt marcate cu default: true, iar doar unul poate fi cel implicit"
+ },
+ "Correcta. La documentación indica que solo un target puede tener `default: true`.": {
+  "en": "Correct. The documentation states that only one target can be set to `default: true`.",
+  "ro": "Corect. Documentația indică faptul că doar un target poate avea `default: true`."
+ },
+ "The staging target has no mode, and every target must declare development or production": {
+  "es": "El target staging no tiene mode, y todos los targets deben declarar development o production",
+  "ro": "Targetul staging nu are mode, iar fiecare target trebuie să declare development sau production"
+ },
+ "`mode` es opcional: un target sin modo es válido.": {
+  "en": "`mode` is optional: a target without a mode is valid.",
+  "ro": "`mode` este opțional: un target fără mod este valid."
+ },
+ "The prod target must also be marked default: true so deployments to production are explicit": {
+  "es": "El target prod debe marcarse también con default: true para que los despliegues a producción sean explícitos",
+  "ro": "Targetul prod trebuie marcat și el cu default: true pentru ca implementările în producție să fie explicite"
+ },
+ "Marcar más targets como default es justo el error; el default es solo una comodidad al omitir `-t`.": {
+  "en": "Marking more targets as default is exactly the error; the default only saves typing when `-t` is omitted.",
+  "ro": "Marcarea mai multor targeturi ca default este chiar eroarea; default-ul doar scutește de `-t`."
+ },
+ "Each target must repeat its own resources block, otherwise nothing is deployed for it": {
+  "es": "Cada target debe repetir su propio bloque resources, si no, no se despliega nada para él",
+  "ro": "Fiecare target trebuie să repete propriul bloc resources, altfel nu se implementează nimic pentru el"
+ },
+ "Lo que un target no sobrescribe cae al valor de nivel superior, así que no hace falta repetir `resources`.": {
+  "en": "Whatever a target does not override falls back to the top-level value, so `resources` need not be repeated.",
+  "ro": "Ce nu suprascrie un target revine la valoarea de nivel superior, deci `resources` nu trebuie repetat."
+ },
+ "Bundles: un solo target default": {
+  "en": "Bundles: only one default target",
+  "ro": "Bundles: un singur target implicit"
+ },
+ "A CI/CD pipeline runs on every merge to main. It must deploy the bundle to the prod target only when the Python package tests pass and the bundle configuration is valid. Which sequence of steps is correct?": {
+  "es": "Un pipeline de CI/CD se ejecuta en cada merge a main. Debe desplegar el bundle en el target prod solo si pasan los tests del paquete Python y la configuración del bundle es válida. ¿Qué secuencia de pasos es correcta?",
+  "ro": "Un pipeline CI/CD rulează la fiecare merge în main. Trebuie să implementeze bundle-ul în targetul prod doar dacă trec testele pachetului Python și configurația bundle-ului este validă. Care secvență de pași este corectă?"
+ },
+ "pytest, then databricks bundle validate -t prod, then databricks bundle deploy -t prod": {
+  "es": "pytest, luego databricks bundle validate -t prod y después databricks bundle deploy -t prod",
+  "ro": "pytest, apoi databricks bundle validate -t prod, apoi databricks bundle deploy -t prod"
+ },
+ "Correcta. Se prueba el código, se valida la configuración y solo entonces se despliega; `run` iría después si hace falta.": {
+  "en": "Correct. The code is tested, the configuration validated and only then deployed; `run` would follow if needed.",
+  "ro": "Corect. Se testează codul, se validează configurația și abia apoi se implementează; `run` ar urma dacă este nevoie."
+ },
+ "databricks bundle deploy -t prod, then pytest, then databricks bundle validate -t prod": {
+  "es": "databricks bundle deploy -t prod, luego pytest y después databricks bundle validate -t prod",
+  "ro": "databricks bundle deploy -t prod, apoi pytest, apoi databricks bundle validate -t prod"
+ },
+ "Despliega antes de probar y validar: un fallo llegaría a producción.": {
+  "en": "It deploys before testing and validating: a failure would reach production.",
+  "ro": "Implementează înainte de testare și validare: o defecțiune ar ajunge în producție."
+ },
+ "databricks bundle validate -t prod, then databricks bundle run -t prod, then databricks bundle deploy -t prod": {
+  "es": "databricks bundle validate -t prod, luego databricks bundle run -t prod y después databricks bundle deploy -t prod",
+  "ro": "databricks bundle validate -t prod, apoi databricks bundle run -t prod, apoi databricks bundle deploy -t prod"
+ },
+ "`run` ejecuta lo ya desplegado, así que lanzarlo antes de `deploy` ejecuta la versión anterior (o falla si no existe).": {
+  "en": "`run` executes what is already deployed, so running it before `deploy` runs the previous version (or fails if none exists).",
+  "ro": "`run` execută ce este deja implementat, deci rularea lui înainte de `deploy` execută versiunea anterioară (sau eșuează dacă nu există)."
+ },
+ "databricks bundle validate -t prod, then databricks bundle deploy -t prod, then pytest against the deployed workspace files": {
+  "es": "databricks bundle validate -t prod, luego databricks bundle deploy -t prod y después pytest sobre los ficheros desplegados en el workspace",
+  "ro": "databricks bundle validate -t prod, apoi databricks bundle deploy -t prod, apoi pytest pe fișierele implementate în workspace"
+ },
+ "Los tests unitarios de `tests/` se ejecutan en CI antes de desplegar, no sobre el workspace después.": {
+  "en": "The unit tests in `tests/` run in CI before deploying, not against the workspace afterwards.",
+  "ro": "Testele unitare din `tests/` rulează în CI înainte de implementare, nu pe workspace după aceea."
+ },
+ "Bundles: orden de pasos en CI/CD": {
+  "en": "Bundles: CI/CD step order",
+  "ro": "Bundles: ordinea pașilor în CI/CD"
+ },
+ "A platform team wants every job in a bundle to get timeout_seconds: 7200 when none is set. Some jobs are written in YAML and others are generated in Python with load_resources. The rule must be applied centrally, without editing each definition. Which feature should they use?": {
+  "es": "Un equipo de plataforma quiere que cada job de un bundle reciba timeout_seconds: 7200 cuando no tenga ninguno. Unos jobs están en YAML y otros se generan en Python con load_resources. La regla debe aplicarse de forma central, sin editar cada definición. ¿Qué funcionalidad deben usar?",
+  "ro": "O echipă de platformă vrea ca fiecare job dintr-un bundle să primească timeout_seconds: 7200 când nu are niciunul. Unele joburi sunt scrise în YAML, iar altele sunt generate în Python cu load_resources. Regula trebuie aplicată central, fără a edita fiecare definiție. Ce funcționalitate trebuie să folosească?"
+ },
+ "A @job_mutator registered under python.mutators, which can modify YAML and Python jobs": {
+  "es": "Un @job_mutator registrado en python.mutators, que puede modificar jobs de YAML y de Python",
+  "ro": "Un @job_mutator înregistrat în python.mutators, care poate modifica joburi YAML și Python"
+ },
+ "Correcta. Los mutators modifican recursos existentes, tanto YAML como Python, y abortan el despliegue si lanzan una excepción.": {
+  "en": "Correct. Mutators modify existing resources, both YAML and Python, and abort the deployment if they raise an exception.",
+  "ro": "Corect. Mutatorii modifică resursele existente, atât YAML, cât și Python, și anulează implementarea dacă ridică o excepție."
+ },
+ "A load_resources function that adds the timeout to the jobs it generates in its loop": {
+  "es": "Una función load_resources que añade el timeout a los jobs que genera en su bucle",
+  "ro": "O funcție load_resources care adaugă timeout-ul joburilor pe care le generează în buclă"
+ },
+ "`load_resources` crea recursos Python nuevos; no modifica los jobs ya definidos en YAML.": {
+  "en": "`load_resources` creates new Python resources; it does not modify jobs already defined in YAML.",
+  "ro": "`load_resources` creează resurse Python noi; nu modifică joburile deja definite în YAML."
+ },
+ "A bundle variable timeout_seconds declared once and overridden in each target's variables": {
+  "es": "Una variable de bundle timeout_seconds declarada una vez y sobrescrita en las variables de cada target",
+  "ro": "O variabilă de bundle timeout_seconds declarată o dată și suprascrisă în variables din fiecare target"
+ },
+ "Una variable solo sustituye valores donde se referencia con `${var.x}`; no inyecta un campo en jobs que no lo declaran.": {
+  "en": "A variable only substitutes values where it is referenced with `${var.x}`; it does not inject a field into jobs that do not declare it.",
+  "ro": "O variabilă înlocuiește valori doar acolo unde este referențiată cu `${var.x}`; nu injectează un câmp în joburi care nu îl declară."
+ },
+ "A shared YAML file with the default timeout, referenced from the top-level include list": {
+  "es": "Un YAML compartido con el timeout por defecto, referenciado desde la lista include de nivel superior",
+  "ro": "Un fișier YAML partajat cu timeout-ul implicit, referențiat din lista include de nivel superior"
+ },
+ "`include` solo carga más ficheros de configuración; no aplica valores por defecto a recursos ya definidos.": {
+  "en": "`include` only loads more configuration files; it does not apply defaults to resources already defined.",
+  "ro": "`include` doar încarcă fișiere de configurare suplimentare; nu aplică valori implicite resurselor deja definite."
+ },
+ "Bundles: mutators vs load_resources": {
+  "en": "Bundles: mutators vs load_resources",
+  "ro": "Bundles: mutators vs load_resources"
+ },
+ "A bundle contains a Python package described by pyproject.toml. The source files of a serverless Lakeflow pipeline in the same bundle import this package. How should the engineer make the package available to the pipeline?": {
+  "es": "Un bundle contiene un paquete Python descrito por pyproject.toml. Los ficheros fuente de un pipeline Lakeflow serverless del mismo bundle importan ese paquete. ¿Cómo debe el ingeniero poner el paquete a disposición del pipeline?",
+  "ro": "Un bundle conține un pachet Python descris de pyproject.toml. Fișierele sursă ale unui pipeline Lakeflow serverless din același bundle importă acest pachet. Cum trebuie să pună inginerul pachetul la dispoziția pipeline-ului?"
+ },
+ "Add environment.dependencies to the pipeline with the entry --editable ${workspace.file_path}": {
+  "es": "Añadir environment.dependencies al pipeline con la entrada --editable ${workspace.file_path}",
+  "ro": "Adaugă environment.dependencies în pipeline cu intrarea --editable ${workspace.file_path}"
+ },
+ "Correcta. El entorno del pipeline instala el proyecto con `pyproject.toml` desde los ficheros del bundle y sirve a todos los ficheros fuente.": {
+  "en": "Correct. The pipeline environment installs the `pyproject.toml` project from the bundle files and serves all source files.",
+  "ro": "Corect. Mediul pipeline-ului instalează proiectul `pyproject.toml` din fișierele bundle-ului și deservește toate fișierele sursă."
+ },
+ "Add a libraries entry of type whl to the pipeline resource and point it at the dist folder": {
+  "es": "Añadir una entrada libraries de tipo whl al recurso del pipeline apuntando a la carpeta dist",
+  "ro": "Adaugă o intrare libraries de tip whl în resursa pipeline și o îndreaptă spre folderul dist"
+ },
+ "En un pipeline, `libraries` declara los ficheros fuente (notebooks o ficheros); las dependencias van en el entorno del pipeline.": {
+  "en": "In a pipeline, `libraries` declares the source files (notebooks or files); dependencies go in the pipeline environment.",
+  "ro": "Într-un pipeline, `libraries` declară fișierele sursă (notebook-uri sau fișiere); dependențele merg în mediul pipeline-ului."
+ },
+ "Add an init script to the pipeline that runs pip install on the bundle folder": {
+  "es": "Añadir un init script al pipeline que ejecute pip install sobre la carpeta del bundle",
+  "ro": "Adaugă un init script în pipeline care rulează pip install pe folderul bundle-ului"
+ },
+ "Los pipelines serverless no admiten init scripts.": {
+  "en": "Serverless pipelines do not support init scripts.",
+  "ro": "Pipeline-urile serverless nu acceptă init scripts."
+ },
+ "Start the first pipeline source file with %pip install and call dbutils.library.restartPython()": {
+  "es": "Empezar el primer fichero fuente del pipeline con %pip install y llamar a dbutils.library.restartPython()",
+  "ro": "Începe primul fișier sursă al pipeline-ului cu %pip install și apelează dbutils.library.restartPython()"
+ },
+ "Los pipelines no soportan `dbutils.library.restartPython()`: las dependencias se declaran en el entorno.": {
+  "en": "Pipelines do not support `dbutils.library.restartPython()`: dependencies are declared in the environment.",
+  "ro": "Pipeline-urile nu acceptă `dbutils.library.restartPython()`: dependențele se declară în mediu."
+ },
+ "Dependencias: paquete local en el entorno de un pipeline": {
+  "en": "Dependencies: local package in a pipeline environment",
+  "ro": "Dependențe: pachet local în mediul unui pipeline"
+ },
+ "A data engineer adds three libraries to a serverless notebook environment and clicks Apply. The session fails to start with a dependency resolution error. Where can the engineer see which requirement conflicts, and what is the right fix?": {
+  "es": "Un ingeniero añade tres librerías al entorno de un notebook serverless y pulsa Apply. La sesión no arranca con un error de resolución de dependencias. ¿Dónde puede ver qué requisito entra en conflicto y cuál es el arreglo correcto?",
+  "ro": "Un inginer adaugă trei biblioteci în mediul unui notebook serverless și apasă Apply. Sesiunea nu pornește, cu o eroare de rezolvare a dependențelor. Unde poate vedea ce cerință intră în conflict și care este remedierea corectă?"
+ },
+ "In the pip logs of the Environment panel; then pin compatible exact versions": {
+  "es": "En los pip logs del panel Environment; luego fijar versiones exactas compatibles",
+  "ro": "În pip logs din panoul Environment; apoi fixează versiuni exacte compatibile"
+ },
+ "Correcta. El panel Environment muestra el log de instalación y el arreglo habitual es fijar versiones exactas compatibles.": {
+  "en": "Correct. The Environment panel shows the installation log, and the usual fix is to pin compatible exact versions.",
+  "ro": "Corect. Panoul Environment arată logul de instalare, iar remedierea obișnuită este fixarea versiunilor exacte compatibile."
+ },
+ "In the driver logs of the cluster; then restart the cluster so the libraries are reinstalled": {
+  "es": "En los logs del driver del clúster; luego reiniciar el clúster para reinstalar las librerías",
+  "ro": "În logurile driverului clusterului; apoi repornește clusterul pentru a reinstala bibliotecile"
+ },
+ "Serverless no tiene un clúster del usuario que reiniciar ni logs de driver para esto.": {
+  "en": "Serverless has no user cluster to restart and no driver logs for this.",
+  "ro": "Serverless nu are un cluster al utilizatorului de repornit și nici loguri de driver pentru asta."
+ },
+ "In the Spark UI Environment tab; then add an init script that runs pip install --force-reinstall": {
+  "es": "En la pestaña Environment de la Spark UI; luego añadir un init script con pip install --force-reinstall",
+  "ro": "În fila Environment din Spark UI; apoi adaugă un init script cu pip install --force-reinstall"
+ },
+ "Serverless no admite init scripts, y la Spark UI no muestra el log de resolución del entorno.": {
+  "en": "Serverless does not support init scripts, and the Spark UI does not show the environment resolution log.",
+  "ro": "Serverless nu acceptă init scripts, iar Spark UI nu arată logul de rezolvare al mediului."
+ },
+ "In the notebook cell output; then install each library with pip install --no-deps to skip the resolver": {
+  "es": "En la salida de una celda del notebook; luego instalar cada librería con pip install --no-deps para saltarse el resolvedor",
+  "ro": "În ieșirea unei celule din notebook; apoi instalează fiecare bibliotecă cu pip install --no-deps pentru a sări peste resolver"
+ },
+ "El fallo ocurre al resolver el entorno, antes de ejecutar ninguna celda, y `--no-deps` solo oculta el conflicto.": {
+  "en": "The failure happens while resolving the environment, before any cell runs, and `--no-deps` only hides the conflict.",
+  "ro": "Eșecul apare la rezolvarea mediului, înainte de rularea oricărei celule, iar `--no-deps` doar ascunde conflictul."
+ },
+ "Dependencias: conflictos y pip logs en serverless": {
+  "en": "Dependencies: conflicts and pip logs on serverless",
+  "ro": "Dependențe: conflicte și pip logs în serverless"
+ },
+ "A serverless job defines a job-level environment with pandas==2.1.4. One task runs a notebook that calls dbutils.notebook.run on a child notebook. The child notebook has its own Environment panel configured with pandas==2.2.2. Which pandas version does the child notebook use when run through this job?": {
+  "es": "Un job serverless define un entorno a nivel de job con pandas==2.1.4. Una tarea ejecuta un notebook que llama a dbutils.notebook.run sobre un notebook hijo. El hijo tiene su propio panel Environment configurado con pandas==2.2.2. ¿Qué versión de pandas usa el notebook hijo al ejecutarse desde este job?",
+  "ro": "Un job serverless definește un mediu la nivel de job cu pandas==2.1.4. O sarcină rulează un notebook care apelează dbutils.notebook.run pentru un notebook copil. Copilul are propriul panou Environment configurat cu pandas==2.2.2. Ce versiune de pandas folosește notebook-ul copil când este rulat prin acest job?"
+ },
+ "2.1.4, because the job-level environment replaces the environments of notebooks called with dbutils.notebook.run": {
+  "es": "2.1.4, porque el entorno del job sustituye a los entornos de los notebooks llamados con dbutils.notebook.run",
+  "ro": "2.1.4, deoarece mediul la nivel de job înlocuiește mediile notebook-urilor apelate cu dbutils.notebook.run"
+ },
+ "Correcta. Los notebooks llamados con `dbutils.notebook.run()` usan el entorno del job en lugar del suyo.": {
+  "en": "Correct. Notebooks called with `dbutils.notebook.run()` use the job-level environment instead of their own.",
+  "ro": "Corect. Notebook-urile apelate cu `dbutils.notebook.run()` folosesc mediul jobului în loc de al lor."
+ },
+ "2.2.2, because the child notebook keeps its own Environment panel and the more specific setting wins": {
+  "es": "2.2.2, porque el notebook hijo conserva su propio panel Environment y gana la configuración más específica",
+  "ro": "2.2.2, deoarece notebook-ul copil își păstrează propriul panou Environment și câștigă setarea cea mai specifică"
+ },
+ "Es al revés: el entorno a nivel de job anula el del notebook hijo, no hay regla de \"más específico gana\".": {
+  "en": "It is the other way round: the job-level environment overrides the child notebook's; there is no \"most specific wins\" rule.",
+  "ro": "Este invers: mediul la nivel de job îl anulează pe cel al notebook-ului copil; nu există regula „cel mai specific câștigă”."
+ },
+ "Both versions are installed side by side and Python imports whichever sits first on the path": {
+  "es": "Se instalan ambas versiones en paralelo y Python importa la que esté primero en la ruta",
+  "ro": "Ambele versiuni sunt instalate în paralel, iar Python o importă pe cea aflată prima în cale"
+ },
+ "Un entorno tiene una sola versión resuelta de cada paquete; no se instalan versiones en paralelo.": {
+  "en": "An environment has a single resolved version of each package; versions are not installed side by side.",
+  "ro": "Un mediu are o singură versiune rezolvată a fiecărui pachet; versiunile nu se instalează în paralel."
+ },
+ "The call fails with a version conflict error because the two environments declare different pandas versions": {
+  "es": "La llamada falla con un error de conflicto de versiones porque los dos entornos declaran versiones distintas de pandas",
+  "ro": "Apelul eșuează cu o eroare de conflict de versiuni deoarece cele două medii declară versiuni diferite de pandas"
+ },
+ "No hay comprobación de conflicto entre ambos: simplemente se aplica el entorno del job.": {
+  "en": "There is no conflict check between the two: the job-level environment is simply applied.",
+  "ro": "Nu există verificare de conflict între cele două: pur și simplu se aplică mediul jobului."
+ },
+ "Dependencias: entorno de job vs notebooks hijos": {
+  "en": "Dependencies: job environment vs child notebooks",
+  "ro": "Dependențe: mediul jobului vs notebook-uri copil"
+ },
+ "The shared code of a team is a Python project folder (it contains a pyproject.toml) stored in a Unity Catalog volume. An engineer needs it in a serverless notebook without building anything. What is a supported way to do it?": {
+  "es": "El código compartido de un equipo es una carpeta de proyecto Python (con un pyproject.toml) guardada en un volumen de Unity Catalog. Un ingeniero lo necesita en un notebook serverless sin construir nada. ¿Qué forma está soportada?",
+  "ro": "Codul partajat al unei echipe este un folder de proiect Python (conține un pyproject.toml) stocat într-un volum Unity Catalog. Un inginer îl are nevoie într-un notebook serverless fără a construi nimic. Care este o modalitate acceptată?"
+ },
+ "Add the project path under /Volumes/<catalog>/<schema>/<volume> in the Environment panel": {
+  "es": "Añadir la ruta del proyecto bajo /Volumes/<catálogo>/<esquema>/<volumen> en el panel Environment",
+  "ro": "Adaugă calea proiectului din /Volumes/<catalog>/<schema>/<volume> în panoul Environment"
+ },
+ "Correcta. El entorno serverless acepta proyectos Python (carpeta con `pyproject.toml` o `setup.py`) en volúmenes o en `/Workspace`.": {
+  "en": "Correct. The serverless environment accepts Python projects (a folder with `pyproject.toml` or `setup.py`) in volumes or in `/Workspace`.",
+  "ro": "Corect. Mediul serverless acceptă proiecte Python (folder cu `pyproject.toml` sau `setup.py`) în volume sau în `/Workspace`."
+ },
+ "Attach the folder as a cluster library from the Compute page so it is installed on every node": {
+  "es": "Adjuntar la carpeta como librería de clúster desde la página Compute para instalarla en cada nodo",
+  "ro": "Atașează folderul ca bibliotecă de cluster din pagina Compute pentru a fi instalat pe fiecare nod"
+ },
+ "En serverless no hay clúster del usuario al que adjuntar librerías.": {
+  "en": "On serverless there is no user cluster to attach libraries to.",
+  "ro": "În serverless nu există un cluster al utilizatorului la care să atașezi biblioteci."
+ },
+ "Reference the folder with an init script that adds it to PYTHONPATH when the session starts": {
+  "es": "Referenciar la carpeta con un init script que la añada a PYTHONPATH al iniciar la sesión",
+  "ro": "Referențiază folderul cu un init script care îl adaugă în PYTHONPATH la pornirea sesiunii"
+ },
+ "Serverless no admite init scripts.": {
+  "en": "Serverless does not support init scripts.",
+  "ro": "Serverless nu acceptă init scripts."
+ },
+ "Register the folder as a Maven coordinate so the environment resolves it as a JVM library": {
+  "es": "Registrar la carpeta como coordenada Maven para que el entorno la resuelva como librería JVM",
+  "ro": "Înregistrează folderul ca și coordonată Maven pentru ca mediul să îl rezolve ca bibliotecă JVM"
+ },
+ "Maven es para librerías JVM y no es la vía de un proyecto Python en el entorno serverless.": {
+  "en": "Maven is for JVM libraries and is not how a Python project is added to a serverless environment.",
+  "ro": "Maven este pentru biblioteci JVM și nu este calea de adăugare a unui proiect Python într-un mediu serverless."
+ },
+ "Dependencias: proyecto Python en un volumen (serverless)": {
+  "en": "Dependencies: Python project in a volume (serverless)",
+  "ro": "Dependențe: proiect Python într-un volum (serverless)"
+ },
+ "A job in a bundle runs a task on a job cluster (classic compute, not serverless). The task needs requests==2.32.3 from PyPI installed for that task. Which bundle configuration is correct?": {
+  "es": "Un job de un bundle ejecuta una tarea en un job cluster (cómputo clásico, no serverless). La tarea necesita requests==2.32.3 de PyPI instalado para esa tarea. ¿Qué configuración de bundle es correcta?",
+  "ro": "Un job dintr-un bundle rulează o sarcină pe un job cluster (compute clasic, nu serverless). Sarcina are nevoie de requests==2.32.3 din PyPI instalat pentru acea sarcină. Care configurație de bundle este corectă?"
+ },
+ "Add a libraries list to the task with an entry pypi whose package is requests==2.32.3": {
+  "es": "Añadir a la tarea una lista libraries con una entrada pypi cuyo package sea requests==2.32.3",
+  "ro": "Adaugă în sarcină o listă libraries cu o intrare pypi al cărei package este requests==2.32.3"
+ },
+ "Correcta. En cómputo clásico las dependencias de una tarea se declaran en `libraries` (`whl`, `jar`, `pypi`, `maven`, `requirements`).": {
+  "en": "Correct. On classic compute a task's dependencies are declared in `libraries` (`whl`, `jar`, `pypi`, `maven`, `requirements`).",
+  "ro": "Corect. În compute clasic dependențele unei sarcini se declară în `libraries` (`whl`, `jar`, `pypi`, `maven`, `requirements`)."
+ },
+ "Add an environment_key to the task and an environments block whose spec.dependencies lists requests==2.32.3": {
+  "es": "Añadir un environment_key a la tarea y un bloque environments cuya spec.dependencies liste requests==2.32.3",
+  "ro": "Adaugă un environment_key în sarcină și un bloc environments al cărui spec.dependencies listează requests==2.32.3"
+ },
+ "`environments` con `environment_key` es el mecanismo de serverless, no de un job cluster clásico.": {
+  "en": "`environments` with `environment_key` is the serverless mechanism, not that of a classic job cluster.",
+  "ro": "`environments` cu `environment_key` este mecanismul serverless, nu al unui job cluster clasic."
+ },
+ "Add a dependencies list directly under the new_cluster definition of the task": {
+  "es": "Añadir una lista dependencies directamente bajo la definición new_cluster de la tarea",
+  "ro": "Adaugă o listă dependencies direct sub definiția new_cluster a sarcinii"
+ },
+ "`new_cluster` no tiene un campo `dependencies`: las librerías se declaran en la tarea con `libraries`.": {
+  "en": "`new_cluster` has no `dependencies` field: libraries are declared on the task with `libraries`.",
+  "ro": "`new_cluster` nu are câmpul `dependencies`: bibliotecile se declară în sarcină cu `libraries`."
+ },
+ "Add a libraries list to the task with a pip key whose value is requests==2.32.3": {
+  "es": "Añadir a la tarea una lista libraries con una clave pip cuyo valor sea requests==2.32.3",
+  "ro": "Adaugă în sarcină o listă libraries cu o cheie pip a cărei valoare este requests==2.32.3"
+ },
+ "Casi correcto, pero la clave válida para PyPI es `pypi` (con `package`), no `pip`.": {
+  "en": "Almost right, but the valid key for PyPI is `pypi` (with `package`), not `pip`.",
+  "ro": "Aproape corect, dar cheia validă pentru PyPI este `pypi` (cu `package`), nu `pip`."
+ },
+ "Dependencias: libraries en cómputo clásico": {
+  "en": "Dependencies: libraries on classic compute",
+  "ro": "Dependențe: libraries în compute clasic"
+ },
+ "A bundle defines the serverless job below. The notebook task fails with ModuleNotFoundError: No module named 'simplejson', although the dependency is listed in the environment. What is the fix?": {
+  "es": "Un bundle define el job serverless de abajo. La tarea de notebook falla con ModuleNotFoundError: No module named 'simplejson', aunque la dependencia figura en el entorno. ¿Cuál es el arreglo?",
+  "ro": "Un bundle definește jobul serverless de mai jos. Sarcina de notebook eșuează cu ModuleNotFoundError: No module named 'simplejson', deși dependența apare în mediu. Care este remedierea?"
+ },
+ "Add environment_key: default to the task so that it uses the environment": {
+  "es": "Añadir environment_key: default a la tarea para que use el entorno",
+  "ro": "Adaugă environment_key: default în sarcină pentru ca aceasta să folosească mediul"
+ },
+ "Correcta. Definir el entorno no basta: la tarea debe enlazarlo con `environment_key`.": {
+  "en": "Correct. Defining the environment is not enough: the task must link to it with `environment_key`.",
+  "ro": "Corect. Definirea mediului nu este suficientă: sarcina trebuie să îl lege prin `environment_key`."
+ },
+ "Move simplejson==3.19.2 to a libraries list on the task": {
+  "es": "Mover simplejson==3.19.2 a una lista libraries en la tarea",
+  "ro": "Mută simplejson==3.19.2 într-o listă libraries în sarcină"
+ },
+ "`libraries` en la tarea es de cómputo clásico y en serverless lleva justo a este error.": {
+  "en": "`libraries` on the task is for classic compute and on serverless leads to exactly this error.",
+  "ro": "`libraries` în sarcină este pentru compute clasic, iar în serverless duce exact la această eroare."
+ },
+ "Add an init script that runs pip install simplejson before the notebook starts": {
+  "es": "Añadir un init script que ejecute pip install simplejson antes de que arranque el notebook",
+  "ro": "Adaugă un init script care rulează pip install simplejson înainte de pornirea notebook-ului"
+ },
+ "Raise environment_version to the latest value so the package is preinstalled": {
+  "es": "Subir environment_version a la última versión para que el paquete venga preinstalado",
+  "ro": "Crește environment_version la ultima valoare pentru ca pachetul să fie preinstalat"
+ },
+ "La versión del entorno fija el runtime base, no instala por sí sola paquetes de terceros que no vienen incluidos.": {
+  "en": "The environment version pins the base runtime; it does not by itself install third-party packages that are not bundled.",
+  "ro": "Versiunea mediului fixează runtime-ul de bază; nu instalează singură pachete terțe care nu sunt incluse."
+ },
+ "Dependencias: falta environment_key en la tarea": {
+  "en": "Dependencies: missing environment_key on the task",
+  "ro": "Dependențe: lipsește environment_key din sarcină"
+ },
+ "A Lakeflow SQL pipeline must remove every non-digit character from a phone column with 2 billion rows. Which implementation is the most efficient?": {
+  "es": "Un pipeline SQL de Lakeflow debe quitar todos los caracteres que no sean dígitos de una columna de teléfono con 2.000 millones de filas. ¿Qué implementación es la más eficiente?",
+  "ro": "Un pipeline SQL Lakeflow trebuie să elimine toate caracterele care nu sunt cifre dintr-o coloană de telefon cu 2 miliarde de rânduri. Care implementare este cea mai eficientă?"
+ },
+ "The built-in function regexp_replace(phone, '[^0-9]', '') in the query": {
+  "es": "La función nativa regexp_replace(phone, '[^0-9]', '') en la consulta",
+  "ro": "Funcția nativă regexp_replace(phone, '[^0-9]', '') în interogare"
+ },
+ "Correcta. Una función nativa se queda en la JVM y Catalyst la optimiza: es siempre la primera opción si existe.": {
+  "en": "Correct. A built-in function stays in the JVM and Catalyst optimizes it: it is always the first choice when one exists.",
+  "ro": "Corect. O funcție nativă rămâne în JVM și Catalyst o optimizează: este mereu prima alegere când există."
+ },
+ "A Pandas UDF that applies Series.str.replace with a regular expression": {
+  "es": "Una Pandas UDF que aplica Series.str.replace con una expresión regular",
+  "ro": "Un Pandas UDF care aplică Series.str.replace cu o expresie regulată"
+ },
+ "La Pandas UDF es vectorizada, pero los datos aún salen de la JVM por Arrow; una función nativa es más rápida.": {
+  "en": "A Pandas UDF is vectorized, but data still leaves the JVM through Arrow; a built-in function is faster.",
+  "ro": "Un Pandas UDF este vectorizat, dar datele tot părăsesc JVM prin Arrow; o funcție nativă este mai rapidă."
+ },
+ "A Unity Catalog Python function that calls re.sub on each phone value": {
+  "es": "Una función Python de Unity Catalog que llama a re.sub en cada valor de teléfono",
+  "ro": "O funcție Python Unity Catalog care apelează re.sub pentru fiecare valoare de telefon"
+ },
+ "Aporta gobierno, pero ejecuta Python fila a fila: innecesario cuando hay una función nativa.": {
+  "en": "It adds governance, but runs Python row by row: unnecessary when a built-in function exists.",
+  "ro": "Aduce guvernanță, dar rulează Python rând cu rând: inutil când există o funcție nativă."
+ },
+ "A Python UDF registered with @udf that calls re.sub on each value": {
+  "es": "Una Python UDF registrada con @udf que llama a re.sub en cada valor",
+  "ro": "Un Python UDF înregistrat cu @udf care apelează re.sub pentru fiecare valoare"
+ },
+ "La Python UDF escalar serializa fila a fila y es una caja negra para Catalyst: la opción más lenta.": {
+  "en": "A scalar Python UDF serializes row by row and is a black box to Catalyst: the slowest option.",
+  "ro": "Un Python UDF scalar serializează rând cu rând și este o cutie neagră pentru Catalyst: cea mai lentă opțiune."
+ },
+ "UDFs: preferir funciones nativas": {
+  "en": "UDFs: prefer built-in functions",
+  "ro": "UDF-uri: preferă funcțiile native"
+ },
+ "A team needs a Python function that SQL warehouses, notebooks and pipelines can all call, governed in Unity Catalog with permissions. Which statement creates it?": {
+  "es": "Un equipo necesita una función Python que puedan llamar SQL warehouses, notebooks y pipelines, gobernada en Unity Catalog con permisos. ¿Qué sentencia la crea?",
+  "ro": "O echipă are nevoie de o funcție Python pe care o pot apela SQL warehouse-urile, notebook-urile și pipeline-urile, guvernată în Unity Catalog cu permisiuni. Care instrucțiune o creează?"
+ },
+ "CREATE FUNCTION main.util.clean_name(s STRING) RETURNS STRING LANGUAGE PYTHON AS $$ return s.strip().title() $$": {
+  "es": "CREATE FUNCTION main.util.clean_name(s STRING) RETURNS STRING LANGUAGE PYTHON AS $$ return s.strip().title() $$",
+  "ro": "CREATE FUNCTION main.util.clean_name(s STRING) RETURNS STRING LANGUAGE PYTHON AS $$ return s.strip().title() $$"
+ },
+ "Correcta. Una función Python de Unity Catalog usa `LANGUAGE PYTHON` y el cuerpo en Python entre `$$`; luego se da `GRANT EXECUTE`.": {
+  "en": "Correct. A Unity Catalog Python function uses `LANGUAGE PYTHON` and the Python body between `$$`; then `GRANT EXECUTE` is given.",
+  "ro": "Corect. O funcție Python Unity Catalog folosește `LANGUAGE PYTHON` și corpul Python între `$$`; apoi se acordă `GRANT EXECUTE`."
+ },
+ "CREATE FUNCTION main.util.clean_name(s STRING) RETURNS STRING LANGUAGE PYTHON RETURN s.strip().title()": {
+  "es": "CREATE FUNCTION main.util.clean_name(s STRING) RETURNS STRING LANGUAGE PYTHON RETURN s.strip().title()",
+  "ro": "CREATE FUNCTION main.util.clean_name(s STRING) RETURNS STRING LANGUAGE PYTHON RETURN s.strip().title()"
+ },
+ "Sintaxis casi correcta: `RETURN <expresión>` es del cuerpo de una función SQL; el cuerpo Python va entre `$$` con `AS`.": {
+  "en": "Almost-right syntax: `RETURN <expression>` is for a SQL function body; a Python body goes between `$$` after `AS`.",
+  "ro": "Sintaxă aproape corectă: `RETURN <expresie>` este pentru corpul unei funcții SQL; corpul Python merge între `$$` după `AS`."
+ },
+ "spark.udf.register(\"clean_name\", lambda s: s.strip().title())": {
+  "es": "spark.udf.register(\"clean_name\", lambda s: s.strip().title())",
+  "ro": "spark.udf.register(\"clean_name\", lambda s: s.strip().title())"
+ },
+ "Crea una función temporal de la sesión: sin gobierno y no visible desde un SQL warehouse.": {
+  "en": "It creates a temporary session function: not governed and not visible from a SQL warehouse.",
+  "ro": "Creează o funcție temporară de sesiune: fără guvernanță și invizibilă dintr-un SQL warehouse."
+ },
+ "CREATE TEMPORARY FUNCTION clean_name AS 'util.CleanName' USING JAR '/Volumes/main/libs/util.jar'": {
+  "es": "CREATE TEMPORARY FUNCTION clean_name AS 'util.CleanName' USING JAR '/Volumes/main/libs/util.jar'",
+  "ro": "CREATE TEMPORARY FUNCTION clean_name AS 'util.CleanName' USING JAR '/Volumes/main/libs/util.jar'"
+ },
+ "Una función temporal vive solo en la sesión, y un JAR es una clase JVM, no una función Python gobernada.": {
+  "en": "A temporary function lives only in the session, and a JAR is a JVM class, not a governed Python function.",
+  "ro": "O funcție temporară trăiește doar în sesiune, iar un JAR este o clasă JVM, nu o funcție Python guvernată."
+ },
+ "UDFs: sintaxis de función Python en Unity Catalog": {
+  "en": "UDFs: Python function syntax in Unity Catalog",
+  "ro": "UDF-uri: sintaxa funcției Python în Unity Catalog"
+ },
+ "A data engineer defines the UDF below without a return type. What is the data type of the column gross in df2?": {
+  "es": "Un ingeniero define la UDF de abajo sin tipo de retorno. ¿Qué tipo de dato tiene la columna gross en df2?",
+  "ro": "Un inginer definește UDF-ul de mai jos fără tip de returnare. Ce tip de date are coloana gross în df2?"
+ },
+ "string, because a Python UDF without a declared return type defaults to StringType": {
+  "es": "string, porque una Python UDF sin tipo de retorno declarado usa StringType por defecto",
+  "ro": "string, deoarece un Python UDF fără tip de returnare declarat folosește implicit StringType"
+ },
+ "Correcta. `@udf` a secas devuelve `StringType`; hay que declarar `@F.udf(\"double\")` para obtener un número.": {
+  "en": "Correct. A bare `@udf` returns `StringType`; declare `@F.udf(\"double\")` to get a number.",
+  "ro": "Corect. Un `@udf` simplu returnează `StringType`; trebuie declarat `@F.udf(\"double\")` pentru a obține un număr."
+ },
+ "double, because Spark infers the type from the Python expression p * 1.21 at planning time": {
+  "es": "double, porque Spark infiere el tipo de la expresión Python p * 1.21 al planificar",
+  "ro": "double, deoarece Spark deduce tipul din expresia Python p * 1.21 la planificare"
+ },
+ "Spark no infiere el tipo del cuerpo de una Python UDF: es una caja negra y el tipo por defecto es string.": {
+  "en": "Spark does not infer the type from a Python UDF body: it is a black box and the default type is string.",
+  "ro": "Spark nu deduce tipul din corpul unui Python UDF: este o cutie neagră, iar tipul implicit este string."
+ },
+ "The same type as price, because UDFs keep the type of their input column": {
+  "es": "El mismo tipo que price, porque las UDF conservan el tipo de su columna de entrada",
+  "ro": "Același tip ca price, deoarece UDF-urile păstrează tipul coloanei de intrare"
+ },
+ "El tipo de salida no depende de la columna de entrada, sino del `returnType` declarado.": {
+  "en": "The output type does not depend on the input column but on the declared `returnType`.",
+  "ro": "Tipul de ieșire nu depinde de coloana de intrare, ci de `returnType` declarat."
+ },
+ "No type: the query fails at analysis time because returnType is mandatory": {
+  "es": "Ninguno: la consulta falla al analizarse porque returnType es obligatorio",
+  "ro": "Niciunul: interogarea eșuează la analiză deoarece returnType este obligatoriu"
+ },
+ "`returnType` es opcional en `@udf`: si falta, se asume `StringType`, sin error.": {
+  "en": "`returnType` is optional in `@udf`: if omitted, `StringType` is assumed, with no error.",
+  "ro": "`returnType` este opțional în `@udf`: dacă lipsește, se presupune `StringType`, fără eroare."
+ },
+ "UDFs: tipo de retorno por defecto de una Python UDF": {
+  "en": "UDFs: default return type of a Python UDF",
+  "ro": "UDF-uri: tipul de returnare implicit al unui Python UDF"
+ },
+ "The Pandas UDF below is applied to a column amount. A batch contains some negative values. What happens when the query runs?": {
+  "es": "La Pandas UDF de abajo se aplica a una columna amount. Un lote contiene algunos valores negativos. ¿Qué ocurre al ejecutar la consulta?",
+  "ro": "Pandas UDF-ul de mai jos este aplicat unei coloane amount. Un lot conține câteva valori negative. Ce se întâmplă la rularea interogării?"
+ },
+ "The task fails because the returned Series is shorter than the input batch": {
+  "es": "La tarea falla porque la Series devuelta es más corta que el lote de entrada",
+  "ro": "Sarcina eșuează deoarece Series-ul returnat este mai scurt decât lotul de intrare"
+ },
+ "Correcta. Una Pandas UDF escalar debe devolver una Series de la misma longitud que la entrada; para anular valores se usa `x.where(x > 0)`.": {
+  "en": "Correct. A scalar Pandas UDF must return a Series with the same length as the input; to blank values use `x.where(x > 0)`.",
+  "ro": "Corect. Un Pandas UDF scalar trebuie să returneze un Series cu aceeași lungime ca intrarea; pentru a anula valori se folosește `x.where(x > 0)`."
+ },
+ "The rows with negative amounts are removed from the result of the query": {
+  "es": "Las filas con amount negativo se eliminan del resultado de la consulta",
+  "ro": "Rândurile cu amount negativ sunt eliminate din rezultatul interogării"
+ },
+ "Una UDF no filtra filas: transforma valores uno a uno y no puede cambiar el número de filas.": {
+  "en": "A UDF does not filter rows: it transforms values one for one and cannot change the row count.",
+  "ro": "Un UDF nu filtrează rânduri: transformă valori una câte una și nu poate schimba numărul de rânduri."
+ },
+ "The negative amounts become NULL and the rest of the values are returned unchanged": {
+  "es": "Los amount negativos pasan a NULL y el resto de valores se devuelven sin cambios",
+  "ro": "Valorile amount negative devin NULL, iar restul valorilor sunt returnate nemodificate"
+ },
+ "Eso lo haría `x.where(x > 0)`; con el filtro booleano se devuelven menos elementos y Spark no rellena huecos.": {
+  "en": "`x.where(x > 0)` would do that; the boolean filter returns fewer items and Spark does not fill gaps.",
+  "ro": "Asta ar face `x.where(x > 0)`; cu filtrul boolean se returnează mai puține elemente, iar Spark nu umple golurile."
+ },
+ "The query is rejected at analysis time because Series-to-Series UDFs cannot contain conditions": {
+  "es": "La consulta se rechaza al analizarse porque las UDF Series a Series no admiten condiciones",
+  "ro": "Interogarea este respinsă la analiză deoarece UDF-urile Series-la-Series nu acceptă condiții"
+ },
+ "Spark no analiza el cuerpo de la función Python: el error aparece en ejecución, no al analizar, y no por usar condiciones.": {
+  "en": "Spark does not analyze the Python function body: the error appears at run time, not at analysis, and not because of conditions.",
+  "ro": "Spark nu analizează corpul funcției Python: eroarea apare la execuție, nu la analiză, și nu din cauza condițiilor."
+ },
+ "UDFs: una Pandas UDF debe devolver la misma longitud": {
+  "en": "UDFs: a Pandas UDF must return the same length",
+  "ro": "UDF-uri: un Pandas UDF trebuie să returneze aceeași lungime"
+ },
+ "A gold report shows revenue per customer segment. Orders is a large append-only table, while the segment attribute of the customers dimension is corrected in place at the source. The report must show every order under the customer's current segment and refresh hourly on serverless, without recomputing everything from scratch when avoidable. What should the engineer define?": {
+  "es": "Un informe gold muestra los ingresos por segmento de cliente. Orders es una tabla grande append-only, mientras que el atributo segmento de la dimensión clientes se corrige en el sitio en el origen. El informe debe mostrar cada pedido bajo el segmento actual del cliente y refrescarse cada hora en serverless, sin recalcular todo desde cero cuando se pueda evitar. ¿Qué debe definir el ingeniero?",
+  "ro": "Un raport gold arată veniturile pe segment de client. Orders este un tabel mare append-only, în timp ce atributul segment al dimensiunii clienți este corectat pe loc la sursă. Raportul trebuie să arate fiecare comandă sub segmentul curent al clientului și să se actualizeze orar pe serverless, fără a recalcula totul de la zero când se poate evita. Ce trebuie să definească inginerul?"
+ },
+ "A materialized view that joins orders with customers and aggregates revenue by segment": {
+  "es": "Una materialized view que une orders con customers y agrega los ingresos por segmento",
+  "ro": "O materialized view care unește orders cu customers și agregă veniturile pe segment"
+ },
+ "Correcta. Una MV refleja el estado actual de las fuentes, incluidas correcciones de la dimensión, y se refresca de forma incremental en serverless cuando es posible.": {
+  "en": "Correct. An MV reflects the current state of its sources, including dimension corrections, and refreshes incrementally on serverless when possible.",
+  "ro": "Corect. O MV reflectă starea curentă a surselor, inclusiv corecțiile dimensiunii, și se actualizează incremental pe serverless când este posibil."
+ },
+ "A streaming table that reads orders as a stream and joins the customers table to each new order": {
+  "es": "Una streaming table que lee orders como stream y une la tabla customers a cada pedido nuevo",
+  "ro": "Un streaming table care citește orders ca flux și unește tabelul customers cu fiecare comandă nouă"
+ },
+ "Cada pedido se procesa una sola vez con el segmento de ese momento: las correcciones posteriores no se reflejan.": {
+  "en": "Each order is processed once with the segment at that moment: later corrections are not reflected.",
+  "ro": "Fiecare comandă este procesată o singură dată cu segmentul din acel moment: corecțiile ulterioare nu se reflectă."
+ },
+ "A streaming table that is fully refreshed after every correction of the customers dimension": {
+  "es": "Una streaming table que se refresca por completo tras cada corrección de la dimensión customers",
+  "ro": "Un streaming table care este reîmprospătat complet după fiecare corecție a dimensiunii customers"
+ },
+ "Podría dar el resultado, pero reprocesa todo el histórico en cada corrección: justo lo que se quería evitar.": {
+  "en": "It could give the result, but reprocesses the whole history after each correction: exactly what was to be avoided.",
+  "ro": "Ar putea da rezultatul, dar reprocesează tot istoricul la fiecare corecție: exact ce se voia evitat."
+ },
+ "A view in the pipeline that joins and aggregates the two tables each time it is queried": {
+  "es": "Una view en el pipeline que une y agrega las dos tablas cada vez que se consulta",
+  "ro": "Un view în pipeline care unește și agregă cele două tabele la fiecare interogare"
+ },
+ "Una View no se publica en el catálogo: el informe externo no podría consultarla.": {
+  "en": "A View is not published to the catalog: the external report could not query it.",
+  "ro": "Un View nu este publicat în catalog: raportul extern nu l-ar putea interoga."
+ },
+ "ST vs MV: reflejar correcciones de una dimensión": {
+  "en": "ST vs MV: reflecting corrections of a dimension",
+  "ro": "ST vs MV: reflectarea corecțiilor unei dimensiuni"
+ },
+ "A developer must define a materialized view in Python in a Lakeflow pipeline. It aggregates the table silver_orders by day. Which implementation is correct?": {
+  "es": "Un desarrollador debe definir una materialized view en Python en un pipeline Lakeflow. Agrega la tabla silver_orders por día. ¿Qué implementación es correcta?",
+  "ro": "Un dezvoltator trebuie să definească o materialized view în Python într-un pipeline Lakeflow. Aceasta agregă tabelul silver_orders pe zile. Care implementare este corectă?"
+ },
+ "Decorate a function with @dp.materialized_view that returns a batch query over silver_orders": {
+  "es": "Decorar una función con @dp.materialized_view que devuelva una consulta por lotes sobre silver_orders",
+  "ro": "Decorează o funcție cu @dp.materialized_view care returnează o interogare batch peste silver_orders"
+ },
+ "Correcta. `@dp.materialized_view` define una MV a partir de una consulta por lotes sobre la fuente.": {
+  "en": "Correct. `@dp.materialized_view` defines an MV from a batch query over the source.",
+  "ro": "Corect. `@dp.materialized_view` definește un MV dintr-o interogare batch peste sursă."
+ },
+ "Decorate a function with @dp.table that returns spark.readStream.table(\"silver_orders\") with the aggregation": {
+  "es": "Decorar una función con @dp.table que devuelva spark.readStream.table(\"silver_orders\") con la agregación",
+  "ro": "Decorează o funcție cu @dp.table care returnează spark.readStream.table(\"silver_orders\") cu agregarea"
+ },
+ "Una lectura en streaming bajo `@dp.table` define una streaming table, que procesa cada registro una sola vez.": {
+  "en": "A streaming read under `@dp.table` defines a streaming table, which processes each record once.",
+  "ro": "O citire în streaming sub `@dp.table` definește un streaming table, care procesează fiecare înregistrare o singură dată."
+ },
+ "Call dp.create_streaming_table(\"daily_revenue\") and pass the aggregation query as an argument": {
+  "es": "Llamar a dp.create_streaming_table(\"daily_revenue\") pasando la consulta de agregación como argumento",
+  "ro": "Apelează dp.create_streaming_table(\"daily_revenue\") și transmite interogarea de agregare ca argument"
+ },
+ "`create_streaming_table` crea el destino de una streaming table (por ejemplo para AUTO CDC), no define una MV.": {
+  "en": "`create_streaming_table` creates the target of a streaming table (for example for AUTO CDC); it does not define an MV.",
+  "ro": "`create_streaming_table` creează destinația unui streaming table (de exemplu pentru AUTO CDC); nu definește un MV."
+ },
+ "Run the aggregation in a cell and save it with df.write.mode(\"overwrite\").saveAsTable(\"daily_revenue\")": {
+  "es": "Ejecutar la agregación en una celda y guardarla con df.write.mode(\"overwrite\").saveAsTable(\"daily_revenue\")",
+  "ro": "Rulează agregarea într-o celulă și o salvează cu df.write.mode(\"overwrite\").saveAsTable(\"daily_revenue\")"
+ },
+ "Una escritura imperativa queda fuera del grafo declarativo: el pipeline no gestiona su refresco ni sus dependencias.": {
+  "en": "An imperative write sits outside the declarative graph: the pipeline does not manage its refresh or dependencies.",
+  "ro": "O scriere imperativă rămâne în afara grafului declarativ: pipeline-ul nu îi gestionează actualizarea sau dependențele."
+ },
+ "Pipelines: definir una MV en Python": {
+  "en": "Pipelines: defining an MV in Python",
+  "ro": "Pipelines: definirea unui MV în Python"
+ },
+ "A medallion design has three layers. Bronze ingests append-only JSON files with Auto Loader. Silver cleans and filters each new record. Gold shows monthly revenue per customer and must reflect late corrections to past months. Which dataset types fit best, in order bronze, silver, gold?": {
+  "es": "Un diseño medallion tiene tres capas. Bronze ingiere ficheros JSON append-only con Auto Loader. Silver limpia y filtra cada registro nuevo. Gold muestra los ingresos mensuales por cliente y debe reflejar correcciones tardías de meses pasados. ¿Qué tipos de dataset encajan mejor, en orden bronze, silver, gold?",
+  "ro": "Un design medallion are trei straturi. Bronze ingerează fișiere JSON append-only cu Auto Loader. Silver curăță și filtrează fiecare înregistrare nouă. Gold arată veniturile lunare per client și trebuie să reflecte corecțiile târzii din lunile trecute. Ce tipuri de dataset se potrivesc cel mai bine, în ordinea bronze, silver, gold?"
+ },
+ "Streaming table, streaming table, materialized view": {
+  "es": "Streaming table, streaming table, materialized view",
+  "ro": "Streaming table, streaming table, materialized view"
+ },
+ "Correcta. Bronze y silver procesan cada registro una vez; gold agrega y debe reflejar cambios en la fuente, lo que hace una MV.": {
+  "en": "Correct. Bronze and silver process each record once; gold aggregates and must reflect source changes, which an MV does.",
+  "ro": "Corect. Bronze și silver procesează fiecare înregistrare o dată; gold agregă și trebuie să reflecte schimbările din sursă, ceea ce face un MV."
+ },
+ "Materialized view, materialized view, materialized view": {
+  "es": "Materialized view, materialized view, materialized view",
+  "ro": "Materialized view, materialized view, materialized view"
+ },
+ "Las MV son más caras que una ingesta incremental append-only en bronze y silver, donde cada registro se procesa una vez.": {
+  "en": "MVs cost more than incremental append-only ingestion in bronze and silver, where each record is processed once.",
+  "ro": "MV-urile costă mai mult decât ingestia incrementală append-only în bronze și silver, unde fiecare înregistrare se procesează o dată."
+ },
+ "Streaming table, streaming table, streaming table": {
+  "es": "Streaming table, streaming table, streaming table",
+  "ro": "Streaming table, streaming table, streaming table"
+ },
+ "Una streaming table en gold procesaría cada registro una vez y no reflejaría las correcciones de meses ya agregados.": {
+  "en": "A streaming table in gold would process each record once and not reflect corrections to months already aggregated.",
+  "ro": "Un streaming table în gold ar procesa fiecare înregistrare o dată și nu ar reflecta corecțiile lunilor deja agregate."
+ },
+ "Materialized view, streaming table, materialized view": {
+  "es": "Materialized view, streaming table, materialized view",
+  "ro": "Materialized view, streaming table, materialized view"
+ },
+ "Una MV en bronze recalcularía la lectura de ficheros en lugar de ingerir solo los nuevos; la ingesta es de streaming table.": {
+  "en": "An MV in bronze would recompute the file read instead of ingesting only new files; ingestion belongs to a streaming table.",
+  "ro": "Un MV în bronze ar recalcula citirea fișierelor în loc să ingereze doar fișierele noi; ingestia aparține unui streaming table."
+ },
+ "ST vs MV: elegir el tipo por capa medallion": {
+  "en": "ST vs MV: choosing the type per medallion layer",
+  "ro": "ST vs MV: alegerea tipului pe strat medallion"
+ },
+ "A materialized view in a pipeline on classic compute recomputes its full result at every refresh and takes 40 minutes, although only a small share of the source changes each hour. Which change reduces cost and refresh time the most while keeping the same semantics?": {
+  "es": "Una materialized view de un pipeline en cómputo clásico recalcula todo su resultado en cada refresco y tarda 40 minutos, aunque solo cambia una pequeña parte de la fuente cada hora. ¿Qué cambio reduce más el coste y el tiempo de refresco manteniendo la misma semántica?",
+  "ro": "Un materialized view dintr-un pipeline pe compute clasic își recalculează tot rezultatul la fiecare actualizare și durează 40 de minute, deși doar o mică parte din sursă se schimbă în fiecare oră. Ce modificare reduce cel mai mult costul și timpul de actualizare păstrând aceeași semantică?"
+ },
+ "Run the pipeline on serverless compute so the materialized view can refresh incrementally": {
+  "es": "Ejecutar el pipeline en cómputo serverless para que la materialized view pueda refrescarse de forma incremental",
+  "ro": "Rulează pipeline-ul pe compute serverless pentru ca materialized view să se poată actualiza incremental"
+ },
+ "Correcta. El refresco incremental de las MV requiere cómputo serverless; en clásico se recalcula completo.": {
+  "en": "Correct. Incremental refresh of MVs requires serverless compute; on classic compute it is fully recomputed.",
+  "ro": "Corect. Actualizarea incrementală a MV-urilor necesită compute serverless; pe cel clasic se recalculează complet."
+ },
+ "Convert the materialized view into a streaming table so only new rows are processed": {
+  "es": "Convertir la materialized view en streaming table para procesar solo las filas nuevas",
+  "ro": "Convertește materialized view într-un streaming table pentru a procesa doar rândurile noi"
+ },
+ "Cambia la semántica: una streaming table procesa cada registro una vez y no refleja updates ni deletes de la fuente.": {
+  "en": "It changes the semantics: a streaming table processes each record once and does not reflect source updates or deletes.",
+  "ro": "Schimbă semantica: un streaming table procesează fiecare înregistrare o dată și nu reflectă update-urile sau delete-urile din sursă."
+ },
+ "Double the worker count of the classic cluster so the full recomputation finishes sooner": {
+  "es": "Duplicar los workers del clúster clásico para que el recálculo completo termine antes",
+  "ro": "Dublează numărul de workeri ai clusterului clasic pentru ca recalcularea completă să se termine mai repede"
+ },
+ "Más cómputo acelera algo, pero sigue siendo un recálculo completo y sube el coste.": {
+  "en": "More compute helps a little, but it is still a full recomputation and raises cost.",
+  "ro": "Mai mult compute ajută puțin, dar rămâne o recalculare completă și crește costul."
+ },
+ "Schedule the refresh every five minutes so each run has less new data to recompute": {
+  "es": "Programar el refresco cada cinco minutos para que cada ejecución tenga menos datos nuevos que recalcular",
+  "ro": "Programează actualizarea la fiecare cinci minute pentru ca fiecare rulare să aibă mai puține date noi de recalculat"
+ },
+ "En clásico cada refresco recalcula todo el resultado, así que refrescar más a menudo multiplica el coste.": {
+  "en": "On classic compute every refresh recomputes the whole result, so refreshing more often multiplies the cost.",
+  "ro": "Pe clasic fiecare actualizare recalculează tot rezultatul, deci actualizarea mai deasă înmulțește costul."
+ },
+ "MV: el refresco incremental requiere serverless": {
+  "en": "MV: incremental refresh requires serverless",
+  "ro": "MV: actualizarea incrementală necesită serverless"
+ },
+ "In a Lakeflow pipeline, a cleaned dataset feeds two downstream tables. Nobody outside the pipeline needs to query it, and the team does not want to publish or store an extra table in the catalog. Which dataset type should it be?": {
+  "es": "En un pipeline Lakeflow, un dataset limpio alimenta dos tablas posteriores. Nadie fuera del pipeline necesita consultarlo y el equipo no quiere publicar ni almacenar una tabla extra en el catálogo. ¿Qué tipo de dataset debe ser?",
+  "ro": "Într-un pipeline Lakeflow, un dataset curățat alimentează două tabele din aval. Nimeni din afara pipeline-ului nu trebuie să îl interogheze, iar echipa nu vrea să publice sau să stocheze un tabel suplimentar în catalog. Ce tip de dataset trebuie să fie?"
+ },
+ "A view, which exists only inside the pipeline and is not published to the catalog": {
+  "es": "Una view, que existe solo dentro del pipeline y no se publica en el catálogo",
+  "ro": "Un view, care există doar în interiorul pipeline-ului și nu este publicat în catalog"
+ },
+ "Correcta. Una View es un paso intermedio que solo se puede usar dentro del mismo pipeline.": {
+  "en": "Correct. A View is an intermediate step that can only be used inside the same pipeline.",
+  "ro": "Corect. Un View este un pas intermediar care poate fi folosit doar în același pipeline."
+ },
+ "A materialized view, which is stored and refreshed as a table in the catalog": {
+  "es": "Una materialized view, que se almacena y se refresca como tabla en el catálogo",
+  "ro": "Un materialized view, care este stocat și actualizat ca tabel în catalog"
+ },
+ "Una MV se persiste y se publica en el catálogo, justo lo que el equipo quiere evitar.": {
+  "en": "An MV is persisted and published to the catalog, exactly what the team wants to avoid.",
+  "ro": "Un MV este persistat și publicat în catalog, exact ce vrea echipa să evite."
+ },
+ "A streaming table, which stores each record once for the two downstream tables": {
+  "es": "Una streaming table, que almacena cada registro una vez para las dos tablas posteriores",
+  "ro": "Un streaming table, care stochează fiecare înregistrare o dată pentru cele două tabele din aval"
+ },
+ "Una streaming table también se persiste y se publica en el catálogo.": {
+  "en": "A streaming table is also persisted and published to the catalog.",
+  "ro": "Un streaming table este de asemenea persistat și publicat în catalog."
+ },
+ "A streaming table created with dp.create_streaming_table and filled by an append flow": {
+  "es": "Una streaming table creada con dp.create_streaming_table y alimentada por un flujo append",
+  "ro": "Un streaming table creat cu dp.create_streaming_table și alimentat de un flux append"
+ },
+ "Sigue siendo una tabla persistida en el catálogo, solo que con un flujo explícito.": {
+  "en": "It is still a table persisted in the catalog, just with an explicit flow.",
+  "ro": "Este tot un tabel persistat în catalog, doar cu un flux explicit."
+ },
+ "Pipelines: View para pasos intermedios no publicados": {
+  "en": "Pipelines: View for unpublished intermediate steps",
+  "ro": "Pipelines: View pentru pași intermediari nepublicați"
+ },
+ "A materialized view in a pipeline applies a Python UDF that calls a third-party library. After the library version is upgraded in the pipeline environment, the UDF returns different values for some inputs. The next refresh runs incrementally and rows already computed keep their old results. What should the engineer do?": {
+  "es": "Una materialized view de un pipeline aplica una UDF de Python que llama a una librería de terceros. Tras actualizar la versión de la librería en el entorno del pipeline, la UDF devuelve valores distintos para algunas entradas. El siguiente refresco es incremental y las filas ya calculadas conservan sus resultados antiguos. ¿Qué debe hacer el ingeniero?",
+  "ro": "Un materialized view dintr-un pipeline aplică un UDF Python care apelează o bibliotecă terță. După actualizarea versiunii bibliotecii în mediul pipeline-ului, UDF-ul returnează valori diferite pentru unele intrări. Următoarea actualizare este incrementală, iar rândurile deja calculate păstrează rezultatele vechi. Ce trebuie să facă inginerul?"
+ },
+ "Run a full refresh of the materialized view, since detection of UDF changes can miss library upgrades": {
+  "es": "Lanzar un full refresh de la materialized view, ya que la detección de cambios en UDF puede no notar actualizaciones de librerías",
+  "ro": "Rulează un full refresh al materialized view, deoarece detectarea modificărilor UDF poate rata upgrade-urile de biblioteci"
+ },
+ "Correcta. Databricks intenta detectar cambios en una UDF, pero puede no verlos si la UDF llama a otras librerías; entonces el full refresh es responsabilidad del ingeniero.": {
+  "en": "Correct. Databricks tries to detect UDF changes but may miss them when the UDF calls other libraries; the full refresh is then the engineer's responsibility.",
+  "ro": "Corect. Databricks încearcă să detecteze modificările unui UDF, dar le poate rata când UDF-ul apelează alte biblioteci; full refresh-ul este atunci responsabilitatea inginerului."
+ },
+ "Nothing, because Databricks always detects library changes and recomputes the affected rows": {
+  "es": "Nada, porque Databricks siempre detecta cambios de librerías y recalcula las filas afectadas",
+  "ro": "Nimic, deoarece Databricks detectează întotdeauna schimbările de biblioteci și recalculează rândurile afectate"
+ },
+ "La detección es un intento, no una garantía: con librerías externas puede fallar.": {
+  "en": "Detection is a best effort, not a guarantee: with external libraries it can fail.",
+  "ro": "Detecția este un efort, nu o garanție: cu biblioteci externe poate eșua."
+ },
+ "Convert the materialized view into a streaming table so every row is processed with the new version": {
+  "es": "Convertir la materialized view en streaming table para que cada fila se procese con la nueva versión",
+  "ro": "Convertește materialized view într-un streaming table pentru ca fiecare rând să fie procesat cu noua versiune"
+ },
+ "Una streaming table tampoco reprocesa filas ya procesadas, y cambia la semántica de la MV.": {
+  "en": "A streaming table does not reprocess rows already processed either, and it changes the MV semantics.",
+  "ro": "Nici un streaming table nu reprocesează rândurile deja procesate și schimbă semantica MV-ului."
+ },
+ "Re-register the UDF with a new name in the pipeline code so that the query plan changes": {
+  "es": "Volver a registrar la UDF con otro nombre en el código del pipeline para que cambie el plan de consulta",
+  "ro": "Reînregistrează UDF-ul cu alt nume în codul pipeline-ului pentru ca planul interogării să se schimbe"
+ },
+ "Cambiar el nombre no recalcula las filas ya materializadas: hace falta el refresco completo.": {
+  "en": "Renaming does not recompute rows already materialized: a full refresh is needed.",
+  "ro": "Redenumirea nu recalculează rândurile deja materializate: este nevoie de refresh complet."
+ },
+ "MV: full refresh si cambia la librería de una UDF": {
+  "en": "MV: full refresh when a UDF's library changes",
+  "ro": "MV: full refresh când se schimbă biblioteca unui UDF"
+ },
+ "A CDC feed also emits TRUNCATE events that must empty the whole target dimension. The flow below was configured to handle them, but the team learns that this combination is not supported. The business agrees that only the current state of the dimension is needed. What should the engineer change?": {
+  "es": "Un feed CDC emite también eventos TRUNCATE que deben vaciar toda la dimensión destino. El flujo de abajo se configuró para tratarlos, pero el equipo descubre que esa combinación no está soportada. El negocio acepta que solo hace falta el estado actual de la dimensión. ¿Qué debe cambiar el ingeniero?",
+  "ro": "Un feed CDC emite și evenimente TRUNCATE care trebuie să golească întreaga dimensiune țintă. Fluxul de mai jos a fost configurat pentru a le trata, dar echipa află că această combinație nu este acceptată. Business-ul acceptă că este nevoie doar de starea curentă a dimensiunii. Ce trebuie să schimbe inginerul?"
+ },
+ "Set stored_as_scd_type=1 and keep apply_as_truncates, which works only with SCD type 1": {
+  "es": "Poner stored_as_scd_type=1 y mantener apply_as_truncates, que solo funciona con SCD tipo 1",
+  "ro": "Setează stored_as_scd_type=1 și păstrează apply_as_truncates, care funcționează doar cu SCD tip 1"
+ },
+ "Correcta. `apply_as_truncates` solo funciona con SCD tipo 1; SCD tipo 2 no soporta operaciones truncate.": {
+  "en": "Correct. `apply_as_truncates` only works with SCD type 1; SCD type 2 does not support truncate operations.",
+  "ro": "Corect. `apply_as_truncates` funcționează doar cu SCD tip 1; SCD tip 2 nu acceptă operații truncate."
+ },
+ "Replace apply_as_truncates with apply_as_deletes using the same condition, keeping SCD type 2": {
+  "es": "Sustituir apply_as_truncates por apply_as_deletes con la misma condición, manteniendo SCD tipo 2",
+  "ro": "Înlocuiește apply_as_truncates cu apply_as_deletes folosind aceeași condiție, păstrând SCD tip 2"
+ },
+ "`apply_as_deletes` borra o cierra las claves de eventos concretos, no vacía toda la tabla.": {
+  "en": "`apply_as_deletes` deletes or closes the keys of specific events; it does not empty the whole table.",
+  "ro": "`apply_as_deletes` șterge sau închide cheile unor evenimente concrete; nu golește tot tabelul."
+ },
+ "Add track_history_except_column_list=[\"op\"] so the TRUNCATE events do not create versions": {
+  "es": "Añadir track_history_except_column_list=[\"op\"] para que los eventos TRUNCATE no creen versiones",
+  "ro": "Adaugă track_history_except_column_list=[\"op\"] pentru ca evenimentele TRUNCATE să nu creeze versiuni"
+ },
+ "`track_history_*` decide qué columnas crean versiones; no habilita el tratamiento de truncates en SCD tipo 2.": {
+  "en": "`track_history_*` decides which columns create versions; it does not enable truncate handling in SCD type 2.",
+  "ro": "`track_history_*` decide ce coloane creează versiuni; nu activează tratarea truncate-urilor în SCD tip 2."
+ },
+ "Add ignore_null_updates=True so the truncate rows with null columns are skipped": {
+  "es": "Añadir ignore_null_updates=True para que se omitan las filas truncate con columnas nulas",
+  "ro": "Adaugă ignore_null_updates=True pentru ca rândurile truncate cu coloane nule să fie omise"
+ },
+ "`ignore_null_updates` conserva valores existentes ante nulos en updates; no cambia la compatibilidad de truncate.": {
+  "en": "`ignore_null_updates` keeps existing values when updates carry nulls; it does not change truncate compatibility.",
+  "ro": "`ignore_null_updates` păstrează valorile existente când update-urile conțin null; nu schimbă compatibilitatea truncate."
+ },
+ "AUTO CDC: apply_as_truncates solo con SCD tipo 1": {
+  "en": "AUTO CDC: apply_as_truncates only with SCD type 1",
+  "ro": "AUTO CDC: apply_as_truncates doar cu SCD tip 1"
+ },
+ "The source only sends the columns that changed; the other columns arrive as NULL. The flow below uses SCD type 1 with ignore_null_updates=True. Two events for key 1 are processed. What does the target hold for key 1 afterwards?": {
+  "es": "El origen solo envía las columnas que cambiaron; las demás llegan como NULL. El flujo de abajo usa SCD tipo 1 con ignore_null_updates=True. Se procesan dos eventos de la clave 1. ¿Qué contiene el destino para la clave 1 después?",
+  "ro": "Sursa trimite doar coloanele care s-au schimbat; celelalte sosesc ca NULL. Fluxul de mai jos folosește SCD tip 1 cu ignore_null_updates=True. Sunt procesate două evenimente pentru cheia 1. Ce conține ținta pentru cheia 1 după aceea?"
+ },
+ "One row: (1, 'Ana', 'Lisbon'), since the NULL name does not overwrite the existing value": {
+  "es": "Una fila: (1, 'Ana', 'Lisbon'), ya que el name NULL no sobrescribe el valor existente",
+  "ro": "Un rând: (1, 'Ana', 'Lisbon'), deoarece name NULL nu suprascrie valoarea existentă"
+ },
+ "Correcta. Con `ignore_null_updates=True` los nulos de un update conservan el valor del destino; la ciudad sí cambia.": {
+  "en": "Correct. With `ignore_null_updates=True`, nulls in an update keep the target value; the city does change.",
+  "ro": "Corect. Cu `ignore_null_updates=True`, valorile null dintr-un update păstrează valoarea din țintă; orașul se schimbă."
+ },
+ "One row: (1, NULL, 'Lisbon'), since the latest event replaces the whole row, nulls included": {
+  "es": "Una fila: (1, NULL, 'Lisbon'), ya que el último evento reemplaza la fila entera, nulos incluidos",
+  "ro": "Un rând: (1, NULL, 'Lisbon'), deoarece ultimul eveniment înlocuiește întregul rând, inclusiv null-urile"
+ },
+ "Eso ocurre con el valor por defecto `False`; con `True` los nulos se ignoran.": {
+  "en": "That happens with the default `False`; with `True` nulls are ignored.",
+  "ro": "Asta se întâmplă cu valoarea implicită `False`; cu `True` valorile null sunt ignorate."
+ },
+ "One row: (1, 'Ana', 'Madrid'), since an event containing a NULL is discarded entirely": {
+  "es": "Una fila: (1, 'Ana', 'Madrid'), ya que un evento con algún NULL se descarta por completo",
+  "ro": "Un rând: (1, 'Ana', 'Madrid'), deoarece un eveniment cu un NULL este eliminat complet"
+ },
+ "No se descarta el evento: solo se ignoran sus columnas nulas, y las demás (city) se aplican.": {
+  "en": "The event is not discarded: only its null columns are ignored and the others (city) are applied.",
+  "ro": "Evenimentul nu este eliminat: doar coloanele sale null sunt ignorate, iar celelalte (city) se aplică."
+ },
+ "Two rows, (1, 'Ana', 'Madrid') and (1, NULL, 'Lisbon'), one per event": {
+  "es": "Dos filas, (1, 'Ana', 'Madrid') y (1, NULL, 'Lisbon'), una por evento",
+  "ro": "Două rânduri, (1, 'Ana', 'Madrid') și (1, NULL, 'Lisbon'), câte unul pe eveniment"
+ },
+ "SCD tipo 1 guarda una sola fila por clave; el historial por versión es de SCD tipo 2.": {
+  "en": "SCD type 1 keeps a single row per key; per-version history belongs to SCD type 2.",
+  "ro": "SCD tip 1 păstrează un singur rând pe cheie; istoricul pe versiuni aparține SCD tip 2."
+ },
+ "AUTO CDC: ignore_null_updates en SCD tipo 1": {
+  "en": "AUTO CDC: ignore_null_updates in SCD type 1",
+  "ro": "AUTO CDC: ignore_null_updates în SCD tip 1"
+ },
+ "Two changes to the same key come from one database transaction and carry the same commit_ts. The column log_pos shows their real order. Events can arrive out of order. How should sequence_by be set so the later change always wins?": {
+  "es": "Dos cambios de la misma clave vienen de una misma transacción y llevan el mismo commit_ts. La columna log_pos indica su orden real. Los eventos pueden llegar desordenados. ¿Cómo debe definirse sequence_by para que gane siempre el cambio posterior?",
+  "ro": "Două modificări ale aceleiași chei provin dintr-o singură tranzacție și au același commit_ts. Coloana log_pos arată ordinea lor reală. Evenimentele pot sosi în dezordine. Cum trebuie setat sequence_by astfel încât modificarea ulterioară să câștige mereu?"
+ },
+ "sequence_by=struct(col(\"commit_ts\"), col(\"log_pos\")), which orders by commit_ts and breaks ties with log_pos": {
+  "es": "sequence_by=struct(col(\"commit_ts\"), col(\"log_pos\")), que ordena por commit_ts y desempata con log_pos",
+  "ro": "sequence_by=struct(col(\"commit_ts\"), col(\"log_pos\")), care ordonează după commit_ts și departajează cu log_pos"
+ },
+ "Correcta. Con `struct()` se ordena por el primer campo y los siguientes desempatan.": {
+  "en": "Correct. With `struct()`, events sort by the first field and later fields break ties.",
+  "ro": "Corect. Cu `struct()`, evenimentele se sortează după primul câmp, iar următoarele departajează egalitățile."
+ },
+ "sequence_by=col(\"commit_ts\"), because equal timestamps keep the order in which events arrived": {
+  "es": "sequence_by=col(\"commit_ts\"), porque los timestamps iguales conservan el orden de llegada",
+  "ro": "sequence_by=col(\"commit_ts\"), deoarece timestamp-urile egale păstrează ordinea sosirii"
+ },
+ "Con empate, el resultado no queda definido por `log_pos`, y los eventos pueden llegar desordenados.": {
+  "en": "On a tie the outcome is not determined by `log_pos`, and events can arrive out of order.",
+  "ro": "La egalitate, rezultatul nu este determinat de `log_pos`, iar evenimentele pot sosi în dezordine."
+ },
+ "sequence_by=concat(col(\"commit_ts\"), col(\"log_pos\")), which turns both columns into one sortable string": {
+  "es": "sequence_by=concat(col(\"commit_ts\"), col(\"log_pos\")), que convierte ambas columnas en una cadena ordenable",
+  "ro": "sequence_by=concat(col(\"commit_ts\"), col(\"log_pos\")), care transformă ambele coloane într-un șir sortabil"
+ },
+ "Una cadena se ordena lexicográficamente: posiciones de distinta longitud (10 frente a 9) se ordenan mal.": {
+  "en": "A string sorts lexicographically: positions of different lengths (10 versus 9) sort wrongly.",
+  "ro": "Un șir se sortează lexicografic: pozițiile de lungimi diferite (10 față de 9) se sortează greșit."
+ },
+ "Keep sequence_by on commit_ts and add log_pos to keys so each change is kept as its own row": {
+  "es": "Mantener sequence_by en commit_ts y añadir log_pos a keys para guardar cada cambio como fila propia",
+  "ro": "Păstrează sequence_by pe commit_ts și adaugă log_pos în keys pentru a păstra fiecare modificare ca rând propriu"
+ },
+ "`keys` identifica la fila lógica: añadir `log_pos` crearía claves distintas y se perdería la noción de estado actual por clave.": {
+  "en": "`keys` identifies the logical row: adding `log_pos` would create distinct keys and lose the notion of current state per key.",
+  "ro": "`keys` identifică rândul logic: adăugarea `log_pos` ar crea chei distincte și s-ar pierde noțiunea de stare curentă pe cheie."
+ },
+ "AUTO CDC: sequence_by con struct para desempatar": {
+  "en": "AUTO CDC: sequence_by with struct to break ties",
+  "ro": "AUTO CDC: sequence_by cu struct pentru departajare"
+ },
+ "The flow below builds an SCD type 2 table that tracks all columns. Three events for key 1 arrive in this order: (Madrid, seq 1), (Lisbon, seq 4), (Sevilla, seq 2). What does the target contain once all three are processed?": {
+  "es": "El flujo de abajo construye una tabla SCD tipo 2 que rastrea todas las columnas. Tres eventos de la clave 1 llegan en este orden: (Madrid, seq 1), (Lisbon, seq 4), (Sevilla, seq 2). ¿Qué contiene el destino cuando se han procesado los tres?",
+  "ro": "Fluxul de mai jos construiește un tabel SCD tip 2 care urmărește toate coloanele. Trei evenimente pentru cheia 1 sosesc în această ordine: (Madrid, seq 1), (Lisbon, seq 4), (Sevilla, seq 2). Ce conține ținta după procesarea celor trei?"
+ },
+ "Three rows: Madrid (__START_AT 1, __END_AT 2), Sevilla (2, 4) and Lisbon (4, NULL)": {
+  "es": "Tres filas: Madrid (__START_AT 1, __END_AT 2), Sevilla (2, 4) y Lisbon (4, NULL)",
+  "ro": "Trei rânduri: Madrid (__START_AT 1, __END_AT 2), Sevilla (2, 4) și Lisbon (4, NULL)"
+ },
+ "Correcta. Las versiones se ordenan por `sequence_by`, no por llegada: cada una se cierra donde empieza la siguiente y la vigente queda con `__END_AT` NULL.": {
+  "en": "Correct. Versions are ordered by `sequence_by`, not by arrival: each closes where the next begins and the current one has `__END_AT` NULL.",
+  "ro": "Corect. Versiunile sunt ordonate după `sequence_by`, nu după sosire: fiecare se închide unde începe următoarea, iar cea curentă are `__END_AT` NULL."
+ },
+ "Three rows in arrival order: Madrid (1, 4), Lisbon (4, 2) and Sevilla (2, NULL)": {
+  "es": "Tres filas en orden de llegada: Madrid (1, 4), Lisbon (4, 2) y Sevilla (2, NULL)",
+  "ro": "Trei rânduri în ordinea sosirii: Madrid (1, 4), Lisbon (4, 2) și Sevilla (2, NULL)"
+ },
+ "Ordenar por llegada daría intervalos incoherentes (fin anterior al inicio); AUTO CDC ordena por `sequence_by`.": {
+  "en": "Ordering by arrival would give incoherent intervals (end before start); AUTO CDC orders by `sequence_by`.",
+  "ro": "Ordonarea după sosire ar da intervale incoerente (sfârșit înaintea începutului); AUTO CDC ordonează după `sequence_by`."
+ },
+ "Two rows: Madrid (1, 4) and Lisbon (4, NULL), because the late Sevilla event is discarded": {
+  "es": "Dos filas: Madrid (1, 4) y Lisbon (4, NULL), porque el evento tardío de Sevilla se descarta",
+  "ro": "Două rânduri: Madrid (1, 4) și Lisbon (4, NULL), deoarece evenimentul târziu Sevilla este eliminat"
+ },
+ "En SCD tipo 2 el evento tardío se inserta en su posición del historial; descartarlo es comportamiento de tipo 1.": {
+  "en": "In SCD type 2 the late event is inserted at its place in the history; discarding it is type 1 behavior.",
+  "ro": "În SCD tip 2 evenimentul târziu este inserat la locul lui în istoric; eliminarea lui este comportament de tip 1."
+ },
+ "One row: Lisbon (4, NULL), because SCD type 2 keeps only the event with the highest sequence": {
+  "es": "Una fila: Lisbon (4, NULL), porque SCD tipo 2 solo conserva el evento con mayor secuencia",
+  "ro": "Un rând: Lisbon (4, NULL), deoarece SCD tip 2 păstrează doar evenimentul cu cea mai mare secvență"
+ },
+ "Eso es SCD tipo 1: el tipo 2 conserva una fila por versión.": {
+  "en": "That is SCD type 1: type 2 keeps one row per version.",
+  "ro": "Aceea este SCD tip 1: tipul 2 păstrează un rând pe versiune."
+ },
+ "AUTO CDC: SCD2 con eventos desordenados": {
+  "en": "AUTO CDC: SCD2 with out-of-order events",
+  "ro": "AUTO CDC: SCD2 cu evenimente în dezordine"
+ },
+ "A source system cannot provide a change feed. It only publishes a full copy of its customer table as a Delta table every night. The team needs an SCD type 2 history of customers in a Lakeflow pipeline, including customers that disappear from the copy. What is the best approach?": {
+  "es": "Un sistema origen no puede ofrecer un feed de cambios. Solo publica cada noche una copia completa de su tabla de clientes como tabla Delta. El equipo necesita un historial SCD tipo 2 de clientes en un pipeline Lakeflow, incluidos los clientes que desaparecen de la copia. ¿Cuál es el mejor enfoque?",
+  "ro": "Un sistem sursă nu poate oferi un feed de modificări. Publică doar în fiecare noapte o copie completă a tabelului de clienți ca tabel Delta. Echipa are nevoie de un istoric SCD tip 2 al clienților într-un pipeline Lakeflow, inclusiv pentru clienții care dispar din copie. Care este cea mai bună abordare?"
+ },
+ "Use dp.create_auto_cdc_from_snapshot_flow with stored_as_scd_type=2 over the snapshot table": {
+  "es": "Usar dp.create_auto_cdc_from_snapshot_flow con stored_as_scd_type=2 sobre la tabla de copia",
+  "ro": "Folosește dp.create_auto_cdc_from_snapshot_flow cu stored_as_scd_type=2 peste tabelul snapshot"
+ },
+ "Correcta. La variante from snapshot compara snapshots sucesivos, genera las versiones SCD2 y detecta las claves que desaparecen.": {
+  "en": "Correct. The from-snapshot variant compares successive snapshots, builds the SCD2 versions and detects keys that disappear.",
+  "ro": "Corect. Varianta from snapshot compară snapshot-uri succesive, construiește versiunile SCD2 și detectează cheile care dispar."
+ },
+ "Use dp.create_auto_cdc_flow with sequence_by=current_timestamp() and read every snapshot row as an upsert": {
+  "es": "Usar dp.create_auto_cdc_flow con sequence_by=current_timestamp() y leer cada fila de la copia como un upsert",
+  "ro": "Folosește dp.create_auto_cdc_flow cu sequence_by=current_timestamp() și citește fiecare rând al copiei ca upsert"
+ },
+ "Cada fila entra como upsert, pero un cliente que desaparece de la copia no genera ningún evento y nunca se cierra.": {
+  "en": "Every row enters as an upsert, but a customer that disappears from the copy generates no event and is never closed.",
+  "ro": "Fiecare rând intră ca upsert, dar un client care dispare din copie nu generează niciun eveniment și nu este închis niciodată."
+ },
+ "Append each nightly copy to a streaming table with Auto Loader and keep every row as history": {
+  "es": "Añadir cada copia nocturna a una streaming table con Auto Loader y conservar cada fila como historial",
+  "ro": "Adaugă fiecare copie nocturnă într-un streaming table cu Auto Loader și păstrează fiecare rând ca istoric"
+ },
+ "Acumula copias completas duplicadas, sin versiones con `__START_AT` y `__END_AT` ni detección de cambios.": {
+  "en": "It accumulates duplicated full copies, with no `__START_AT`/`__END_AT` versions and no change detection.",
+  "ro": "Acumulează copii complete duplicate, fără versiuni `__START_AT`/`__END_AT` și fără detectarea schimbărilor."
+ },
+ "Define a materialized view over the snapshot table so it always holds the latest copy": {
+  "es": "Definir una materialized view sobre la tabla de copia para que siempre tenga la última copia",
+  "ro": "Definește un materialized view peste tabelul snapshot pentru ca acesta să conțină mereu ultima copie"
+ },
+ "Una MV refleja solo el estado actual: no conserva las versiones anteriores, así que no hay historial.": {
+  "en": "An MV reflects only the current state: it does not keep earlier versions, so there is no history.",
+  "ro": "Un MV reflectă doar starea curentă: nu păstrează versiunile anterioare, deci nu există istoric."
+ },
+ "AUTO CDC: AUTO CDC FROM SNAPSHOT para snapshots completos": {
+  "en": "AUTO CDC: AUTO CDC FROM SNAPSHOT for full snapshots",
+  "ro": "AUTO CDC: AUTO CDC FROM SNAPSHOT pentru snapshot-uri complete"
+ },
+ "A pipeline update fails because the target of the flow below does not exist. What is the fix?": {
+  "es": "Una actualización del pipeline falla porque el destino del flujo de abajo no existe. ¿Cuál es el arreglo?",
+  "ro": "O actualizare a pipeline-ului eșuează deoarece ținta fluxului de mai jos nu există. Care este remedierea?"
+ },
+ "Call dp.create_streaming_table(\"dim_customer\") before the flow to create the target": {
+  "es": "Llamar a dp.create_streaming_table(\"dim_customer\") antes del flujo para crear el destino",
+  "ro": "Apelează dp.create_streaming_table(\"dim_customer\") înaintea fluxului pentru a crea ținta"
+ },
+ "Correcta. El destino de AUTO CDC debe crearse antes como streaming table con `dp.create_streaming_table(...)`.": {
+  "en": "Correct. The AUTO CDC target must be created first as a streaming table with `dp.create_streaming_table(...)`.",
+  "ro": "Corect. Ținta AUTO CDC trebuie creată mai întâi ca streaming table cu `dp.create_streaming_table(...)`."
+ },
+ "Define dim_customer with @dp.table on a function that returns an empty DataFrame": {
+  "es": "Definir dim_customer con @dp.table sobre una función que devuelva un DataFrame vacío",
+  "ro": "Definește dim_customer cu @dp.table pe o funcție care returnează un DataFrame gol"
+ },
+ "Un `@dp.table` con consulta propia define un flujo propio sobre ese destino, que no puede mezclarse con AUTO CDC.": {
+  "en": "A `@dp.table` with its own query defines its own flow on that target, which cannot be mixed with AUTO CDC.",
+  "ro": "Un `@dp.table` cu propria interogare definește propriul flux pe acea țintă, care nu se poate amesteca cu AUTO CDC."
+ },
+ "Change stored_as_scd_type to 2, since a target is created automatically only for SCD type 2": {
+  "es": "Cambiar stored_as_scd_type a 2, ya que el destino solo se crea automáticamente en SCD tipo 2",
+  "ro": "Schimbă stored_as_scd_type la 2, deoarece ținta se creează automat doar pentru SCD tip 2"
+ },
+ "El tipo de SCD no cambia la regla: en ambos casos el destino se crea antes.": {
+  "en": "The SCD type does not change the rule: in both cases the target is created first.",
+  "ro": "Tipul SCD nu schimbă regula: în ambele cazuri ținta se creează mai întâi."
+ },
+ "Replace create_auto_cdc_flow with the legacy apply_changes call, which creates its target implicitly": {
+  "es": "Sustituir create_auto_cdc_flow por la llamada heredada apply_changes, que crea su destino implícitamente",
+  "ro": "Înlocuiește create_auto_cdc_flow cu apelul vechi apply_changes, care își creează ținta implicit"
+ },
+ "`apply_changes` es el nombre antiguo de la misma funcionalidad y tiene la misma regla del destino.": {
+  "en": "`apply_changes` is the old name of the same feature and has the same target rule.",
+  "ro": "`apply_changes` este numele vechi al aceleiași funcționalități și are aceeași regulă pentru țintă."
+ },
+ "AUTO CDC: crear antes el destino con create_streaming_table": {
+  "en": "AUTO CDC: create the target first with create_streaming_table",
+  "ro": "AUTO CDC: creează întâi ținta cu create_streaming_table"
+ },
+ "Una Python UDF sin tipo de retorno declarado (`@udf` a secas) devuelve `StringType`: Spark no infiere el tipo del cuerpo de la función. Ejemplo: `@F.udf` sobre `p * 1.21` da una columna `string`; declara `@F.udf(\"double\")` para obtener un número.": {
+  "en": "A Python UDF with no declared return type (a bare `@udf`) returns `StringType`: Spark does not infer the type from the function body. Example: `@F.udf` over `p * 1.21` gives a `string` column; declare `@F.udf(\"double\")` to get a number.",
+  "ro": "Un Python UDF fără tip de returnare declarat (un simplu `@udf`) returnează `StringType`: Spark nu deduce tipul din corpul funcției. Exemplu: `@F.udf` peste `p * 1.21` dă o coloană `string`; declară `@F.udf(\"double\")` pentru a obține un număr."
+ },
+ "Una Pandas UDF escalar (`pd.Series -> pd.Series`) debe devolver una Series con la MISMA longitud que la entrada. Filtrar con `x[x > 0]` devuelve menos elementos y falla en ejecución; para anular valores usa `x.where(x > 0)`.": {
+  "en": "A scalar Pandas UDF (`pd.Series -> pd.Series`) must return a Series with the SAME length as the input. Filtering with `x[x > 0]` returns fewer items and fails at run time; to blank values use `x.where(x > 0)`.",
+  "ro": "Un Pandas UDF scalar (`pd.Series -> pd.Series`) trebuie să returneze un Series cu ACEEAȘI lungime ca intrarea. Filtrarea cu `x[x > 0]` returnează mai puține elemente și eșuează la execuție; pentru a anula valori folosește `x.where(x > 0)`."
+ },
+ "Si una Materialized View usa una UDF, Databricks intenta detectar los cambios en su comportamiento y hace un refresh completo, pero puede no detectarlos si la UDF llama a otras librerías (por ejemplo tras actualizar una). En ese caso eres tú quien debe lanzar un full refresh de la MV.": {
+  "en": "If a Materialized View uses a UDF, Databricks tries to detect changes in its behavior and runs a full refresh, but it may miss them when the UDF calls other libraries (for example after upgrading one). In that case you must run a full refresh of the MV yourself.",
+  "ro": "Dacă un Materialized View folosește un UDF, Databricks încearcă să detecteze schimbările comportamentului său și face un refresh complet, dar le poate rata când UDF-ul apelează alte biblioteci (de exemplu după actualizarea uneia). În acest caz tu trebuie să lansezi un full refresh al MV-ului."
+ },
+ "En Python, `@dp.materialized_view` es el decorador recomendado para una MV: devuelve una consulta por lotes, por ejemplo `spark.read.table(\"silver_orders\")` con una agregación. Una streaming table se define con `@dp.table` sobre una lectura en streaming (`spark.readStream`).": {
+  "en": "In Python, `@dp.materialized_view` is the recommended decorator for an MV: it returns a batch query, for example `spark.read.table(\"silver_orders\")` with an aggregation. A streaming table is defined with `@dp.table` over a streaming read (`spark.readStream`).",
+  "ro": "În Python, `@dp.materialized_view` este decoratorul recomandat pentru un MV: returnează o interogare batch, de exemplu `spark.read.table(\"silver_orders\")` cu o agregare. Un streaming table se definește cu `@dp.table` peste o citire în streaming (`spark.readStream`)."
+ },
+ "`apply_as_truncates` (por ejemplo `expr(\"op = 'TRUNCATE'\")`) vacía todo el destino ante un evento truncate y solo se soporta con SCD tipo 1: SCD tipo 2 no soporta truncates.": {
+  "en": "`apply_as_truncates` (for example `expr(\"op = 'TRUNCATE'\")`) empties the whole target on a truncate event and is supported only with SCD type 1: SCD type 2 does not support truncates.",
+  "ro": "`apply_as_truncates` (de exemplu `expr(\"op = 'TRUNCATE'\")`) golește întreaga țintă la un eveniment truncate și este acceptat doar cu SCD tip 1: SCD tip 2 nu acceptă truncate-uri."
+ },
+ "`ignore_null_updates=True` (por defecto `False`): los NULL de un update no sobrescriben el valor existente del destino, útil si el origen solo envía las columnas que cambian. Ejemplo: tras `(1, 'Ana', 'Madrid')`, el evento `(1, NULL, 'Lisbon')` deja `(1, 'Ana', 'Lisbon')`.": {
+  "en": "`ignore_null_updates=True` (default `False`): NULLs in an update do not overwrite the existing target value, useful when the source only sends changed columns. Example: after `(1, 'Ana', 'Madrid')`, the event `(1, NULL, 'Lisbon')` leaves `(1, 'Ana', 'Lisbon')`.",
+  "ro": "`ignore_null_updates=True` (implicit `False`): valorile NULL dintr-un update nu suprascriu valoarea existentă din țintă, util când sursa trimite doar coloanele modificate. Exemplu: după `(1, 'Ana', 'Madrid')`, evenimentul `(1, NULL, 'Lisbon')` lasă `(1, 'Ana', 'Lisbon')`."
+ },
+ "`sequence_by` acepta una columna o un `struct()`: se ordena por el primer campo y los siguientes desempatan (por ejemplo `struct(col(\"commit_ts\"), col(\"log_pos\"))`). La columna debe ser ordenable y no admite valores NULL.": {
+  "en": "`sequence_by` accepts a column or a `struct()`: events sort by the first field and later fields break ties (for example `struct(col(\"commit_ts\"), col(\"log_pos\"))`). The column must be sortable and does not support NULL values.",
+  "ro": "`sequence_by` acceptă o coloană sau un `struct()`: evenimentele se sortează după primul câmp, iar următoarele departajează egalitățile (de exemplu `struct(col(\"commit_ts\"), col(\"log_pos\"))`). Coloana trebuie să fie sortabilă și nu acceptă valori NULL."
+ },
+ "Si el origen no tiene feed de cambios sino copias completas periódicas, usa `dp.create_auto_cdc_from_snapshot_flow(target=..., source=..., keys=[...], stored_as_scd_type=2)` (en SQL, AUTO CDC FROM SNAPSHOT): compara snapshots sucesivos, genera versiones y detecta las claves que desaparecen. El destino también se crea antes con `dp.create_streaming_table`.": {
+  "en": "If the source has no change feed but periodic full copies, use `dp.create_auto_cdc_from_snapshot_flow(target=..., source=..., keys=[...], stored_as_scd_type=2)` (in SQL, AUTO CDC FROM SNAPSHOT): it compares successive snapshots, builds versions and detects keys that disappear. The target is also created first with `dp.create_streaming_table`.",
+  "ro": "Dacă sursa nu are feed de modificări, ci copii complete periodice, folosește `dp.create_auto_cdc_from_snapshot_flow(target=..., source=..., keys=[...], stored_as_scd_type=2)` (în SQL, AUTO CDC FROM SNAPSHOT): compară snapshot-uri succesive, construiește versiuni și detectează cheile care dispar. Ținta se creează tot mai întâi cu `dp.create_streaming_table`."
+ }
+}

@@ -1167,17 +1167,9 @@
 "es": "Una tabla Delta de 800 GB está particionada por customer_id (unos 2 millones de valores distintos). Las consultas filtran por customer_id y event_date. La tabla tiene millones de small files y las consultas son lentas. ¿Cuál es el diseño recomendado?",
 "ro": "Un tabel Delta de 800 GB este partiționat după customer_id (aproximativ 2 milioane de valori distincte). Interogările filtrează după customer_id și event_date. Tabelul are milioane de small files, iar interogările sunt lente. Care este designul recomandat?"
 },
-"Recreate the table without partitioning and with Liquid Clustering: CLUSTER BY (customer_id, event_date).": {
-"es": "Recrear la tabla sin particionado y con Liquid Clustering: CLUSTER BY (customer_id, event_date).",
-"ro": "Recrearea tabelului fără partitioning și cu Liquid Clustering: CLUSTER BY (customer_id, event_date)."
-},
 "Correcta. Particionar por una columna de alta cardinalidad en una tabla < varios TB genera small files; Liquid Clustering agrupa datos por varias claves sin ese problema.": {
 "en": "Correct. Partitioning by a high-cardinality column in a table under several TB creates small files; Liquid Clustering groups data by several keys without that problem.",
 "ro": "Corect. Partiționarea după o coloană cu cardinalitate mare într-un tabel sub câțiva TB generează small files; Liquid Clustering grupează datele după mai multe chei fără această problemă."
-},
-"Keep the partitioning and add ZORDER BY (event_date) daily.": {
-"es": "Mantener el particionado y añadir ZORDER BY (event_date) a diario.",
-"ro": "Păstrarea partitioning și adăugarea zilnică a ZORDER BY (event_date)."
 },
 "ZORDER trabaja dentro de cada partición; no arregla la explosión de particiones diminutas.": {
 "en": "ZORDER works within each partition; it does not fix the explosion of tiny partitions.",
@@ -1191,10 +1183,6 @@
 "en": "It multiplies the number of partitions and small files even more.",
 "ro": "Multiplică și mai mult numărul de partiții și de small files."
 },
-"Disable data skipping statistics to speed up writes.": {
-"es": "Desactivar las estadísticas de data skipping para acelerar las escrituras.",
-"ro": "Dezactivarea statisticilor de data skipping pentru a accelera scrierile."
-},
 "Empeora las lecturas: el data skipping depende de esas estadísticas.": {
 "en": "It worsens reads: data skipping depends on those statistics.",
 "ro": "Înrăutățește citirile: data skipping depinde de aceste statistici."
@@ -1207,33 +1195,17 @@
 "es": "Una tabla gestionada de Unity Catalog da servicio a muchos equipos cuyos filtros de consulta cambian con frecuencia. El equipo no quiere elegir ni mantener manualmente las claves de clustering. Predictive Optimization está habilitado. ¿Qué debe hacer?",
 "ro": "Un managed table Unity Catalog deservește multe echipe ale căror filtre de interogare se schimbă frecvent. Echipa nu vrea să aleagă sau să întrețină manual cheile de clustering. Predictive Optimization este activat. Ce trebuie să facă?"
 },
-"ALTER TABLE ... CLUSTER BY AUTO, so Databricks selects and evolves clustering keys based on the observed query workload.": {
-"es": "ALTER TABLE ... CLUSTER BY AUTO, para que Databricks seleccione y evolucione las claves de clustering según la carga de consultas observada.",
-"ro": "ALTER TABLE ... CLUSTER BY AUTO, astfel încât Databricks să selecteze și să evolueze cheile de clustering pe baza workload-ului de interogări observat."
-},
 "Correcta. CLUSTER BY AUTO (en tablas gestionadas con Predictive Optimization) elige y adapta las claves según el historial de consultas.": {
 "en": "Correct. CLUSTER BY AUTO (on managed tables with Predictive Optimization) chooses and adapts the keys based on query history.",
 "ro": "Corect. CLUSTER BY AUTO (pe managed tables cu Predictive Optimization) alege și adaptează cheile pe baza istoricului de interogări."
-},
-"Partition the table by every column that appears in WHERE clauses.": {
-"es": "Particionar la tabla por cada columna que aparece en las cláusulas WHERE.",
-"ro": "Partiționarea tabelului după fiecare coloană care apare în clauzele WHERE."
 },
 "Genera sobre-particionado y small files.": {
 "en": "It causes over-partitioning and small files.",
 "ro": "Produce supra-partiționare și small files."
 },
-"Schedule OPTIMIZE ZORDER BY on all columns weekly.": {
-"es": "Programar OPTIMIZE ZORDER BY sobre todas las columnas cada semana.",
-"ro": "Programarea săptămânală a OPTIMIZE ZORDER BY pe toate coloanele."
-},
 "ZORDER sobre muchas columnas pierde eficacia y requiere mantenimiento manual.": {
 "en": "ZORDER on many columns loses effectiveness and requires manual maintenance.",
 "ro": "ZORDER pe multe coloane își pierde eficiența și necesită întreținere manuală."
-},
-"Convert the table to an external table so clustering can be automatic.": {
-"es": "Convertir la tabla en externa para que el clustering pueda ser automático.",
-"ro": "Convertirea tabelului în extern pentru ca clustering-ul să poată fi automat."
 },
 "Es al revés: la selección automática requiere tablas gestionadas de Unity Catalog.": {
 "en": "It is the opposite: automatic selection requires Unity Catalog managed tables.",
@@ -1247,25 +1219,13 @@
 "es": "Se habilitaron deletion vectors en una tabla que recibe operaciones MERGE pequeñas con frecuencia. La latencia de escritura mejoró, pero tras varias semanas las lecturas son más lentas porque muchos ficheros llevan deletion vectors. ¿Qué lo resuelve manteniendo el beneficio?",
 "ro": "Au fost activate deletion vectors pe un tabel care primește frecvent operații MERGE mici. Latența scrierii s-a îmbunătățit, dar după câteva săptămâni citirile sunt mai lente pentru că multe fișiere au deletion vectors. Ce rezolvă problema păstrând beneficiul?"
 },
-"Let Predictive Optimization (or a scheduled OPTIMIZE) compact the files, which rewrites them and materializes the deletion vectors; use REORG TABLE ... APPLY (PURGE) when a full rewrite is required.": {
-"es": "Dejar que Predictive Optimization (o un OPTIMIZE programado) compacte los ficheros, lo que los reescribe y materializa los deletion vectors; usar REORG TABLE ... APPLY (PURGE) cuando se requiere una reescritura completa.",
-"ro": "Lăsarea Predictive Optimization (sau a unui OPTIMIZE programat) să compacteze fișierele, ceea ce le rescrie și materializează deletion vectors; folosirea REORG TABLE ... APPLY (PURGE) când este necesară o rescriere completă."
-},
 "Correcta. La compactación aplica los deletion vectors acumulados; REORG ... APPLY (PURGE) fuerza la reescritura de ficheros afectados.": {
 "en": "Correct. Compaction applies the accumulated deletion vectors; REORG ... APPLY (PURGE) forces the rewrite of affected files.",
 "ro": "Corect. Compactarea aplică deletion vectors acumulați; REORG ... APPLY (PURGE) forțează rescrierea fișierelor afectate."
 },
-"Disable deletion vectors and keep the table as is.": {
-"es": "Desactivar los deletion vectors y dejar la tabla como está.",
-"ro": "Dezactivarea deletion vectors și lăsarea tabelului așa cum este."
-},
 "Vuelve la amplificación de escritura y los deletion vectors existentes siguen ahí.": {
 "en": "Write amplification comes back and the existing deletion vectors are still there.",
 "ro": "Write amplification revine, iar deletion vectors existenți rămân."
-},
-"Run VACUUM with RETAIN 0 HOURS.": {
-"es": "Ejecutar VACUUM con RETAIN 0 HOURS.",
-"ro": "Rularea VACUUM cu RETAIN 0 HOURS."
 },
 "VACUUM elimina ficheros ya no referenciados; no materializa deletion vectors y RETAIN 0 es peligroso.": {
 "en": "VACUUM removes files that are no longer referenced; it does not materialize deletion vectors and RETAIN 0 is dangerous.",
@@ -1287,17 +1247,9 @@
 "es": "Un equipo mantiene 400 tablas Delta externas y ejecuta sus propios jobs de OPTIMIZE, VACUUM y ANALYZE. Quieren que Databricks programe este mantenimiento automáticamente según el uso. ¿Qué debe cambiar?",
 "ro": "O echipă întreține 400 de tabele Delta externe și rulează propriile joburi OPTIMIZE, VACUUM și ANALYZE. Vor ca Databricks să programeze automat această întreținere în funcție de utilizare. Ce trebuie să se schimbe?"
 },
-"Migrate them to Unity Catalog managed tables, where Predictive Optimization runs OPTIMIZE, VACUUM and ANALYZE automatically.": {
-"es": "Migrarlas a tablas gestionadas de Unity Catalog, donde Predictive Optimization ejecuta OPTIMIZE, VACUUM y ANALYZE automáticamente.",
-"ro": "Migrarea lor la managed tables Unity Catalog, unde Predictive Optimization rulează automat OPTIMIZE, VACUUM și ANALYZE."
-},
 "Correcta. Predictive Optimization actúa sobre tablas gestionadas de Unity Catalog, reduciendo la carga operativa.": {
 "en": "Correct. Predictive Optimization acts on Unity Catalog managed tables, reducing the operational load.",
 "ro": "Corect. Predictive Optimization acționează asupra managed tables Unity Catalog, reducând sarcina operațională."
-},
-"Enable Predictive Optimization on the external location that stores the tables.": {
-"es": "Habilitar Predictive Optimization en la external location que almacena las tablas.",
-"ro": "Activarea Predictive Optimization pe external location care stochează tabelele."
 },
 "Enable delta.autoOptimize.optimizeWrite on each external table.": {
 "es": "Habilitar delta.autoOptimize.optimizeWrite en cada tabla externa.",
@@ -1323,17 +1275,9 @@
 "es": "Los dashboards sobre un clúster clásico con workers con SSD leen las mismas tablas Delta cientos de veces por hora. Las tablas se actualizan cada 15 minutos. ¿Qué mecanismo acelera estas lecturas repetidas reflejando siempre los datos más recientes?",
 "ro": "Dashboard-urile pe un cluster clasic cu workeri cu SSD citesc aceleași tabele Delta de sute de ori pe oră. Tabelele se actualizează la fiecare 15 minute. Ce mecanism accelerează aceste citiri repetate reflectând mereu cele mai recente date?"
 },
-"The Delta (disk) cache, which stores copies of remote Parquet files on the workers' local SSDs and automatically detects changed files.": {
-"es": "La Delta cache (disk cache), que guarda copias de ficheros Parquet remotos en los SSD locales de los workers y detecta automáticamente los ficheros cambiados.",
-"ro": "Delta cache (disk cache), care stochează copii ale fișierelor Parquet remote pe SSD-urile locale ale worker-ilor și detectează automat fișierele modificate."
-},
 "Correcta. La disk cache acelera lecturas repetidas y es consistente: los ficheros nuevos o modificados se leen de nuevo.": {
 "en": "Correct. The disk cache speeds up repeated reads and is consistent: new or modified files are read again.",
 "ro": "Corect. Disk cache accelerează citirile repetate și este consistentă: fișierele noi sau modificate sunt citite din nou."
-},
-"df.cache() on each table at cluster start.": {
-"es": "df.cache() en cada tabla al arrancar el clúster.",
-"ro": "df.cache() pe fiecare tabel la pornirea clusterului."
 },
 "La caché de Spark en memoria es por sesión, no se invalida sola y daría datos obsoletos.": {
 "en": "The in-memory Spark cache is per session, does not invalidate itself and would return stale data.",
@@ -1363,25 +1307,13 @@
 "es": "Change Data Feed está habilitado en silver.customers. Un job downstream lee table_changes('silver.customers', last_version + 1) y hace upsert en gold. ¿Qué filas deben alimentar el MERGE para que el destino refleje el estado final?",
 "ro": "Change Data Feed este activat pe silver.customers. Un job downstream citește table_changes('silver.customers', last_version + 1) și face upsert în gold. Ce rânduri trebuie să alimenteze MERGE pentru ca destinația să reflecte starea finală?"
 },
-"Rows with _change_type in ('insert', 'update_postimage', 'delete'), keeping the latest _commit_version per key, applying deletes as DELETE in the MERGE.": {
-"es": "Filas con _change_type en ('insert', 'update_postimage', 'delete'), conservando la última _commit_version por clave y aplicando los delete como DELETE en el MERGE.",
-"ro": "Rânduri cu _change_type în ('insert', 'update_postimage', 'delete'), păstrând ultima _commit_version per cheie și aplicând delete ca DELETE în MERGE."
-},
 "Correcta. update_preimage es el valor anterior; para aplicar el estado final se usan insert, update_postimage y delete, y la última versión por clave.": {
 "en": "Correct. update_preimage is the previous value; to apply the final state use insert, update_postimage and delete, and the latest version per key.",
 "ro": "Corect. update_preimage este valoarea anterioară; pentru a aplica starea finală se folosesc insert, update_postimage și delete, plus ultima versiune per cheie."
 },
-"All rows, including update_preimage.": {
-"es": "Todas las filas, incluidas las update_preimage.",
-"ro": "Toate rândurile, inclusiv cele update_preimage."
-},
 "Las preimágenes reescribirían valores antiguos sobre el destino.": {
 "en": "The preimages would rewrite old values onto the target.",
 "ro": "Preimage-urile ar rescrie valori vechi peste destinație."
-},
-"Only rows with _change_type = 'insert'.": {
-"es": "Solo las filas con _change_type = 'insert'.",
-"ro": "Doar rândurile cu _change_type = 'insert'."
 },
 "Only update_preimage rows, because they contain the full row.": {
 "es": "Solo las filas update_preimage, porque contienen la fila completa.",
@@ -1399,17 +1331,9 @@
 "es": "Una consulta sobre una tabla de 20 TB con clustering por event_ts escanea todos los ficheros. El Query Profile muestra \"files pruned: 0\". El filtro se muestra abajo. ¿Cuál es la causa más probable y el arreglo?",
 "ro": "O interogare pe un tabel de 20 TB cu clustering după event_ts scanează toate fișierele. Query Profile arată \"files pruned: 0\". Filtrul este afișat mai jos. Care este cauza cea mai probabilă și remedierea?"
 },
-"Wrapping the column in a function prevents data skipping on min/max statistics; rewrite as a range predicate: event_ts >= '2026-10-01' AND event_ts < '2026-11-01'.": {
-"es": "Envolver la columna en una función impide el data skipping con estadísticas min/max; reescribir como predicado de rango: event_ts >= '2026-10-01' AND event_ts < '2026-11-01'.",
-"ro": "Învelirea coloanei într-o funcție împiedică data skipping pe statisticile min/max; rescrie ca predicat de interval: event_ts >= '2026-10-01' AND event_ts < '2026-11-01'."
-},
 "Correcta. Las estadísticas min/max solo se aprovechan con predicados sobre la columna; la función impide el pruning.": {
 "en": "Correct. Min/max statistics are only used with predicates on the column; the function prevents pruning.",
 "ro": "Corect. Statisticile min/max sunt folosite doar cu predicate pe coloană; funcția împiedică pruning-ul."
-},
-"The table needs to be partitioned by event_ts.": {
-"es": "La tabla debe particionarse por event_ts.",
-"ro": "Tabelul trebuie partiționat după event_ts."
 },
 "Particionar por un timestamp de alta cardinalidad generaría small files; el problema es el predicado.": {
 "en": "Partitioning by a high-cardinality timestamp would create small files; the problem is the predicate.",
@@ -1435,25 +1359,13 @@
 "es": "Una etapa de join se ejecuta durante 45 minutos. En la Spark UI, 199 de 200 tareas terminan en menos de un minuto, mientras una tarea lee 180 GB de datos de shuffle y hace spill a disco. La clave del join es customer_id y unas pocas cuentas de prueba internas tienen cientos de millones de filas. ¿Qué debe hacer el ingeniero?",
 "ro": "O etapă de join rulează 45 de minute. În Spark UI, 199 din 200 de taskuri se termină în sub un minut, iar un task citește 180 GB de date de shuffle și face spill pe disc. Cheia join-ului este customer_id, iar câteva conturi de test interne au sute de milioane de rânduri. Ce trebuie să facă inginerul?"
 },
-"Treat it as data skew: ensure AQE skew-join handling is enabled, filter or separately process the hot keys, or salt the key.": {
-"es": "Tratarlo como data skew: asegurar que AQE skew-join esté habilitado, filtrar o procesar aparte las claves calientes, o aplicar salting a la clave.",
-"ro": "Să-l trateze ca data skew: să se asigure că AQE skew-join este activat, să filtreze sau să proceseze separat cheile fierbinți, ori să aplice salting pe cheie."
-},
 "Correcta. Una única tarea gigante en el shuffle indica skew; AQE puede dividir particiones sesgadas y el salting/filtrado de claves calientes lo corrige.": {
 "en": "Correct. A single giant task in the shuffle indicates skew; AQE can split skewed partitions and salting/filtering hot keys fixes it.",
 "ro": "Corect. Un singur task gigant în shuffle indică skew; AQE poate împărți partițiile asimetrice, iar salting-ul/filtrarea cheilor fierbinți îl rezolvă."
 },
-"Increase driver memory.": {
-"es": "Aumentar la memoria del driver.",
-"ro": "Creșterea memoriei driver-ului."
-},
 "El trabajo sesgado ocurre en un executor, no en el driver.": {
 "en": "The skewed work happens on an executor, not on the driver.",
 "ro": "Munca asimetrică are loc pe un executor, nu pe driver."
-},
-"Use coalesce(1) before the join.": {
-"es": "Usar coalesce(1) antes del join.",
-"ro": "Folosirea coalesce(1) înainte de join."
 },
 "Concentraría todo en una tarea, empeorándolo.": {
 "en": "It would concentrate everything in one task, making it worse.",
@@ -1471,25 +1383,13 @@
 "es": "Una consulta une una tabla de hechos de 6 TB con una tabla de dimensión de 40 MB. El Query Profile muestra un SortMergeJoin con un shuffle grande de la tabla de hechos. ¿Cuál es la optimización más efectiva?",
 "ro": "O interogare unește un tabel de fapte de 6 TB cu un tabel de dimensiune de 40 MB. Query Profile arată un SortMergeJoin cu un shuffle mare al tabelului de fapte. Care este cea mai eficientă optimizare?"
 },
-"Make the dimension broadcastable (BROADCAST hint or a larger autoBroadcastJoinThreshold) so a broadcast hash join avoids shuffling the fact table.": {
-"es": "Hacer la dimensión difundible (hint BROADCAST o un autoBroadcastJoinThreshold mayor) para que un broadcast hash join evite el shuffle de la tabla de hechos.",
-"ro": "Să faci dimensiunea transmisibilă prin broadcast (hint BROADCAST sau un autoBroadcastJoinThreshold mai mare) astfel încât un broadcast hash join să evite shuffle-ul tabelului de fapte."
-},
 "Correcta. Difundir la tabla pequeña a cada executor elimina el shuffle de la tabla grande.": {
 "en": "Correct. Broadcasting the small table to each executor eliminates the shuffle of the large table.",
 "ro": "Corect. Broadcast al tabelului mic către fiecare executor elimină shuffle-ul tabelului mare."
 },
-"Broadcast the fact table.": {
-"es": "Hacer broadcast de la tabla de hechos.",
-"ro": "Broadcast pe tabelul de fapte."
-},
 "6 TB no caben en la memoria de los executors.": {
 "en": "6 TB do not fit in the executors' memory.",
 "ro": "6 TB nu încap în memoria executorilor."
-},
-"Repartition both tables to 10,000 partitions.": {
-"es": "Reparticionar ambas tablas a 10.000 particiones.",
-"ro": "Repartiționarea ambelor tabele la 10.000 de partiții."
 },
 "Aumenta el coste del shuffle en lugar de eliminarlo.": {
 "en": "It increases the shuffle cost instead of eliminating it.",
@@ -1506,5 +1406,105 @@
 "Query Profile: broadcast hash join vs. sort-merge join.": {
 "en": "Query Profile: broadcast hash join vs. sort-merge join.",
 "ro": "Query Profile: broadcast hash join vs. sort-merge join."
+},
+"Recreate it without partitions using Liquid Clustering: CLUSTER BY (customer_id, event_date).": {
+"es": "Recréala sin particiones usando Liquid Clustering: CLUSTER BY (customer_id, event_date).",
+"ro": "Recreeaz-o fără partiții folosind Liquid Clustering: CLUSTER BY (customer_id, event_date)."
+},
+"Keep the partitioning and add OPTIMIZE ... ZORDER BY (event_date) daily to compact the small files.": {
+"es": "Mantén el particionado y añade OPTIMIZE ... ZORDER BY (event_date) a diario para compactar los archivos pequeños.",
+"ro": "Păstrează partiționarea și adaugă zilnic OPTIMIZE ... ZORDER BY (event_date) pentru a compacta fișierele mici."
+},
+"Disable data skipping statistics to speed up writes, accepting slower reads on filtered queries.": {
+"es": "Desactiva las estadísticas de data skipping para acelerar las escrituras, aceptando lecturas más lentas en consultas filtradas.",
+"ro": "Dezactivează statisticile de data skipping pentru a accelera scrierile, acceptând citiri mai lente la interogările filtrate."
+},
+"ALTER TABLE ... CLUSTER BY AUTO, so Databricks picks and evolves the keys from the query workload.": {
+"es": "ALTER TABLE ... CLUSTER BY AUTO, para que Databricks elija y evolucione las claves según la carga de consultas.",
+"ro": "ALTER TABLE ... CLUSTER BY AUTO, astfel încât Databricks să aleagă și să evolueze cheile pe baza sarcinii de interogări."
+},
+"Partition the table by every column that appears in WHERE clauses, so each filter prunes files.": {
+"es": "Particiona la tabla por cada columna que aparezca en cláusulas WHERE, para que cada filtro pode archivos.",
+"ro": "Partiționează tabelul după fiecare coloană care apare în clauzele WHERE, astfel încât fiecare filtru să elimine fișiere."
+},
+"Schedule OPTIMIZE ZORDER BY on all columns weekly, so every filter benefits from data skipping.": {
+"es": "Programa OPTIMIZE ZORDER BY sobre todas las columnas cada semana, para que cada filtro se beneficie del data skipping.",
+"ro": "Programează săptămânal OPTIMIZE ZORDER BY pe toate coloanele, astfel încât fiecare filtru să beneficieze de data skipping."
+},
+"Convert the table to an external table so that clustering is managed automatically by the cloud storage.": {
+"es": "Convierte la tabla en externa para que el clustering lo gestione automáticamente el almacenamiento cloud.",
+"ro": "Convertește tabelul într-unul extern astfel încât clustering-ul să fie gestionat automat de stocarea cloud."
+},
+"Run OPTIMIZE (or let Predictive Optimization run it) to rewrite files and apply deletion vectors; REORG ... APPLY (PURGE) forces it.": {
+"es": "Ejecuta OPTIMIZE (o deja que Predictive Optimization lo haga) para reescribir archivos y aplicar los deletion vectors; REORG ... APPLY (PURGE) lo fuerza.",
+"ro": "Rulează OPTIMIZE (sau lasă Predictive Optimization să-l ruleze) pentru a rescrie fișierele și a aplica deletion vectors; REORG ... APPLY (PURGE) îl forțează."
+},
+"Disable deletion vectors on the table and leave the existing files as they are, because the deleted rows are already removed from them.": {
+"es": "Desactiva los deletion vectors de la tabla y deja los archivos existentes como están, porque las filas borradas ya se eliminaron de ellos.",
+"ro": "Dezactivează deletion vectors pe tabel și lasă fișierele existente așa cum sunt, deoarece rândurile șterse au fost deja eliminate din ele."
+},
+"Run VACUUM with RETAIN 0 HOURS to remove the soft-deleted rows from the data files immediately.": {
+"es": "Ejecuta VACUUM con RETAIN 0 HOURS para eliminar de inmediato de los archivos de datos las filas con borrado lógico.",
+"ro": "Rulează VACUUM cu RETAIN 0 HOURS pentru a elimina imediat din fișierele de date rândurile șterse logic."
+},
+"Migrate them to Unity Catalog managed tables, where Predictive Optimization automates OPTIMIZE, VACUUM and ANALYZE.": {
+"es": "Migra las tablas a tablas administradas de Unity Catalog, donde Predictive Optimization automatiza OPTIMIZE, VACUUM y ANALYZE.",
+"ro": "Migrează-le la tabele gestionate Unity Catalog, unde Predictive Optimization automatizează OPTIMIZE, VACUUM și ANALYZE."
+},
+"Enable Predictive Optimization on the external location that stores the tables, so the external tables are maintained.": {
+"es": "Habilita Predictive Optimization en la external location que almacena las tablas, para que se mantengan las tablas externas.",
+"ro": "Activează Predictive Optimization pe external location-ul care stochează tabelele, astfel încât tabelele externe să fie întreținute."
+},
+"The Delta (disk) cache, which keeps copies of remote Parquet files on workers' local SSDs and detects changes.": {
+"es": "La caché Delta (de disco), que guarda copias de archivos Parquet remotos en los SSD locales de los workers y detecta cambios.",
+"ro": "Cache-ul Delta (pe disc), care păstrează copii ale fișierelor Parquet la distanță pe SSD-urile locale ale workerilor și detectează modificările."
+},
+"df.cache() on each table at cluster start, so the data stays in executor memory for the dashboard queries all day.": {
+"es": "df.cache() en cada tabla al iniciar el clúster, para que los datos permanezcan en la memoria de los executors durante todo el día.",
+"ro": "df.cache() pe fiecare tabel la pornirea clusterului, astfel încât datele să rămână în memoria executorilor pentru interogările dashboard-urilor toată ziua."
+},
+"Insert, update_postimage and delete rows, keeping the latest _commit_version per key and applying deletes in the MERGE.": {
+"es": "Filas insert, update_postimage y delete, conservando el último _commit_version por clave y aplicando los borrados en el MERGE.",
+"ro": "Rândurile insert, update_postimage și delete, păstrând ultimul _commit_version per cheie și aplicând ștergerile în MERGE."
+},
+"All rows, including update_preimage, so that both the old and new values of each key are upserted into gold.": {
+"es": "Todas las filas, incluida update_preimage, para que se upserten en gold tanto el valor antiguo como el nuevo de cada clave.",
+"ro": "Toate rândurile, inclusiv update_preimage, astfel încât atât valoarea veche, cât și cea nouă a fiecărei chei să fie upsertate în gold."
+},
+"Only rows with _change_type = 'insert', because updates and deletes are re-emitted as new insert rows downstream.": {
+"es": "Solo las filas con _change_type = 'insert', porque las actualizaciones y borrados se reemiten como nuevas filas insert aguas abajo.",
+"ro": "Doar rândurile cu _change_type = 'insert', deoarece actualizările și ștergerile sunt reemise ca rânduri insert noi în aval."
+},
+"A function on the column defeats min/max data skipping; use a range predicate: event_ts >= '2026-10-01' AND event_ts < '2026-11-01'.": {
+"es": "Una función sobre la columna anula el data skipping por min/max; usa un predicado de rango: event_ts >= '2026-10-01' AND event_ts < '2026-11-01'.",
+"ro": "O funcție aplicată pe coloană anulează data skipping pe min/max; folosește un predicat de interval: event_ts >= '2026-10-01' AND event_ts < '2026-11-01'."
+},
+"The table needs to be partitioned by event_ts, because clustering keys do not enable file pruning on timestamp columns.": {
+"es": "La tabla debe particionarse por event_ts, porque las claves de clustering no habilitan la poda de archivos en columnas timestamp.",
+"ro": "Tabelul trebuie partiționat după event_ts, deoarece cheile de clustering nu permit eliminarea fișierelor pe coloane timestamp."
+},
+"Treat it as data skew: use AQE skew-join handling, isolate the hot keys, or salt the key.": {
+"es": "Trátalo como data skew: usa el manejo de skew join de AQE, aísla las claves calientes o aplica salting a la clave.",
+"ro": "Tratează-l ca data skew: folosește gestionarea skew-join din AQE, izolează cheile fierbinți sau aplică salting cheii."
+},
+"Increase driver memory so that the 180 GB of shuffle data can be held by the driver.": {
+"es": "Aumenta la memoria del driver para que los 180 GB de datos de shuffle quepan en el driver.",
+"ro": "Mărește memoria driverului astfel încât cei 180 GB de date de shuffle să încapă în driver."
+},
+"Use coalesce(1) before the join so that a single task handles the data without shuffle skew.": {
+"es": "Usa coalesce(1) antes del join para que una sola tarea gestione los datos sin skew de shuffle.",
+"ro": "Folosește coalesce(1) înainte de join astfel încât un singur task să gestioneze datele fără skew de shuffle."
+},
+"Broadcast the 40 MB dimension (BROADCAST hint or higher autoBroadcastJoinThreshold) so the fact table is not shuffled.": {
+"es": "Haz broadcast de la dimensión de 40 MB (hint BROADCAST o un autoBroadcastJoinThreshold mayor) para que la tabla de hechos no se reparticione.",
+"ro": "Fă broadcast dimensiunii de 40 MB (hint BROADCAST sau autoBroadcastJoinThreshold mai mare) astfel încât tabelul de fapte să nu fie amestecat."
+},
+"Broadcast the fact table so the dimension is read only once on each executor.": {
+"es": "Haz broadcast de la tabla de hechos para que la dimensión se lea una sola vez en cada executor.",
+"ro": "Fă broadcast tabelului de fapte astfel încât dimensiunea să fie citită o singură dată pe fiecare executor."
+},
+"Repartition both tables to 10,000 partitions so each sort-merge task handles less data and the shuffle becomes cheaper.": {
+"es": "Reparticiona ambas tablas a 10.000 particiones para que cada tarea sort-merge maneje menos datos y el shuffle sea más barato.",
+"ro": "Repartiționează ambele tabele la 10.000 de partiții astfel încât fiecare task sort-merge să gestioneze mai puține date, iar shuffle-ul să fie mai ieftin."
 }
 }

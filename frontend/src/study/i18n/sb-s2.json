@@ -1,0 +1,1202 @@
+{
+ "A data engineer ingests JSON order files with the Auto Loader code shown. The files contain integer quantities and decimal prices, but printSchema() shows every column as string. The engineer wants correct data types with the smallest change. What should they do?": {
+  "es": "Un ingeniero ingiere ficheros JSON de pedidos con el código de Auto Loader mostrado. Los ficheros traen cantidades enteras y precios decimales, pero printSchema() muestra todas las columnas como string. Quiere tipos de datos correctos con el menor cambio posible. ¿Qué debe hacer?",
+  "ro": "Un inginer ingerează fișiere JSON cu comenzi folosind codul Auto Loader de mai jos. Fișierele conțin cantități întregi și prețuri zecimale, dar printSchema() arată toate coloanele ca string. Inginerul vrea tipuri de date corecte cu cea mai mică modificare. Ce trebuie să facă?"
+ },
+ "Auto Loader: inferColumnTypes para JSON": {
+  "en": "Auto Loader: inferColumnTypes for JSON",
+  "ro": "Auto Loader: inferColumnTypes pentru JSON"
+ },
+ "Add .option(\"cloudFiles.inferColumnTypes\", \"true\") to the reader.": {
+  "es": "Añadir .option(\"cloudFiles.inferColumnTypes\", \"true\") al lector.",
+  "ro": "Adaugă .option(\"cloudFiles.inferColumnTypes\", \"true\") la cititor."
+ },
+ "Correcta. Por defecto Auto Loader infiere JSON, CSV y XML con todas las columnas como STRING; inferColumnTypes activa la inferencia de tipos reales.": {
+  "en": "Correct. By default Auto Loader infers JSON, CSV and XML with every column as STRING; inferColumnTypes turns on real type inference.",
+  "ro": "Corect. Implicit, Auto Loader deduce JSON, CSV și XML cu toate coloanele ca STRING; inferColumnTypes activează deducerea tipurilor reale."
+ },
+ "Set cloudFiles.schemaEvolutionMode to \"rescue\" so that types are detected.": {
+  "es": "Poner cloudFiles.schemaEvolutionMode en \"rescue\" para que se detecten los tipos.",
+  "ro": "Setează cloudFiles.schemaEvolutionMode pe \"rescue\" ca să fie detectate tipurile."
+ },
+ "schemaEvolutionMode gobierna qué pasa con columnas nuevas, no cómo se infieren los tipos iniciales.": {
+  "en": "schemaEvolutionMode controls what happens with new columns, not how the initial types are inferred.",
+  "ro": "schemaEvolutionMode controlează ce se întâmplă cu coloanele noi, nu cum se deduc tipurile inițiale."
+ },
+ "Add .option(\"mergeSchema\", \"true\") to the reader.": {
+  "es": "Añadir .option(\"mergeSchema\", \"true\") al lector.",
+  "ro": "Adaugă .option(\"mergeSchema\", \"true\") la cititor."
+ },
+ "mergeSchema es una opción de escritura de Delta; no cambia la inferencia de Auto Loader.": {
+  "en": "mergeSchema is a Delta write option; it does not change Auto Loader inference.",
+  "ro": "mergeSchema este o opțiune de scriere Delta; nu schimbă deducerea din Auto Loader."
+ },
+ "Delete the schemaLocation folder so the schema is inferred again.": {
+  "es": "Borrar la carpeta schemaLocation para que se vuelva a inferir el esquema.",
+  "ro": "Șterge folderul schemaLocation ca schema să fie dedusă din nou."
+ },
+ "Se volvería a inferir con la misma regla por defecto (STRING) y se perdería el historial del esquema.": {
+  "en": "It would be inferred again with the same default rule (STRING) and the schema history would be lost.",
+  "ro": "Ar fi dedusă din nou cu aceeași regulă implicită (STRING) și s-ar pierde istoricul schemei."
+ },
+ "A data engineer wants Auto Loader to add new columns automatically, so the reader declares both an explicit schema and the addNewColumns mode, as shown. What is wrong with this reader?": {
+  "es": "Un ingeniero quiere que Auto Loader añada columnas nuevas automáticamente, así que el lector declara a la vez un esquema explícito y el modo addNewColumns, como se muestra. ¿Qué falla en este lector?",
+  "ro": "Un inginer vrea ca Auto Loader să adauge automat coloane noi, așa că cititorul declară atât o schemă explicită, cât și modul addNewColumns, ca mai jos. Ce este greșit la acest cititor?"
+ },
+ "Auto Loader: addNewColumns no admite esquema explícito": {
+  "en": "Auto Loader: addNewColumns is not allowed with an explicit schema",
+  "ro": "Auto Loader: addNewColumns nu e permis cu schemă explicită"
+ },
+ "addNewColumns is not allowed with an explicit schema; pass the known columns as cloudFiles.schemaHints.": {
+  "es": "addNewColumns no se admite con esquema explícito; las columnas conocidas se pasan como cloudFiles.schemaHints.",
+  "ro": "addNewColumns nu este permis cu schemă explicită; coloanele cunoscute se transmit ca cloudFiles.schemaHints."
+ },
+ "Correcta. Con esquema explícito el modo por defecto es none y addNewColumns no está permitido; sí funciona si el esquema se da como schema hint.": {
+  "en": "Correct. With an explicit schema the default mode is none and addNewColumns is not allowed; it does work if the schema is given as a schema hint.",
+  "ro": "Corect. Cu schemă explicită modul implicit este none, iar addNewColumns nu este permis; funcționează dacă schema e dată ca schema hint."
+ },
+ "Nothing is wrong: new columns are added and the stream fails once before resuming, as usual with addNewColumns.": {
+  "es": "Nada: se añaden las columnas nuevas y el stream falla una vez antes de continuar, como siempre con addNewColumns.",
+  "ro": "Nimic: coloanele noi sunt adăugate și stream-ul eșuează o dată înainte de a continua, ca de obicei cu addNewColumns."
+ },
+ "Ese comportamiento solo se da cuando el esquema se infiere; con .schema() esta combinación no está permitida.": {
+  "en": "That behavior only happens when the schema is inferred; with .schema() this combination is not allowed.",
+  "ro": "Acest comportament apare doar când schema este dedusă; cu .schema() combinația nu este permisă."
+ },
+ "The explicit schema silently switches the mode to rescue, so new columns land in _rescued_data and no error is raised.": {
+  "es": "El esquema explícito cambia el modo a rescue sin avisar, así que las columnas nuevas van a _rescued_data y no hay error.",
+  "ro": "Schema explicită schimbă tăcut modul în rescue, deci coloanele noi ajung în _rescued_data și nu apare nicio eroare."
+ },
+ "Con esquema explícito el modo por defecto es none (ignora lo nuevo), no rescue.": {
+  "en": "With an explicit schema the default mode is none (new data is ignored), not rescue.",
+  "ro": "Cu schemă explicită modul implicit este none (ignoră datele noi), nu rescue."
+ },
+ "cloudFiles.format must be omitted whenever .schema() is used, because the format is taken from the schema.": {
+  "es": "cloudFiles.format debe omitirse siempre que se usa .schema(), porque el formato sale del esquema.",
+  "ro": "cloudFiles.format trebuie omis oricând se folosește .schema(), deoarece formatul vine din schemă."
+ },
+ "El formato de ficheros siempre hay que indicarlo con cloudFiles.format; el esquema solo describe columnas.": {
+  "en": "The file format must always be set with cloudFiles.format; the schema only describes columns.",
+  "ro": "Formatul fișierelor trebuie indicat mereu cu cloudFiles.format; schema descrie doar coloane."
+ },
+ "A folder already holds 8,000 historical JSON files that a separate one-time job loads. A new Auto Loader stream must process only files that arrive after its first start. Which setting achieves this?": {
+  "es": "Una carpeta ya contiene 8.000 ficheros JSON históricos que carga un job puntual aparte. Un nuevo stream de Auto Loader debe procesar solo los ficheros que lleguen después de su primer arranque. ¿Qué ajuste lo consigue?",
+  "ro": "Un folder conține deja 8.000 de fișiere JSON istorice, încărcate de un job separat, unic. Un nou stream Auto Loader trebuie să proceseze doar fișierele care sosesc după prima pornire. Ce setare realizează acest lucru?"
+ },
+ "Auto Loader: includeExistingFiles": {
+  "en": "Auto Loader: includeExistingFiles",
+  "ro": "Auto Loader: includeExistingFiles"
+ },
+ "cloudFiles.includeExistingFiles = false, set before the first start.": {
+  "es": "cloudFiles.includeExistingFiles = false, fijado antes del primer arranque.",
+  "ro": "cloudFiles.includeExistingFiles = false, setat înainte de prima pornire."
+ },
+ "Correcta. Por defecto es true; con false solo se procesan ficheros posteriores, y solo se evalúa al iniciar el stream por primera vez.": {
+  "en": "Correct. It defaults to true; with false only later files are processed, and it is only evaluated when the stream first starts.",
+  "ro": "Corect. Implicit este true; cu false se procesează doar fișierele ulterioare și se evaluează doar la prima pornire a stream-ului."
+ },
+ "option(\"startingOffsets\", \"latest\") on the cloudFiles reader, as in Kafka.": {
+  "es": "option(\"startingOffsets\", \"latest\") en el lector cloudFiles, como en Kafka.",
+  "ro": "option(\"startingOffsets\", \"latest\") pe cititorul cloudFiles, ca la Kafka."
+ },
+ "startingOffsets es una opción de la fuente Kafka; Auto Loader no la usa para decidir qué ficheros procesar.": {
+  "en": "startingOffsets is a Kafka source option; Auto Loader does not use it to decide which files to process.",
+  "ro": "startingOffsets este o opțiune a sursei Kafka; Auto Loader nu o folosește pentru a decide ce fișiere procesează."
+ },
+ "cloudFiles.maxFilesPerTrigger = 0, so no historical batch is ever scheduled.": {
+  "es": "cloudFiles.maxFilesPerTrigger = 0, para que nunca se programe un lote histórico.",
+  "ro": "cloudFiles.maxFilesPerTrigger = 0, astfel încât niciun lot istoric să nu fie programat."
+ },
+ "Limita el tamaño de cada lote; no decide qué ficheros se consideran.": {
+  "en": "It limits the size of each batch; it does not decide which files are considered.",
+  "ro": "Limitează dimensiunea fiecărui lot; nu decide ce fișiere sunt luate în considerare."
+ },
+ "cloudFiles.schemaEvolutionMode = \"none\", so older files are not picked up.": {
+  "es": "cloudFiles.schemaEvolutionMode = \"none\", para que no se recojan los ficheros antiguos.",
+  "ro": "cloudFiles.schemaEvolutionMode = \"none\", pentru ca fișierele vechi să nu fie preluate."
+ },
+ "Es un modo de evolución del esquema; no filtra ficheros existentes.": {
+  "en": "It is a schema evolution mode; it does not filter existing files.",
+  "ro": "Este un mod de evoluție a schemei; nu filtrează fișierele existente."
+ },
+ "An Auto Loader stream with schema inference has already fixed the column customer_id in its schema and rescue is available. A later JSON file arrives with the field spelled CUSTOMER_ID. Case sensitivity is at its default. Where does that value end up?": {
+  "es": "Un stream de Auto Loader con inferencia de esquema ya fijó la columna customer_id en su esquema y la columna de rescate está disponible. Llega después un fichero JSON con el campo escrito CUSTOMER_ID. La sensibilidad a mayúsculas está por defecto. ¿Dónde acaba ese valor?",
+  "ro": "Un stream Auto Loader cu deducere de schemă a fixat deja coloana customer_id în schemă, iar coloana de rescue este disponibilă. Mai târziu sosește un fișier JSON cu câmpul scris CUSTOMER_ID. Sensibilitatea la majuscule este cea implicită. Unde ajunge valoarea?"
+ },
+ "Auto Loader: diferencias de mayúsculas a _rescued_data": {
+  "en": "Auto Loader: case mismatches go to _rescued_data",
+  "ro": "Auto Loader: diferențele de majuscule ajung în _rescued_data"
+ },
+ "In the _rescued_data JSON column, with the source file path; customer_id is NULL in those rows.": {
+  "es": "En la columna JSON _rescued_data, con la ruta del fichero; customer_id queda NULL en esas filas.",
+  "ro": "În coloana JSON _rescued_data, cu calea fișierului sursă; customer_id este NULL în acele rânduri."
+ },
+ "Correcta. _rescued_data recoge columnas ausentes del esquema, desajustes de tipo y de mayúsculas, en un JSON con la ruta del fichero.": {
+  "en": "Correct. _rescued_data captures columns missing from the schema, type mismatches and case mismatches, as JSON with the file path.",
+  "ro": "Corect. _rescued_data captează coloanele lipsă din schemă, nepotrivirile de tip și de majuscule, ca JSON cu calea fișierului."
+ },
+ "In customer_id, because Auto Loader always matches column names case-insensitively.": {
+  "es": "En customer_id, porque Auto Loader compara siempre los nombres de columna sin distinguir mayúsculas.",
+  "ro": "În customer_id, pentru că Auto Loader compară mereu numele coloanelor fără a ține cont de majuscule."
+ },
+ "Con la columna de rescate activa y la opción por defecto, un campo con otra capitalización se rescata, no se mapea.": {
+  "en": "With the rescued data column on and the default option, a field with different casing is rescued, not mapped.",
+  "ro": "Cu coloana de rescue activă și opțiunea implicită, un câmp cu altă scriere este salvat în rescue, nu mapat."
+ },
+ "The stream fails with UnknownFieldException and a new column CUSTOMER_ID is added to the schema.": {
+  "es": "El stream falla con UnknownFieldException y se añade al esquema una columna nueva CUSTOMER_ID.",
+  "ro": "Stream-ul eșuează cu UnknownFieldException și se adaugă în schemă o coloană nouă CUSTOMER_ID."
+ },
+ "Una diferencia de mayúsculas sobre una columna ya fijada no es una columna nueva: se rescata.": {
+  "en": "A case difference on an already fixed column is not a new column: it is rescued.",
+  "ro": "O diferență de majuscule la o coloană deja fixată nu este o coloană nouă: este salvată în rescue."
+ },
+ "It is dropped silently, because case mismatches are ignored by the JSON parser.": {
+  "es": "Se descarta sin avisar, porque el parser JSON ignora las diferencias de mayúsculas.",
+  "ro": "Este eliminată tăcut, pentru că parserul JSON ignoră diferențele de majuscule."
+ },
+ "Auto Loader rescata en lugar de descartar: ese es el propósito de la columna de rescate.": {
+  "en": "Auto Loader rescues instead of dropping: that is the purpose of the rescued data column.",
+  "ro": "Auto Loader salvează în loc să elimine: acesta este scopul coloanei de rescue."
+ },
+ "A Lakeflow Job runs every hour. It must ingest all new files with Auto Loader and then release the compute, without leaving a stream running between runs. Which write configuration fits?": {
+  "es": "Un Lakeflow Job se ejecuta cada hora. Debe ingerir con Auto Loader todos los ficheros nuevos y luego liberar el cómputo, sin dejar un stream activo entre ejecuciones. ¿Qué configuración de escritura encaja?",
+  "ro": "Un Lakeflow Job rulează în fiecare oră. Trebuie să ingereze cu Auto Loader toate fișierele noi și apoi să elibereze resursele de calcul, fără a lăsa un stream pornit între rulări. Ce configurație de scriere se potrivește?"
+ },
+ "Auto Loader: trigger availableNow en Jobs": {
+  "en": "Auto Loader: availableNow trigger in Jobs",
+  "ro": "Auto Loader: trigger availableNow în Jobs"
+ },
+ "writeStream with trigger(availableNow=True) and a checkpointLocation.": {
+  "es": "writeStream con trigger(availableNow=True) y un checkpointLocation.",
+  "ro": "writeStream cu trigger(availableNow=True) și un checkpointLocation."
+ },
+ "Correcta. availableNow procesa todo lo disponible, en uno o varios lotes, y el stream termina; el checkpoint recuerda lo ya ingerido.": {
+  "en": "Correct. availableNow processes everything available, in one or more batches, and the stream then stops; the checkpoint remembers what was ingested.",
+  "ro": "Corect. availableNow procesează tot ce este disponibil, în unul sau mai multe loturi, apoi stream-ul se oprește; checkpoint-ul reține ce a fost ingerat."
+ },
+ "trigger(processingTime=\"1 hour\") and keep the stream running.": {
+  "es": "trigger(processingTime=\"1 hour\") y mantener el stream activo.",
+  "ro": "trigger(processingTime=\"1 hour\") și păstrarea stream-ului pornit."
+ },
+ "Mantiene el stream y el cómputo activos entre ejecuciones, justo lo que se quiere evitar.": {
+  "en": "It keeps the stream and the compute alive between runs, which is exactly what must be avoided.",
+  "ro": "Păstrează stream-ul și resursele active între rulări, exact ce trebuie evitat."
+ },
+ "spark.read.format(\"cloudFiles\") as a plain batch read each hour.": {
+  "es": "spark.read.format(\"cloudFiles\") como lectura batch normal cada hora.",
+  "ro": "spark.read.format(\"cloudFiles\") ca citire batch obișnuită în fiecare oră."
+ },
+ "Auto Loader solo existe como lectura de streaming (readStream); no hay lectura batch cloudFiles.": {
+  "en": "Auto Loader exists only as a streaming read (readStream); there is no batch cloudFiles read.",
+  "ro": "Auto Loader există doar ca citire în streaming (readStream); nu există citire batch cloudFiles."
+ },
+ "cloudFiles.maxFilesPerTrigger = 1000 so the stream ends once it catches up.": {
+  "es": "cloudFiles.maxFilesPerTrigger = 1000 para que el stream termine al ponerse al día.",
+  "ro": "cloudFiles.maxFilesPerTrigger = 1000 pentru ca stream-ul să se oprească după ce prinde din urmă."
+ },
+ "Solo limita el tamaño de cada lote; no hace que el stream termine.": {
+  "en": "It only limits the size of each batch; it does not make the stream end.",
+  "ro": "Limitează doar dimensiunea fiecărui lot; nu face ca stream-ul să se oprească."
+ },
+ "Two Auto Loader streams load different folders into the same bronze table, as shown. Data ends up inconsistent and the second query behaves unpredictably. What must change?": {
+  "es": "Dos streams de Auto Loader cargan carpetas distintas en la misma tabla bronze, como se muestra. Los datos quedan inconsistentes y la segunda consulta se comporta de forma impredecible. ¿Qué hay que cambiar?",
+  "ro": "Două stream-uri Auto Loader încarcă foldere diferite în același tabel bronze, ca mai jos. Datele devin inconsistente, iar a doua interogare se comportă imprevizibil. Ce trebuie schimbat?"
+ },
+ "Auto Loader: un checkpoint por cada carga": {
+  "en": "Auto Loader: one checkpoint per ingestion workload",
+  "ro": "Auto Loader: un checkpoint pentru fiecare încărcare"
+ },
+ "Give each stream its own checkpointLocation; every ingestion workload needs a separate one.": {
+  "es": "Dar a cada stream su propio checkpointLocation; cada carga de ingesta necesita uno separado.",
+  "ro": "Oferă fiecărui stream propriul checkpointLocation; fiecare încărcare de ingestie are nevoie de unul separat."
+ },
+ "Correcta. Varias fuentes hacia una misma tabla exigen un checkpoint por stream; aquí ambos comparten /chk/orders.": {
+  "en": "Correct. Several sources into one table need one checkpoint per stream; here both share /chk/orders.",
+  "ro": "Corect. Mai multe surse către același tabel cer un checkpoint per stream; aici ambele folosesc /chk/orders."
+ },
+ "Point both streams to the same schemaLocation so that the inferred schema is shared.": {
+  "es": "Apuntar ambos streams al mismo schemaLocation para que se comparta el esquema inferido.",
+  "ro": "Indică ambelor stream-uri același schemaLocation pentru ca schema dedusă să fie partajată."
+ },
+ "Los schemaLocation separados son correctos y no causan el problema; el conflicto está en el checkpoint compartido.": {
+  "en": "The separate schemaLocation folders are fine and do not cause the problem; the conflict is the shared checkpoint.",
+  "ro": "Folderele schemaLocation separate sunt corecte și nu cauzează problema; conflictul este checkpoint-ul comun."
+ },
+ "Add outputMode(\"complete\") to both writeStream calls so that appends do not collide.": {
+  "es": "Añadir outputMode(\"complete\") a las dos llamadas writeStream para que los appends no colisionen.",
+  "ro": "Adaugă outputMode(\"complete\") la ambele apeluri writeStream pentru ca append-urile să nu intre în conflict."
+ },
+ "complete aplica a agregaciones y reescribiría la tabla; no resuelve el checkpoint compartido.": {
+  "en": "complete applies to aggregations and would rewrite the table; it does not fix the shared checkpoint.",
+  "ro": "complete se aplică agregărilor și ar rescrie tabelul; nu rezolvă checkpoint-ul comun."
+ },
+ "Switch both streams to file notification mode so that file discovery no longer conflicts.": {
+  "es": "Pasar ambos streams a modo file notification para que el descubrimiento de ficheros no entre en conflicto.",
+  "ro": "Treci ambele stream-uri în modul file notification pentru ca descoperirea fișierelor să nu mai intre în conflict."
+ },
+ "El modo de detección de ficheros no tiene relación con el checkpoint compartido.": {
+  "en": "The file detection mode has nothing to do with the shared checkpoint.",
+  "ro": "Modul de detectare a fișierelor nu are legătură cu checkpoint-ul comun."
+ },
+ "An Auto Loader stream on an external location has run in directory listing mode for a year and its listing time keeps growing. The platform team enables file events on the external location. How should the engineer move the stream to file notification mode without reprocessing or losing files?": {
+  "es": "Un stream de Auto Loader sobre una external location lleva un año en modo directory listing y su tiempo de listado no deja de crecer. El equipo de plataforma habilita file events en la external location. ¿Cómo debe pasar el ingeniero el stream a file notification sin reprocesar ni perder ficheros?",
+  "ro": "Un stream Auto Loader pe o external location rulează de un an în modul directory listing, iar timpul de listare crește mereu. Echipa de platformă activează file events pe external location. Cum trebuie să mute inginerul stream-ul în modul file notification fără reprocesare sau pierderea fișierelor?"
+ },
+ "Auto Loader: cambiar a file events conservando el checkpoint": {
+  "en": "Auto Loader: switching to file events keeping the checkpoint",
+  "ro": "Auto Loader: trecerea la file events păstrând checkpoint-ul"
+ },
+ "Restart the same query with useManagedFileEvents = true and the same checkpoint.": {
+  "es": "Reiniciar la misma consulta con useManagedFileEvents = true y el mismo checkpoint.",
+  "ro": "Repornește aceeași interogare cu useManagedFileEvents = true și același checkpoint."
+ },
+ "Correcta. El modo de detección se puede cambiar al reiniciar y se mantiene la garantía exactly-once.": {
+  "en": "Correct. The detection mode can be changed across restarts and exactly-once processing is preserved.",
+  "ro": "Corect. Modul de detectare poate fi schimbat la repornire, iar garanția exactly-once se păstrează."
+ },
+ "Start a new query with a new checkpoint and includeExistingFiles = false so old files are skipped.": {
+  "es": "Crear una consulta nueva con checkpoint nuevo e includeExistingFiles = false para saltar los ficheros antiguos.",
+  "ro": "Pornește o interogare nouă cu checkpoint nou și includeExistingFiles = false pentru a sări fișierele vechi."
+ },
+ "Un checkpoint nuevo pierde el seguimiento: los ficheros llegados durante el cambio quedarían sin ingerir.": {
+  "en": "A new checkpoint loses tracking: files that arrived during the switch would be left uningested.",
+  "ro": "Un checkpoint nou pierde evidența: fișierele sosite în timpul schimbării ar rămâne neingerate."
+ },
+ "Set cloudFiles.useNotifications and cloudFiles.useManagedFileEvents both to true.": {
+  "es": "Poner cloudFiles.useNotifications y cloudFiles.useManagedFileEvents ambas a true.",
+  "ro": "Setează cloudFiles.useNotifications și cloudFiles.useManagedFileEvents ambele pe true."
+ },
+ "useNotifications no debe usarse junto con useManagedFileEvents.": {
+  "en": "useNotifications must not be used together with useManagedFileEvents.",
+  "ro": "useNotifications nu trebuie folosit împreună cu useManagedFileEvents."
+ },
+ "Run both modes in parallel on the same checkpoint until the listing finishes.": {
+  "es": "Ejecutar ambos modos en paralelo sobre el mismo checkpoint hasta que termine el listado.",
+  "ro": "Rulează ambele moduri în paralel pe același checkpoint până se termină listarea."
+ },
+ "Un checkpoint pertenece a una sola consulta; no se pueden ejecutar dos consultas sobre él.": {
+  "en": "A checkpoint belongs to a single query; two queries cannot run on it.",
+  "ro": "Un checkpoint aparține unei singure interogări; două interogări nu pot rula pe el."
+ },
+ "A pipeline must ingest scanned PDF invoices that land in a Unity Catalog volume. It must keep both the raw bytes and the file path for a later OCR step. Which Auto Loader format fits?": {
+  "es": "Un pipeline debe ingerir facturas escaneadas en PDF que llegan a un volumen de Unity Catalog. Debe conservar los bytes en bruto y la ruta del fichero para un paso posterior de OCR. ¿Qué formato de Auto Loader encaja?",
+  "ro": "Un pipeline trebuie să ingereze facturi scanate în PDF, care ajung într-un volum Unity Catalog. Trebuie să păstreze atât octeții bruți, cât și calea fișierului pentru un pas ulterior de OCR. Ce format Auto Loader se potrivește?"
+ },
+ "Formatos: binaryFile para PDF e imágenes": {
+  "en": "Formats: binaryFile for PDFs and images",
+  "ro": "Formate: binaryFile pentru PDF și imagini"
+ },
+ "binaryFile, which returns path, modificationTime, length and content per file.": {
+  "es": "binaryFile, que devuelve path, modificationTime, length y content por fichero.",
+  "ro": "binaryFile, care returnează path, modificationTime, length și content per fișier."
+ },
+ "Correcta. binaryFile lee cada fichero entero como bytes en content y añade sus metadatos, ideal para PDF, imágenes o audio.": {
+  "en": "Correct. binaryFile reads each whole file as bytes in content and adds its metadata, ideal for PDFs, images or audio.",
+  "ro": "Corect. binaryFile citește fiecare fișier întreg ca octeți în content și adaugă metadatele sale, ideal pentru PDF, imagini sau audio."
+ },
+ "text, which returns one row per line of each file, decoded as a string.": {
+  "es": "text, que devuelve una fila por cada línea de cada fichero, decodificada como string.",
+  "ro": "text, care returnează un rând per linie din fiecare fișier, decodat ca string."
+ },
+ "text interpreta el fichero como líneas de texto y corrompería el contenido binario del PDF.": {
+  "en": "text treats the file as lines of text and would corrupt the binary content of the PDF.",
+  "ro": "text tratează fișierul ca linii de text și ar corupe conținutul binar al PDF-ului."
+ },
+ "csv with a single column that holds the raw bytes of the whole document.": {
+  "es": "csv con una sola columna que contiene los bytes en bruto del documento entero.",
+  "ro": "csv cu o singură coloană care conține octeții bruți ai întregului document."
+ },
+ "CSV es texto delimitado; no puede representar un fichero binario como un único valor de bytes.": {
+  "en": "CSV is delimited text; it cannot represent a binary file as a single bytes value.",
+  "ro": "CSV este text delimitat; nu poate reprezenta un fișier binar ca o singură valoare de octeți."
+ },
+ "parquet, after a preprocessing step converts each PDF to Parquet files.": {
+  "es": "parquet, tras un paso previo que convierte cada PDF a ficheros Parquet.",
+  "ro": "parquet, după un pas de preprocesare care convertește fiecare PDF în fișiere Parquet."
+ },
+ "Añade un paso de conversión innecesario; binaryFile ya lee los ficheros tal cual.": {
+  "en": "It adds an unnecessary conversion step; binaryFile already reads the files as they are.",
+  "ro": "Adaugă un pas de conversie inutil; binaryFile citește deja fișierele așa cum sunt."
+ },
+ "The Kafka source shown feeds a bronze table, and some messages are loaded twice after a job retry. The team wants to remove duplicates downstream by identifying each Kafka record exactly. Which source columns identify a record uniquely?": {
+  "es": "La fuente Kafka mostrada alimenta una tabla bronze y algunos mensajes se cargan dos veces tras un reintento del job. El equipo quiere eliminar duplicados aguas abajo identificando cada registro de Kafka con exactitud. ¿Qué columnas de la fuente identifican un registro de forma única?",
+  "ro": "Sursa Kafka de mai jos alimentează un tabel bronze, iar unele mesaje sunt încărcate de două ori după o reîncercare a job-ului. Echipa vrea să elimine duplicatele în aval, identificând exact fiecare înregistrare Kafka. Ce coloane ale sursei identifică unic o înregistrare?"
+ },
+ "Kafka: topic, partition y offset identifican el registro": {
+  "en": "Kafka: topic, partition and offset identify a record",
+  "ro": "Kafka: topic, partition și offset identifică înregistrarea"
+ },
+ "topic, partition and offset.": {
+  "es": "topic, partition y offset.",
+  "ro": "topic, partition și offset."
+ },
+ "Correcta. El offset es único dentro de cada partición de cada topic, así que la tupla identifica el registro.": {
+  "en": "Correct. The offset is unique within each partition of each topic, so the tuple identifies the record.",
+  "ro": "Corect. Offset-ul este unic în fiecare partiție a fiecărui topic, deci tuplul identifică înregistrarea."
+ },
+ "key and timestamp.": {
+  "es": "key y timestamp.",
+  "ro": "key și timestamp."
+ },
+ "La key puede repetirse en muchos mensajes y varios mensajes pueden compartir timestamp.": {
+  "en": "The key can repeat across many messages and several messages can share a timestamp.",
+  "ro": "Cheia se poate repeta în multe mesaje și mai multe mesaje pot avea același timestamp."
+ },
+ "key alone, since it is the producer partitioning key.": {
+  "es": "Solo key, que es la clave de particionado del productor.",
+  "ro": "Doar key, fiind cheia de partiționare a producătorului."
+ },
+ "Muchos mensajes comparten la misma key (por ejemplo, el mismo cliente); no es única.": {
+  "en": "Many messages share the same key (for example, the same customer); it is not unique.",
+  "ro": "Multe mesaje au aceeași cheie (de exemplu, același client); nu este unică."
+ },
+ "A hash of the value column.": {
+  "es": "Un hash de la columna value.",
+  "ro": "Un hash al coloanei value."
+ },
+ "Dos eventos distintos pueden tener el mismo contenido; no identifica la posición del registro en Kafka.": {
+  "en": "Two different events can have identical content; it does not identify the record position in Kafka.",
+  "ro": "Două evenimente diferite pot avea același conținut; nu identifică poziția înregistrării în Kafka."
+ },
+ "A consumer must read only partitions 0 and 1 of the Kafka topic payments and ignore the rest. Which source option expresses this?": {
+  "es": "Un consumidor debe leer solo las particiones 0 y 1 del topic de Kafka payments e ignorar el resto. ¿Qué opción de la fuente lo expresa?",
+  "ro": "Un consumator trebuie să citească doar partițiile 0 și 1 ale topicului Kafka payments și să le ignore pe celelalte. Ce opțiune a sursei exprimă acest lucru?"
+ },
+ "Kafka: assign para particiones concretas": {
+  "en": "Kafka: assign for specific partitions",
+  "ro": "Kafka: assign pentru partiții concrete"
+ },
+ "option(\"assign\", '{\"payments\":[0,1]}')": {
+  "es": "option(\"assign\", '{\"payments\":[0,1]}')",
+  "ro": "option(\"assign\", '{\"payments\":[0,1]}')"
+ },
+ "Correcta. assign recibe un JSON con los topics y las particiones concretas a consumir.": {
+  "en": "Correct. assign takes a JSON with the topics and the specific partitions to consume.",
+  "ro": "Corect. assign primește un JSON cu topicurile și partițiile concrete de consumat."
+ },
+ "option(\"subscribe\", \"payments:0,1\")": {
+  "es": "option(\"subscribe\", \"payments:0,1\")",
+  "ro": "option(\"subscribe\", \"payments:0,1\")"
+ },
+ "subscribe es una lista de nombres de topics separados por comas; no admite sintaxis de particiones.": {
+  "en": "subscribe is a comma-separated list of topic names; it has no partition syntax.",
+  "ro": "subscribe este o listă de nume de topicuri separate prin virgulă; nu are sintaxă pentru partiții."
+ },
+ "option(\"subscribePattern\", \"payments-[01]\")": {
+  "es": "option(\"subscribePattern\", \"payments-[01]\")",
+  "ro": "option(\"subscribePattern\", \"payments-[01]\")"
+ },
+ "subscribePattern es una regex sobre nombres de topics, no sobre números de partición.": {
+  "en": "subscribePattern is a regex over topic names, not over partition numbers.",
+  "ro": "subscribePattern este o regex pe numele topicurilor, nu pe numerele partițiilor."
+ },
+ "option(\"startingOffsets\", '{\"payments\":{\"0\":0,\"1\":0}}')": {
+  "es": "option(\"startingOffsets\", '{\"payments\":{\"0\":0,\"1\":0}}')",
+  "ro": "option(\"startingOffsets\", '{\"payments\":{\"0\":0,\"1\":0}}')"
+ },
+ "startingOffsets fija desde dónde leer, no qué particiones se consumen.": {
+  "en": "startingOffsets sets where to start reading, not which partitions are consumed.",
+  "ro": "startingOffsets stabilește de unde se începe citirea, nu ce partiții sunt consumate."
+ },
+ "A Structured Streaming query reads Kinesis with streamName = \"clicks\" and has a long-lived checkpoint. The team wants to switch the query to streamARN to follow a new naming standard and keep the same checkpoint. What is the right approach?": {
+  "es": "Una consulta de Structured Streaming lee Kinesis con streamName = \"clicks\" y tiene un checkpoint antiguo. El equipo quiere pasarla a streamARN para seguir un nuevo estándar de nombres y mantener el mismo checkpoint. ¿Cuál es el enfoque correcto?",
+  "ro": "O interogare Structured Streaming citește din Kinesis cu streamName = \"clicks\" și are un checkpoint vechi. Echipa vrea să o treacă pe streamARN pentru a urma un nou standard de denumire și să păstreze același checkpoint. Care este abordarea corectă?"
+ },
+ "Kinesis: no cambiar streamName por streamARN en caliente": {
+  "en": "Kinesis: do not switch streamName to streamARN on a live query",
+  "ro": "Kinesis: nu schimba streamName cu streamARN pe o interogare activă"
+ },
+ "Start a new query with a fresh checkpoint; switching between the two options mid-stream is unsupported.": {
+  "es": "Crear una consulta nueva con un checkpoint nuevo; cambiar entre las dos opciones en caliente no está soportado.",
+  "ro": "Pornește o interogare nouă cu un checkpoint nou; schimbarea între cele două opțiuni pe o interogare activă nu este suportată."
+ },
+ "Correcta. Cambiar entre streamName y streamARN con el mismo checkpoint puede dar duplicados o pérdida de datos.": {
+  "en": "Correct. Switching between streamName and streamARN on the same checkpoint can cause duplicates or data loss.",
+  "ro": "Corect. Schimbarea între streamName și streamARN pe același checkpoint poate produce duplicate sau pierdere de date."
+ },
+ "Replace the option and restart the query; Databricks maps the stream name to its ARN by itself.": {
+  "es": "Cambiar la opción y reiniciar la consulta; Databricks asocia por sí mismo el nombre del stream con su ARN.",
+  "ro": "Înlocuiește opțiunea și repornește interogarea; Databricks asociază singur numele stream-ului cu ARN-ul."
+ },
+ "No hay tal correspondencia: reiniciar con la otra opción puede duplicar o perder registros.": {
+  "en": "There is no such mapping: restarting with the other option can duplicate or lose records.",
+  "ro": "Nu există o asemenea corespondență: repornirea cu cealaltă opțiune poate duplica sau pierde înregistrări."
+ },
+ "Set both streamName and streamARN so that the offsets migrate gradually between them.": {
+  "es": "Poner a la vez streamName y streamARN para que los offsets migren poco a poco entre ambos.",
+  "ro": "Setează simultan streamName și streamARN pentru ca offset-urile să migreze treptat între ele."
+ },
+ "Hay que indicar una de las dos opciones, nunca ambas.": {
+  "en": "You must specify one of the two options, never both.",
+  "ro": "Trebuie specificată una dintre cele două opțiuni, niciodată ambele."
+ },
+ "Replace the option and add requireConsumerDeregistration = true so the old consumer offsets are cleaned up.": {
+  "es": "Cambiar la opción y añadir requireConsumerDeregistration = true para que se limpien los offsets del consumidor antiguo.",
+  "ro": "Înlocuiește opțiunea și adaugă requireConsumerDeregistration = true pentru ca offset-urile vechiului consumator să fie curățate."
+ },
+ "Esa opción solo desregistra el consumidor de enhanced fan-out; no migra ni limpia offsets.": {
+  "en": "That option only deregisters the enhanced fan-out consumer; it does not migrate or clean offsets.",
+  "ro": "Această opțiune doar deînregistrează consumatorul enhanced fan-out; nu migrează și nu curăță offset-uri."
+ },
+ "A team on Google Cloud must ingest events from Cloud Pub/Sub into a streaming bronze table with Structured Streaming. Which reader and which body column apply?": {
+  "es": "Un equipo en Google Cloud debe ingerir eventos de Cloud Pub/Sub en una tabla bronze de streaming con Structured Streaming. ¿Qué lector y qué columna de cuerpo aplican?",
+  "ro": "O echipă pe Google Cloud trebuie să ingereze evenimente din Cloud Pub/Sub într-un tabel bronze în streaming cu Structured Streaming. Ce cititor și ce coloană de conținut se aplică?"
+ },
+ "Pub/Sub: formato pubsub y columna payload": {
+  "en": "Pub/Sub: pubsub format and payload column",
+  "ro": "Pub/Sub: formatul pubsub și coloana payload"
+ },
+ "format(\"pubsub\") with subscriptionId, topicId and projectId; the body arrives as bytes in payload.": {
+  "es": "format(\"pubsub\") con subscriptionId, topicId y projectId; el cuerpo llega como bytes en payload.",
+  "ro": "format(\"pubsub\") cu subscriptionId, topicId și projectId; conținutul ajunge ca octeți în payload."
+ },
+ "Correcta. Existe un conector Pub/Sub propio; payload es un array de bytes que hay que castear a STRING antes de parsear.": {
+  "en": "Correct. A dedicated Pub/Sub connector exists; payload is a byte array that must be cast to STRING before parsing.",
+  "ro": "Corect. Există un conector Pub/Sub dedicat; payload este un array de octeți care trebuie convertit în STRING înainte de parsare."
+ },
+ "format(\"kafka\") pointed at the Pub/Sub endpoint, and the message body arrives in the value column.": {
+  "es": "format(\"kafka\") apuntando al endpoint de Pub/Sub, y el cuerpo del mensaje llega en la columna value.",
+  "ro": "format(\"kafka\") îndreptat spre endpoint-ul Pub/Sub, iar conținutul mesajului ajunge în coloana value."
+ },
+ "Pub/Sub no habla el protocolo de Kafka; tiene su propio conector de Structured Streaming.": {
+  "en": "Pub/Sub does not speak the Kafka protocol; it has its own Structured Streaming connector.",
+  "ro": "Pub/Sub nu vorbește protocolul Kafka; are propriul conector Structured Streaming."
+ },
+ "format(\"cloudFiles\") over the Pub/Sub topic; the message body arrives in _rescued_data.": {
+  "es": "format(\"cloudFiles\") sobre el topic de Pub/Sub; el cuerpo llega en _rescued_data.",
+  "ro": "format(\"cloudFiles\") peste topicul Pub/Sub; conținutul ajunge în _rescued_data."
+ },
+ "Auto Loader lee ficheros de almacenamiento, no mensajes de un bus.": {
+  "en": "Auto Loader reads files from storage, not messages from a bus.",
+  "ro": "Auto Loader citește fișiere din stocare, nu mesaje dintr-un bus."
+ },
+ "format(\"pubsub\") as above, but the body arrives already decoded as a STRING in the data column.": {
+  "es": "format(\"pubsub\") como arriba, pero el cuerpo llega ya decodificado como STRING en la columna data.",
+  "ro": "format(\"pubsub\") ca mai sus, dar conținutul ajunge deja decodat ca STRING în coloana data."
+ },
+ "El cuerpo llega en payload como bytes; no se decodifica solo.": {
+  "en": "The body arrives in payload as bytes; it is not decoded for you.",
+  "ro": "Conținutul ajunge în payload ca octeți; nu este decodat automat."
+ },
+ "A pipeline applies the CDC feed below to an SCD Type 2 target. For customer 7, the event (city 'Iasi', op 'U', seq 5) arrives first, and later the event (city 'Cluj', op 'I', seq 1) arrives. What does customers_hist hold for customer 7 once both are processed?": {
+  "es": "Un pipeline aplica el feed CDC de abajo a un destino SCD Type 2. Para el cliente 7 llega primero el evento (city 'Iasi', op 'U', seq 5) y más tarde el evento (city 'Cluj', op 'I', seq 1). ¿Qué contiene customers_hist para el cliente 7 una vez procesados ambos?",
+  "ro": "Un pipeline aplică feed-ul CDC de mai jos pe o țintă SCD Type 2. Pentru clientul 7, evenimentul (city 'Iasi', op 'U', seq 5) sosește primul, iar mai târziu sosește evenimentul (city 'Cluj', op 'I', seq 1). Ce conține customers_hist pentru clientul 7 după procesarea ambelor?"
+ },
+ "AUTO CDC: SCD2 ordena por SEQUENCE BY, no por llegada": {
+  "en": "AUTO CDC: SCD2 orders by SEQUENCE BY, not by arrival",
+  "ro": "AUTO CDC: SCD2 ordonează după SEQUENCE BY, nu după sosire"
+ },
+ "Two rows: Cluj (__START_AT 1, __END_AT 5) and Iasi (__START_AT 5, __END_AT NULL).": {
+  "es": "Dos filas: Cluj (__START_AT 1, __END_AT 5) e Iasi (__START_AT 5, __END_AT NULL).",
+  "ro": "Două rânduri: Cluj (__START_AT 1, __END_AT 5) și Iasi (__START_AT 5, __END_AT NULL)."
+ },
+ "Correcta. AUTO CDC ordena por la columna de SEQUENCE BY, no por el orden de llegada, y construye las versiones con __START_AT y __END_AT.": {
+  "en": "Correct. AUTO CDC orders by the SEQUENCE BY column, not by arrival order, and builds the versions with __START_AT and __END_AT.",
+  "ro": "Corect. AUTO CDC ordonează după coloana SEQUENCE BY, nu după ordinea sosirii, și construiește versiunile cu __START_AT și __END_AT."
+ },
+ "One row: Iasi only, because the later-arriving event with a lower seq is discarded.": {
+  "es": "Una fila: solo Iasi, porque el evento que llega después con seq menor se descarta.",
+  "ro": "Un singur rând: doar Iasi, deoarece evenimentul sosit mai târziu cu seq mai mic este eliminat."
+ },
+ "Eso es el comportamiento de SCD Type 1, que solo conserva la última versión; SCD Type 2 conserva el historial.": {
+  "en": "That is SCD Type 1 behavior, which keeps only the latest version; SCD Type 2 keeps the history.",
+  "ro": "Acesta este comportamentul SCD Type 1, care păstrează doar ultima versiune; SCD Type 2 păstrează istoricul."
+ },
+ "Two rows, but Cluj is the current one (__END_AT NULL) because it arrived last.": {
+  "es": "Dos filas, pero Cluj es la vigente (__END_AT NULL) porque llegó la última.",
+  "ro": "Două rânduri, dar Cluj este cea curentă (__END_AT NULL) deoarece a sosit ultima."
+ },
+ "La vigencia depende de la secuencia (5 es mayor que 1), no del orden de llegada.": {
+  "en": "Currency depends on the sequence (5 is greater than 1), not on arrival order.",
+  "ro": "Valabilitatea depinde de secvență (5 este mai mare decât 1), nu de ordinea sosirii."
+ },
+ "The flow fails because events arrived out of sequence.": {
+  "es": "El flujo falla porque los eventos llegaron fuera de secuencia.",
+  "ro": "Flow-ul eșuează deoarece evenimentele au sosit în afara secvenței."
+ },
+ "El manejo de eventos desordenados es justo la función de SEQUENCE BY; no provoca error.": {
+  "en": "Handling out-of-order events is exactly what SEQUENCE BY is for; it does not raise an error.",
+  "ro": "Tratarea evenimentelor dezordonate este exact rolul lui SEQUENCE BY; nu produce eroare."
+ },
+ "An auditor must be able to see which address a customer had on any past date. The change feed has customer_id, address, op and seq columns. How should the AUTO CDC target be configured?": {
+  "es": "Un auditor debe poder ver qué dirección tenía un cliente en cualquier fecha pasada. El feed de cambios tiene las columnas customer_id, address, op y seq. ¿Cómo se configura el destino de AUTO CDC?",
+  "ro": "Un auditor trebuie să poată vedea ce adresă avea un client la orice dată din trecut. Feed-ul de modificări are coloanele customer_id, address, op și seq. Cum se configurează ținta AUTO CDC?"
+ },
+ "AUTO CDC: SCD Type 2 para historial": {
+  "en": "AUTO CDC: SCD Type 2 for history",
+  "ro": "AUTO CDC: SCD Type 2 pentru istoric"
+ },
+ "STORED AS SCD TYPE 2 with KEYS (customer_id) and SEQUENCE BY seq, giving __START_AT and __END_AT.": {
+  "es": "STORED AS SCD TYPE 2 con KEYS (customer_id) y SEQUENCE BY seq, que da __START_AT y __END_AT.",
+  "ro": "STORED AS SCD TYPE 2 cu KEYS (customer_id) și SEQUENCE BY seq, care oferă __START_AT și __END_AT."
+ },
+ "Correcta. SCD Type 2 conserva el historial de versiones con su vigencia, que es lo que necesita la auditoría.": {
+  "en": "Correct. SCD Type 2 keeps the version history with its validity range, which is what the audit needs.",
+  "ro": "Corect. SCD Type 2 păstrează istoricul versiunilor cu intervalul lor de valabilitate, exact ce cere auditul."
+ },
+ "STORED AS SCD TYPE 1 and query older addresses with Delta time travel on the target.": {
+  "es": "STORED AS SCD TYPE 1 y consultar direcciones antiguas con time travel de Delta sobre el destino.",
+  "ro": "STORED AS SCD TYPE 1 și interogarea adreselor vechi cu time travel Delta pe țintă."
+ },
+ "SCD Type 1 sobrescribe; el time travel depende de la retención y no es un historial de negocio fiable.": {
+  "en": "SCD Type 1 overwrites; time travel depends on retention and is not a reliable business history.",
+  "ro": "SCD Type 1 suprascrie; time travel depinde de retenție și nu este un istoric de business fiabil."
+ },
+ "STORED AS SCD TYPE 1 and keep the op column in the target so that history is preserved.": {
+  "es": "STORED AS SCD TYPE 1 y conservar la columna op en el destino para que se preserve el historial.",
+  "ro": "STORED AS SCD TYPE 1 și păstrarea coloanei op în țintă pentru ca istoricul să fie păstrat."
+ },
+ "op solo indica el tipo de operación; con SCD Type 1 las versiones anteriores se pierden igualmente.": {
+  "en": "op only gives the operation type; with SCD Type 1 earlier versions are lost anyway.",
+  "ro": "op indică doar tipul operației; cu SCD Type 1 versiunile anterioare se pierd oricum."
+ },
+ "STORED AS SCD TYPE 1 with APPLY AS DELETE WHEN op = 'D' so deleted rows stay for audit.": {
+  "es": "STORED AS SCD TYPE 1 con APPLY AS DELETE WHEN op = 'D' para que las filas borradas queden para auditoría.",
+  "ro": "STORED AS SCD TYPE 1 cu APPLY AS DELETE WHEN op = 'D' pentru ca rândurile șterse să rămână pentru audit."
+ },
+ "APPLY AS DELETE WHEN elimina la fila del destino; no la conserva.": {
+  "en": "APPLY AS DELETE WHEN removes the row from the target; it does not keep it.",
+  "ro": "APPLY AS DELETE WHEN elimină rândul din țintă; nu îl păstrează."
+ },
+ "AUTO CDC con Iceberg: el formato va en la tabla destino": {
+  "en": "AUTO CDC with Iceberg: the format goes on the target table",
+  "ro": "AUTO CDC cu Iceberg: formatul se pune pe tabelul țintă"
+ },
+ "Correcta. El flujo AUTO CDC escribe en una tabla ya declarada, y su formato se fija en esa declaración.": {
+  "en": "Correct. The AUTO CDC flow writes to an already declared table, and its format is set in that declaration.",
+  "ro": "Corect. Flow-ul AUTO CDC scrie într-un tabel deja declarat, iar formatul se stabilește în acea declarație."
+ },
+ "In the AUTO CDC flow itself, with a STORED AS ICEBERG clause next to the SEQUENCE BY.": {
+  "es": "En el propio flujo AUTO CDC, con una cláusula STORED AS ICEBERG junto al SEQUENCE BY.",
+  "ro": "În flow-ul AUTO CDC însuși, cu o clauză STORED AS ICEBERG lângă SEQUENCE BY."
+ },
+ "STORED AS en AUTO CDC elige SCD Type 1 o 2, no el formato de tabla.": {
+  "en": "STORED AS in AUTO CDC selects SCD Type 1 or 2, not the table format.",
+  "ro": "STORED AS din AUTO CDC alege SCD Type 1 sau 2, nu formatul tabelului."
+ },
+ "With ALTER TABLE ... SET TBLPROPERTIES after the first update, which converts the existing target.": {
+  "es": "Con ALTER TABLE ... SET TBLPROPERTIES tras la primera actualización, que convierte el destino existente.",
+  "ro": "Cu ALTER TABLE ... SET TBLPROPERTIES după prima actualizare, care convertește ținta existentă."
+ },
+ "El formato no se puede cambiar una vez creada la tabla.": {
+  "en": "The format cannot be changed once the table exists.",
+  "ro": "Formatul nu poate fi schimbat după crearea tabelului."
+ },
+ "In a pipeline-level setting that applies the same format to every streaming table in it.": {
+  "es": "En un ajuste a nivel de pipeline que aplica el mismo formato a todas sus streaming tables.",
+  "ro": "Într-o setare la nivel de pipeline care aplică același format tuturor streaming table din el."
+ },
+ "El formato se declara por tabla, no con un ajuste global del pipeline.": {
+  "en": "The format is declared per table, not with a global pipeline setting.",
+  "ro": "Formatul se declară per tabel, nu printr-o setare globală a pipeline-ului."
+ },
+ "A Delta table in Unity Catalog has UniForm Iceberg enabled. A partner's Trino team reads it as an Iceberg table and now wants to INSERT rows into it with Trino. What is true?": {
+  "es": "Una tabla Delta de Unity Catalog tiene UniForm Iceberg activado. El equipo de Trino de un socio la lee como tabla Iceberg y ahora quiere hacer INSERT de filas con Trino. ¿Qué es cierto?",
+  "ro": "Un tabel Delta din Unity Catalog are UniForm Iceberg activat. Echipa Trino a unui partener îl citește ca tabel Iceberg și acum vrea să facă INSERT de rânduri cu Trino. Ce este adevărat?"
+ },
+ "UniForm: lectura Iceberg es de solo lectura": {
+  "en": "UniForm: Iceberg access is read-only",
+  "ro": "UniForm: accesul Iceberg este doar pentru citire"
+ },
+ "UniForm gives Iceberg clients read-only access; writes go through Delta or a managed Iceberg table.": {
+  "es": "UniForm da a los clientes Iceberg acceso de solo lectura; las escrituras van por Delta o por una tabla Iceberg gestionada.",
+  "ro": "UniForm oferă clienților Iceberg acces doar pentru citire; scrierile merg prin Delta sau printr-un tabel Iceberg gestionat."
+ },
+ "Correcta. UniForm sigue siendo Delta y genera metadata Iceberg de solo lectura; la escritura externa requiere una tabla gestionada Iceberg.": {
+  "en": "Correct. UniForm remains Delta and generates read-only Iceberg metadata; external writes require a managed Iceberg table.",
+  "ro": "Corect. UniForm rămâne Delta și generează metadate Iceberg doar pentru citire; scrierea externă cere un tabel Iceberg gestionat."
+ },
+ "Trino can write, because UniForm keeps the Delta and Iceberg metadata synchronized in both directions.": {
+  "es": "Trino puede escribir, porque UniForm mantiene sincronizada la metadata Delta e Iceberg en ambas direcciones.",
+  "ro": "Trino poate scrie, deoarece UniForm menține sincronizate metadatele Delta și Iceberg în ambele direcții."
+ },
+ "La metadata Iceberg se genera solo a partir de los commits Delta; no hay escritura inversa.": {
+  "en": "Iceberg metadata is generated only from Delta commits; there is no reverse write path.",
+  "ro": "Metadatele Iceberg se generează doar din commit-urile Delta; nu există scriere inversă."
+ },
+ "Trino can write if IcebergCompatV2 is enabled as a second, separate table property next to universalFormat.": {
+  "es": "Trino puede escribir si IcebergCompatV2 se activa como segunda propiedad de tabla independiente junto a universalFormat.",
+  "ro": "Trino poate scrie dacă IcebergCompatV2 este activat ca a doua proprietate de tabel separată, lângă universalFormat."
+ },
+ "IcebergCompatV2 es parte de los requisitos de UniForm y no añade escritura.": {
+  "en": "IcebergCompatV2 is part of the UniForm requirements and adds no write capability.",
+  "ro": "IcebergCompatV2 face parte din cerințele UniForm și nu adaugă capacitate de scriere."
+ },
+ "Trino can write only after OPTIMIZE has regenerated the Iceberg metadata of the table.": {
+  "es": "Trino puede escribir solo después de que OPTIMIZE regenere la metadata Iceberg de la tabla.",
+  "ro": "Trino poate scrie doar după ce OPTIMIZE regenerează metadatele Iceberg ale tabelului."
+ },
+ "OPTIMIZE compacta ficheros; no cambia los permisos de escritura de clientes Iceberg.": {
+  "en": "OPTIMIZE compacts files; it does not change write access for Iceberg clients.",
+  "ro": "OPTIMIZE compactează fișiere; nu schimbă accesul de scriere al clienților Iceberg."
+ },
+ "A team wants a pipeline to write curated output into an Iceberg table that lives in AWS Glue and appears in Unity Catalog through a foreign catalog. What is the outcome?": {
+  "es": "Un equipo quiere que un pipeline escriba su salida curada en una tabla Iceberg que vive en AWS Glue y aparece en Unity Catalog mediante un foreign catalog. ¿Cuál es el resultado?",
+  "ro": "O echipă vrea ca un pipeline să scrie rezultatul curat într-un tabel Iceberg aflat în AWS Glue, care apare în Unity Catalog printr-un foreign catalog. Care este rezultatul?"
+ },
+ "Iceberg foráneo: solo lectura vía Federation": {
+  "en": "Foreign Iceberg: read-only via Federation",
+  "ro": "Iceberg extern: doar citire prin Federation"
+ },
+ "Not possible: foreign Iceberg tables are read-only in Federation; write to a managed Iceberg table instead.": {
+  "es": "No es posible: las tablas Iceberg foráneas son de solo lectura en Federation; hay que escribir en una tabla Iceberg gestionada.",
+  "ro": "Nu este posibil: tabelele Iceberg externe sunt doar pentru citire în Federation; se scrie într-un tabel Iceberg gestionat."
+ },
+ "Correcta. Federation es de solo lectura y las tablas foráneas no son destino de pipeline.": {
+  "en": "Correct. Federation is read-only and foreign tables are not pipeline targets.",
+  "ro": "Corect. Federation este doar pentru citire, iar tabelele externe nu sunt ținte de pipeline."
+ },
+ "Possible by declaring the pipeline target with USING ICEBERG inside the foreign Glue catalog schema.": {
+  "es": "Es posible declarando el destino del pipeline con USING ICEBERG dentro del esquema del foreign catalog de Glue.",
+  "ro": "Este posibil declarând ținta pipeline-ului cu USING ICEBERG în schema foreign catalog-ului Glue."
+ },
+ "Los foreign catalogs no admiten escrituras, tampoco desde pipelines.": {
+  "en": "Foreign catalogs do not accept writes, not even from pipelines.",
+  "ro": "Foreign catalog nu acceptă scrieri, nici din pipeline-uri."
+ },
+ "Possible if the owner of the connection holds MANAGE and USE CONNECTION on that connection.": {
+  "es": "Es posible si el propietario de la conexión tiene MANAGE y USE CONNECTION sobre esa conexión.",
+  "ro": "Este posibil dacă proprietarul conexiunii are MANAGE și USE CONNECTION pe acea conexiune."
+ },
+ "Ningún privilegio habilita escritura en un foreign catalog.": {
+  "en": "No privilege enables writes on a foreign catalog.",
+  "ro": "Niciun privilegiu nu permite scrierea într-un foreign catalog."
+ },
+ "Possible only if UniForm is first enabled on the Glue table, so that Databricks can write to it.": {
+  "es": "Es posible solo si antes se activa UniForm en la tabla de Glue, para que Databricks pueda escribir en ella.",
+  "ro": "Este posibil doar dacă UniForm este activat mai întâi pe tabelul din Glue, pentru ca Databricks să poată scrie în el."
+ },
+ "UniForm se aplica a tablas Delta de Unity Catalog, no a tablas foráneas de Glue.": {
+  "en": "UniForm applies to Delta tables in Unity Catalog, not to foreign Glue tables.",
+  "ro": "UniForm se aplică tabelelor Delta din Unity Catalog, nu tabelelor externe din Glue."
+ },
+ "A data engineer defines the managed ingestion pipeline of a gateway-based SQL Server connector in a bundle, as shown. Which line does not belong in this ingestion pipeline definition?": {
+  "es": "Un ingeniero define en un bundle el pipeline de ingesta gestionado de un conector SQL Server basado en gateway, como se muestra. ¿Qué línea no pertenece a la definición de este pipeline de ingesta?",
+  "ro": "Un inginer definește într-un bundle pipeline-ul de ingestie gestionat al unui conector SQL Server bazat pe gateway, ca mai jos. Ce linie nu își are locul în definiția acestui pipeline de ingestie?"
+ },
+ "Lakeflow Connect: el pipeline de ingesta hereda la conexión del gateway": {
+  "en": "Lakeflow Connect: the ingestion pipeline inherits the connection from the gateway",
+  "ro": "Lakeflow Connect: pipeline-ul de ingestie moștenește conexiunea de la gateway"
+ },
+ "connection_name, because the connection is inherited from the gateway pipeline.": {
+  "es": "connection_name, porque la conexión se hereda del pipeline del gateway.",
+  "ro": "connection_name, deoarece conexiunea este moștenită de la pipeline-ul gateway."
+ },
+ "Correcta. La conexión se define en el gateway_definition del gateway; el pipeline de ingesta solo referencia el gateway con ingestion_gateway_id.": {
+  "en": "Correct. The connection is defined in the gateway's gateway_definition; the ingestion pipeline only references the gateway with ingestion_gateway_id.",
+  "ro": "Corect. Conexiunea se definește în gateway_definition al gateway-ului; pipeline-ul de ingestie referă gateway-ul doar cu ingestion_gateway_id."
+ },
+ "serverless: true, because ingestion pipelines must run on classic compute.": {
+  "es": "serverless: true, porque los pipelines de ingesta deben usar compute clásico.",
+  "ro": "serverless: true, deoarece pipeline-urile de ingestie trebuie să ruleze pe compute clasic."
+ },
+ "Es al revés: el pipeline de ingesta es solo serverless; el gateway es el que usa compute clásico.": {
+  "en": "It is the other way around: the ingestion pipeline is serverless only; the gateway is the one that uses classic compute.",
+  "ro": "Este invers: pipeline-ul de ingestie este doar serverless; gateway-ul este cel care folosește compute clasic."
+ },
+ "continuous: false, because the ingestion pipeline must run continuously.": {
+  "es": "continuous: false, porque el pipeline de ingesta debe ejecutarse de forma continua.",
+  "ro": "continuous: false, deoarece pipeline-ul de ingestie trebuie să ruleze continuu."
+ },
+ "El pipeline de ingesta no admite modo continuo (se lanza con un Job programado); el continuo es el gateway.": {
+  "en": "The ingestion pipeline does not support continuous mode (it is triggered by a scheduled job); the gateway is the continuous one.",
+  "ro": "Pipeline-ul de ingestie nu suportă modul continuu (se pornește cu un Job programat); cel continuu este gateway-ul."
+ },
+ "ingestion_gateway_id, because the gateway reference belongs only in the gateway pipeline.": {
+  "es": "ingestion_gateway_id, porque la referencia al gateway solo va en el pipeline del gateway.",
+  "ro": "ingestion_gateway_id, deoarece referința la gateway aparține doar pipeline-ului gateway."
+ },
+ "Es justo la propiedad que enlaza el pipeline de ingesta con su gateway.": {
+  "en": "It is precisely the property that links the ingestion pipeline to its gateway.",
+  "ro": "Este exact proprietatea care leagă pipeline-ul de ingestie de gateway-ul său."
+ },
+ "To cut cost, a team schedules the gateway pipeline of its gateway-based SQL Server connector to run only once a night, together with the ingestion pipeline. What is the main risk?": {
+  "es": "Para reducir costes, un equipo programa el pipeline del gateway de su conector SQL Server basado en gateway para que se ejecute solo una vez por noche, junto con el pipeline de ingesta. ¿Cuál es el riesgo principal?",
+  "ro": "Pentru a reduce costurile, o echipă programează pipeline-ul gateway al conectorului său SQL Server bazat pe gateway să ruleze doar o dată pe noapte, împreună cu pipeline-ul de ingestie. Care este riscul principal?"
+ },
+ "Lakeflow Connect: el gateway debe ser continuo": {
+  "en": "Lakeflow Connect: the gateway must run continuously",
+  "ro": "Lakeflow Connect: gateway-ul trebuie să ruleze continuu"
+ },
+ "Source change logs can be truncated before the gateway extracts them, forcing a full refresh.": {
+  "es": "Los logs de cambios del origen pueden truncarse antes de que el gateway los extraiga, forzando un full refresh.",
+  "ro": "Jurnalele de modificări ale sursei pot fi trunchiate înainte ca gateway-ul să le extragă, forțând un full refresh."
+ },
+ "Correcta. El gateway debe ejecutarse de forma continua para capturar los cambios antes de que el origen trunque sus logs.": {
+  "en": "Correct. The gateway must run continuously to capture changes before the source truncates its change logs.",
+  "ro": "Corect. Gateway-ul trebuie să ruleze continuu pentru a captura modificările înainte ca sursa să își trunchieze jurnalele."
+ },
+ "Unity Catalog streaming tables reject writes that happen outside the gateway's run window.": {
+  "es": "Las streaming tables de Unity Catalog rechazan escrituras fuera de la ventana de ejecución del gateway.",
+  "ro": "Streaming table din Unity Catalog resping scrierile din afara ferestrei de rulare a gateway-ului."
+ },
+ "No existe tal restricción en las tablas destino; el riesgo está en el origen.": {
+  "en": "There is no such restriction on the target tables; the risk is at the source.",
+  "ro": "Nu există o astfel de restricție pe tabelele țintă; riscul este la sursă."
+ },
+ "No risk: the ingestion pipeline reads the source database directly on its own schedule.": {
+  "es": "Ningún riesgo: el pipeline de ingesta lee la base de origen directamente con su propia programación.",
+  "ro": "Niciun risc: pipeline-ul de ingestie citește direct baza sursă, după propriul program."
+ },
+ "En el modelo con gateway, el pipeline de ingesta lee el staging que llena el gateway, no el origen.": {
+  "en": "In the gateway model, the ingestion pipeline reads the staging area the gateway fills, not the source.",
+  "ro": "În modelul cu gateway, pipeline-ul de ingestie citește zona de staging umplută de gateway, nu sursa."
+ },
+ "The gateway would be forced onto a SQL warehouse, which costs more than managed classic compute.": {
+  "es": "El gateway pasaría a un SQL warehouse, que cuesta más que el compute clásico gestionado.",
+  "ro": "Gateway-ul ar fi forțat pe un SQL warehouse, care costă mai mult decât compute clasic gestionat."
+ },
+ "El gateway corre en compute clásico gestionado; la programación no cambia el tipo de cómputo.": {
+  "en": "The gateway runs on managed classic compute; the schedule does not change the compute type.",
+  "ro": "Gateway-ul rulează pe compute clasic gestionat; programul nu schimbă tipul de compute."
+ },
+ "All tables of a production SQL Server have primary keys. The DBA wants the lowest possible overhead on the source while Databricks ingests them with Lakeflow Connect. Which source-side option is recommended?": {
+  "es": "Todas las tablas de un SQL Server de producción tienen clave primaria. El DBA quiere la menor sobrecarga posible en el origen mientras Databricks las ingiere con Lakeflow Connect. ¿Qué opción en el origen se recomienda?",
+  "ro": "Toate tabelele unui SQL Server de producție au chei primare. DBA-ul vrea cea mai mică suprasarcină posibilă pe sursă, în timp ce Databricks le ingerează cu Lakeflow Connect. Ce opțiune la sursă este recomandată?"
+ },
+ "Lakeflow Connect: change tracking frente a CDC en SQL Server": {
+  "en": "Lakeflow Connect: change tracking vs CDC on SQL Server",
+  "ro": "Lakeflow Connect: change tracking vs CDC în SQL Server"
+ },
+ "Enable change tracking on the tables.": {
+  "es": "Habilitar change tracking en las tablas.",
+  "ro": "Activarea change tracking pe tabele."
+ },
+ "Correcta. Change tracking es ligero y se recomienda para tablas con clave primaria para minimizar la carga del origen.": {
+  "en": "Correct. Change tracking is lightweight and recommended for tables with a primary key to minimize load on the source.",
+  "ro": "Corect. Change tracking este ușor și recomandat pentru tabele cu cheie primară, pentru a minimiza încărcarea sursei."
+ },
+ "Enable CDC on the tables, because it captures every operation.": {
+  "es": "Habilitar CDC en las tablas, porque captura cada operación.",
+  "ro": "Activarea CDC pe tabele, deoarece captează fiecare operație."
+ },
+ "CDC añade más carga al origen; es preferible solo cuando faltan claves primarias.": {
+  "en": "CDC adds more load on the source; it is preferable mainly when primary keys are missing.",
+  "ro": "CDC adaugă mai multă încărcare pe sursă; este preferabil mai ales când lipsesc cheile primare."
+ },
+ "Enable both and let the connector merge the two feeds.": {
+  "es": "Habilitar ambos y dejar que el conector combine los dos feeds.",
+  "ro": "Activarea ambelor și lăsarea conectorului să combine cele două fluxuri."
+ },
+ "Si ambos están activos el conector usa change tracking, así que CDC solo añade sobrecarga.": {
+  "en": "If both are enabled the connector uses change tracking, so CDC only adds overhead.",
+  "ro": "Dacă ambele sunt active, conectorul folosește change tracking, deci CDC doar adaugă suprasarcină."
+ },
+ "Create triggers that copy every change to an audit table.": {
+  "es": "Crear triggers que copien cada cambio a una tabla de auditoría.",
+  "ro": "Crearea unor trigger-e care copiază fiecare modificare într-un tabel de audit."
+ },
+ "Los triggers sobrecargan el origen y exigen código propio; no es el camino soportado.": {
+  "en": "Triggers burden the source and need custom code; it is not the supported path.",
+  "ro": "Trigger-ele încarcă sursa și cer cod propriu; nu este calea suportată."
+ },
+ "In a managed SQL Server ingestion, the business wants a history of changes (versions with validity dates) for the customers table. Every other table should only keep its latest state. What should the engineer configure?": {
+  "es": "En una ingesta gestionada de SQL Server, el negocio quiere un historial de cambios (versiones con fechas de vigencia) para la tabla customers. Las demás tablas solo deben conservar su último estado. ¿Qué debe configurar el ingeniero?",
+  "ro": "Într-o ingestie gestionată din SQL Server, business-ul vrea un istoric al modificărilor (versiuni cu date de valabilitate) pentru tabelul customers. Toate celelalte tabele trebuie să păstreze doar ultima stare. Ce trebuie să configureze inginerul?"
+ },
+ "Lakeflow Connect: scd_type por tabla": {
+  "en": "Lakeflow Connect: scd_type per table",
+  "ro": "Lakeflow Connect: scd_type per tabel"
+ },
+ "scd_type SCD_TYPE_2 in the table configuration of customers; keep SCD_TYPE_1 for the rest.": {
+  "es": "scd_type SCD_TYPE_2 en la configuración de la tabla customers; SCD_TYPE_1 para el resto.",
+  "ro": "scd_type SCD_TYPE_2 în configurația tabelului customers; SCD_TYPE_1 pentru restul."
+ },
+ "Correcta. SCD_TYPE_1 es el valor por defecto y SCD_TYPE_2 guarda historial con __START_AT y __END_AT; se puede fijar por tabla.": {
+  "en": "Correct. SCD_TYPE_1 is the default and SCD_TYPE_2 keeps history with __START_AT and __END_AT; it can be set per table.",
+  "ro": "Corect. SCD_TYPE_1 este implicit, iar SCD_TYPE_2 păstrează istoric cu __START_AT și __END_AT; se poate seta per tabel."
+ },
+ "scd_type SCD_TYPE_2 at pipeline level, then run VACUUM on the other tables to drop their history.": {
+  "es": "scd_type SCD_TYPE_2 a nivel de pipeline y ejecutar VACUUM en las demás tablas para quitar su historial.",
+  "ro": "scd_type SCD_TYPE_2 la nivel de pipeline, apoi VACUUM pe celelalte tabele pentru a elimina istoricul."
+ },
+ "VACUUM borra ficheros antiguos de Delta, no las filas de versiones de SCD Type 2.": {
+  "en": "VACUUM removes old Delta files, not the version rows of SCD Type 2.",
+  "ro": "VACUUM șterge fișiere Delta vechi, nu rândurile de versiuni din SCD Type 2."
+ },
+ "A second pipeline that reads the change data feed of the targets to build history.": {
+  "es": "Un segundo pipeline que lea el change data feed de los destinos para construir el historial.",
+  "ro": "Un al doilea pipeline care citește change data feed al țintelor pentru a construi istoricul."
+ },
+ "El conector ya ofrece SCD Type 2 de forma nativa; un pipeline extra es código y coste innecesarios.": {
+  "en": "The connector already offers SCD Type 2 natively; an extra pipeline is unnecessary code and cost.",
+  "ro": "Conectorul oferă deja SCD Type 2 nativ; un pipeline suplimentar înseamnă cod și cost inutile."
+ },
+ "Enable CDC instead of change tracking on the SQL Server source, for the customers table only.": {
+  "es": "Habilitar CDC en lugar de change tracking en el SQL Server de origen, solo para la tabla customers.",
+  "ro": "Activarea CDC în loc de change tracking pe sursa SQL Server, doar pentru tabelul customers."
+ },
+ "Eso cambia cómo se capturan los cambios en el origen, no el tipo de historial en el destino.": {
+  "en": "That changes how changes are captured at the source, not the type of history at the target.",
+  "ro": "Aceasta schimbă modul de captare a modificărilor la sursă, nu tipul de istoric din țintă."
+ },
+ "A team plans to use a managed Lakeflow Connect connector to replicate a PostgreSQL database into Unity Catalog. What must be enabled on the source database?": {
+  "es": "Un equipo planea usar un conector gestionado de Lakeflow Connect para replicar una base PostgreSQL en Unity Catalog. ¿Qué hay que habilitar en la base de origen?",
+  "ro": "O echipă plănuiește să folosească un conector gestionat Lakeflow Connect pentru a replica o bază PostgreSQL în Unity Catalog. Ce trebuie activat pe baza sursă?"
+ },
+ "Lakeflow Connect: requisitos en el origen por motor": {
+  "en": "Lakeflow Connect: source prerequisites per engine",
+  "ro": "Lakeflow Connect: cerințe la sursă per motor"
+ },
+ "Logical replication, so the change stream can be read.": {
+  "es": "Replicación lógica, para poder leer el flujo de cambios.",
+  "ro": "Replicare logică, pentru a putea citi fluxul de modificări."
+ },
+ "Correcta. PostgreSQL necesita replicación lógica; SQL Server usa change tracking o CDC y MySQL usa el binlog.": {
+  "en": "Correct. PostgreSQL needs logical replication; SQL Server uses change tracking or CDC and MySQL uses the binlog.",
+  "ro": "Corect. PostgreSQL necesită replicare logică; SQL Server folosește change tracking sau CDC, iar MySQL folosește binlog."
+ },
+ "Change tracking, as for SQL Server.": {
+  "es": "Change tracking, como en SQL Server.",
+  "ro": "Change tracking, ca la SQL Server."
+ },
+ "Change tracking es un mecanismo de SQL Server, no de PostgreSQL.": {
+  "en": "Change tracking is a SQL Server mechanism, not a PostgreSQL one.",
+  "ro": "Change tracking este un mecanism SQL Server, nu PostgreSQL."
+ },
+ "Binary logging (binlog), as for MySQL.": {
+  "es": "Binary logging (binlog), como en MySQL.",
+  "ro": "Binary logging (binlog), ca la MySQL."
+ },
+ "El binlog es el requisito de MySQL; PostgreSQL usa replicación lógica.": {
+  "en": "The binlog is the MySQL requirement; PostgreSQL uses logical replication.",
+  "ro": "Binlog este cerința MySQL; PostgreSQL folosește replicare logică."
+ },
+ "A Unity Catalog external location that points to the database server.": {
+  "es": "Una external location de Unity Catalog que apunte al servidor de la base.",
+  "ro": "O external location Unity Catalog care indică spre serverul bazei de date."
+ },
+ "Las external locations apuntan a almacenamiento en la nube, no a servidores de bases de datos.": {
+  "en": "External locations point to cloud storage, not to database servers.",
+  "ro": "External locations indică spre stocare în cloud, nu spre servere de baze de date."
+ },
+ "A provider adds main.sales.orders to a share. The recipient must use time travel and read the table as a streaming source. Which clause on ADD TABLE enables this?": {
+  "es": "Un proveedor añade main.sales.orders a un share. El destinatario debe usar time travel y leer la tabla como fuente de streaming. ¿Qué cláusula de ADD TABLE lo permite?",
+  "ro": "Un furnizor adaugă main.sales.orders într-un share. Destinatarul trebuie să folosească time travel și să citească tabelul ca sursă de streaming. Ce clauză din ADD TABLE permite acest lucru?"
+ },
+ "OpenSharing: WITH HISTORY": {
+  "en": "OpenSharing: WITH HISTORY",
+  "ro": "OpenSharing: WITH HISTORY"
+ },
+ "WITH HISTORY": {
+  "es": "WITH HISTORY",
+  "ro": "WITH HISTORY"
+ },
+ "Correcta. WITH HISTORY permite time travel, lecturas streaming y transacciones sobre la tabla compartida (es el valor por defecto desde DBR 16.2).": {
+  "en": "Correct. WITH HISTORY enables time travel, streaming reads and transactions on the shared table (it is the default since DBR 16.2).",
+  "ro": "Corect. WITH HISTORY permite time travel, citiri în streaming și tranzacții pe tabelul partajat (este implicit începând cu DBR 16.2)."
+ },
+ "WITHOUT HISTORY": {
+  "es": "WITHOUT HISTORY",
+  "ro": "WITHOUT HISTORY"
+ },
+ "Comparte solo el estado actual: no habilita time travel ni lecturas streaming.": {
+  "en": "It shares only the current state: it enables neither time travel nor streaming reads.",
+  "ro": "Partajează doar starea curentă: nu permite nici time travel, nici citiri în streaming."
+ },
+ "AS sales.orders_v1": {
+  "es": "AS sales.orders_v1",
+  "ro": "AS sales.orders_v1"
+ },
+ "AS solo asigna un alias a la tabla compartida; no habilita historial.": {
+  "en": "AS only assigns an alias to the shared table; it does not enable history.",
+  "ro": "AS atribuie doar un alias tabelului partajat; nu activează istoricul."
+ },
+ "PARTITION (order_year = 2026)": {
+  "es": "PARTITION (order_year = 2026)",
+  "ro": "PARTITION (order_year = 2026)"
+ },
+ "PARTITION restringe qué particiones se comparten; no habilita time travel ni streaming.": {
+  "en": "PARTITION restricts which partitions are shared; it does not enable time travel or streaming.",
+  "ro": "PARTITION restricționează ce partiții sunt partajate; nu activează time travel sau streaming."
+ },
+ "A share with three tables works for several recipients. During a permissions cleanup, a DBA revokes SELECT on main.sales.orders from the share owner and does not touch the share. What happens?": {
+  "es": "Un share con tres tablas funciona para varios destinatarios. En una limpieza de permisos, un DBA revoca SELECT sobre main.sales.orders al propietario del share y no toca el share. ¿Qué ocurre?",
+  "ro": "Un share cu trei tabele funcționează pentru mai mulți destinatari. În timpul unei curățări de permisiuni, un DBA revocă SELECT pe main.sales.orders de la proprietarul share-ului și nu atinge share-ul. Ce se întâmplă?"
+ },
+ "OpenSharing: el propietario necesita SELECT": {
+  "en": "OpenSharing: the share owner needs SELECT",
+  "ro": "OpenSharing: proprietarul share-ului are nevoie de SELECT"
+ },
+ "Recipients lose access to that table, although the share and its other tables stay intact.": {
+  "es": "Los destinatarios pierden el acceso a esa tabla, aunque el share y sus otras tablas siguen intactos.",
+  "ro": "Destinatarii pierd accesul la acel tabel, deși share-ul și celelalte tabele rămân intacte."
+ },
+ "Correcta. El acceso de los destinatarios depende de que el propietario del share conserve SELECT sobre cada tabla.": {
+  "en": "Correct. Recipient access depends on the share owner keeping SELECT on each table.",
+  "ro": "Corect. Accesul destinatarilor depinde de faptul că proprietarul share-ului păstrează SELECT pe fiecare tabel."
+ },
+ "Nothing changes, because the share stores its own grant independent of the owner's privileges.": {
+  "es": "No cambia nada, porque el share guarda su propio permiso independiente de los privilegios del propietario.",
+  "ro": "Nu se schimbă nimic, deoarece share-ul își păstrează propria permisiune, independentă de privilegiile proprietarului."
+ },
+ "Si el propietario pierde SELECT, el destinatario pierde el acceso; el share no tiene permiso propio.": {
+  "en": "If the owner loses SELECT, the recipient loses access; the share has no grant of its own.",
+  "ro": "Dacă proprietarul pierde SELECT, destinatarul pierde accesul; share-ul nu are permisiune proprie."
+ },
+ "The whole share is dropped automatically, since it can no longer be consistent.": {
+  "es": "El share completo se elimina automáticamente, porque ya no puede ser consistente.",
+  "ro": "Întregul share este șters automat, deoarece nu mai poate fi consistent."
+ },
+ "El share no se borra; solo se pierde el acceso a la tabla afectada.": {
+  "en": "The share is not deleted; only access to the affected table is lost.",
+  "ro": "Share-ul nu se șterge; se pierde doar accesul la tabelul afectat."
+ },
+ "Recipients keep reading a frozen copy of the table taken at the time of the revoke.": {
+  "es": "Los destinatarios siguen leyendo una copia congelada de la tabla tomada en el momento de la revocación.",
+  "ro": "Destinatarii continuă să citească o copie înghețată a tabelului, luată la momentul revocării."
+ },
+ "OpenSharing no mantiene copias de los datos; sin SELECT del propietario no hay acceso.": {
+  "en": "OpenSharing keeps no copies of the data; without the owner's SELECT there is no access.",
+  "ro": "OpenSharing nu păstrează copii ale datelor; fără SELECT al proprietarului nu există acces."
+ },
+ "A partner's laptop holding an open-sharing credential file is lost. Other partners read the same share through their own recipients. What is the targeted response?": {
+  "es": "Se pierde el portátil de un socio que guardaba un fichero de credencial de open sharing. Otros socios leen el mismo share con sus propios destinatarios. ¿Cuál es la respuesta acotada?",
+  "ro": "Laptopul unui partener, care conținea un fișier de credențiale open sharing, a fost pierdut. Alți parteneri citesc același share prin propriii destinatari. Care este răspunsul țintit?"
+ },
+ "OpenSharing: revocar el token de un solo recipient": {
+  "en": "OpenSharing: revoke a single recipient's token",
+  "ro": "OpenSharing: revocarea token-ului unui singur recipient"
+ },
+ "Rotate or revoke only that recipient's token; leave the share and other recipients untouched.": {
+  "es": "Rotar o revocar solo el token de ese destinatario; no tocar el share ni a los demás destinatarios.",
+  "ro": "Rotește sau revocă doar token-ul acelui destinatar; nu atinge share-ul și ceilalți destinatari."
+ },
+ "Correcta. El proveedor puede revocar a distintos niveles: share, IP, tokens del recipient o el recipient entero.": {
+  "en": "Correct. The provider can revoke at different levels: share, IPs, the recipient's tokens or the whole recipient.",
+  "ro": "Corect. Furnizorul poate revoca la niveluri diferite: share, IP-uri, token-urile destinatarului sau întregul destinatar."
+ },
+ "Drop the share and recreate it with a new recipient for each of the remaining partners.": {
+  "es": "Borrar el share y recrearlo con un destinatario nuevo para cada uno de los demás socios.",
+  "ro": "Șterge share-ul și recreează-l cu un destinatar nou pentru fiecare dintre partenerii rămași."
+ },
+ "Interrumpe a todos los destinatarios y no invalida por sí solo el token del recipient perdido.": {
+  "en": "It interrupts every recipient and does not by itself invalidate the lost recipient's token.",
+  "ro": "Întrerupe toți destinatarii și nu invalidează în sine token-ul destinatarului pierdut."
+ },
+ "Revoke SELECT on the source tables from every user in the workspace and re-grant it later.": {
+  "es": "Revocar SELECT sobre las tablas de origen a todos los usuarios del workspace y concederlo de nuevo más tarde.",
+  "ro": "Revocă SELECT pe tabelele sursă de la toți utilizatorii din workspace și acordă-l din nou mai târziu."
+ },
+ "Es demasiado amplio y corta el acceso interno y el de los demás socios.": {
+  "en": "It is too broad and cuts internal access and the other partners' access.",
+  "ro": "Este prea larg și taie accesul intern și al celorlalți parteneri."
+ },
+ "Remove the table from the share, then add it back so that the credential is refreshed.": {
+  "es": "Quitar la tabla del share y volver a añadirla para que se renueve la credencial.",
+  "ro": "Scoate tabelul din share, apoi adaugă-l la loc pentru ca credențiala să fie reîmprospătată."
+ },
+ "No afecta al token del destinatario: la credencial perdida seguiría siendo válida.": {
+  "en": "It does not affect the recipient's token: the lost credential would stay valid.",
+  "ro": "Nu afectează token-ul destinatarului: credențiala pierdută ar rămâne validă."
+ },
+ "The provider ran the statements shown for a partner that uses Unity Catalog. What does the partner do to query the shared tables?": {
+  "es": "El proveedor ejecutó las sentencias mostradas para un socio que usa Unity Catalog. ¿Qué hace el socio para consultar las tablas compartidas?",
+  "ro": "Furnizorul a rulat instrucțiunile de mai jos pentru un partener care folosește Unity Catalog. Ce face partenerul pentru a interoga tabelele partajate?"
+ },
+ "OpenSharing D2D: montar el share como catálogo, sin token": {
+  "en": "OpenSharing D2D: mount the share as a catalog, no token",
+  "ro": "OpenSharing D2D: montarea share-ului ca catalog, fără token"
+ },
+ "An admin creates a catalog from the share in its own metastore; no token or credential file is involved.": {
+  "es": "Un admin crea un catálogo a partir del share en su propio metastore; no interviene ningún token ni fichero de credencial.",
+  "ro": "Un admin creează un catalog din share în propriul metastore; nu este implicat niciun token sau fișier de credențiale."
+ },
+ "Correcta. En D2D la plataforma verifica la identidad con el sharing identifier; el socio monta el share como catálogo (necesita CREATE CATALOG).": {
+  "en": "Correct. In D2D the platform verifies identity with the sharing identifier; the partner mounts the share as a catalog (needs CREATE CATALOG).",
+  "ro": "Corect. În D2D platforma verifică identitatea cu sharing identifier; partenerul montează share-ul ca un catalog (necesită CREATE CATALOG)."
+ },
+ "It downloads a credential file from an activation link and reads with the open Delta Sharing connector.": {
+  "es": "Descarga un fichero de credencial desde un enlace de activación y lee con el conector abierto de Delta Sharing.",
+  "ro": "Descarcă un fișier de credențiale dintr-un link de activare și citește cu conectorul deschis Delta Sharing."
+ },
+ "Eso es Databricks-to-Open; USING ID crea un destinatario D2D sin credencial descargable.": {
+  "en": "That is Databricks-to-Open; USING ID creates a D2D recipient with no downloadable credential.",
+  "ro": "Aceasta este Databricks-to-Open; USING ID creează un destinatar D2D fără credențiale descărcabile."
+ },
+ "It requests a long-lived bearer token from the provider and stores it as a secret.": {
+  "es": "Solicita al proveedor un bearer token de larga duración y lo guarda como secreto.",
+  "ro": "Solicită furnizorului un bearer token de lungă durată și îl stochează ca secret."
+ },
+ "Los bearer tokens son del modelo abierto; D2D no usa tokens.": {
+  "en": "Bearer tokens belong to the open model; D2D uses no tokens.",
+  "ro": "Bearer token-urile aparțin modelului deschis; D2D nu folosește token-uri."
+ },
+ "It creates a connection and a foreign catalog that points to the provider's metastore.": {
+  "es": "Crea una conexión y un foreign catalog que apunta al metastore del proveedor.",
+  "ro": "Creează o conexiune și un foreign catalog care indică spre metastore-ul furnizorului."
+ },
+ "Lakehouse Federation consulta sistemas externos; no es la vía para recibir un share.": {
+  "en": "Lakehouse Federation queries external systems; it is not the way to receive a share.",
+  "ro": "Lakehouse Federation interoghează sisteme externe; nu este calea de a primi un share."
+ },
+ "Two retailers collaborate in a clean room. One analyst wants to run a new exploratory notebook against the combined tables. What is required?": {
+  "es": "Dos minoristas colaboran en un clean room. Un analista quiere ejecutar un notebook exploratorio nuevo sobre las tablas combinadas. ¿Qué se requiere?",
+  "ro": "Doi retaileri colaborează într-un clean room. Un analist vrea să ruleze un notebook exploratoriu nou pe tabelele combinate. Ce este necesar?"
+ },
+ "Clean Rooms: solo notebooks aprobados": {
+  "en": "Clean Rooms: only approved notebooks",
+  "ro": "Clean Rooms: doar notebook-uri aprobate"
+ },
+ "The notebook must be added to the clean room and approved by the other collaborator before it can run.": {
+  "es": "El notebook debe añadirse al clean room y ser aprobado por el otro colaborador antes de poder ejecutarse.",
+  "ro": "Notebook-ul trebuie adăugat în clean room și aprobat de celălalt colaborator înainte de a putea rula."
+ },
+ "Correcta. En un clean room solo se ejecutan notebooks aprobados, y solo salen tablas de salida.": {
+  "en": "Correct. In a clean room only approved notebooks run, and only output tables leave.",
+  "ro": "Corect. Într-un clean room rulează doar notebook-uri aprobate și ies doar tabele de ieșire."
+ },
+ "Nothing: any collaborator can run any notebook freely inside the clean room.": {
+  "es": "Nada: cualquier colaborador puede ejecutar cualquier notebook libremente dentro del clean room.",
+  "ro": "Nimic: orice colaborator poate rula liber orice notebook în clean room."
+ },
+ "Eso rompería la garantía de privacidad; el código debe estar aprobado.": {
+  "en": "That would break the privacy guarantee; the code must be approved.",
+  "ro": "Aceasta ar încălca garanția de confidențialitate; codul trebuie aprobat."
+ },
+ "The analyst first receives the partner's raw tables through an OpenSharing share.": {
+  "es": "El analista recibe antes las tablas en bruto del socio mediante un share de OpenSharing.",
+  "ro": "Analistul primește mai întâi tabelele brute ale partenerului printr-un share OpenSharing."
+ },
+ "Daría acceso a los datos en bruto, justo lo que un clean room evita.": {
+  "en": "It would expose the raw data, which is exactly what a clean room avoids.",
+  "ro": "Ar expune datele brute, exact ceea ce un clean room evită."
+ },
+ "The analyst runs the notebook in its own workspace, reading the partner's tables through Lakehouse Federation.": {
+  "es": "El analista ejecuta el notebook en su propio workspace, leyendo las tablas del socio con Lakehouse Federation.",
+  "ro": "Analistul rulează notebook-ul în propriul workspace, citind tabelele partenerului prin Lakehouse Federation."
+ },
+ "Federation no aísla datos entre empresas y no limita el código que se ejecuta.": {
+  "en": "Federation does not isolate data between companies and does not limit the code that runs.",
+  "ro": "Federation nu izolează datele între companii și nu limitează codul care rulează."
+ },
+ "A nightly aggregation runs over a 3 TB PostgreSQL table through Lakehouse Federation. It is slow, and the DBA complains about the load on the production database. What does Databricks recommend for high-volume or low-latency needs?": {
+  "es": "Una agregación nocturna se ejecuta sobre una tabla PostgreSQL de 3 TB mediante Lakehouse Federation. Es lenta y el DBA se queja de la carga en la base de producción. ¿Qué recomienda Databricks para necesidades de alto volumen o baja latencia?",
+  "ro": "O agregare nocturnă rulează pe un tabel PostgreSQL de 3 TB prin Lakehouse Federation. Este lentă, iar DBA-ul se plânge de încărcarea bazei de producție. Ce recomandă Databricks pentru nevoi de volum mare sau latență mică?"
+ },
+ "Federation vs Lakeflow Connect para alto volumen": {
+  "en": "Federation vs Lakeflow Connect for high volume",
+  "ro": "Federation vs Lakeflow Connect pentru volum mare"
+ },
+ "Ingest the table with a Lakeflow Connect managed connector and query the Unity Catalog copy.": {
+  "es": "Ingerir la tabla con un conector gestionado de Lakeflow Connect y consultar la copia en Unity Catalog.",
+  "ro": "Ingerează tabelul cu un conector gestionat Lakeflow Connect și interoghează copia din Unity Catalog."
+ },
+ "Correcta. Para fuentes con alto volumen o baja latencia, Databricks recomienda Lakeflow Connect en lugar de federation.": {
+  "en": "Correct. For high-volume or low-latency sources, Databricks recommends Lakeflow Connect instead of federation.",
+  "ro": "Corect. Pentru surse cu volum mare sau latență mică, Databricks recomandă Lakeflow Connect în loc de federation."
+ },
+ "Scale up the SQL warehouse so that the federated read gets more compute and runs faster.": {
+  "es": "Escalar el SQL warehouse para que la lectura federada tenga más cómputo y vaya más rápida.",
+  "ro": "Mărește SQL warehouse-ul pentru ca citirea federată să aibă mai mult compute și să fie mai rapidă."
+ },
+ "El cuello de botella está en el sistema remoto y en la red; más cómputo en Databricks no lo elimina.": {
+  "en": "The bottleneck is the remote system and the network; more Databricks compute does not remove it.",
+  "ro": "Blocajul este sistemul remote și rețeaua; mai mult compute Databricks nu îl elimină."
+ },
+ "Switch the foreign catalog to catalog federation so that the table files are read directly.": {
+  "es": "Cambiar el foreign catalog a catalog federation para que los ficheros de la tabla se lean directamente.",
+  "ro": "Schimbă foreign catalog-ul în catalog federation pentru ca fișierele tabelului să fie citite direct."
+ },
+ "Catalog federation es para fuentes como Hive metastore o Glue; una PostgreSQL usa query federation.": {
+  "en": "Catalog federation is for sources such as Hive metastore or Glue; PostgreSQL uses query federation.",
+  "ro": "Catalog federation este pentru surse precum Hive metastore sau Glue; PostgreSQL folosește query federation."
+ },
+ "Grant analysts USE CONNECTION so that query results are cached locally in the workspace.": {
+  "es": "Conceder USE CONNECTION a los analistas para que los resultados de las consultas se cacheen en el workspace.",
+  "ro": "Acordă analiștilor USE CONNECTION pentru ca rezultatele interogărilor să fie ținute în cache în workspace."
+ },
+ "USE CONNECTION permite ver detalles y usar la conexión; no cachea datos.": {
+  "en": "USE CONNECTION allows viewing details and using the connection; it caches no data.",
+  "ro": "USE CONNECTION permite vizualizarea detaliilor și folosirea conexiunii; nu pune date în cache."
+ },
+ "A data engineering group must create foreign catalogs on the existing connection pg_conn, but must not create new connections or be able to alter pg_conn. Which privileges should an admin grant?": {
+  "es": "Un grupo de ingeniería de datos debe crear foreign catalogs sobre la conexión existente pg_conn, pero no debe crear conexiones nuevas ni poder modificar pg_conn. ¿Qué privilegios debe conceder un admin?",
+  "ro": "Un grup de inginerie de date trebuie să creeze foreign catalog-uri pe conexiunea existentă pg_conn, dar nu trebuie să creeze conexiuni noi și nici să poată modifica pg_conn. Ce privilegii trebuie să acorde un admin?"
+ },
+ "Federation: CREATE FOREIGN CATALOG sobre la conexión": {
+  "en": "Federation: CREATE FOREIGN CATALOG on the connection",
+  "ro": "Federation: CREATE FOREIGN CATALOG pe conexiune"
+ },
+ "CREATE FOREIGN CATALOG on pg_conn, plus CREATE CATALOG on the metastore.": {
+  "es": "CREATE FOREIGN CATALOG sobre pg_conn, más CREATE CATALOG en el metastore.",
+  "ro": "CREATE FOREIGN CATALOG pe pg_conn, plus CREATE CATALOG pe metastore."
+ },
+ "Correcta. Crear un foreign catalog exige CREATE FOREIGN CATALOG sobre la conexión y CREATE CATALOG en el metastore.": {
+  "en": "Correct. Creating a foreign catalog requires CREATE FOREIGN CATALOG on the connection and CREATE CATALOG on the metastore.",
+  "ro": "Corect. Crearea unui foreign catalog cere CREATE FOREIGN CATALOG pe conexiune și CREATE CATALOG pe metastore."
+ },
+ "CREATE CONNECTION on the metastore, so that they can create the connection objects.": {
+  "es": "CREATE CONNECTION en el metastore, para que puedan crear los objetos de conexión.",
+  "ro": "CREATE CONNECTION pe metastore, pentru ca ei să poată crea obiectele de conexiune."
+ },
+ "Permite crear conexiones nuevas, justo lo que no deben poder hacer, y no basta para crear catálogos sobre pg_conn.": {
+  "en": "It allows creating new connections, exactly what they must not do, and does not suffice for catalogs on pg_conn.",
+  "ro": "Permite crearea de conexiuni noi, exact ce nu trebuie să poată face, și nu ajunge pentru catalog-uri pe pg_conn."
+ },
+ "USE CONNECTION on pg_conn, plus CREATE CATALOG on the metastore.": {
+  "es": "USE CONNECTION sobre pg_conn, más CREATE CATALOG en el metastore.",
+  "ro": "USE CONNECTION pe pg_conn, plus CREATE CATALOG pe metastore."
+ },
+ "Permite ver detalles y usar la conexión en pipelines de ingesta o remote_query, no crear catálogos.": {
+  "en": "It allows viewing details and using the connection in ingestion pipelines or remote_query, not creating catalogs.",
+  "ro": "Permite vizualizarea detaliilor și folosirea conexiunii în pipeline-uri de ingestie sau remote_query, nu crearea de catalog-uri."
+ },
+ "MANAGE on the connection pg_conn, plus CREATE CATALOG on the metastore.": {
+  "es": "MANAGE sobre la conexión pg_conn, más CREATE CATALOG en el metastore.",
+  "ro": "MANAGE pe conexiunea pg_conn, plus CREATE CATALOG pe metastore."
+ },
+ "MANAGE también permite modificar la conexión; es más amplio de lo necesario.": {
+  "en": "MANAGE also lets them modify the connection; it is broader than needed.",
+  "ro": "MANAGE le permite și să modifice conexiunea; este mai larg decât e necesar."
+ },
+ "`cloudFiles.inferColumnTypes`: por defecto Auto Loader infiere JSON, CSV y XML con todas las columnas como STRING (Parquet y Avro conservan sus tipos). Con `cloudFiles.inferColumnTypes = true` infiere tipos reales, y `cloudFiles.schemaHints` fija solo los que indiques (por ejemplo `\"price DOUBLE, qty INT\"`). Los hints solo se usan si no declaras un esquema con `.schema(...)`.": {
+  "en": "`cloudFiles.inferColumnTypes`: by default Auto Loader infers JSON, CSV and XML with every column as STRING (Parquet and Avro keep their types). With `cloudFiles.inferColumnTypes = true` it infers real types, and `cloudFiles.schemaHints` fixes only the ones you list (for example `\"price DOUBLE, qty INT\"`). Hints are only used if you do not declare a schema with `.schema(...)`.",
+  "ro": "`cloudFiles.inferColumnTypes`: implicit, Auto Loader deduce JSON, CSV și XML cu toate coloanele ca STRING (Parquet și Avro își păstrează tipurile). Cu `cloudFiles.inferColumnTypes = true` deduce tipuri reale, iar `cloudFiles.schemaHints` fixează doar tipurile pe care le indici (de exemplu `\"price DOUBLE, qty INT\"`). Hint-urile se folosesc doar dacă nu declari o schemă cu `.schema(...)`."
+ },
+ "Si declaras un esquema con `.schema(...)`, el modo de evolución por defecto pasa a `none` y `addNewColumns` no está permitido (sí funciona si das el esquema como schema hint). Cada carga de Auto Loader necesita su propio `checkpointLocation`: dos streams hacia una misma tabla no comparten checkpoint.": {
+  "en": "If you declare a schema with `.schema(...)`, the default evolution mode becomes `none` and `addNewColumns` is not allowed (it does work if you give the schema as a schema hint). Each Auto Loader ingestion workload needs its own `checkpointLocation`: two streams into one table do not share a checkpoint.",
+  "ro": "Dacă declari o schemă cu `.schema(...)`, modul implicit de evoluție devine `none`, iar `addNewColumns` nu este permis (funcționează dacă dai schema ca schema hint). Fiecare încărcare Auto Loader are nevoie de propriul `checkpointLocation`: două stream-uri către același tabel nu partajează un checkpoint."
+ },
+ "`cloudFiles.includeExistingFiles` (por defecto `true`) decide si se procesan los ficheros que ya hay en la ruta o solo los que lleguen después. Solo se evalúa la primera vez que arranca el stream: cambiarlo al reiniciar no tiene efecto.": {
+  "en": "`cloudFiles.includeExistingFiles` (default `true`) decides whether the files already in the path are processed or only those that arrive later. It is only evaluated the first time the stream starts: changing it on restart has no effect.",
+  "ro": "`cloudFiles.includeExistingFiles` (implicit `true`) decide dacă se procesează fișierele deja existente în cale sau doar cele care sosesc ulterior. Se evaluează doar la prima pornire a stream-ului: schimbarea la repornire nu are efect."
+ },
+ "File notification con file events se activa con `cloudFiles.useManagedFileEvents = true` (los file events se habilitan en la external location; DBR 14.3 LTS o superior). No se combina con `cloudFiles.useNotifications`. Se puede cambiar entre directory listing y file notification al reiniciar con el mismo checkpoint sin perder exactly-once. Para una carga por lotes dentro de un Job, usa `.trigger(availableNow=True)`: procesa lo disponible y termina.": {
+  "en": "File notification with file events is enabled with `cloudFiles.useManagedFileEvents = true` (file events are enabled on the external location; DBR 14.3 LTS or above). It is not combined with `cloudFiles.useNotifications`. You can switch between directory listing and file notification on restart with the same checkpoint without losing exactly-once. For a batch-style load inside a Job, use `.trigger(availableNow=True)`: it processes what is available and stops.",
+  "ro": "File notification cu file events se activează cu `cloudFiles.useManagedFileEvents = true` (file events se activează pe external location; DBR 14.3 LTS sau mai nou). Nu se combină cu `cloudFiles.useNotifications`. Poți trece între directory listing și file notification la repornire, cu același checkpoint, fără a pierde exactly-once. Pentru o încărcare de tip batch într-un Job, folosește `.trigger(availableNow=True)`: procesează ce este disponibil și se oprește."
+ },
+ "La fuente Kafka devuelve las columnas `key` y `value` (binary), `topic`, `partition`, `offset`, `timestamp` y `timestampType`. La tupla (`topic`, `partition`, `offset`) identifica un registro de forma única. Para suscribirte indica una sola de estas opciones: `subscribe` (lista de topics), `subscribePattern` (regex Java) o `assign` (JSON con particiones concretas, por ejemplo `{\"orders\":[0,1]}`).": {
+  "en": "The Kafka source returns the columns `key` and `value` (binary), `topic`, `partition`, `offset`, `timestamp` and `timestampType`. The (`topic`, `partition`, `offset`) tuple identifies a record uniquely. To subscribe, give only one of these options: `subscribe` (topic list), `subscribePattern` (Java regex) or `assign` (JSON with specific partitions, for example `{\"orders\":[0,1]}`).",
+  "ro": "Sursa Kafka returnează coloanele `key` și `value` (binary), `topic`, `partition`, `offset`, `timestamp` și `timestampType`. Tuplul (`topic`, `partition`, `offset`) identifică unic o înregistrare. Pentru abonare indică doar una dintre opțiunile: `subscribe` (listă de topicuri), `subscribePattern` (regex Java) sau `assign` (JSON cu partiții concrete, de exemplu `{\"orders\":[0,1]}`)."
+ },
+ "Kinesis: `spark.readStream.format(\"kinesis\")` con `streamName` o `streamARN` (uno solo, nunca ambos); la columna `data` es binaria y se castea con `CAST(data AS STRING)`. No cambies entre `streamName` y `streamARN` en una consulta con checkpoint: empieza una consulta nueva con un checkpoint nuevo, o puedes duplicar o perder registros. Pub/Sub: `format(\"pubsub\")` con `subscriptionId`, `topicId`, `projectId` y credenciales (`clientEmail`, `clientId`, `privateKey`, `privateKeyId`, mejor en secrets); el cuerpo llega como bytes en `payload`.": {
+  "en": "Kinesis: `spark.readStream.format(\"kinesis\")` with `streamName` or `streamARN` (only one, never both); the `data` column is binary and is cast with `CAST(data AS STRING)`. Do not switch between `streamName` and `streamARN` on a query with a checkpoint: start a new query with a new checkpoint, or you may duplicate or lose records. Pub/Sub: `format(\"pubsub\")` with `subscriptionId`, `topicId`, `projectId` and credentials (`clientEmail`, `clientId`, `privateKey`, `privateKeyId`, preferably in secrets); the body arrives as bytes in `payload`.",
+  "ro": "Kinesis: `spark.readStream.format(\"kinesis\")` cu `streamName` sau `streamARN` (doar unul, niciodată ambele); coloana `data` este binară și se convertește cu `CAST(data AS STRING)`. Nu schimba între `streamName` și `streamARN` pe o interogare cu checkpoint: pornește o interogare nouă cu checkpoint nou, altfel poți duplica sau pierde înregistrări. Pub/Sub: `format(\"pubsub\")` cu `subscriptionId`, `topicId`, `projectId` și credențiale (`clientEmail`, `clientId`, `privateKey`, `privateKeyId`, de preferat în secrets); conținutul ajunge ca octeți în `payload`."
+ },
+ "El formato `binaryFile` (en Auto Loader o `spark.read`) devuelve una fila por fichero con `path`, `modificationTime`, `length` y `content` (los bytes), útil para PDF, imágenes o audio. En cambio `text` lee líneas de texto y no sirve para binarios.": {
+  "en": "The `binaryFile` format (in Auto Loader or `spark.read`) returns one row per file with `path`, `modificationTime`, `length` and `content` (the bytes), useful for PDFs, images or audio. By contrast `text` reads lines of text and does not suit binary files.",
+  "ro": "Formatul `binaryFile` (în Auto Loader sau `spark.read`) returnează un rând per fișier cu `path`, `modificationTime`, `length` și `content` (octeții), util pentru PDF, imagini sau audio. În schimb `text` citește linii de text și nu se potrivește fișierelor binare."
+ },
+ "Mecánica de AUTO CDC: `KEYS` identifica la fila, `SEQUENCE BY` ordena los eventos (los desordenados o tardíos se aplican según su secuencia, no según su llegada), `APPLY AS DELETE WHEN` marca los borrados y `COLUMNS * EXCEPT (...)` quita columnas de control. `STORED AS SCD TYPE 1` (por defecto) sobrescribe la fila; `SCD TYPE 2` guarda historial con `__START_AT` y `__END_AT`. Ejemplo: `CREATE FLOW f AS AUTO CDC INTO t FROM stream(src) KEYS (id) SEQUENCE BY seq STORED AS SCD TYPE 2;`. En `STORED AS`, solo se elige SCD 1 o 2: el formato de la tabla (Delta o Iceberg) se fija en la declaración de la streaming table destino.": {
+  "en": "AUTO CDC mechanics: `KEYS` identifies the row, `SEQUENCE BY` orders the events (out-of-order or late events are applied by their sequence, not by arrival), `APPLY AS DELETE WHEN` marks deletes and `COLUMNS * EXCEPT (...)` drops control columns. `STORED AS SCD TYPE 1` (default) overwrites the row; `SCD TYPE 2` keeps history with `__START_AT` and `__END_AT`. Example: `CREATE FLOW f AS AUTO CDC INTO t FROM stream(src) KEYS (id) SEQUENCE BY seq STORED AS SCD TYPE 2;`. `STORED AS` only picks SCD 1 or 2: the table format (Delta or Iceberg) is set in the declaration of the target streaming table.",
+  "ro": "Mecanica AUTO CDC: `KEYS` identifică rândul, `SEQUENCE BY` ordonează evenimentele (cele dezordonate sau târzii se aplică după secvența lor, nu după sosire), `APPLY AS DELETE WHEN` marchează ștergerile, iar `COLUMNS * EXCEPT (...)` elimină coloanele de control. `STORED AS SCD TYPE 1` (implicit) suprascrie rândul; `SCD TYPE 2` păstrează istoric cu `__START_AT` și `__END_AT`. Exemplu: `CREATE FLOW f AS AUTO CDC INTO t FROM stream(src) KEYS (id) SEQUENCE BY seq STORED AS SCD TYPE 2;`. `STORED AS` alege doar SCD 1 sau 2: formatul tabelului (Delta sau Iceberg) se stabilește în declarația streaming table țintă."
+ },
+ "SQL Server como origen: puedes usar change tracking (ligero, exige clave primaria; Databricks lo recomienda para tablas con PK por su menor carga) o CDC (captura cada operación, no exige PK, pero carga más el origen). Si están habilitados ambos, el conector usa change tracking.": {
+  "en": "SQL Server as a source: you can use change tracking (lightweight, requires a primary key; Databricks recommends it for tables with a PK because of its lower load) or CDC (captures every operation, needs no PK, but loads the source more). If both are enabled, the connector uses change tracking.",
+  "ro": "SQL Server ca sursă: poți folosi change tracking (ușor, cere cheie primară; Databricks îl recomandă pentru tabele cu PK datorită încărcării mai mici) sau CDC (captează fiecare operație, nu cere PK, dar încarcă mai mult sursa). Dacă ambele sunt activate, conectorul folosește change tracking."
+ },
+ "Arquitectura con gateway: el gateway corre de forma continua en compute clásico (debe hacerlo para capturar cambios antes de que el origen trunque sus logs) y escribe en un volumen de staging; el pipeline de ingesta es serverless y no continuo, se lanza con un Job programado. En YAML, el gateway lleva `gateway_definition` con `connection_name`, y el pipeline de ingesta lo referencia con `ingestion_gateway_id` (sin `connection_name`). En la configuración de tablas, `scd_type` vale `SCD_TYPE_1` por defecto y `SCD_TYPE_2` guarda historial con `__START_AT` y `__END_AT`; se puede fijar por tabla.": {
+  "en": "Gateway architecture: the gateway runs continuously on classic compute (it must, to capture changes before the source truncates its logs) and writes to a staging volume; the ingestion pipeline is serverless and not continuous, triggered by a scheduled Job. In YAML, the gateway has `gateway_definition` with `connection_name`, and the ingestion pipeline references it with `ingestion_gateway_id` (without `connection_name`). In the table configuration, `scd_type` is `SCD_TYPE_1` by default and `SCD_TYPE_2` keeps history with `__START_AT` and `__END_AT`; it can be set per table.",
+  "ro": "Arhitectura cu gateway: gateway-ul rulează continuu pe compute clasic (trebuie, ca să capteze modificările înainte ca sursa să își trunchieze jurnalele) și scrie într-un volum de staging; pipeline-ul de ingestie este serverless și nu continuu, pornit de un Job programat. În YAML, gateway-ul are `gateway_definition` cu `connection_name`, iar pipeline-ul de ingestie îl referă cu `ingestion_gateway_id` (fără `connection_name`). În configurația tabelelor, `scd_type` este `SCD_TYPE_1` implicit, iar `SCD_TYPE_2` păstrează istoric cu `__START_AT` și `__END_AT`; se poate seta per tabel."
+ },
+ "A pipeline applies a CDC feed with an AUTO CDC flow. The target must be a Unity Catalog managed Iceberg table that external Iceberg engines can read. Where is the Iceberg format chosen?": {
+  "es": "Un pipeline aplica un feed CDC con un flujo AUTO CDC. El destino debe ser una tabla Iceberg gestionada de Unity Catalog que motores Iceberg externos puedan leer. ¿Dónde se elige el formato Iceberg?",
+  "ro": "Un pipeline aplică un feed CDC cu un flow AUTO CDC. Ținta trebuie să fie un tabel Iceberg gestionat din Unity Catalog, pe care motoare Iceberg externe îl pot citi. Unde se alege formatul Iceberg?"
+ },
+ "In the target streaming table declaration (USING ICEBERG); the format cannot change later.": {
+  "es": "En la declaración de la streaming table destino (USING ICEBERG); el formato no se puede cambiar después.",
+  "ro": "În declarația streaming table țintă (USING ICEBERG); formatul nu poate fi schimbat ulterior."
+ }
+}

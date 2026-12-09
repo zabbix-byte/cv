@@ -23,7 +23,7 @@ import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY, type Topic } from "./data
 import { LangContext, loadDict, trOf, useTr, type Dict, type Langs } from "./i18n";
 import { MOCKS, MOCKS_OF, MockScreen } from "./mocks";
 import { RATES, VOICE_LANGS, canSpeak, linesOf, speak, stop, useMissingVoices, useVoice, type VoiceLang } from "./voice";
-import { PRACTICE } from "./practice";
+import { BANK_TOPIC, PRACTICE } from "./practice";
 import { SCENE_OF, Scene } from "./scenes";
 import {
   BADGES,
@@ -108,12 +108,41 @@ function quotas(total: number) {
   return out;
 }
 
+/** Simulator history: the last result of each bank question ever answered in the simulator. */
+const SEEN_KEY = "dep-seen-v1";
+const loadSeen = (): Record<number, boolean> => {
+  try {
+    return JSON.parse(localStorage.getItem(SEEN_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+};
+/** Records a finished session in the history. */
+function remember(s: Session) {
+  const seen = loadSeen();
+  s.items.forEach((it, k) => {
+    if (s.ans[k] != null) seen[it.i] = isRight(s, k);
+  });
+  localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+}
+/** n questions of a domain: never seen first, then the ones failed last time, then the rest. */
+function pick(dn: number, n: number) {
+  const seen = loadSeen();
+  const all = shuffle(byDomain(dn));
+  const rank = (i: number) => (seen[i] == null ? 0 : seen[i] ? 2 : 1);
+  return all.sort((a, b) => rank(a) - rank(b)).slice(0, n);
+}
+/** Questions in a full exam, like the real one. */
+const EXAM_SIZE = 60;
+
 function build(mode: Mode, dom?: number): Session {
   let idx: number[];
-  if (mode === "exam") idx = shuffle(Q.map((_, i) => i));
-  else if (mode === "quick") {
+  if (mode === "exam") {
+    const q = quotas(Math.min(EXAM_SIZE, Q.length));
+    idx = shuffle(DOM.flatMap((d) => pick(d.n, q[d.n])));
+  } else if (mode === "quick") {
     const q = quotas(15);
-    idx = shuffle(DOM.flatMap((d) => shuffle(byDomain(d.n)).slice(0, q[d.n])));
+    idx = shuffle(DOM.flatMap((d) => pick(d.n, q[d.n])));
   } else idx = shuffle(byDomain(dom ?? 1));
   return {
     mode,
@@ -247,16 +276,18 @@ function Home({ onStart }: { onStart: (mode: Mode, dom?: number) => void }) {
     <main className="st-wrap st-main">
       <h1 className="st-title">Data Engineer Professional</h1>
       <p className="st-lead">
-        60 preguntas originales con los 9 dominios y los pesos de la guía del examen. Los enunciados están en inglés,
-        como en el examen, con traducción y explicaciones en español.
+        {Q.length} preguntas originales con los 9 dominios y los pesos de la guía del examen. Cada examen saca{" "}
+        {EXAM_SIZE}, primero las que aún no has visto y luego las que fallaste. Los enunciados están en inglés, como en
+        el examen, con traducción y explicaciones en español.
       </p>
 
       <div className="st-modes">
         <button className="st-sheet st-mode" onClick={() => onStart("exam")}>
-          <span className="st-mode__fig">60</span>
+          <span className="st-mode__fig">{EXAM_SIZE}</span>
           <span className="st-mode__name">Examen</span>
           <span className="st-mode__note">
-            Las 60 preguntas en {EXAM_MINUTES} minutos, como el real. Se corrige al entregar.
+            {EXAM_SIZE} preguntas con los pesos de cada dominio en {EXAM_MINUTES} minutos, como el real. Se corrige al
+            entregar.
           </span>
         </button>
         <button className="st-sheet st-mode" onClick={() => onStart("quick")}>
@@ -274,7 +305,7 @@ function Home({ onStart }: { onStart: (mode: Mode, dom?: number) => void }) {
             <select value={dom} onChange={(e) => setDom(Number(e.target.value))}>
               {DOM.map((d) => (
                 <option key={d.n} value={d.n}>
-                  S{d.n} {d.es} ({d.q})
+                  S{d.n} {d.es} ({byDomain(d.n).length})
                 </option>
               ))}
             </select>
@@ -1229,20 +1260,33 @@ type QuizItem = { tp: number; stem: string; code?: string; o: [string, string][]
 
 /** The domain's boss: one question at a time over the topics marked as mastered, with three lives.
  * Finishing scores stars; a topic under the pass mark loses its mark. */
+/** Lesson questions per mastered topic in a boss fight (plus up to 8 unseen bank questions). */
+const BOSS_PER_TOPIC = 2;
+
 function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetProgress }) {
   const play = useContext(PlayContext);
   const topics = topicsOf(dn);
   const pool = (): QuizItem[] =>
-    shuffle(
-      topics.flatMap((tp, i) =>
+    shuffle<QuizItem>([
+      ...topics.flatMap((tp, i) =>
         st.t[`${dn}-${i}`]
-          ? [
+          ? shuffle<QuizItem>([
               ...checksOf(tp).map((qi) => ({ tp: i, stem: Q[qi].q, code: Q[qi].code, o: Q[qi].o, key: "q-" + qi })),
               ...(tp.r ?? []).map((c, j) => ({ tp: i, stem: c.q, code: c.code, o: c.o, key: `c-${dn}-${i}-${j}` })),
-            ]
+            ]).slice(0, BOSS_PER_TOPIC)
           : [],
       ),
-    );
+      ...fresh(),
+    ]);
+  /** Up to 8 bank questions of the mastered topics that no lesson shows, so the boss also tests transfer. */
+  const fresh = (): QuizItem[] =>
+    shuffle(
+      Object.entries(BANK_TOPIC).flatMap(([qi, t]) => {
+        const i = topics.findIndex((tp) => tp.t === t);
+        const q = Q[Number(qi)];
+        return i >= 0 && q.d === dn && st.t[`${dn}-${i}`] ? [{ tp: i, stem: q.q, code: q.code, o: q.o, key: "q-" + qi }] : [];
+      }),
+    ).slice(0, 8);
   const available = topics.some((tp, i) => st.t[`${dn}-${i}`] && (checksOf(tp).length || tp.r?.length));
   const [items, setItems] = useState<QuizItem[] | null>(null);
   const [round, setRound] = useState(0);
@@ -1303,8 +1347,8 @@ function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetPro
       </div>
       {!available ? (
         <p className="st-note">
-          Marca como «Dominado» los temas que creas que sabes y enfréntate al jefe: preguntas y retos de esos temas,
-          uno a uno, con {BOSS_LIVES} vidas. 70% = ★, 85% = ★★, 100% = ★★★. Si un tema baja del {Math.round(PASS * 100)}%,
+          Marca como «Dominado» los temas que creas que sabes y enfréntate al jefe: {BOSS_PER_TOPIC} preguntas al azar de
+          cada tema más hasta 8 preguntas de examen que aún no has visto, una a una, con {BOSS_LIVES} vidas. 70% = ★, 85% = ★★, 100% = ★★★. Si un tema baja del {Math.round(PASS * 100)}%,
           pierde la marca.
         </p>
       ) : !items ? (
@@ -1376,7 +1420,7 @@ type Card =
   | { k: "lab" }
   | { k: "end" };
 
-/** The cards of a topic: teaching cards with a question after every two, then the experiment. */
+/** The cards of a topic: the teaching cards, then the questions, then the experiment. */
 function cardsOf(dn: number, i: number, tp: FullTopic): Card[] {
   const teach: Card[] = [
     ...tp.b.map((text, n) => ({ k: "point" as const, text, n: n + 1, of: tp.b.length })),
@@ -1389,13 +1433,8 @@ function cardsOf(dn: number, i: number, tp: FullTopic): Card[] {
     ...(tp.r ?? []).map((c, j) => ({ k: "quiz" as const, key: `c-${dn}-${i}-${j}`, stem: c.q, code: c.code, o: c.o, bank: false })),
     ...checksOf(tp).map((qi) => ({ k: "quiz" as const, key: "q-" + qi, stem: Q[qi].q, code: Q[qi].code, o: Q[qi].o, bank: true })),
   ];
-  const out: Card[] = [{ k: "intro" }];
-  let q = 0;
-  teach.forEach((c, j) => {
-    out.push(c);
-    if (j % 2 === 1 && q < quiz.length) out.push(quiz[q++]);
-  });
-  out.push(...quiz.slice(q));
+  // Everything is taught before the first question, so no question asks about a card still to come.
+  const out: Card[] = [{ k: "intro" }, ...teach, ...quiz];
   if (tp.e) out.push({ k: "lab" });
   out.push({ k: "end" });
   return out;
@@ -2186,7 +2225,11 @@ function App() {
     window.scrollTo(0, 0);
   };
   const finish = useCallback(() => {
-    setS((p) => (p && !p.done ? { ...p, done: true, finishedAt: Date.now() } : p));
+    setS((p) => {
+      if (!p || p.done) return p;
+      remember(p);
+      return { ...p, done: true, finishedAt: Date.now() };
+    });
     window.scrollTo(0, 0);
   }, []);
 

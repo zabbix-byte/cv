@@ -1326,5 +1326,9 @@
  "Limpia: borra el job y el notebook.": {
   "en": "Clean up: delete the job and the notebook.",
   "ro": "Curăță: șterge job-ul și notebook-ul."
+ },
+ "Si una variable recibe valor de varios sitios, gana el de más prioridad: 1) `--var` en la CLI, 2) la variable de entorno `BUNDLE_VAR_<nombre>`, 3) el fichero `.databricks/bundle/<target>/variable-overrides.json`, 4) `targets.<target>.variables` y 5) el `default`. Ejemplo: con default `dev_sales`, prod con `prod_sales` y `deploy -t prod --var=\"catalog=qa_sales\"`, se usa `qa_sales`.": {
+  "en": "If a variable gets a value from several places, the highest priority wins: 1) `--var` on the CLI, 2) the environment variable `BUNDLE_VAR_<nombre>`, 3) the file `.databricks/bundle/<target>/variable-overrides.json`, 4) `targets.<target>.variables` and 5) the `default`. Example: with default `dev_sales`, prod set to `prod_sales` and `deploy -t prod --var=\"catalog=qa_sales\"`, `qa_sales` is used.",
+  "ro": "Dacă o variabilă primește valoare din mai multe locuri, câștigă cea cu prioritatea cea mai mare: 1) `--var` în CLI, 2) variabila de mediu `BUNDLE_VAR_<nombre>`, 3) fișierul `.databricks/bundle/<target>/variable-overrides.json`, 4) `targets.<target>.variables` și 5) `default`. Exemplu: cu default `dev_sales`, prod setat la `prod_sales` și `deploy -t prod --var=\"catalog=qa_sales\"`, se folosește `qa_sales`."
  }
 }

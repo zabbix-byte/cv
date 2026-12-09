@@ -44,6 +44,7 @@ def run(mode):
          .option("cloudFiles.format", "json")
          .option("cloudFiles.schemaLocation", f"{base}/schema_{mode}")
          .option("cloudFiles.schemaEvolutionMode", mode)
+         .option("cloudFiles.schemaHints", "id INT")   # sin esto el JSON infiere id como texto
          .load(base + "/in")
          .writeStream.option("checkpointLocation", f"{base}/chk_{mode}")
          .option("mergeSchema", "true")
@@ -62,17 +63,17 @@ run("rescue")
 try:
     run("addNewColumns")
 except Exception as e:
-    print("FALLO:", type(e).__name__)
+    print("FALLO:", type(e).__name__, str(e)[:300])
 run("addNewColumns")   # reinicio
 
 spark.table("workspace.default.al_rescue").show(truncate=False)
 spark.table("workspace.default.al_addNewColumns").show(truncate=False)`,
 steps:["Antes de ejecutar el paso 3, escribe qué columnas esperas en cada tabla y si algún modo falla.",
-"Ejecuta todo. Mira al_rescue (columna _rescued_data con el email) y al_addNewColumns (columna email nueva). ¿Falló la primera ejecución de addNewColumns?",
-"Rómpelo: repite el experimento con failOnNewColumns. Tras fallar, reinicia sin tocar nada: ¿arranca? Luego borra b.json de la carpeta in y reinicia.",
-"Prueba un tipo incorrecto: escribe c.json con {\"id\":\"12x\",\"name\":\"eva\"} y vuelve a ejecutar run(\"rescue\"). Mira _rescued_data.",
-"Esta Free Edition usa serverless: por eso el trigger es availableNow. File notification no se prueba aquí (los volúmenes no admiten notificaciones sin file events).",
-"Limpia: DROP TABLE workspace.default.al_rescue, workspace.default.al_addNewColumns (una a una) y DROP VOLUME workspace.default.dp_lab."]}},
+"Ejecuta todo. Mira `al_rescue` (columna `_rescued_data` con el email, sin columna nueva) y `al_addNewColumns` (columna `email` nueva). Lee el mensaje impreso tras `FALLO:`: ¿falló la primera ejecución de `addNewColumns` y con qué excepción? ¿Y la segunda?",
+"Rómpelo con `failOnNewColumns`: en una celda nueva ejecuta `dbutils.fs.rm(base + \"/in/b.json\")`, luego `run(\"failOnNewColumns\")` (primera carga solo con a.json), vuelve a crear b.json con `dbutils.fs.put(base + \"/in/b.json\", '{\"id\":2,\"name\":\"luis\",\"email\":\"l@x.com\"}', True)` y ejecuta otra vez `run(\"failOnNewColumns\")`: falla. Reinicia sin tocar nada: sigue fallando. Ahora borra b.json con `dbutils.fs.rm` y reinicia: arranca.",
+"Prueba un tipo incorrecto: escribe `c.json` en `base + \"/in\"` con `{\"id\":\"12x\",\"name\":\"eva\"}` y ejecuta `run(\"rescue\")`. Consulta `spark.table(\"workspace.default.al_rescue\").show(truncate=False)`: `id` sale NULL y el valor original queda en `_rescued_data`.",
+"En serverless el trigger es `availableNow` (no hay `processingTime`). File notification no se prueba en este experimento.",
+"Limpia (celda `%sql` o `spark.sql(...)`): `DROP TABLE` de `workspace.default.al_rescue`, `al_addNewColumns` y `al_failOnNewColumns` (una a una) y `DROP VOLUME workspace.default.dp_lab` (borra también ficheros y checkpoints)."]}},
 
 "Formatos y buses de mensajes (Kafka, Kinesis, Pub/Sub, Iceberg)": {
 g:[
@@ -113,9 +114,11 @@ from pyspark.sql import functions as F
 spark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.dp_lab")
 chk = "/Volumes/workspace/default/dp_lab/kchk"
 dbutils.fs.rm(chk, True)
+spark.sql("DROP TABLE IF EXISTS workspace.default.kdest")
+spark.sql("DROP TABLE IF EXISTS workspace.default.kmsgs")   # empezar de cero: las versiones Delta cuentan desde 0
 
 # 1) value como BINARY
-spark.sql("""CREATE OR REPLACE TABLE workspace.default.kmsgs AS
+spark.sql("""CREATE TABLE workspace.default.kmsgs AS
 SELECT CAST('k1' AS BINARY) AS key, CAST('{"id":1}' AS BINARY) AS value""")
 d = spark.table("workspace.default.kmsgs")
 d.show(truncate=False)
@@ -134,11 +137,12 @@ run(2)   # PREDICE cuantas filas habra en kdest
 print(spark.table("workspace.default.kdest").count())
 run(0)   # reinicio con el mismo checkpoint pidiendo todo el historico
 print(spark.table("workspace.default.kdest").count())`,
-steps:["Kafka no está disponible en Free Edition: no hay broker al que conectar. Se usa una tabla Delta como fuente para ver el mismo comportamiento de checkpoint.",
-"Ejecuta el bloque 1. Observa que value se imprime como bytes y que sin CAST a STRING from_json no se podría aplicar.",
-"Antes de ejecutar run(2), predice el recuento. Luego ejecuta run(0) con el mismo checkpoint: ¿aumenta el recuento? ¿Qué manda, la opción o el checkpoint?",
-"Rómpelo a propósito: borra el checkpoint (dbutils.fs.rm(chk, True)), borra kdest y ejecuta run(0). Ahora sí se lee el histórico entero.",
-"Limpia: DROP TABLE workspace.default.kmsgs, DROP TABLE workspace.default.kdest y DROP VOLUME workspace.default.dp_lab."]}},
+steps:["Kafka no está disponible en Free Edition: no hay broker al que conectar. Se usa una tabla Delta como fuente: la opción `startingVersion` de una lectura streaming de Delta hace el papel de `startingOffsets` (es la versión de la tabla desde la que se empieza a leer, inclusive) y el checkpoint se comporta igual.",
+"Ejecuta el bloque 1. Observa que `value` se imprime como bytes (BINARY) y que `from_json` solo funciona tras `cast(\"string\")`. Prueba a quitar el `cast` y lee el error.",
+"Antes de ejecutar `run(2)`, predice el recuento: la tabla tiene la versión 0 (k1), la 1 (k2) y la 2 (k3), así que `startingVersion` 2 lee solo k3 (esperado: 1 fila). Ejecuta y comprueba.",
+"Ejecuta `run(0)` con el mismo checkpoint: ¿aumenta el recuento? (esperado: sigue en 1). ¿Qué manda, la opción o el checkpoint?",
+"Rómpelo a propósito: borra el checkpoint (`dbutils.fs.rm(chk, True)`), ejecuta `spark.sql(\"DROP TABLE workspace.default.kdest\")` y luego `run(0)`. Ahora sí se lee el histórico entero (esperado: 3 filas).",
+"Limpia (`spark.sql(...)` o celda `%sql`): `DROP TABLE workspace.default.kmsgs`, `DROP TABLE workspace.default.kdest` y `DROP VOLUME workspace.default.dp_lab`."]}},
 
 "Lakeflow Connect (CDC gestionado)": {
 g:[
@@ -201,9 +205,9 @@ ALTER SHARE dp_share ADD TABLE workspace.default.share_demo;
 SHOW ALL IN SHARE dp_share;
 CREATE RECIPIENT IF NOT EXISTS dp_recipient;
 DESCRIBE RECIPIENT dp_recipient;`,
-steps:["Clean Rooms no está soportado en Free Edition. Para el resto no hay confirmación documentada: ejecuta el bloque en un notebook SQL o en el editor y anota cada error.",
-"Predice antes: que paso fallará primero (CREATE SHARE, ADD TABLE o CREATE RECIPIENT)?",
-"Si funciona, mira qué columnas devuelve DESCRIBE RECIPIENT y compáralas con lo que necesitaría un destinatario D2D (un sharing identifier).",
-"Rómpelo: intenta añadir al share una vista temporal o una tabla de otro tipo y mira el mensaje.",
-"Limpia: DROP RECIPIENT dp_recipient, DROP SHARE dp_share y DROP TABLE workspace.default.share_demo."]}},
+steps:["Clean Rooms no está soportado en Free Edition y Lakehouse Federation no se puede probar sin una base externa accesible; este experimento solo prueba OpenSharing. Para OpenSharing no hay confirmación documentada en Free Edition: ejecuta el bloque en un notebook SQL (o en el SQL editor), sentencia a sentencia, y anota cada error.",
+"Predice antes: ¿qué sentencia fallará primero (`CREATE SHARE`, `ALTER SHARE ... ADD TABLE` o `CREATE RECIPIENT`)? Si todo funciona, anota que Free Edition permite crear shares y destinatarios.",
+"Si funciona, ejecuta `DESCRIBE RECIPIENT dp_recipient` y mira las columnas del resultado (para un destinatario abierto hay un enlace de activación para descargar su credencial). Compáralo con lo que necesitaría un destinatario D2D: `CREATE RECIPIENT r USING ID '<sharing identifier>'` (no puedes ejecutarlo sin un sharing identifier real).",
+"Rómpelo: `CREATE OR REPLACE TEMP VIEW v_tmp AS SELECT 1 AS id;` y luego `ALTER SHARE dp_share ADD VIEW v_tmp;`. Debe fallar porque una vista temporal no es un objeto del catálogo: lee el mensaje.",
+"Limpia: `DROP RECIPIENT IF EXISTS dp_recipient`, `DROP SHARE IF EXISTS dp_share`, `DROP TABLE IF EXISTS workspace.default.share_demo` (la vista temporal desaparece con la sesión)."]}},
 };

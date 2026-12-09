@@ -147,13 +147,17 @@ AS SELECT * FROM STREAM main.bronze.customers;
         }
       ],
       e: {
-        code: `-- Free Edition: serverless, catálogo workspace, esquema default, un solo usuario.
+        code: `-- Free Edition: catálogo workspace, esquema default, un solo usuario.
+-- Ejecútalo en el SQL editor (warehouse serverless): CREATE STREAMING TABLE no corre en una celda de notebook.
+-- Ejecuta por bloques. DROP + CREATE para poder repetirlo: un stream no tolera que su origen se reemplace.
+DROP TABLE IF EXISTS workspace.default.pii_st;
+DROP TABLE IF EXISTS workspace.default.pii_src;
 CREATE OR REPLACE FUNCTION workspace.default.mask_ssn(v STRING)
 RETURNS STRING
 RETURN CASE WHEN is_account_group_member('privacy_officers') THEN v
             ELSE '***-**-****' END;
 
-CREATE OR REPLACE TABLE workspace.default.pii_src (id INT, ssn STRING, region STRING);
+CREATE TABLE workspace.default.pii_src (id INT, ssn STRING, region STRING);
 INSERT INTO workspace.default.pii_src VALUES
   (1,'123-45-6789','US'),(2,'987-65-4321','EU');
 
@@ -168,13 +172,13 @@ AS SELECT * FROM STREAM workspace.default.pii_src;
 
 SELECT * FROM workspace.default.pii_st;`,
         steps: [
-          "Predice: tu usuario no está en ningún grupo `privacy_officers`. ¿Qué ves en `ssn` y cuántas filas devuelve `pii_st`?",
-          "Ejecuta el bloque y comprueba. Si tu workspace no permite crear la streaming table con `CREATE OR REFRESH STREAMING TABLE` (no he verificado que Free Edition lo permita), prueba lo mismo en una tabla Delta con `ALTER TABLE ... ALTER COLUMN ssn SET MASK`.",
-          "Cambia la UDF para comparar `current_user() = 'tu-correo'` en lugar del grupo, vuelve a ejecutar la definición con `CREATE OR REFRESH` y lee de nuevo. Observa que ahora ves el dato real.",
+          "Predice: tu usuario no está en ningún grupo `privacy_officers`. ¿Qué ves en `ssn` y cuántas filas devuelve `pii_st`? (`***-**-****` y 1 fila, la de `US`).",
+          "Ejecuta el bloque y comprueba. Si tu workspace no permite crear la streaming table con `CREATE OR REFRESH STREAMING TABLE` en el SQL editor (no está verificado en Free Edition; el límite de 1 pipeline por tipo podría afectar), prueba lo mismo en una tabla Delta con `ALTER TABLE ... ALTER COLUMN ssn SET MASK` y `SET ROW FILTER`, que sí funcionan en un notebook.",
+          "Cambia la UDF con `CREATE OR REPLACE FUNCTION workspace.default.mask_ssn(v STRING) RETURNS STRING RETURN CASE WHEN current_user() = 'tu-correo' THEN v ELSE '***-**-****' END;` y lee de nuevo `pii_st`. Como la UDF se evalúa al consultar, deberías ver el dato real sin refrescar; si no, vuelve a ejecutar el `CREATE OR REFRESH`. Es una simulación de grupos con un solo usuario.",
           "Rómpelo: intenta `ALTER TABLE workspace.default.pii_st ALTER COLUMN ssn SET MASK workspace.default.mask_ssn` o `DROP MASK`. Observa el error y compáralo con la documentación (en streaming tables no se usa `ALTER TABLE`).",
-          "Rómpelo (2): crea una UDF `only_us_int(r INT)` y úsala como row filter sobre `region`. Observa qué filas llegan (tipo que no coincide, conversión a NULL con ANSI desactivado).",
-          "Data Classification: en el Catalog Explorer, pestaña Details del catálogo, busca 'Data Classification'. No he verificado que esté disponible en Free Edition ni que puedas asignar tags `class.*` (requieren `ASSIGN`). Si lo ves, habilítalo en un esquema de pruebas y espera el escaneo (hasta 24 horas).",
-          "Limpia: `DROP TABLE` de `pii_st` y `pii_src`, y `DROP FUNCTION` de las tres funciones. Si habilitaste Data Classification, deshabilítalo."
+          "Rómpelo (2): crea `CREATE OR REPLACE FUNCTION workspace.default.only_us_int(r INT) RETURNS BOOLEAN RETURN r IS NULL;` y redefine la streaming table con `WITH ROW FILTER workspace.default.only_us_int ON (region)`. Con ANSI activado (por defecto en el warehouse) lo esperable es un error de conversión de `region` (STRING) a INT; con ANSI desactivado los valores pasarían a NULL en silencio y llegarían todas las filas.",
+          "Data Classification: en el Catalog Explorer, pestaña Details del catálogo, busca 'Data Classification'. No está verificado que esté disponible en Free Edition ni que puedas asignar tags `class.*` (requieren `ASSIGN`). Si lo ves, habilítalo en un esquema de pruebas y espera el escaneo (hasta 24 horas).",
+          "Limpia: `DROP TABLE workspace.default.pii_st;`, `DROP TABLE workspace.default.pii_src;` y `DROP FUNCTION` de `mask_ssn`, `only_us` y `only_us_int`. Si habilitaste Data Classification, deshabilítalo."
         ]
       }
     }
@@ -362,8 +366,10 @@ SELECT * FROM workspace.default.pii_st;`,
       }
     ],
     steps: [
-      "Iceberg en Free Edition: no he verificado que `USING ICEBERG` esté disponible. Si lo está, crea `CREATE OR REPLACE TABLE workspace.default.ice_demo (id INT, v STRING) USING ICEBERG` y prueba a añadir `PARTITIONED BY (id)` para ver el error. Compáralo con la versión con `CLUSTER BY (id)`.",
-      "Prueba UniForm sobre una tabla Delta: `ALTER TABLE ... SET TBLPROPERTIES ('delta.enableIcebergCompatV2'='true','delta.universalFormat.enabledFormats'='iceberg')` y busca la sección 'Delta Uniform Iceberg' en `DESCRIBE EXTENDED`."
+      "Parte extra (Iceberg), ya sin relación con los bloques anteriores. No está verificado que Free Edition permita tablas Iceberg ni UniForm: si un paso falla, anota el mensaje y sigue. Ejecuta cada sentencia en una celda `%sql`.",
+      "Iceberg gestionado: `CREATE TABLE workspace.default.ice_demo (id INT, v STRING) USING ICEBERG CLUSTER BY (id)` debería funcionar. Luego `CREATE TABLE workspace.default.ice_part (id INT, v STRING) USING ICEBERG PARTITIONED BY (id)` debería fallar: lee el error (no admite `PARTITIONED BY`).",
+      "UniForm: crea `CREATE TABLE workspace.default.uni_demo (id INT, v STRING)`, inserta una fila y ejecuta `ALTER TABLE workspace.default.uni_demo SET TBLPROPERTIES ('delta.enableIcebergCompatV2'='true','delta.universalFormat.enabledFormats'='iceberg')`. Después `DESCRIBE EXTENDED workspace.default.uni_demo` y busca la sección `Delta Uniform Iceberg` (la ruta de metadata Iceberg).",
+      "Limpia la parte extra: `DROP TABLE IF EXISTS workspace.default.ice_demo`, `ice_part` y `uni_demo` (una sentencia por celda)."
     ]
   },
 

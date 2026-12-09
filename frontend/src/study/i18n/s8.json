@@ -899,17 +899,9 @@
 "es": "Una tarea de un job falla tras 40 minutos. El driver log muestra java.lang.OutOfMemoryError: Java heap space justo después de la línea result = spark.table(\"gold.sales\").toPandas(). Los executors no muestran errores. ¿Cuál es la remediación correcta?",
 "ro": "O task a unui job eșuează după 40 de minute. Driver log arată java.lang.OutOfMemoryError: Java heap space imediat după linia result = spark.table(\"gold.sales\").toPandas(). Executorii nu arată erori. Care este remedierea corectă?"
 },
-"Avoid materializing the full table on the driver: keep the processing distributed and write the result to a table, or aggregate or limit before converting.": {
-"es": "Evita materializar la tabla completa en el driver: mantén el procesamiento distribuido y escribe el resultado en una tabla, o agrega o limita antes de convertir.",
-"ro": "Evită materializarea întregului tabel pe driver: păstrează procesarea distribuită și scrie rezultatul într-un tabel, sau agregă ori limitează înainte de conversie."
-},
 "Correcta. toPandas()/collect() traen todos los datos al driver; la solución es no centralizar datos grandes.": {
 "en": "Correct. toPandas()/collect() bring all the data to the driver; the fix is not to centralize large data.",
 "ro": "Corect. toPandas()/collect() aduc toate datele pe driver; soluția este să nu centralizezi date mari."
-},
-"Add more worker nodes.": {
-"es": "Añadir más nodos worker.",
-"ro": "Adaugă mai multe noduri worker."
 },
 "El fallo está en el driver; más workers no amplían su memoria.": {
 "en": "The failure is on the driver; more workers do not increase its memory.",
@@ -939,17 +931,9 @@
 "es": "Un job nocturno tiene 6 tareas. Las tareas 1 a 3 terminaron bien (2 horas de trabajo); la tarea 4 falló porque el parámetro del job run_date tenía una fecha incorrecta, y las tareas 5 y 6 se omitieron. ¿Cuál es la forma más eficiente de recuperarse?",
 "ro": "Un job nocturn are 6 tasks. Task-urile 1 până la 3 au reușit (2 ore de muncă); task-ul 4 a eșuat deoarece parametrul job-ului run_date avea o dată greșită, iar task-urile 5 și 6 au fost omise. Care este cel mai eficient mod de recuperare?"
 },
-"Repair the run, overriding the run_date job parameter, so only task 4 and its dependents (5 and 6) run again.": {
-"es": "Repara la ejecución (repair run) sobrescribiendo el parámetro run_date, de modo que solo la tarea 4 y sus dependientes (5 y 6) se ejecuten de nuevo.",
-"ro": "Repară rularea (repair run) suprascriind parametrul run_date, astfel încât doar task-ul 4 și dependentele lui (5 și 6) să ruleze din nou."
-},
 "Correcta. Job Repair reejecuta solo las tareas fallidas y sus dependientes, y permite sobrescribir parámetros.": {
 "en": "Correct. Job Repair re-runs only the failed tasks and their dependents, and lets you override parameters.",
 "ro": "Corect. Job Repair reexecută doar task-urile eșuate și dependentele lor și permite suprascrierea parametrilor."
-},
-"Trigger a new full run with the corrected parameter.": {
-"es": "Lanzar una nueva ejecución completa con el parámetro corregido.",
-"ro": "Lansează o nouă rulare completă cu parametrul corectat."
 },
 "Repite 2 horas de trabajo ya realizado.": {
 "en": "It repeats 2 hours of work already done.",
@@ -975,17 +959,9 @@
 "es": "Tras hacer merge a main, CI debe desplegar un bundle en el workspace de producción de forma reproducible y auditable. ¿Qué pipeline es el más adecuado?",
 "ro": "După merge în main, CI trebuie să facă deploy unui bundle în workspace-ul de producție în mod reproductibil și auditabil. Care pipeline este cel mai potrivit?"
 },
-"Authenticate as a service principal (OAuth), run databricks bundle validate -t prod, then databricks bundle deploy -t prod, and optionally databricks bundle run for smoke tests.": {
-"es": "Autenticarse como service principal (OAuth), ejecutar databricks bundle validate -t prod, luego databricks bundle deploy -t prod y, opcionalmente, databricks bundle run para smoke tests.",
-"ro": "Autentificare ca service principal (OAuth), rularea databricks bundle validate -t prod, apoi databricks bundle deploy -t prod și, opțional, databricks bundle run pentru smoke tests."
-},
 "Correcta. validate detecta errores de configuración, deploy aplica los recursos del target y una identidad de servicio evita depender de usuarios.": {
 "en": "Correct. validate detects configuration errors, deploy applies the target's resources and a service identity avoids depending on users.",
 "ro": "Corect. validate detectează erori de configurare, deploy aplică resursele target-ului, iar o identitate de serviciu evită dependența de utilizatori."
-},
-"Use a developer's personal access token and run databricks bundle deploy -t dev.": {
-"es": "Usar el token de acceso personal de un desarrollador y ejecutar databricks bundle deploy -t dev.",
-"ro": "Folosirea tokenului de acces personal al unui dezvoltator și rularea databricks bundle deploy -t dev."
 },
 "Run databricks bundle run -t prod before deploying, to check the job works.": {
 "es": "Ejecutar databricks bundle run -t prod antes de desplegar, para comprobar que el job funciona.",
@@ -995,10 +971,6 @@
 "en": "run executes what is already deployed; you must deploy first.",
 "ro": "run execută ce este deja deployat; trebuie să faci deploy înainte."
 },
-"Export the notebooks with the workspace CLI and import them into production.": {
-"es": "Exportar los notebooks con la CLI del workspace e importarlos en producción.",
-"ro": "Exportarea notebook-urilor cu workspace CLI și importarea lor în producție."
-},
 "Despliegue con Declarative Automation Bundles: validate / deploy / run y CI/CD.": {
 "en": "Deployment with Declarative Automation Bundles: validate / deploy / run and CI/CD.",
 "ro": "Deployment cu Declarative Automation Bundles: validate / deploy / run și CI/CD."
@@ -1007,17 +979,9 @@
 "es": "Varios desarrolladores despliegan el mismo bundle en el workspace de dev compartido. Sus jobs se sobrescriben entre sí y los triggers programados empiezan a ejecutarse en dev. ¿Qué ajuste de target resuelve ambos problemas?",
 "ro": "Mai mulți dezvoltatori fac deploy la același bundle în workspace-ul dev partajat. Job-urile lor se suprascriu reciproc, iar triggers programate încep să ruleze în dev. Ce setare de target rezolvă ambele probleme?"
 },
-"mode: development on the dev target, which prefixes resource names per user and pauses schedules and triggers.": {
-"es": "mode: development en el target dev, que prefija los nombres de recursos por usuario y pausa schedules y triggers.",
-"ro": "mode: development pe target-ul dev, care prefixează numele resurselor per utilizator și pune pe pauză schedules și triggers."
-},
 "Correcta. El modo development aísla los recursos por usuario (prefijo [dev usuario]) y pausa schedules/triggers.": {
 "en": "Correct. Development mode isolates resources per user ([dev usuario] prefix) and pauses schedules/triggers.",
 "ro": "Corect. Modul development izolează resursele per utilizator (prefix [dev usuario]) și pune pe pauză schedules/triggers."
-},
-"mode: production on the dev target.": {
-"es": "mode: production en el target dev.",
-"ro": "mode: production pe target-ul dev."
 },
 "Production valida configuraciones de producción; no aísla por usuario.": {
 "en": "Production validates production configurations; it does not isolate per user.",
@@ -1043,10 +1007,6 @@
 "es": "Un equipo sin bundles guarda notebooks en Git. Los jobs de producción deben ejecutar siempre el código revisado de main y nadie debe editar código directamente en producción. ¿Qué flujo de CI/CD basado en Git encaja?",
 "ro": "O echipă fără bundles ține notebook-urile în Git. Job-urile de producție trebuie să ruleze mereu codul revizuit din main și nimeni nu trebuie să editeze cod direct în producție. Ce flux CI/CD bazat pe Git se potrivește?"
 },
-"After each merge, CI uses the Repos API/CLI as a service principal to update a production Databricks Git folder to the latest main, and jobs reference notebooks in that folder.": {
-"es": "Tras cada merge, CI usa la API/CLI de Repos como service principal para actualizar una Git folder de Databricks de producción al último main, y los jobs referencian los notebooks de esa carpeta.",
-"ro": "După fiecare merge, CI folosește API/CLI Repos ca service principal pentru a actualiza un Git folder Databricks de producție la ultimul main, iar job-urile referențiază notebook-urile din acel folder."
-},
 "Correcta. Una Git folder de producción propiedad de un service principal, actualizada por CI tras el merge, garantiza que solo se ejecuta código revisado.": {
 "en": "Correct. A production Git folder owned by a service principal, updated by CI after the merge, guarantees only reviewed code runs.",
 "ro": "Corect. Un Git folder de producție deținut de un service principal, actualizat de CI după merge, garantează că rulează doar cod revizuit."
@@ -1054,10 +1014,6 @@
 "Developers commit directly from the production Git folder.": {
 "es": "Los desarrolladores hacen commit directamente desde la Git folder de producción.",
 "ro": "Dezvoltatorii fac commit direct din Git folder-ul de producție."
-},
-"Copy notebooks manually from a developer's Git folder into the production workspace.": {
-"es": "Copiar notebooks manualmente desde la Git folder de un desarrollador al workspace de producción.",
-"ro": "Copierea manuală a notebook-urilor din Git folder-ul unui dezvoltator în workspace-ul de producție."
 },
 "Manual, sin trazabilidad e inconsistente con main.": {
 "en": "Manual, with no traceability and inconsistent with main.",
@@ -1079,17 +1035,9 @@
 "es": "Un stage de un job que antes tardaba 5 minutos ahora tarda 50. ¿Qué información de la Spark UI ayuda más a determinar si la lentitud la causa el data skew?",
 "ro": "Un stage al unui job care dura 5 minute durează acum 50. Ce informație din Spark UI ajută cel mai mult la a determina dacă încetineala este cauzată de data skew?"
 },
-"The stage's task summary metrics: compare max vs. median task duration and shuffle read size, and check spill columns.": {
-"es": "Las métricas resumen de tareas del stage: comparar la duración máxima frente a la mediana de las tareas y el tamaño de shuffle read, y revisar las columnas de spill.",
-"ro": "Metricile sumare ale task-urilor din stage: compară durata maximă față de mediana task-urilor și dimensiunea shuffle read, și verifică coloanele de spill."
-},
 "Correcta. Una gran diferencia entre máximo y mediana en duración y shuffle read es la firma del skew.": {
 "en": "Correct. A large gap between max and median in duration and shuffle read is the signature of skew.",
 "ro": "Corect. O diferență mare între max și mediană la durată și shuffle read este semnătura skew-ului."
-},
-"The Environment tab with Spark configuration values.": {
-"es": "La pestaña Environment con los valores de configuración de Spark.",
-"ro": "Tab-ul Environment cu valorile de configurare Spark."
 },
 "Muestra configuración, no distribución de trabajo entre tareas.": {
 "en": "It shows configuration, not how work is distributed across tasks.",
@@ -1106,5 +1054,57 @@
 "Spark UI: métricas por tarea para diagnosticar skew y spill.": {
 "en": "Spark UI: per-task metrics to diagnose skew and spill.",
 "ro": "Spark UI: metrici per task pentru diagnosticarea skew și spill."
+},
+"Do not collect the full table on the driver: keep processing distributed, or aggregate or limit before toPandas().": {
+"es": "No recojas la tabla completa en el driver: mantén el procesamiento distribuido, o agrega o limita antes de toPandas().",
+"ro": "Nu colecta tot tabelul pe driver: păstrează procesarea distribuită sau agregă ori limitează înainte de toPandas()."
+},
+"Add more worker nodes to the cluster so the executors share the table and the driver heap holds less of it.": {
+"es": "Añade más nodos worker al clúster para que los executors compartan la tabla y el heap del driver contenga menos.",
+"ro": "Adaugă mai multe noduri worker clusterului astfel încât executorii să împartă tabelul, iar heap-ul driverului să rețină mai puțin din el."
+},
+"Repair the run with the corrected run_date parameter, so only task 4 and its dependents run again.": {
+"es": "Repara la ejecución con el parámetro run_date corregido, de modo que solo se repitan la tarea 4 y sus dependientes.",
+"ro": "Repară rularea cu parametrul run_date corectat, astfel încât doar task-ul 4 și dependențele lui să ruleze din nou."
+},
+"Trigger a new full run with the corrected parameter, which also repeats the 2 hours of work from tasks 1 to 3.": {
+"es": "Lanza una nueva ejecución completa con el parámetro corregido, que repite también las 2 horas de trabajo de las tareas 1 a 3.",
+"ro": "Declanșează o nouă rulare completă cu parametrul corectat, care repetă și cele 2 ore de muncă ale task-urilor 1–3."
+},
+"As a service principal (OAuth): databricks bundle validate -t prod, then databricks bundle deploy -t prod, then optional smoke tests.": {
+"es": "Como service principal (OAuth): databricks bundle validate -t prod, después databricks bundle deploy -t prod y, opcionalmente, pruebas de humo.",
+"ro": "Ca service principal (OAuth): databricks bundle validate -t prod, apoi databricks bundle deploy -t prod, apoi teste smoke opționale."
+},
+"Use a developer's personal access token and run databricks bundle deploy -t dev, then promote the workspace by hand.": {
+"es": "Usa el token de acceso personal de un desarrollador y ejecuta databricks bundle deploy -t dev, y después promociona el workspace a mano.",
+"ro": "Folosește tokenul de acces personal al unui dezvoltator și rulează databricks bundle deploy -t dev, apoi promovează workspace-ul manual."
+},
+"Export the notebooks with the workspace CLI after each merge and import them into production, folder by folder, from a laptop.": {
+"es": "Exporta los notebooks con la CLI de workspace tras cada merge e impórtalos en producción, carpeta a carpeta, desde un portátil.",
+"ro": "Exportă notebook-urile cu CLI-ul workspace după fiecare merge și importă-le în producție, folder cu folder, de pe un laptop."
+},
+"mode: development on the dev target, which prefixes resource names per user and pauses schedules.": {
+"es": "mode: development en el target dev, que antepone un prefijo por usuario a los nombres de recursos y pausa los schedules.",
+"ro": "mode: development pe target-ul dev, care adaugă un prefix per utilizator numelor resurselor și pune în pauză programările."
+},
+"mode: production on the dev target, which gives each developer an isolated copy of every resource.": {
+"es": "mode: production en el target dev, que da a cada desarrollador una copia aislada de cada recurso.",
+"ro": "mode: production pe target-ul dev, care oferă fiecărui dezvoltator o copie izolată a fiecărei resurse."
+},
+"On each merge, CI (as a service principal) updates a production Git folder to the latest main, and jobs run notebooks from it.": {
+"es": "En cada merge, CI (como service principal) actualiza una Git folder de producción a la última main y los jobs ejecutan los notebooks desde ella.",
+"ro": "La fiecare merge, CI (ca service principal) actualizează un Git folder de producție la ultimul main, iar job-urile rulează notebook-uri din el."
+},
+"Copy the notebooks manually from a developer's Git folder into the production workspace after each review meeting.": {
+"es": "Copia los notebooks manualmente desde la Git folder de un desarrollador al workspace de producción tras cada reunión de revisión.",
+"ro": "Copiază notebook-urile manual din Git folder-ul unui dezvoltator în workspace-ul de producție după fiecare ședință de revizuire."
+},
+"The stage's task summary metrics: max vs. median task duration and shuffle read size, plus spill.": {
+"es": "Las métricas resumen de tareas de la etapa: duración máxima frente a mediana y tamaño de lectura de shuffle, más spill.",
+"ro": "Metricile de sumar ale task-urilor etapei: durata maximă față de mediană și dimensiunea citirii de shuffle, plus spill."
+},
+"The Environment tab with Spark configuration values, to see whether the skew join setting is enabled.": {
+"es": "La pestaña Environment con los valores de configuración de Spark, para ver si el ajuste de skew join está activado.",
+"ro": "Fila Environment cu valorile de configurare Spark, pentru a vedea dacă setarea skew join este activată."
 }
 }

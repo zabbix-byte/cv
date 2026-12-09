@@ -1211,17 +1211,9 @@
 "es": "Una organización tiene 600 tablas y cada semana se crean nuevas. Toda columna etiquetada con la governed tag pii = email debe enmascararse para todos excepto el grupo privacy_officers, sin editar cada tabla. ¿Qué debe implementar el ingeniero?",
 "ro": "O organizație are 600 de tabele și în fiecare săptămână se creează altele noi. Orice coloană etichetată cu governed tag pii = email trebuie mascată pentru toți, cu excepția grupului privacy_officers, fără a edita fiecare tabel. Ce trebuie să implementeze inginerul?"
 },
-"An ABAC policy defined at catalog (or schema) level that applies a column-mask UDF to columns matching the governed tag pii = email, excepting privacy_officers.": {
-"es": "Una política ABAC definida a nivel de catálogo (o esquema) que aplica una UDF de column mask a las columnas que coinciden con la governed tag pii = email, exceptuando a privacy_officers.",
-"ro": "O politică ABAC definită la nivel de catalog (sau schemă) care aplică un UDF de column mask coloanelor ce corespund governed tag pii = email, cu excepția privacy_officers."
-},
 "Correcta. Las políticas ABAC se evalúan sobre tags gobernadas y se aplican automáticamente a tablas actuales y futuras del ámbito.": {
 "en": "Correct. ABAC policies are evaluated on governed tags and are applied automatically to current and future tables in scope.",
 "ro": "Corect. Politicile ABAC se evaluează pe governed tags și se aplică automat tabelelor existente și viitoare din scope."
-},
-"ALTER TABLE ... ALTER COLUMN ... SET MASK on each of the 600 tables.": {
-"es": "ALTER TABLE ... ALTER COLUMN ... SET MASK en cada una de las 600 tablas.",
-"ro": "ALTER TABLE ... ALTER COLUMN ... SET MASK pe fiecare dintre cele 600 de tabele."
 },
 "No escala y no cubre tablas futuras.": {
 "en": "It does not scale and does not cover future tables.",
@@ -1251,17 +1243,9 @@
 "es": "La siguiente máscara se aplica a hr.employees.ssn. Los miembros del grupo de cuenta hr_admins siguen viendo valores enmascarados. ¿Qué hay que cambiar?",
 "ro": "Următoarea mască se aplică pe hr.employees.ssn. Membrii grupului de account hr_admins văd în continuare valori mascate. Ce trebuie schimbat?"
 },
-"Replace is_member with is_account_group_member('hr_admins'), which evaluates account-level groups used by Unity Catalog.": {
-"es": "Sustituir is_member por is_account_group_member('hr_admins'), que evalúa los grupos de cuenta usados por Unity Catalog.",
-"ro": "Înlocuiește is_member cu is_account_group_member('hr_admins'), care evaluează grupurile de account folosite de Unity Catalog."
-},
 "Correcta. is_member comprueba grupos locales del workspace; para grupos de cuenta (los de Unity Catalog) se usa is_account_group_member.": {
 "en": "Correct. is_member checks local workspace groups; for account groups (the Unity Catalog ones) use is_account_group_member.",
 "ro": "Corect. is_member verifică grupurile locale ale workspace-ului; pentru grupurile de account (cele din Unity Catalog) se folosește is_account_group_member."
-},
-"Grant SELECT on hr.employees to hr_admins again.": {
-"es": "Conceder de nuevo SELECT sobre hr.employees a hr_admins.",
-"ro": "Acordă din nou SELECT pe hr.employees lui hr_admins."
 },
 "El permiso SELECT no altera el resultado de la función de máscara.": {
 "en": "The SELECT privilege does not alter the result of the mask function.",
@@ -1291,10 +1275,6 @@
 "es": "Los analistas deben unir la actividad de clientes en tres tablas por email, pero nunca deben ver el email. No debe ser posible que los analistas reidentifiquen, y los joins deben seguir siendo consistentes entre tablas y a lo largo del tiempo. ¿Qué técnica encaja mejor?",
 "ro": "Analiștii trebuie să unească activitatea clienților din trei tabele după email, dar nu trebuie să vadă niciodată emailul în sine. Reidentificarea de către analiști nu trebuie să fie posibilă, iar joins-urile trebuie să rămână consistente între tabele și în timp. Ce tehnică se potrivește cel mai bine?"
 },
-"Pseudonymization with a deterministic keyed hash, for example sha2(concat(email, secret('privacy', 'salt')), 256), applied consistently in every table.": {
-"es": "Pseudonimización con un hash determinista con clave, por ejemplo sha2(concat(email, secret('privacy', 'salt')), 256), aplicado de forma consistente en todas las tablas.",
-"ro": "Pseudonimizare cu un hash determinist cu cheie, de exemplu sha2(concat(email, secret('privacy', 'salt')), 256), aplicat consistent în toate tabelele."
-},
 "Correcta. Un hash determinista con salt secreto produce el mismo token para el mismo email (joins consistentes) sin exponerlo; sigue siendo dato personal pseudonimizado según GDPR.": {
 "en": "Correct. A deterministic hash with a secret salt produces the same token for the same email (consistent joins) without exposing it; it remains pseudonymized personal data under GDPR.",
 "ro": "Corect. Un hash determinist cu salt secret produce același token pentru același email (joins consistente) fără a-l expune; rămâne date personale pseudonimizate conform GDPR."
@@ -1315,10 +1295,6 @@
 "en": "It loses the ability to identify the customer for the join.",
 "ro": "Pierde capacitatea de a identifica clientul pentru join."
 },
-"sha2(email, 256) without a salt.": {
-"es": "sha2(email, 256) sin salt.",
-"ro": "sha2(email, 256) fără salt."
-},
 "Vulnerable a ataques de diccionario: los analistas podrían reidentificar emails conocidos.": {
 "en": "Vulnerable to dictionary attacks: analysts could re-identify known emails.",
 "ro": "Vulnerabil la atacuri de dicționar: analiștii ar putea reidentifica emailuri cunoscute."
@@ -1331,10 +1307,6 @@
 "es": "Eventos en bruto con PII se ingieren continuamente mediante un pipeline de streaming. Los data engineers necesitan los valores reales; los analistas solo deben ver valores enmascarados en lecturas batch y streaming. ¿Cuál es el diseño recomendado con Unity Catalog?",
 "ro": "Evenimente brute cu PII sunt ingerate continuu printr-un pipeline de streaming. Data engineers au nevoie de valorile reale; analiștii trebuie să vadă doar valori mascate în citiri batch și streaming. Care este designul recomandat cu Unity Catalog?"
 },
-"Keep bronze in a restricted schema, tag PII columns in silver with governed tags, and enforce masks (ABAC policy or column masks) in Unity Catalog so every read path is masked according to group membership.": {
-"es": "Mantener bronze en un esquema restringido, etiquetar las columnas PII en silver con governed tags y aplicar las máscaras (política ABAC o column masks) en Unity Catalog para que toda ruta de lectura quede enmascarada según la pertenencia a grupos.",
-"ro": "Păstrează bronze într-o schemă restricționată, etichetează coloanele PII din silver cu governed tags și aplică măștile (politică ABAC sau column masks) în Unity Catalog, astfel încât orice cale de citire să fie mascată în funcție de apartenența la grupuri."
-},
 "Correcta. Las máscaras de UC se aplican en tiempo de lectura independientemente del motor o modo, y el acceso a bronze se restringe con permisos.": {
 "en": "Correct. UC masks are applied at read time regardless of engine or mode, and access to bronze is restricted with privileges.",
 "ro": "Corect. Măștile UC se aplică la momentul citirii, indiferent de engine sau mod, iar accesul la bronze se restricționează cu privilegii."
@@ -1346,10 +1318,6 @@
 "Cualquier acceso por notebook, SQL o API vería los datos en bruto.": {
 "en": "Any access via notebook, SQL or API would see the raw data.",
 "ro": "Orice acces prin notebook, SQL sau API ar vedea datele brute."
-},
-"Write two physical copies of every table, one masked and one raw, with the same permissions.": {
-"es": "Escribir dos copias físicas de cada tabla, una enmascarada y otra en bruto, con los mismos permisos.",
-"ro": "Scrie două copii fizice ale fiecărui tabel, una mascată și una brută, cu aceleași permisiuni."
 },
 "Duplica almacenamiento y lógica, y con los mismos permisos no protege nada.": {
 "en": "It duplicates storage and logic, and with the same permissions it protects nothing.",
@@ -1371,17 +1339,9 @@
 "es": "Una solicitud de borrado GDPR exige eliminar físicamente las filas de un cliente de una tabla Delta con deletion vectors habilitados. ¿Qué secuencia logra el borrado físico?",
 "ro": "O solicitare de ștergere GDPR cere eliminarea fizică a rândurilor unui client dintr-un tabel Delta cu deletion vectors activați. Ce secvență realizează ștergerea fizică?"
 },
-"DELETE the rows, run REORG TABLE ... APPLY (PURGE) to rewrite the files that contain soft-deleted rows, then VACUUM once the retention period (delta.deletedFileRetentionDuration) has passed.": {
-"es": "Hacer DELETE de las filas, ejecutar REORG TABLE ... APPLY (PURGE) para reescribir los ficheros que contienen filas borradas lógicamente y, pasado el periodo de retención (delta.deletedFileRetentionDuration), ejecutar VACUUM.",
-"ro": "Rulează DELETE pe rânduri, apoi REORG TABLE ... APPLY (PURGE) pentru a rescrie fișierele care conțin rânduri șterse logic, apoi VACUUM după trecerea perioadei de retenție (delta.deletedFileRetentionDuration)."
-},
 "Correcta. Con deletion vectors, DELETE solo marca filas; REORG ... APPLY (PURGE) reescribe los ficheros y VACUUM elimina los antiguos tras la retención.": {
 "en": "Correct. With deletion vectors, DELETE only marks rows; REORG ... APPLY (PURGE) rewrites the files and VACUUM removes the old ones after retention.",
 "ro": "Corect. Cu deletion vectors, DELETE doar marchează rândurile; REORG ... APPLY (PURGE) rescrie fișierele, iar VACUUM le elimină pe cele vechi după retenție."
-},
-"DELETE the rows; the data is physically gone immediately.": {
-"es": "Hacer DELETE de las filas; los datos desaparecen físicamente de inmediato.",
-"ro": "Rulează DELETE pe rânduri; datele dispar fizic imediat."
 },
 "Los datos siguen en ficheros antiguos (time travel) y, con DV, incluso en los ficheros actuales.": {
 "en": "The data remains in old files (time travel) and, with DVs, even in the current files.",
@@ -1406,5 +1366,45 @@
 "Borrado GDPR: DELETE + REORG PURGE + VACUUM y retentionDurationCheck.": {
 "en": "GDPR deletion: DELETE + REORG PURGE + VACUUM and retentionDurationCheck.",
 "ro": "Ștergere GDPR: DELETE + REORG PURGE + VACUUM și retentionDurationCheck."
+},
+"A catalog-level ABAC policy applying a mask UDF to columns tagged pii = email, with privacy_officers excepted.": {
+"es": "Una política ABAC a nivel de catálogo que aplica una UDF de máscara a las columnas con la etiqueta pii = email, exceptuando a privacy_officers.",
+"ro": "O politică ABAC la nivel de catalog care aplică un UDF de mascare coloanelor etichetate pii = email, cu excepția privacy_officers."
+},
+"ALTER TABLE ... ALTER COLUMN ... SET MASK on each of the 600 tables, scripted again whenever a new table is created.": {
+"es": "ALTER TABLE ... ALTER COLUMN ... SET MASK en cada una de las 600 tablas, con un script que se repite cada vez que se crea una tabla nueva.",
+"ro": "ALTER TABLE ... ALTER COLUMN ... SET MASK pe fiecare dintre cele 600 de tabele, cu un script rulat din nou la crearea fiecărui tabel nou."
+},
+"Use is_account_group_member('hr_admins') instead of is_member, which checks workspace-local groups.": {
+"es": "Usa is_account_group_member('hr_admins') en lugar de is_member, que comprueba grupos locales del workspace.",
+"ro": "Folosește is_account_group_member('hr_admins') în loc de is_member, care verifică grupurile locale ale workspace-ului."
+},
+"Grant SELECT on hr.employees to hr_admins again, since the mask is not applied to users that hold SELECT directly.": {
+"es": "Concede de nuevo SELECT sobre hr.employees a hr_admins, ya que la máscara no se aplica a usuarios que tienen SELECT directamente.",
+"ro": "Acordă din nou SELECT pe hr.employees grupului hr_admins, deoarece masca nu se aplică utilizatorilor care au SELECT direct."
+},
+"Pseudonymize with a keyed deterministic hash, e.g. sha2(concat(email, secret('privacy', 'salt')), 256), in every table.": {
+"es": "Pseudonimiza con un hash determinista con clave, p. ej. sha2(concat(email, secret('privacy', 'salt')), 256), en cada tabla.",
+"ro": "Pseudonimizează cu un hash determinist cu cheie, de ex. sha2(concat(email, secret('privacy', 'salt')), 256), în fiecare tabel."
+},
+"sha2(email, 256) without a salt, since a SHA-256 digest is irreversible and therefore analysts cannot re-identify anyone.": {
+"es": "sha2(email, 256) sin sal, ya que un resumen SHA-256 es irreversible y por tanto los analistas no pueden reidentificar a nadie.",
+"ro": "sha2(email, 256) fără salt, deoarece un rezumat SHA-256 este ireversibil și, prin urmare, analiștii nu pot reidentifica pe nimeni."
+},
+"Restrict bronze, tag silver PII columns with governed tags, and enforce ABAC or column masks in Unity Catalog on every read path.": {
+"es": "Restringe bronze, etiqueta las columnas PII de silver con governed tags y aplica ABAC o máscaras de columna en Unity Catalog en cada ruta de lectura.",
+"ro": "Restricționează bronze, etichetează coloanele PII din silver cu governed tags și impune ABAC sau măști de coloană în Unity Catalog pe fiecare cale de citire."
+},
+"Write two physical copies of every table, one masked and one raw, with the same permissions on both, and sync them nightly.": {
+"es": "Escribe dos copias físicas de cada tabla, una enmascarada y otra en bruto, con los mismos permisos en ambas, y sincronízalas cada noche.",
+"ro": "Scrie două copii fizice ale fiecărui tabel, una mascată și una brută, cu aceleași permisiuni pe ambele, și sincronizează-le în fiecare noapte."
+},
+"DELETE the rows, run REORG TABLE ... APPLY (PURGE) to rewrite the affected files, then VACUUM after the retention period passes.": {
+"es": "Haz DELETE de las filas, ejecuta REORG TABLE ... APPLY (PURGE) para reescribir los archivos afectados y después VACUUM cuando pase el periodo de retención.",
+"ro": "Șterge rândurile cu DELETE, rulează REORG TABLE ... APPLY (PURGE) pentru a rescrie fișierele afectate, apoi VACUUM după trecerea perioadei de retenție."
+},
+"DELETE the rows; with deletion vectors the data is physically removed from storage as soon as the commit succeeds.": {
+"es": "Haz DELETE de las filas; con deletion vectors los datos se eliminan físicamente del almacenamiento en cuanto el commit tiene éxito.",
+"ro": "Șterge rândurile cu DELETE; cu deletion vectors datele sunt eliminate fizic din stocare imediat ce commit-ul reușește."
 }
 }

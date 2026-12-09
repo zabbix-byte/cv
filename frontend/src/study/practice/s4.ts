@@ -63,12 +63,13 @@ GROUP BY 1;
 SHOW SCHEMAS IN system;
 SELECT * FROM system.access.audit ORDER BY event_time DESC LIMIT 20;
 SELECT * FROM system.lakeflow.job_run_timeline LIMIT 20;`,
-steps:["Antes de ejecutar la consulta 1, escribe cuánto esperas (10 DBU, ¿a qué precio?). Deberían salir 2.5 en vez de 1.5. Comprueba por qué.",
-"Rómpelo: en la consulta 2 quita `AND (p.fin IS NULL OR ...)`. ¿Qué precio pierdes? ¿Qué pasa con la fila de precio vigente cuya fecha de fin es NULL?",
-"Parte 2: la documentación de system tables no menciona Free Edition, así que no está garantizado que estén disponibles ni que tengas permisos. Si `SHOW SCHEMAS IN system` o los SELECT fallan, ese es el resultado: apúntalo y sigue con la parte 1.",
-"Si sí las ves: crea y borra una tabla (`CREATE TABLE workspace.default.t_borrame (a INT); DROP TABLE workspace.default.t_borrame;`) y busca la acción en `system.access.audit`. Las system tables no son en tiempo real, así que puede tardar en aparecer.",
-"Si ves job_run_timeline: lanza un job y comprueba que `result_state` es NULL en las filas intermedias y `SUCCEEDED` (no SUCCESS) en la última.",
-"Limpia: DROP TABLE workspace.default.precios; DROP TABLE workspace.default.uso."]}},
+steps:["Usa un notebook SQL (o el SQL editor) y ejecuta cada sentencia por separado. Antes de ejecutar la consulta 1, escribe cuánto esperas (10 DBU, ¿a qué precio?). Salen 2.5 en vez de 1.5: comprueba por qué (cada uso casa con las dos filas de precio).",
+"Rómpelo 1: en la consulta 2 quita toda la condición de `fin` (deja solo `u.dia >= p.ini`). Vuelve a salir 2.5: sin acotar por la ventana, los dos precios casan.",
+"Rómpelo 2: en la consulta 2 sustituye `(p.fin IS NULL OR u.dia < p.fin)` por `u.dia < p.fin`. Sale 1.0: la fila de precio vigente tiene `fin` NULL, la comparación da NULL y el JOIN la descarta, así que cuentas con el precio antiguo.",
+"Parte 2: la documentación no confirma las system tables en Free Edition. Si `SHOW SCHEMAS IN system` o los SELECT fallan, ese es el resultado: apúntalo y sigue con la parte 1.",
+"Si las ves: crea y borra una tabla (`CREATE TABLE workspace.default.t_borrame (a INT)` y luego `DROP TABLE workspace.default.t_borrame`) y consulta `SELECT event_time, user_identity.email, action_name, request_params FROM system.access.audit WHERE service_name = 'unityCatalog' AND action_name = 'deleteTable' ORDER BY event_time DESC LIMIT 5`. Las system tables no son en tiempo real: puede tardar minutos u horas en aparecer.",
+"Si ves `job_run_timeline`: tras ejecutar el job del experimento de alertas (más abajo en este dominio, o cualquier job tuyo), ejecuta `SELECT run_id, period_start_time, period_end_time, result_state FROM system.lakeflow.job_run_timeline WHERE job_id = <id del job> ORDER BY period_start_time` (el id está en la URL de la página del job). Comprueba que `result_state` es `SUCCEEDED` (no `SUCCESS`) en la fila final.",
+"Limpia: `DROP TABLE workspace.default.precios` y `DROP TABLE workspace.default.uso`."]}},
 "Event log de pipelines": {
 g:[
 {k:"table",t:"Filas del event log (simplificado)",cols:["timestamp","event_type","details (resumen)"],rows:[["10:00:01","create_update","arranca la actualización"],["10:00:05","flow_progress","state: RUNNING"],["10:00:40","flow_progress","expectations: [{name: valid_id, dataset: silver_orders, passed_records: 980, failed_records: 20}]"],["10:00:41","update_progress","state: COMPLETED"]],hl:[2],note:"La calidad de datos vive en `details:flow_progress.data_quality.expectations`, en eventos flow_progress."},
@@ -105,11 +106,12 @@ SELECT timestamp, event_type, details:flow_progress.data_quality.expectations AS
 FROM event_log(TABLE(workspace.default.pedidos_silver))
 WHERE event_type = 'flow_progress'
 ORDER BY timestamp DESC;`,
-steps:["PREDICE antes de ejecutar: cuántos registros fallan id_valido y cuántos importe_pos (cuidado: una fila puede fallar solo una de las dos).",
-"Ejecuta el pipeline y consulta el event log. Compara failed_records con tu predicción.",
-"Rómpelo: quita el filtro `event_type = 'flow_progress'` y mira qué tipos de evento aparecen y cuáles tienen la columna exp vacía.",
-"Cambia `ON VIOLATION DROP ROW` a `ON VIOLATION FAIL UPDATE`, ejecuta de nuevo y localiza el fallo en el event log (nivel ERROR).",
-"Limpia: borra el pipeline desde la UI y luego DROP la vista materializada si sigue existiendo."]}},
+steps:["Crea el pipeline (Jobs & Pipelines > Create > ETL pipeline, un fichero SQL con el primer bloque). Free Edition permite un pipeline activo por tipo: si ya tienes uno, bórralo antes.",
+"PREDICE antes de ejecutar: cuántos registros fallan `id_valido` y cuántos `importe_pos` (cuidado: una fila puede fallar solo una de las dos; esperado 1 y 1).",
+"Pulsa Run pipeline y, desde un notebook o el SQL editor con el mismo usuario que creó el pipeline, ejecuta la consulta del event log. Mira en la columna `exp` los `failed_records` y compáralos con tu predicción. Si `exp` sale vacío, busca los eventos `flow_progress` más recientes o más antiguos: las métricas pueden venir en otro evento del mismo update.",
+"Rómpelo: quita el filtro `event_type = 'flow_progress'` y mira qué tipos de evento aparecen y cuáles tienen la columna `exp` vacía (NULL).",
+"Rómpelo 2: cambia `ON VIOLATION DROP ROW` por `ON VIOLATION FAIL UPDATE`, ejecuta de nuevo el pipeline (fallará) y localiza el fallo con `SELECT timestamp, message FROM event_log(TABLE(workspace.default.pedidos_silver)) WHERE level = 'ERROR' ORDER BY timestamp DESC`. Con `fail` no se registran métricas de calidad.",
+"Limpia: borra el pipeline desde la UI (Delete) y ejecuta `DROP MATERIALIZED VIEW IF EXISTS workspace.default.pedidos_silver` si sigue existiendo."]}},
 "Alertas y monitorización programática": {
 g:[
 {k:"flow",t:"Alerta de Databricks SQL",n:[["Consulta programada","p. ej. sobre `system.billing.usage`"],["Condición","`ratio > 1.4`"],["Estado","OK, TRIGGERED o ERROR"],["Notificación","email, Slack, webhook..."]],note:"La consulta es propia de la alerta y se evalúa con la programación. La notificación se envía en función de los cambios de estado."},
@@ -145,12 +147,12 @@ o:[["El SDK devuelve `SUCCESS` en `result_state`. `SUCCEEDED` es el nombre que u
 ["`run_now_and_wait` devuelve siempre un estado `PENDING`","Espera hasta que la ejecución termina."],
 ["`result_state` solo existe en la CLI","Está disponible en el SDK y en la API REST."],
 ["El job realmente ha fallado y el SDK lo oculta","El job terminó bien. El fallo está en la comparación de texto."]]}],
-e:{code:`# Notebook de Free Edition (serverless). Requiere un job ya creado desde la UI (Jobs & Pipelines > Create job,
-# una tarea de notebook trivial). Copia su job_id desde la página del job.
+e:{code:`# Notebook de Free Edition (serverless). Requiere un job ya creado desde la UI (ver los pasos).
+# Notebook del job (otro notebook, una sola celda):  import time; time.sleep(60); print("ok")
 from databricks.sdk import WorkspaceClient
 w = WorkspaceClient()
 
-JOB_ID = 0  # <-- pon aquí el id de tu job
+JOB_ID = 0  # <-- pon aquí el id de tu job (está en la URL de la página del job)
 
 # 1) Lista ejecuciones recientes
 for r in w.jobs.list_runs(job_id=JOB_ID, limit=5):
@@ -160,11 +162,19 @@ for r in w.jobs.list_runs(job_id=JOB_ID, limit=5):
 run = w.jobs.run_now_and_wait(job_id=JOB_ID)
 print("resultado:", run.state.result_state)
 if run.state.result_state.value != "SUCCESS":
-    raise SystemExit(1)`,
-steps:["PREDICE qué imprime el paso 1 si el job nunca se ha ejecutado.",
-"Ejecuta el paso 2 y mira el valor exacto de result_state: ¿es SUCCESS o SUCCEEDED?",
-"Rómpelo: añade `raise Exception('boom')` en el notebook del job y vuelve a ejecutar. ¿Lanza excepción el SDK o devuelve un estado distinto de SUCCESS? Observa cuál de las dos cosas ocurre en tu caso.",
-"Si falla la autenticación o el SDK no está disponible en tu serverless, anótalo: no está verificado que Free Edition permita todo el acceso por API.",
-"Crea una alerta de SQL sobre cualquier consulta (por ejemplo `SELECT count(*) FROM workspace.default.uso`) con condición sencilla. Si tu workspace no ofrece alertas o destinos de notificación, anótalo.",
-"Limpia: borra el job y la alerta."]}},
+    raise SystemExit(1)
+
+# 3) Ejecución en curso: result_state aún no existe
+run_id = w.jobs.run_now(job_id=JOB_ID).run_id
+st = w.jobs.get_run(run_id).state
+print(st.life_cycle_state, st.result_state)`,
+steps:["Prepara el job: crea un notebook con la celda indicada arriba (espera 60 s y termina bien), luego Jobs & Pipelines > Create > Job, una tarea de notebook con ese notebook, y copia el id del job de la URL a `JOB_ID`. Si falla la autenticación o el SDK no está disponible en tu serverless, anótalo: no está verificado que Free Edition permita todo el acceso por API.",
+"PREDICE qué imprime el paso 1 si el job nunca se ha ejecutado (nada: no hay ejecuciones). Ejecuta el paso 1.",
+"Ejecuta el paso 2 (tarda más de un minuto) y mira el valor exacto de `result_state`: ¿es `SUCCESS` o `SUCCEEDED`?",
+"Ejecuta el paso 3 justo tras lanzar la ejecución: `life_cycle_state` debe ser PENDING o RUNNING y `result_state` vacío (`None`), porque solo se informa en estados terminales.",
+"Rómpelo: añade `raise Exception('boom')` al notebook del job y vuelve a ejecutar el paso 2. Observa si el SDK lanza una excepción o devuelve un `result_state` distinto de `SUCCESS` (esperado: devuelve `FAILED` y tu `if` hace `SystemExit(1)`).",
+"Alerta de SQL: en un notebook o el SQL editor ejecuta `CREATE OR REPLACE TABLE workspace.default.alerta_demo AS SELECT 1 AS id`. En la barra lateral abre Alerts > Create alert, elige el SQL warehouse, escribe la consulta `SELECT count(*) AS n FROM workspace.default.alerta_demo`, condición: Value to check = columna `n`, operador `>`, umbral `2`, y pulsa Test condition (no dispara). En Advanced settings activa Notify on OK, programa la alerta cada pocos minutos y elige tu usuario como destino de notificación; guarda.",
+"Dispara la alerta: `INSERT INTO workspace.default.alerta_demo VALUES (2),(3)` y espera a la siguiente evaluación (o pulsa Run): el estado pasa a TRIGGERED y llega la notificación. Luego `DELETE FROM workspace.default.alerta_demo WHERE id > 1` y comprueba que vuelve a OK. Si tu workspace no ofrece alertas o destinos de notificación, anótalo (no está verificado para Free Edition).",
+"Opcional: si ves una tarea SQL de tipo Alert al añadir tareas a un job, añade una con esa alerta, ejecútala con la alerta en TRIGGERED y observa que la tarea sale Succeeded; mira en los detalles de la ejecución si aparece un valor de salida con el estado de la alerta. Si no la ofrece, anótalo.",
+"Limpia: borra el job y el notebook, borra la alerta (Alerts, menú, Move to trash) y ejecuta `DROP TABLE workspace.default.alerta_demo`."]}},
 };

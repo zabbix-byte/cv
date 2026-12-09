@@ -583,17 +583,9 @@
 "es": "Al grupo analysts se le concedió SELECT sobre el catálogo sales. Más tarde se crea un esquema nuevo sales.emea con tablas nuevas. Los analistas reciben un error de permisos al consultar sales.emea.orders. Suponiendo que no hay otros grants, ¿qué falta?",
 "ro": "Grupului analysts i s-a acordat SELECT pe catalogul sales. Ulterior se creează o schemă nouă sales.emea cu tabele noi. Analiștii primesc o eroare de permisiuni la interogarea sales.emea.orders. Presupunând că nu există alte grants, ce lipsește?"
 },
-"USE CATALOG on sales and USE SCHEMA on sales.emea (or on the catalog); SELECT is already inherited by current and future tables.": {
-"es": "USE CATALOG sobre sales y USE SCHEMA sobre sales.emea (o sobre el catálogo); SELECT ya se hereda a las tablas actuales y futuras.",
-"ro": "USE CATALOG pe sales și USE SCHEMA pe sales.emea (sau pe catalog); SELECT este deja moștenit de tabelele existente și viitoare."
-},
 "Correcta. SELECT se hereda hacia esquemas y tablas, incluidos los futuros, pero para acceder hacen falta USE CATALOG y USE SCHEMA.": {
 "en": "Correct. SELECT is inherited by schemas and tables, including future ones, but access requires USE CATALOG and USE SCHEMA.",
 "ro": "Corect. SELECT se moștenește către scheme și tabele, inclusiv cele viitoare, dar accesul necesită USE CATALOG și USE SCHEMA."
-},
-"SELECT must be granted again on every new table.": {
-"es": "Hay que volver a conceder SELECT en cada tabla nueva.",
-"ro": "SELECT trebuie acordat din nou pe fiecare tabel nou."
 },
 "Los privilegios concedidos en un nivel superior se heredan a objetos futuros.": {
 "en": "Privileges granted at a higher level are inherited by future objects.",
@@ -623,29 +615,17 @@
 "es": "Se concedió SELECT sobre el esquema finance.reporting al grupo analysts. Una tabla de ese esquema, salaries, no debe ser legible por los analistas. Un ingeniero ejecuta REVOKE SELECT ON TABLE finance.reporting.salaries FROM analysts, pero los analistas aún pueden leerla. ¿Por qué, y cuál es la solución correcta?",
 "ro": "S-a acordat SELECT pe schema finance.reporting grupului analysts. Un tabel din acea schemă, salaries, nu trebuie să poată fi citit de analiști. Un inginer rulează REVOKE SELECT ON TABLE finance.reporting.salaries FROM analysts, dar analiștii îl pot citi în continuare. De ce și care este soluția corectă?"
 },
-"Unity Catalog privileges are additive and there is no deny: an inherited grant cannot be revoked on a child. Move salaries to a separate schema (or grant on individual tables instead of the schema).": {
-"es": "Los privilegios de Unity Catalog son aditivos y no existe DENY: un grant heredado no se puede revocar en un hijo. Mover salaries a un esquema aparte (o conceder sobre tablas individuales en lugar del esquema).",
-"ro": "Privilegiile Unity Catalog sunt aditive și nu există DENY: un grant moștenit nu poate fi revocat pe un copil. Mută salaries într-o schemă separată (sau acordă privilegii pe tabele individuale în loc de schemă)."
-},
 "Correcta. REVOKE en el hijo no anula un permiso heredado del padre; hay que reestructurar los permisos o mover la tabla.": {
 "en": "Correct. A REVOKE on the child does not cancel a permission inherited from the parent; you must restructure the grants or move the table.",
 "ro": "Corect. Un REVOKE pe copil nu anulează o permisiune moștenită de la părinte; trebuie restructurate grants sau mutat tabelul."
-},
-"The REVOKE takes effect only after the next metastore sync.": {
-"es": "El REVOKE solo surte efecto tras la próxima sincronización del metastore.",
-"ro": "REVOKE are efect abia după următoarea sincronizare a metastore-ului."
 },
 "Los cambios de permisos son inmediatos; no hay sincronización pendiente.": {
 "en": "Permission changes are immediate; there is no pending sync.",
 "ro": "Modificările de permisiuni sunt imediate; nu există sincronizare în așteptare."
 },
-"Use DENY SELECT ON TABLE.": {
-"es": "Usar DENY SELECT ON TABLE.",
-"ro": "Folosește DENY SELECT ON TABLE."
-},
-"Unity Catalog no tiene sentencia DENY.": {
-"en": "Unity Catalog has no DENY statement.",
-"ro": "Unity Catalog nu are instrucțiunea DENY."
+"Unity Catalog no admite DENY SELECT: las políticas DENY de ABAC (Beta) solo niegan MANAGE ACCESS CONTROL.": {
+"en": "Unity Catalog does not support DENY SELECT: ABAC DENY policies (Beta) only deny MANAGE ACCESS CONTROL.",
+"ro": "Unity Catalog nu acceptă DENY SELECT: politicile ABAC DENY (Beta) neagă doar MANAGE ACCESS CONTROL."
 },
 "Transfer ownership of salaries to the analysts group.": {
 "es": "Transferir la propiedad de salaries al grupo analysts.",
@@ -671,25 +651,13 @@
 "en": "Correct. Unity Catalog tags are exposed in information_schema (catalog_tags, schema_tags, table_tags, column_tags), queryable with SQL.",
 "ro": "Corect. Tag-urile Unity Catalog sunt expuse în information_schema (catalog_tags, schema_tags, table_tags, column_tags), interogabile cu SQL."
 },
-"DESCRIBE HISTORY on each table.": {
-"es": "DESCRIBE HISTORY en cada tabla.",
-"ro": "DESCRIBE HISTORY pe fiecare tabel."
-},
 "Muestra operaciones Delta, no tags de columna.": {
 "en": "It shows Delta operations, not column tags.",
 "ro": "Arată operații Delta, nu tag-uri de coloană."
 },
-"system.access.audit only.": {
-"es": "Solo system.access.audit.",
-"ro": "Doar system.access.audit."
-},
 "Registra acciones de asignación de tags, no el estado actual de forma directa.": {
 "en": "It records tag assignment actions, not the current state directly.",
 "ro": "Înregistrează acțiunile de atribuire a tag-urilor, nu starea curentă în mod direct."
-},
-"SHOW TBLPROPERTIES on each table.": {
-"es": "SHOW TBLPROPERTIES en cada tabla.",
-"ro": "SHOW TBLPROPERTIES pe fiecare tabel."
 },
 "Las tags de UC no son propiedades de tabla Delta.": {
 "en": "UC tags are not Delta table properties.",
@@ -698,5 +666,37 @@
 "Tags y comentarios para descubribilidad y su consulta vía information_schema.": {
 "en": "Tags and comments for discoverability and querying them via information_schema.",
 "ro": "Tags și comentarii pentru discoverability și interogarea lor prin information_schema."
+},
+"USE SCHEMA on sales.emea (or on the catalog) plus USE CATALOG; SELECT is already inherited.": {
+"es": "USE SCHEMA sobre sales.emea (o sobre el catálogo) más USE CATALOG; SELECT ya se hereda.",
+"ro": "USE SCHEMA pe sales.emea (sau pe catalog) plus USE CATALOG; SELECT este deja moștenit."
+},
+"SELECT must be granted again on every new table, because grants are not inherited by new objects.": {
+"es": "SELECT debe concederse de nuevo en cada tabla nueva, porque los permisos no los heredan los objetos nuevos.",
+"ro": "SELECT trebuie acordat din nou pe fiecare tabel nou, deoarece permisiunile nu sunt moștenite de obiectele noi."
+},
+"Unity Catalog has no DENY for SELECT and cannot revoke an inherited grant on a child; move salaries or grant per table.": {
+"es": "Unity Catalog no tiene DENY para SELECT y no puede revocar un permiso heredado en un hijo; mueve salaries o concede por tabla.",
+"ro": "Unity Catalog nu are DENY pentru SELECT și nu poate revoca o permisiune moștenită pe un copil; mută salaries sau acordă pe tabel."
+},
+"The REVOKE takes effect only after the next metastore sync, so the analysts keep access until the sync completes.": {
+"es": "El REVOKE solo surte efecto tras la próxima sincronización del metastore, así que los analistas conservan el acceso hasta que termine.",
+"ro": "REVOKE are efect doar după următoarea sincronizare a metastore-ului, deci analiștii păstrează accesul până se încheie sincronizarea."
+},
+"Use DENY SELECT ON TABLE finance.reporting.salaries for the analysts group, which overrides the inherited schema grant.": {
+"es": "Usa DENY SELECT ON TABLE finance.reporting.salaries para el grupo analysts, que anula el permiso heredado del esquema.",
+"ro": "Folosește DENY SELECT ON TABLE finance.reporting.salaries pentru grupul analysts, care anulează permisiunea moștenită de la schemă."
+},
+"DESCRIBE HISTORY on each table, reading the tag operations in the operationParameters.": {
+"es": "DESCRIBE HISTORY en cada tabla, leyendo las operaciones de etiquetado en operationParameters.",
+"ro": "DESCRIBE HISTORY pe fiecare tabel, citind operațiunile de etichetare din operationParameters."
+},
+"system.access.audit only, filtering the tag-assignment events of the last 90 days.": {
+"es": "Solo system.access.audit, filtrando los eventos de asignación de etiquetas de los últimos 90 días.",
+"ro": "Doar system.access.audit, filtrând evenimentele de atribuire a etichetelor din ultimele 90 de zile."
+},
+"SHOW TBLPROPERTIES on each table in a loop, searching for the governed tag pii.": {
+"es": "SHOW TBLPROPERTIES en cada tabla dentro de un bucle, buscando la governed tag pii.",
+"ro": "SHOW TBLPROPERTIES pe fiecare tabel într-o buclă, căutând governed tag-ul pii."
 }
 }

@@ -136,9 +136,14 @@ def daily_sales():
       ],
       e: {
         code: `# Free Edition, serverless. Structured Streaming con AvailableNow y checkpoint propio.
-spark.sql("CREATE TABLE IF NOT EXISTS workspace.default.src_ev (id INT)")
+# Celda 1 (preparación: reinicia el experimento cada vez que la ejecutas)
 spark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.chk")
+dbutils.fs.rm("/Volumes/workspace/default/chk/dst_ev", True)
+spark.sql("DROP TABLE IF EXISTS workspace.default.dst_ev")
+spark.sql("CREATE OR REPLACE TABLE workspace.default.src_ev (id INT)")
 spark.sql("INSERT INTO workspace.default.src_ev VALUES (1),(2),(3)")
+
+# Celda 2 (la función y la primera llamada)
 
 def correr():
     (spark.readStream.table("workspace.default.src_ev")
@@ -151,12 +156,12 @@ def correr():
 
 correr()`,
         steps: [
-          "PREDICE: tras ejecutar, ¿cuántas filas tendrá `dst_ev`? Ejecuta y compruébalo.",
-          "Inserta 2 filas más en `src_ev` y llama otra vez a `correr()`. ¿Cuántas filas hay? El checkpoint recuerda lo ya procesado.",
-          "Rómpelo: ejecuta `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ev\", True)` y llama a `correr()`. Observa que reprocesa todo (duplicados): esto es lo que borra un Full refresh en un pipeline.",
-          "Rómpelo otra vez: cambia `availableNow=True` por `processingTime=\"5 seconds\"`. En serverless debería fallar con un error de trigger no soportado; léelo.",
-          "Un pipeline no se puede crear con este notebook; si tu Free Edition permite crear uno (una pipeline activa por tipo), prueba el mismo flujo con `@dp.table`.",
-          "Limpia: `DROP TABLE workspace.default.src_ev; DROP TABLE workspace.default.dst_ev; DROP VOLUME workspace.default.chk;`",
+          "PREDICE: tras ejecutar las celdas 1 y 2, ¿cuántas filas tendrá `dst_ev`? Ejecuta y compruébalo (esperado: 3).",
+          "En una celda nueva ejecuta `spark.sql(\"INSERT INTO workspace.default.src_ev VALUES (4),(5)\")` y luego `correr()`. ¿Cuántas filas hay? El checkpoint recuerda lo ya procesado (esperado: 5).",
+          "Rómpelo: ejecuta `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ev\", True)` y llama a `correr()`. Sin checkpoint reprocesa todo y `dst_ev` queda con 10 filas (duplicados): esto es lo que borra un Full refresh en un pipeline.",
+          "Rómpelo otra vez: copia la función `correr` con otro nombre, cambia `availableNow=True` por `processingTime=\"5 seconds\"` y llámala. En serverless debe fallar con un error de trigger no soportado; léelo.",
+          "Opcional, para ver la versión declarativa (un pipeline activo por tipo; si ya tienes uno, bórralo antes): Jobs & Pipelines > Create > ETL pipeline, catálogo `workspace` y esquema `default`, fichero Python con `from pyspark import pipelines as dp` y `@dp.table def dst_dp(): return spark.readStream.table(\"workspace.default.src_ev\")`. Ejecútalo y compara: aquí no escribes checkpoint ni trigger.",
+          "Limpia (celda `%sql` o `spark.sql(...)`): `DROP TABLE workspace.default.src_ev`, `DROP TABLE workspace.default.dst_ev` y `DROP VOLUME workspace.default.chk`; si creaste el pipeline, bórralo desde la UI.",
         ],
       },
     },
@@ -398,9 +403,6 @@ raise Exception("fallo a propósito")`,
         ],
         hl: [1],
       },
-    ],
-    steps: [
-      "Añade en Dependencies `pyspark` y pulsa Apply. Observa el error de sesión y mira `pip logs`; luego quítala y haz Reset to defaults. (Es una prueba de conflicto controlado.)",
     ],
   },
 

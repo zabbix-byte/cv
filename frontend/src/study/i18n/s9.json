@@ -635,17 +635,9 @@
 "es": "Un job de streaming escribe en una tabla Delta cada 30 segundos y produce miles de ficheros de 2 MB al día. Las consultas posteriores son lentas por los small files. ¿Qué enfoque mantiene tamaños de fichero equilibrados con el menor esfuerzo operativo?",
 "ro": "Un job de streaming scrie într-un tabel Delta la fiecare 30 de secunde și produce mii de fișiere de 2 MB pe zi. Interogările ulterioare sunt lente din cauza small files. Ce abordare menține dimensiuni echilibrate ale fișierelor cu cel mai mic efort operațional?"
 },
-"Use a Unity Catalog managed table with Predictive Optimization (or enable optimized writes and auto compaction) so files are compacted automatically.": {
-"es": "Usar una tabla gestionada de Unity Catalog con Predictive Optimization (o habilitar optimized writes y auto compaction) para que los ficheros se compacten automáticamente.",
-"ro": "Folosește un tabel gestionat Unity Catalog cu Predictive Optimization (sau activează optimized writes și auto compaction) pentru ca fișierele să fie compactate automat."
-},
 "Correcta. La compactación automática (predictive optimization, optimizeWrite/autoCompact) mantiene ficheros equilibrados sin jobs manuales.": {
 "en": "Correct. Automatic compaction (predictive optimization, optimizeWrite/autoCompact) keeps files balanced without manual jobs.",
 "ro": "Corect. Compactarea automată (predictive optimization, optimizeWrite/autoCompact) menține fișierele echilibrate fără job-uri manuale."
-},
-"Increase the trigger interval to 24 hours.": {
-"es": "Aumentar el trigger interval a 24 horas.",
-"ro": "Mărește trigger interval la 24 de ore."
 },
 "Reduce ficheros a costa de destruir la latencia del streaming.": {
 "en": "It reduces files at the cost of destroying streaming latency.",
@@ -675,10 +667,6 @@
 "es": "Un esquema en estrella tiene una tabla fact_sales de 300 TB. La mayoría de consultas filtran por date_key y hacen join con dim_store por store_key. Antes se probó particionar por store_key y produjo small files. ¿Qué diseño físico encaja mejor con estos patrones de acceso?",
 "ro": "O schemă stea are un tabel fact_sales de 300 TB. Majoritatea interogărilor filtrează după date_key și fac join cu dim_store după store_key. Anterior s-a încercat partiționarea după store_key și a produs small files. Ce design fizic se potrivește cel mai bine cu aceste modele de acces?"
 },
-"Liquid Clustering on fact_sales by (date_key, store_key), the main filter and join keys, letting clustering co-locate related rows.": {
-"es": "Liquid Clustering en fact_sales por (date_key, store_key), las claves principales de filtro y join, dejando que el clustering coloque juntas las filas relacionadas.",
-"ro": "Liquid Clustering pe fact_sales după (date_key, store_key), cheile principale de filtru și join, lăsând clustering-ul să colocalizeze rândurile înrudite."
-},
 "Correcta. Alinear las claves de clustering con los filtros y joins más frecuentes maximiza el data skipping sin crear small files.": {
 "en": "Correct. Aligning clustering keys with the most frequent filters and joins maximizes data skipping without creating small files.",
 "ro": "Corect. Alinierea cheilor de clustering cu cele mai frecvente filtre și join-uri maximizează data skipping fără a crea small files."
@@ -699,10 +687,6 @@
 "en": "Nobody filters on sale_id; it does not improve data skipping.",
 "ro": "Nimeni nu filtrează după sale_id; nu îmbunătățește data skipping."
 },
-"Denormalize every dimension into a single wide table with no clustering.": {
-"es": "Desnormalizar todas las dimensiones en una sola tabla ancha sin clustering.",
-"ro": "Denormalizează toate dimensiunile într-un singur tabel lat, fără clustering."
-},
 "Aumenta el tamaño y no resuelve el escaneo completo.": {
 "en": "It increases size and does not fix the full scan.",
 "ro": "Crește dimensiunea și nu rezolvă scanarea completă."
@@ -715,17 +699,9 @@
 "es": "El margen bruto se define de forma distinta en 12 dashboards y cada dashboard recalcula joins pesados en tiempo de consulta. El equipo define una metric view de Unity Catalog sobre una materialized view de ventas diarias preagregadas. ¿Cómo consultan los dashboards el KPI gobernado y qué aporta este diseño?",
 "ro": "Marja brută este definită diferit în 12 dashboards, iar fiecare dashboard recalculează join-uri grele la momentul interogării. Echipa definește un metric view Unity Catalog peste un materialized view cu vânzări zilnice preagregate. Cum interoghează dashboards KPI-ul guvernat și ce oferă acest design?"
 },
-"SELECT region, MEASURE(gross_margin) FROM sales_metrics GROUP BY region: the measure is defined once and aggregated correctly for any dimension, while the materialized view keeps the heavy aggregation pre-computed and incrementally refreshed.": {
-"es": "SELECT region, MEASURE(gross_margin) FROM sales_metrics GROUP BY region: la medida se define una vez y se agrega correctamente para cualquier dimensión, mientras la materialized view mantiene la agregación pesada precalculada y refrescada de forma incremental.",
-"ro": "SELECT region, MEASURE(gross_margin) FROM sales_metrics GROUP BY region: measure se definește o dată și se agregă corect pentru orice dimension, în timp ce materialized view păstrează agregarea grea precalculată și actualizată incremental."
-},
 "Correcta. La metric view da una definición única y gobernada (consultada con MEASURE) y la MV aporta rendimiento con pre-cálculo incremental.": {
 "en": "Correct. The metric view gives a single governed definition (queried with MEASURE) and the MV provides performance with incremental precomputation.",
 "ro": "Corect. Metric view oferă o definiție unică și guvernată (interogată cu MEASURE), iar MV aduce performanță prin precalculare incrementală."
-},
-"SELECT region, SUM(gross_margin) FROM sales_metrics, because a metric view behaves like a normal table.": {
-"es": "SELECT region, SUM(gross_margin) FROM sales_metrics, porque una metric view se comporta como una tabla normal.",
-"ro": "SELECT region, SUM(gross_margin) FROM sales_metrics, deoarece un metric view se comportă ca un tabel normal."
 },
 "Las medidas de una metric view se consultan con MEASURE(); no se re-agregan como columnas normales.": {
 "en": "The measures of a metric view are queried with MEASURE(); they are not re-aggregated like normal columns.",
@@ -735,10 +711,6 @@
 "es": "Cada dashboard mantiene su propio SQL pero añade un COMMENT que apunta a la metric view.",
 "ro": "Fiecare dashboard își păstrează propriul SQL, dar adaugă un COMMENT care trimite la metric view."
 },
-"Replace the materialized view with a streaming table, because metric views cannot use materialized views as a source.": {
-"es": "Sustituir la materialized view por una streaming table, porque las metric views no pueden usar materialized views como source.",
-"ro": "Înlocuiește materialized view cu un streaming table, deoarece metric views nu pot folosi materialized views ca source."
-},
 "Una metric view puede definirse sobre tablas, vistas o MVs; y una streaming table no es adecuada para agregados que cambian.": {
 "en": "A metric view can be defined over tables, views or MVs; and a streaming table is not suitable for aggregates that change.",
 "ro": "Un metric view poate fi definit peste tabele, views sau MVs; iar un streaming table nu este potrivit pentru agregări care se schimbă."
@@ -746,5 +718,33 @@
 "Materialized Views + Unity Catalog Metric Views para KPIs gobernados.": {
 "en": "Materialized Views + Unity Catalog Metric Views for governed KPIs.",
 "ro": "Materialized Views + Unity Catalog Metric Views pentru KPI-uri guvernate."
+},
+"Use a Unity Catalog managed table with Predictive Optimization (or optimized writes plus auto compaction).": {
+"es": "Usa una tabla administrada de Unity Catalog con Predictive Optimization (o optimized writes más auto compaction).",
+"ro": "Folosește un tabel gestionat Unity Catalog cu Predictive Optimization (sau optimized writes plus auto compaction)."
+},
+"Increase the trigger interval to 24 hours, which writes fewer, larger files but delays the data by up to a day.": {
+"es": "Aumenta el intervalo del trigger a 24 horas, lo que escribe menos archivos pero más grandes y retrasa los datos hasta un día.",
+"ro": "Mărește intervalul trigger-ului la 24 de ore, ceea ce scrie mai puține fișiere, dar mai mari, și întârzie datele cu până la o zi."
+},
+"Liquid Clustering on fact_sales by (date_key, store_key), the main filter and join keys.": {
+"es": "Liquid Clustering en fact_sales por (date_key, store_key), las claves principales de filtro y join.",
+"ro": "Liquid Clustering pe fact_sales după (date_key, store_key), cheile principale de filtrare și join."
+},
+"Denormalize every dimension into a single wide table, with no clustering, so that no joins are needed.": {
+"es": "Desnormaliza todas las dimensiones en una única tabla ancha, sin clustering, para que no hagan falta joins.",
+"ro": "Denormalizează toate dimensiunile într-un singur tabel lat, fără clustering, astfel încât să nu mai fie necesare join-uri."
+},
+"SELECT region, MEASURE(gross_margin) FROM sales_metrics GROUP BY region, with the heavy aggregation precomputed by the materialized view.": {
+"es": "SELECT region, MEASURE(gross_margin) FROM sales_metrics GROUP BY region, con la agregación pesada precalculada por la vista materializada.",
+"ro": "SELECT region, MEASURE(gross_margin) FROM sales_metrics GROUP BY region, cu agregarea grea precalculată de vederea materializată."
+},
+"SELECT region, SUM(gross_margin) FROM sales_metrics GROUP BY region, because a metric view behaves like a normal table.": {
+"es": "SELECT region, SUM(gross_margin) FROM sales_metrics GROUP BY region, porque una metric view se comporta como una tabla normal.",
+"ro": "SELECT region, SUM(gross_margin) FROM sales_metrics GROUP BY region, deoarece un metric view se comportă ca un tabel obișnuit."
+},
+"Replace the materialized view with a streaming table, because a metric view cannot read from a materialized view and needs an incremental source.": {
+"es": "Sustituye la vista materializada por una streaming table, porque una metric view no puede leer de una vista materializada y necesita una fuente incremental.",
+"ro": "Înlocuiește vederea materializată cu un streaming table, deoarece un metric view nu poate citi dintr-o vedere materializată și necesită o sursă incrementală."
 }
 }

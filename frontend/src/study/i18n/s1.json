@@ -2647,17 +2647,9 @@
 "es": "Un equipo despliega los mismos Lakeflow Jobs y pipelines en dev y prod con Declarative Automation Bundles. Cada recurso debe escribir en el catálogo dev_sales en dev y en prod_sales en prod, sin duplicar definiciones de recursos. ¿Qué diseño de databricks.yml cumple el requisito?",
 "ro": "O echipă face deploy aceluiași Lakeflow Jobs și pipelines în dev și prod cu Declarative Automation Bundles. Fiecare resursă trebuie să scrie în catalogul dev_sales în dev și în prod_sales în prod, fără a duplica definițiile resurselor. Ce design de databricks.yml îndeplinește cerința?"
 },
-"Declare a bundle variable catalog with default dev_sales, override it under targets.prod.variables, and reference ${var.catalog} inside the resource definitions.": {
-"es": "Declarar una variable de bundle catalog con default dev_sales, sobrescribirla en targets.prod.variables y referenciar ${var.catalog} dentro de las definiciones de recursos.",
-"ro": "Declară o variabilă de bundle catalog cu default dev_sales, suprascrie-o în targets.prod.variables și referențiază ${var.catalog} în definițiile resurselor."
-},
 "Correcta. Las variables de bundle con valor por defecto y override por target permiten una única definición de recursos parametrizada; ${var.catalog} se resuelve al desplegar con -t prod.": {
 "en": "Correct. Bundle variables with a default value and a per-target override allow a single parameterized resource definition; ${var.catalog} is resolved when deploying with -t prod.",
 "ro": "Corect. Variabilele de bundle cu valoare implicită și override per target permit o singură definiție parametrizată a resurselor; ${var.catalog} se rezolvă la deploy cu -t prod."
-},
-"Keep two copies of the resources block, one per target, and deploy each copy with databricks bundle deploy.": {
-"es": "Mantener dos copias del bloque resources, una por target, y desplegar cada copia con databricks bundle deploy.",
-"ro": "Păstrează două copii ale blocului resources, una per target, și fă deploy fiecărei copii cu databricks bundle deploy."
 },
 "Duplica definiciones (justo lo que se quiere evitar) y provoca drift entre entornos.": {
 "en": "It duplicates definitions (exactly what you want to avoid) and causes drift between environments.",
@@ -2671,10 +2663,6 @@
 "en": "There is no --catalog flag; values are passed as variables (--var=\"catalog=...\") or defined per target.",
 "ro": "Nu există un flag --catalog; valorile se transmit ca variabile (--var=\"catalog=...\") sau se definesc per target."
 },
-"Read the catalog inside each notebook from an environment variable set manually in each workspace.": {
-"es": "Leer el catálogo dentro de cada notebook desde una variable de entorno configurada manualmente en cada workspace.",
-"ro": "Citește catalogul în fiecare notebook dintr-o variabilă de mediu configurată manual în fiecare workspace."
-},
 "Configuración manual fuera del bundle: no es reproducible ni versionada y rompe el enfoque declarativo de CI/CD.": {
 "en": "Manual configuration outside the bundle: it is not reproducible or versioned and breaks the declarative CI/CD approach.",
 "ro": "Configurare manuală în afara bundle-ului: nu este reproductibilă sau versionată și încalcă abordarea declarativă CI/CD."
@@ -2687,33 +2675,17 @@
 "es": "Un bundle construye un wheel local (dist/sales_etl-1.4.0-py3-none-any.whl) y lo ejecuta como python_wheel_task en cómputo serverless. La tarea falla con ModuleNotFoundError: No module named 'sales_etl'. La tarea declara actualmente:",
 "ro": "Un bundle construiește un wheel local (dist/sales_etl-1.4.0-py3-none-any.whl) și îl rulează ca python_wheel_task pe serverless compute. Task-ul eșuează cu ModuleNotFoundError: No module named 'sales_etl'. Task-ul declară în prezent:"
 },
-"Define a job-level serverless environment whose spec.dependencies includes ./dist/*.whl and reference it from the task with environment_key.": {
-"es": "Definir un environment serverless a nivel de job cuyo spec.dependencies incluya ./dist/*.whl y referenciarlo desde la tarea con environment_key.",
-"ro": "Definește un environment serverless la nivel de job al cărui spec.dependencies include ./dist/*.whl și referențiază-l din task cu environment_key."
-},
 "Correcta. En serverless las dependencias se declaran en environments (spec.dependencies) y la tarea se enlaza con environment_key; el campo libraries de tarea es para cómputo clásico.": {
 "en": "Correct. On serverless, dependencies are declared in environments (spec.dependencies) and the task is linked with environment_key; the task-level libraries field is for classic compute.",
 "ro": "Corect. Pe serverless, dependențele se declară în environments (spec.dependencies), iar task-ul se leagă cu environment_key; câmpul libraries de la nivel de task este pentru classic compute."
-},
-"Add an init script that runs pip install on the wheel before the task starts.": {
-"es": "Añadir un init script que ejecute pip install sobre el wheel antes de que empiece la tarea.",
-"ro": "Adaugă un init script care rulează pip install pe wheel înainte de pornirea task-ului."
 },
 "Serverless no admite init scripts.": {
 "en": "Serverless does not support init scripts.",
 "ro": "Serverless nu acceptă init scripts."
 },
-"Attach the wheel as a cluster library through the Compute UI.": {
-"es": "Adjuntar el wheel como librería de clúster desde la UI de Compute.",
-"ro": "Atașează wheel-ul ca cluster library din UI-ul Compute."
-},
 "En serverless no hay clúster gestionado por el usuario al que adjuntar librerías.": {
 "en": "On serverless there is no user-managed cluster to attach libraries to.",
 "ro": "Pe serverless nu există un cluster gestionat de utilizator la care să atașezi librării."
-},
-"Rename the wheel to remove the version so the glob pattern matches.": {
-"es": "Renombrar el wheel para quitar la versión y que coincida el patrón glob.",
-"ro": "Redenumește wheel-ul eliminând versiunea, ca pattern-ul glob să coincidă."
 },
 "El glob ya coincide; el problema es dónde se declara la dependencia, no el nombre del fichero.": {
 "en": "The glob already matches; the problem is where the dependency is declared, not the file name.",
@@ -2727,17 +2699,9 @@
 "es": "En un Lakeflow Pipeline, eventos clickstream en bruto (unos 2.000 millones al día, solo append, nunca actualizados) llegan a cloud storage. Los analistas necesitan que la tabla bronze esté disponible en segundos o pocos minutos al menor coste posible. ¿Qué tipo de dataset debe definir el ingeniero para esta capa bronze?",
 "ro": "Într-un Lakeflow Pipeline, evenimente clickstream brute (circa 2 miliarde pe zi, doar append, niciodată actualizate) ajung în cloud storage. Analiștii au nevoie ca tabela bronze să fie disponibilă în câteva secunde sau minute la cel mai mic cost posibil. Ce tip de dataset trebuie să definească inginerul pentru acest strat bronze?"
 },
-"A streaming table fed by Auto Loader, so each new file is processed exactly once incrementally.": {
-"es": "Una streaming table alimentada por Auto Loader, de modo que cada archivo nuevo se procese exactamente una vez de forma incremental.",
-"ro": "Un streaming table alimentat de Auto Loader, astfel încât fiecare fișier nou să fie procesat exact o dată, incremental."
-},
 "Correcta. Las Streaming Tables procesan cada registro nuevo una sola vez y son la opción de menor latencia/coste para ingesta append-only.": {
 "en": "Correct. Streaming Tables process each new record only once and are the lowest latency/cost option for append-only ingestion.",
 "ro": "Corect. Streaming Tables procesează fiecare înregistrare nouă o singură dată și sunt varianta cu cea mai mică latență/cost pentru ingestie append-only."
-},
-"A materialized view over read_files(), so the full dataset is recomputed on every refresh.": {
-"es": "Una materialized view sobre read_files(), de modo que todo el dataset se recalcule en cada refresco.",
-"ro": "Un materialized view peste read_files(), astfel încât tot dataset-ul să fie recalculat la fiecare refresh."
 },
 "Una MV está pensada para resultados que deben reflejar cambios de la fuente (agregaciones, joins); para append-only puro añade coste innecesario.": {
 "en": "An MV is meant for results that must reflect source changes (aggregations, joins); for pure append-only it adds unnecessary cost.",
@@ -2751,10 +2715,6 @@
 "en": "A temporary view neither persists data nor provides a bronze table that analysts can query.",
 "ro": "Un temporary view nu persistă date și nu oferă o tabelă bronze interogabilă de analiști."
 },
-"A materialized view with a 1-minute refresh schedule, because MVs always have lower latency.": {
-"es": "Una materialized view con refresco programado cada minuto, porque las MVs siempre tienen menor latencia.",
-"ro": "Un materialized view cu refresh programat la fiecare minut, pentru că MV-urile au întotdeauna latență mai mică."
-},
 "Las MVs no tienen menor latencia por definición; refrescar cada minuto sobre 2.000M de filas diarias sería más caro.": {
 "en": "MVs do not have lower latency by definition; refreshing every minute over 2,000M daily rows would be more expensive.",
 "ro": "MV-urile nu au latență mai mică prin definiție; refresh-ul la fiecare minut pe 2.000M de rânduri zilnice ar fi mai costisitor."
@@ -2767,17 +2727,9 @@
 "es": "Una dimensión SCD Type 2 se construye con la API AUTO CDC. La fuente actualiza last_login en cada sesión de usuario, así que la dimensión acumula millones de versiones de historial que nadie necesita. Aun así, hay que conservar el historial de cambios en address y segment. ¿Qué debe cambiar el ingeniero?",
 "ro": "O dimensiune SCD Type 2 este construită cu API-ul AUTO CDC. Sursa actualizează last_login la fiecare sesiune de utilizator, așa că dimensiunea acumulează milioane de versiuni de istoric de care nu are nevoie nimeni. Totuși, istoricul modificărilor din address și segment trebuie păstrat. Ce trebuie să schimbe inginerul?"
 },
-"Add track_history_column_list=[\"address\", \"segment\"] so only changes to those columns create new versions.": {
-"es": "Añadir track_history_column_list=[\"address\", \"segment\"] para que solo los cambios en esas columnas creen nuevas versiones.",
-"ro": "Adaugă track_history_column_list=[\"address\", \"segment\"] astfel încât doar modificările din acele coloane să creeze versiuni noi."
-},
 "Correcta. track_history_column_list (o track_history_except_column_list) limita qué columnas generan nueva versión en SCD2; los demás cambios actualizan la versión vigente.": {
 "en": "Correct. track_history_column_list (or track_history_except_column_list) limits which columns generate a new version in SCD2; other changes update the current version.",
 "ro": "Corect. track_history_column_list (sau track_history_except_column_list) limitează ce coloane generează o versiune nouă în SCD2; celelalte modificări actualizează versiunea curentă."
-},
-"Change stored_as_scd_type to 1.": {
-"es": "Cambiar stored_as_scd_type a 1.",
-"ro": "Schimbă stored_as_scd_type la 1."
 },
 "SCD1 elimina todo el historial, incluido el de address y segment, que sí se requiere.": {
 "en": "SCD1 removes all history, including that of address and segment, which is required.",
@@ -2807,33 +2759,17 @@
 "es": "Eventos CDC de una base de datos operacional llegan a la tabla bronze desordenados: un UPDATE de una clave puede llegar antes que el INSERT, y dos updates de la misma clave pueden llegar en orden inverso. La tabla silver debe contener siempre el último estado por clave (SCD Type 1). ¿Cuál es el enfoque correcto en un Lakeflow Pipeline?",
 "ro": "Evenimente CDC dintr-o bază de date operațională ajung în tabela bronze în dezordine: un UPDATE al unei chei poate sosi înaintea INSERT-ului, iar două update-uri ale aceleiași chei pot sosi în ordine inversă. Tabela silver trebuie să conțină întotdeauna ultima stare per cheie (SCD Type 1). Care este abordarea corectă într-un Lakeflow Pipeline?"
 },
-"Use AUTO CDC with keys set to the primary key, sequence_by set to the source commit sequence (for example LSN or commit timestamp) and stored_as_scd_type=1.": {
-"es": "Usar AUTO CDC con keys igual a la clave primaria, sequence_by igual a la secuencia de commit del origen (por ejemplo LSN o commit timestamp) y stored_as_scd_type=1.",
-"ro": "Folosește AUTO CDC cu keys egal cu cheia primară, sequence_by egal cu secvența de commit din sursă (de exemplu LSN sau commit timestamp) și stored_as_scd_type=1."
-},
 "Correcta. AUTO CDC usa sequence_by para resolver eventos fuera de orden y aplicar siempre el más reciente por clave.": {
 "en": "Correct. AUTO CDC uses sequence_by to resolve out-of-order events and always apply the most recent one per key.",
 "ro": "Corect. AUTO CDC folosește sequence_by pentru a rezolva evenimentele în dezordine și a aplica întotdeauna pe cel mai recent per cheie."
-},
-"Define silver as an append-only streaming table and deduplicate later in gold.": {
-"es": "Definir silver como una streaming table append-only y deduplicar después en gold.",
-"ro": "Definește silver ca un streaming table append-only și deduplică ulterior în gold."
 },
 "Silver acumularía todas las versiones y no representaría el estado actual.": {
 "en": "Silver would accumulate all versions and would not represent the current state.",
 "ro": "Silver ar acumula toate versiunile și nu ar reprezenta starea curentă."
 },
-"Sort the micro-batch by ingestion time before writing with a plain MERGE.": {
-"es": "Ordenar el micro-batch por hora de ingesta antes de escribir con un MERGE normal.",
-"ro": "Sortează micro-batch-ul după ora ingestiei înainte de a scrie cu un MERGE simplu."
-},
 "El tiempo de ingesta no refleja el orden real de los cambios, y ordenar dentro del micro-batch no resuelve eventos de lotes distintos.": {
 "en": "Ingestion time does not reflect the real order of changes, and sorting inside the micro-batch does not resolve events from different batches.",
 "ro": "Ora ingestiei nu reflectă ordinea reală a modificărilor, iar sortarea în interiorul micro-batch-ului nu rezolvă evenimente din batch-uri diferite."
-},
-"Use the legacy APPLY CHANGES INTO syntax, which reorders events automatically while AUTO CDC does not.": {
-"es": "Usar la sintaxis heredada APPLY CHANGES INTO, que reordena eventos automáticamente mientras que AUTO CDC no lo hace.",
-"ro": "Folosește sintaxa legacy APPLY CHANGES INTO, care reordonează evenimentele automat, în timp ce AUTO CDC nu o face."
 },
 "APPLY CHANGES es el nombre antiguo de la misma funcionalidad; AUTO CDC es la API vigente y también ordena por sequence_by.": {
 "en": "APPLY CHANGES is the old name of the same feature; AUTO CDC is the current API and also orders by sequence_by.",
@@ -2847,25 +2783,13 @@
 "es": "Una consulta de Structured Streaming calcula conteos en ventanas tumbling de 10 minutos con withWatermark(\"event_time\", \"15 minutes\") y outputMode(\"append\"). Durante las pruebas no aparece ninguna fila en el sink durante los primeros ~25 minutos aunque los eventos llegan de forma continua. ¿Qué lo explica?",
 "ro": "Un query Structured Streaming calculează numărători pe ferestre tumbling de 10 minute cu withWatermark(\"event_time\", \"15 minutes\") și outputMode(\"append\"). În timpul testelor nu apare niciun rând în sink în primele ~25 de minute, deși evenimentele sosesc continuu. Ce explică asta?"
 },
-"In append mode a window is emitted only once the watermark passes the window end, so each window is finalized about 15 minutes after it closes.": {
-"es": "En modo append una ventana se emite solo cuando el watermark supera el final de la ventana, así que cada ventana se finaliza unos 15 minutos después de cerrarse.",
-"ro": "În modul append o fereastră este emisă doar când watermark-ul depășește sfârșitul ferestrei, deci fiecare fereastră este finalizată la circa 15 minute după închidere."
-},
 "Correcta. En append cada ventana se emite una única vez, cuando el watermark (max event_time - 15 min) supera el final de la ventana y ya no puede cambiar.": {
 "en": "Correct. In append, each window is emitted exactly once, when the watermark (max event_time - 15 min) passes the window end and it can no longer change.",
 "ro": "Corect. În append, fiecare fereastră este emisă exact o dată, când watermark-ul (max event_time - 15 min) depășește sfârșitul ferestrei și aceasta nu se mai poate schimba."
 },
-"The watermark discards all events until the checkpoint has been created.": {
-"es": "El watermark descarta todos los eventos hasta que se ha creado el checkpoint.",
-"ro": "Watermark-ul ignoră toate evenimentele până când a fost creat checkpoint-ul."
-},
 "El watermark no descarta eventos al inicio; descarta solo los que llegan más tarde del umbral.": {
 "en": "The watermark does not discard events at the start; it only discards those arriving later than the threshold.",
 "ro": "Watermark-ul nu ignoră evenimente la început; le ignoră doar pe cele care sosesc după prag."
-},
-"Append mode is not supported for aggregations, so results are buffered until the query is restarted.": {
-"es": "El modo append no está soportado para agregaciones, así que los resultados se almacenan en buffer hasta que se reinicia la consulta.",
-"ro": "Modul append nu este acceptat pentru agregări, așa că rezultatele sunt păstrate în buffer până la repornirea query-ului."
 },
 "Append sí está soportado en agregaciones con watermark; sin watermark es cuando no se permite.": {
 "en": "Append is supported in aggregations with a watermark; it is without a watermark that it is not allowed.",
@@ -2887,33 +2811,17 @@
 "es": "Un job de streaming escribe cada micro-batch en dos tablas Delta dentro de foreachBatch. Tras un fallo del clúster y un reinicio, el último micro-batch se reproduce y las filas se duplican en ambas tablas. ¿Qué cambio hace idempotentes las escrituras?",
 "ro": "Un job de streaming scrie fiecare micro-batch în două tabele Delta în interiorul foreachBatch. După o eroare de cluster și o repornire, ultimul micro-batch este reluat și rândurile se dublează în ambele tabele. Ce modificare face scrierile idempotente?"
 },
-"Add .option(\"txnAppId\", <stable id per target>) and .option(\"txnVersion\", batch_id) to each Delta write inside the function.": {
-"es": "Añadir .option(\"txnAppId\", <id estable por destino>) y .option(\"txnVersion\", batch_id) a cada escritura Delta dentro de la función.",
-"ro": "Adaugă .option(\"txnAppId\", <id stabil per destinație>) și .option(\"txnVersion\", batch_id) la fiecare scriere Delta din interiorul funcției."
-},
 "Correcta. Delta registra (txnAppId, txnVersion) y omite una escritura repetida con la misma versión, haciendo idempotente el reintento de un batch.": {
 "en": "Correct. Delta records (txnAppId, txnVersion) and skips a repeated write with the same version, making the retry of a batch idempotent.",
 "ro": "Corect. Delta înregistrează (txnAppId, txnVersion) și omite o scriere repetată cu aceeași versiune, făcând idempotentă reîncercarea unui batch."
-},
-"Nothing: the checkpoint already guarantees exactly-once for foreachBatch sinks.": {
-"es": "Nada: el checkpoint ya garantiza exactly-once para los sinks de foreachBatch.",
-"ro": "Nimic: checkpoint-ul garantează deja exactly-once pentru sink-urile foreachBatch."
 },
 "foreachBatch solo garantiza at-least-once; si falla tras escribir y antes de confirmar el batch, se reejecuta.": {
 "en": "foreachBatch only guarantees at-least-once; if it fails after writing and before committing the batch, it is rerun.",
 "ro": "foreachBatch garantează doar at-least-once; dacă eșuează după scriere și înainte de commit-ul batch-ului, se re-execută."
 },
-"Generate a new uuid4() as txnAppId on every call so each write is unique.": {
-"es": "Generar un uuid4() nuevo como txnAppId en cada llamada para que cada escritura sea única.",
-"ro": "Generează un uuid4() nou ca txnAppId la fiecare apel, astfel încât fiecare scriere să fie unică."
-},
 "Un txnAppId distinto en cada llamada impide que Delta detecte el reintento; debe ser estable.": {
 "en": "A different txnAppId on every call prevents Delta from detecting the retry; it must be stable.",
 "ro": "Un txnAppId diferit la fiecare apel împiedică Delta să detecteze reîncercarea; trebuie să fie stabil."
-},
-"Switch the query to outputMode(\"complete\") so the tables are overwritten each batch.": {
-"es": "Cambiar la consulta a outputMode(\"complete\") para que las tablas se sobrescriban en cada batch.",
-"ro": "Schimbă query-ul la outputMode(\"complete\") pentru ca tabelele să fie suprascrise la fiecare batch."
 },
 "Complete aplica a agregaciones y reescribiría todo el resultado; no es una solución de idempotencia para inserciones.": {
 "en": "Complete applies to aggregations and would rewrite the entire result; it is not an idempotence solution for inserts.",
@@ -2927,25 +2835,13 @@
 "es": "Una agregación de streaming en producción agrupa por (store_id). Un nuevo requisito añade region a las claves de agrupación. Tras desplegar el cambio contra el mismo checkpointLocation, la consulta falla al arrancar con un error de incompatibilidad de esquema de estado. ¿Cuál es la remediación correcta?",
 "ro": "O agregare streaming în producție grupează după (store_id). O cerință nouă adaugă region la cheile de grupare. După deploy-ul modificării pe același checkpointLocation, query-ul eșuează la pornire cu o eroare de incompatibilitate a schemei state-ului. Care este remedierea corectă?"
 },
-"Start the modified query with a new checkpoint location and backfill or reprocess the needed history, because stateful operator keys cannot change on an existing checkpoint.": {
-"es": "Iniciar la consulta modificada con una nueva ubicación de checkpoint y hacer backfill o reprocesar el histórico necesario, porque las claves de un operador stateful no pueden cambiar sobre un checkpoint existente.",
-"ro": "Pornește query-ul modificat cu o locație de checkpoint nouă și fă backfill sau reprocesează istoricul necesar, deoarece cheile unui operator stateful nu pot fi schimbate pe un checkpoint existent."
-},
 "Correcta. Cambiar claves de agrupación de un operador stateful es incompatible con el estado guardado; se requiere un checkpoint nuevo (y reprocesar/backfill).": {
 "en": "Correct. Changing the grouping keys of a stateful operator is incompatible with the saved state; a new checkpoint is required (and reprocessing/backfill).",
 "ro": "Corect. Schimbarea cheilor de grupare ale unui operator stateful este incompatibilă cu state-ul salvat; este necesar un checkpoint nou (și reprocesare/backfill)."
 },
-"Delete only the offsets folder inside the checkpoint and restart.": {
-"es": "Borrar solo la carpeta offsets dentro del checkpoint y reiniciar.",
-"ro": "Șterge doar folderul offsets din checkpoint și repornește."
-},
 "Borrar offsets corrompe la consistencia entre offsets, commits y estado; el estado sigue siendo incompatible.": {
 "en": "Deleting offsets corrupts the consistency between offsets, commits and state; the state remains incompatible.",
 "ro": "Ștergerea offsets corupe consistența dintre offsets, commits și state; state-ul rămâne incompatibil."
-},
-"Set spark.sql.shuffle.partitions to a higher value so the state is repartitioned.": {
-"es": "Establecer spark.sql.shuffle.partitions a un valor mayor para que el estado se reparticione.",
-"ro": "Setează spark.sql.shuffle.partitions la o valoare mai mare pentru ca state-ul să fie repartiționat."
 },
 "El número de particiones de estado queda fijado en el checkpoint y no resuelve un cambio de esquema.": {
 "en": "The number of state partitions is fixed in the checkpoint and does not resolve a schema change.",
@@ -2967,33 +2863,17 @@
 "es": "Un data scientist puntúa 300 millones de filas con un modelo de scikit-learn usando una Python UDF decorada con @udf(\"double\"). El job tarda 6 horas y la Spark UI muestra que la mayor parte del tiempo se va en serialización de Python. Las funciones nativas de SQL no pueden expresar el modelo. ¿Qué debe hacer el ingeniero?",
 "ro": "Un data scientist scorează 300 de milioane de rânduri cu un model scikit-learn folosind un Python UDF decorat cu @udf(\"double\"). Job-ul durează 6 ore, iar Spark UI arată că cea mai mare parte a timpului se consumă în serializarea Python. Funcțiile native SQL nu pot exprima modelul. Ce trebuie să facă inginerul?"
 },
-"Rewrite it as a Pandas UDF (Series to Series) so rows are transferred in Arrow batches and the model predicts on vectors.": {
-"es": "Reescribirla como una Pandas UDF (Series a Series) para que las filas se transfieran en lotes Arrow y el modelo prediga sobre vectores.",
-"ro": "Rescrie-l ca Pandas UDF (Series to Series) astfel încât rândurile să fie transferate în loturi Arrow, iar modelul să prezică pe vectori."
-},
 "Correcta. Las Pandas UDF vectorizadas usan Apache Arrow y procesan lotes completos, evitando la serialización fila a fila de las Python UDF.": {
 "en": "Correct. Vectorized Pandas UDFs use Apache Arrow and process whole batches, avoiding the row-by-row serialization of Python UDFs.",
 "ro": "Corect. Pandas UDF vectorizate folosesc Apache Arrow și procesează loturi întregi, evitând serializarea rând cu rând a Python UDF."
-},
-"Call collect() and score the rows on the driver with the model.": {
-"es": "Llamar a collect() y puntuar las filas en el driver con el modelo.",
-"ro": "Apelează collect() și scorează rândurile pe driver cu modelul."
 },
 "300M filas en el driver provocan OOM y eliminan el paralelismo.": {
 "en": "300M rows on the driver cause OOM and remove parallelism.",
 "ro": "300M de rânduri pe driver provoacă OOM și elimină paralelismul."
 },
-"Increase spark.sql.shuffle.partitions to 10,000.": {
-"es": "Aumentar spark.sql.shuffle.partitions a 10.000.",
-"ro": "Mărește spark.sql.shuffle.partitions la 10.000."
-},
 "No hay shuffle que optimizar: el cuello de botella es la serialización por fila.": {
 "en": "There is no shuffle to optimize: the bottleneck is per-row serialization.",
 "ro": "Nu există shuffle de optimizat: blocajul este serializarea per rând."
-},
-"Register the same Python UDF with spark.udf.register so it runs in the JVM.": {
-"es": "Registrar la misma Python UDF con spark.udf.register para que se ejecute en la JVM.",
-"ro": "Înregistrează același Python UDF cu spark.udf.register ca să ruleze în JVM."
 },
 "Registrarla para SQL no cambia dónde se ejecuta: sigue siendo una Python UDF fila a fila.": {
 "en": "Registering it for SQL does not change where it runs: it is still a row-by-row Python UDF.",
@@ -3007,25 +2887,13 @@
 "es": "Una regla de normalización de teléfonos es hoy una función Python en un notebook compartido. Los analistas SQL en SQL warehouses, los Lakeflow Pipelines y los notebooks deben llamar todos a la misma lógica gobernada, con permisos gestionados de forma central. ¿Cuál es la mejor implementación?",
 "ro": "O regulă de normalizare a numerelor de telefon este în prezent o funcție Python într-un notebook partajat. Analiștii SQL din SQL warehouses, Lakeflow Pipelines și notebooks trebuie să apeleze toți aceeași logică guvernată, cu permisiuni gestionate centralizat. Care este cea mai bună implementare?"
 },
-"Create a Unity Catalog function (CREATE FUNCTION main.util.normalize_phone ... RETURN ...) and grant EXECUTE to the consumer groups.": {
-"es": "Crear una función de Unity Catalog (CREATE FUNCTION main.util.normalize_phone ... RETURN ...) y conceder EXECUTE a los grupos consumidores.",
-"ro": "Creează o funcție Unity Catalog (CREATE FUNCTION main.util.normalize_phone ... RETURN ...) și acordă EXECUTE grupurilor consumatoare."
-},
 "Correcta. Las funciones de Unity Catalog son objetos gobernados, reutilizables desde cualquier cómputo y con permiso EXECUTE controlable.": {
 "en": "Correct. Unity Catalog functions are governed objects, reusable from any compute, with a controllable EXECUTE permission.",
 "ro": "Corect. Funcțiile Unity Catalog sunt obiecte guvernate, reutilizabile pe orice compute, cu permisiune EXECUTE controlabilă."
 },
-"Register it with spark.udf.register in a notebook that every job runs first.": {
-"es": "Registrarla con spark.udf.register en un notebook que todos los jobs ejecuten primero.",
-"ro": "Înregistreaz-o cu spark.udf.register într-un notebook pe care toate job-urile îl rulează primul."
-},
 "Es una función temporal de sesión: no está gobernada ni disponible en SQL warehouses.": {
 "en": "It is a temporary session function: it is not governed or available in SQL warehouses.",
 "ro": "Este o funcție temporară de sesiune: nu este guvernată și nu este disponibilă în SQL warehouses."
-},
-"Copy the function into every repository that needs it.": {
-"es": "Copiar la función en cada repositorio que la necesite.",
-"ro": "Copiază funcția în fiecare repository care o necesită."
 },
 "Duplica la lógica y elimina el gobierno centralizado.": {
 "en": "It duplicates the logic and removes centralized governance.",
@@ -3047,17 +2915,9 @@
 "es": "En un Lakeflow Job, la tarea validate cuenta las filas nuevas y debe enrutar la ejecución: si se cargaron filas, ejecutar publish; si no, ejecutar notify_empty. El notebook de validate ejecuta dbutils.jobs.taskValues.set(key=\"row_count\", value=n). ¿Cómo debe configurarse la tarea de condición If/else?",
 "ro": "Într-un Lakeflow Job, task-ul validate numără rândurile noi și trebuie să direcționeze execuția: dacă s-au încărcat rânduri, rulează publish; altfel, rulează notify_empty. Notebook-ul din validate execută dbutils.jobs.taskValues.set(key=\"row_count\", value=n). Cum trebuie configurat task-ul de condiție If/else?"
 },
-"Left operand {{tasks.validate.values.row_count}}, operator >, right operand 0; publish depends on the true branch and notify_empty on the false branch.": {
-"es": "Operando izquierdo {{tasks.validate.values.row_count}}, operador >, operando derecho 0; publish depende de la rama true y notify_empty de la rama false.",
-"ro": "Operand stâng {{tasks.validate.values.row_count}}, operator >, operand drept 0; publish depinde de ramura true, iar notify_empty de ramura false."
-},
 "Correcta. Los task values se referencian con {{tasks.<task_key>.values.<key>}} y las tareas dependientes se asocian a la salida true/false de la condición.": {
 "en": "Correct. Task values are referenced with {{tasks.<task_key>.values.<key>}} and dependent tasks are tied to the condition's true/false output.",
 "ro": "Corect. Task values se referențiază cu {{tasks.<task_key>.values.<key>}}, iar task-urile dependente se asociază ieșirii true/false a condiției."
-},
-"Left operand {{job.parameters.row_count}}.": {
-"es": "Operando izquierdo {{job.parameters.row_count}}.",
-"ro": "Operand stâng {{job.parameters.row_count}}."
 },
 "Los job parameters son entradas del job, no valores producidos por una tarea en tiempo de ejecución.": {
 "en": "Job parameters are inputs to the job, not values produced by a task at run time.",
@@ -3087,33 +2947,17 @@
 "es": "Un job debe ejecutar el mismo notebook de ingesta para 48 regiones. La lista de regiones la produce una tarea previa en tiempo de ejecución, y como máximo 8 regiones pueden procesarse de forma concurrente. ¿Qué diseño debe usar el ingeniero?",
 "ro": "Un job trebuie să ruleze același notebook de ingestie pentru 48 de regiuni. Lista regiunilor este produsă la runtime de un task anterior, iar cel mult 8 regiuni pot fi procesate concurent. Ce design trebuie să folosească inginerul?"
 },
-"A For each task whose inputs reference the upstream task value (for example {{tasks.get_regions.values.regions}}), concurrency set to 8, and a nested notebook task that reads {{input}}.": {
-"es": "Una tarea For each cuyos inputs referencien el task value de la tarea previa (por ejemplo {{tasks.get_regions.values.regions}}), con concurrency en 8 y una tarea notebook anidada que lea {{input}}.",
-"ro": "Un task For each ale cărui inputs referențiază task value-ul task-ului anterior (de exemplu {{tasks.get_regions.values.regions}}), cu concurrency 8 și un task notebook nested care citește {{input}}."
-},
 "Correcta. For each itera sobre una lista dinámica, controla la concurrencia y pasa cada elemento a la tarea anidada con {{input}}.": {
 "en": "Correct. For each iterates over a dynamic list, controls concurrency and passes each element to the nested task with {{input}}.",
 "ro": "Corect. For each iterează peste o listă dinamică, controlează concurrency și transmite fiecare element task-ului nested prin {{input}}."
-},
-"Define 48 static tasks in the job, one per region.": {
-"es": "Definir 48 tareas estáticas en el job, una por región.",
-"ro": "Definește 48 de task-uri statice în job, câte unul per regiune."
 },
 "Lista estática: no se adapta a la lista generada en tiempo de ejecución y es difícil de mantener.": {
 "en": "A static list: it does not adapt to the list generated at run time and is hard to maintain.",
 "ro": "O listă statică: nu se adaptează listei generate la runtime și este greu de întreținut."
 },
-"Use Python threads inside one notebook to launch 48 dbutils.notebook.run calls.": {
-"es": "Usar hilos de Python dentro de un notebook para lanzar 48 llamadas a dbutils.notebook.run.",
-"ro": "Folosește thread-uri Python într-un notebook pentru a lansa 48 de apeluri dbutils.notebook.run."
-},
 "Orquestación manual sin visibilidad por iteración ni reparación granular; no es la funcionalidad nativa.": {
 "en": "Manual orchestration with no per-iteration visibility or granular repair; it is not the native feature.",
 "ro": "Orchestrare manuală fără vizibilitate per iterație sau repair granular; nu este funcționalitatea nativă."
-},
-"Trigger the job 48 times from an external scheduler with different parameters.": {
-"es": "Disparar el job 48 veces desde un planificador externo con parámetros distintos.",
-"ro": "Declanșează job-ul de 48 de ori dintr-un scheduler extern cu parametri diferiți."
 },
 "Pierde la relación padre-hijo, el límite de concurrencia y la monitorización unificada.": {
 "en": "It loses the parent-child relationship, the concurrency limit and unified monitoring.",
@@ -3127,33 +2971,17 @@
 "es": "Una tarea de job serverless llama a una API externa de pagos que no es idempotente. Tras un fallo transitorio la plataforma reintentó la tarea automáticamente y se cobró dos veces a los clientes. ¿Qué debe configurar el ingeniero?",
 "ro": "Un task de job serverless apelează un API extern de plăți care nu este idempotent. După o eroare tranzitorie platforma a reîncercat automat task-ul, iar clienții au fost taxați de două ori. Ce trebuie să configureze inginerul?"
 },
-"Disable retries for that task (max_retries = 0 and serverless auto-optimization retries turned off), and handle recovery explicitly.": {
-"es": "Desactivar los reintentos de esa tarea (max_retries = 0 y los reintentos de la auto-optimización serverless desactivados) y gestionar la recuperación de forma explícita.",
-"ro": "Dezactivează reîncercările pentru acel task (max_retries = 0 și reîncercările auto-optimizării serverless dezactivate) și gestionează explicit recuperarea."
-},
 "Correcta. En tareas no idempotentes hay que desactivar reintentos automáticos (incluidos los de la auto-optimización serverless).": {
 "en": "Correct. On non-idempotent tasks you must disable automatic retries (including those of serverless auto-optimization).",
 "ro": "Corect. La task-urile non-idempotente trebuie dezactivate reîncercările automate (inclusiv cele ale auto-optimizării serverless)."
-},
-"Increase the retry interval to 30 minutes.": {
-"es": "Aumentar el intervalo de reintento a 30 minutos.",
-"ro": "Mărește intervalul de retry la 30 de minute."
 },
 "Sigue reintentando: solo retrasa el cobro duplicado.": {
 "en": "It keeps retrying: it only delays the duplicate charge.",
 "ro": "Continuă să reîncerce: doar amână taxarea dublă."
 },
-"Switch the task to a high-memory classic cluster.": {
-"es": "Cambiar la tarea a un clúster clásico de alta memoria.",
-"ro": "Schimbă task-ul pe un cluster clasic cu memorie mare."
-},
 "El problema no es de memoria sino de reintentos de una operación no idempotente.": {
 "en": "The problem is not memory but retries of a non-idempotent operation.",
 "ro": "Problema nu este memoria, ci reîncercările unei operații non-idempotente."
-},
-"Enable performance-optimized mode for serverless.": {
-"es": "Activar el modo performance-optimized para serverless.",
-"ro": "Activează modul performance-optimized pentru serverless."
 },
 "El modo performance afecta a la latencia de arranque y ejecución, no a la política de reintentos.": {
 "en": "Performance mode affects startup and execution latency, not the retry policy.",
@@ -3167,17 +2995,9 @@
 "es": "Una transformación se define como def add_tax(df: DataFrame, rate: float) -> DataFrame y se usa en producción como orders.transform(add_tax, 0.21). ¿Qué prueba unitaria es la más adecuada?",
 "ro": "O transformare este definită ca def add_tax(df: DataFrame, rate: float) -> DataFrame și se folosește în producție ca orders.transform(add_tax, 0.21). Care test unitar este cel mai potrivit?"
 },
-"Build a small input DataFrame, compute actual = input_df.transform(add_tax, 0.21), build expected, and call assertDataFrameEqual(actual, expected), which by default ignores row order.": {
-"es": "Construir un DataFrame de entrada pequeño, calcular actual = input_df.transform(add_tax, 0.21), construir expected y llamar a assertDataFrameEqual(actual, expected), que por defecto ignora el orden de las filas.",
-"ro": "Construiește un DataFrame de intrare mic, calculează actual = input_df.transform(add_tax, 0.21), construiește expected și apelează assertDataFrameEqual(actual, expected), care implicit ignoră ordinea rândurilor."
-},
 "Correcta. DataFrame.transform admite argumentos extra y assertDataFrameEqual compara esquema y datos (checkRowOrder=False por defecto, tolerancia en floats).": {
 "en": "Correct. DataFrame.transform accepts extra arguments and assertDataFrameEqual compares schema and data (checkRowOrder=False by default, tolerance for floats).",
 "ro": "Corect. DataFrame.transform acceptă argumente suplimentare, iar assertDataFrameEqual compară schema și datele (checkRowOrder=False implicit, toleranță pentru floats)."
-},
-"Run the function on the production table and assert that count() > 0.": {
-"es": "Ejecutar la función sobre la tabla de producción y comprobar que count() > 0.",
-"ro": "Rulează funcția pe tabela de producție și verifică faptul că count() > 0."
 },
 "No valida la lógica, depende de datos de producción y no es una prueba unitaria.": {
 "en": "It does not validate the logic, depends on production data and is not a unit test.",
@@ -3202,5 +3022,185 @@
 "Testing: DataFrame.transform, assertDataFrameEqual y assertSchemaEqual.": {
 "en": "Testing: DataFrame.transform, assertDataFrameEqual and assertSchemaEqual.",
 "ro": "Testing: DataFrame.transform, assertDataFrameEqual și assertSchemaEqual."
+},
+"Declare a bundle variable catalog with default dev_sales, override it in targets.prod.variables, and use ${var.catalog} in the resources.": {
+"es": "Declara una variable de bundle catalog con valor por defecto dev_sales, sobrescríbela en targets.prod.variables y usa ${var.catalog} en los recursos.",
+"ro": "Declară o variabilă de bundle catalog cu valoarea implicită dev_sales, suprascrie-o în targets.prod.variables și folosește ${var.catalog} în resurse."
+},
+"Keep two copies of the resources block, one under each target, and deploy each copy with databricks bundle deploy -t dev or -t prod.": {
+"es": "Mantén dos copias del bloque resources, una bajo cada target, y despliega cada copia con databricks bundle deploy -t dev o -t prod.",
+"ro": "Păstrează două copii ale blocului resources, câte una sub fiecare target, și implementează fiecare copie cu databricks bundle deploy -t dev sau -t prod."
+},
+"Read the catalog inside each notebook from an environment variable that an admin sets manually in each workspace's cluster configuration.": {
+"es": "Lee el catálogo dentro de cada notebook desde una variable de entorno que un administrador define manualmente en la configuración de clúster de cada workspace.",
+"ro": "Citește catalogul în fiecare notebook dintr-o variabilă de mediu pe care un administrator o setează manual în configurația clusterului din fiecare workspace."
+},
+"Define a job-level serverless environment with ./dist/*.whl in spec.dependencies and reference it from the task via environment_key.": {
+"es": "Define un entorno serverless a nivel de job con ./dist/*.whl en spec.dependencies y refiérelo desde la tarea mediante environment_key.",
+"ro": "Definește un mediu serverless la nivel de job cu ./dist/*.whl în spec.dependencies și referă-l din task prin environment_key."
+},
+"Add an init script that runs pip install on the wheel before the task starts, as serverless compute supports init scripts for custom libraries.": {
+"es": "Añade un init script que ejecute pip install sobre el wheel antes de iniciar la tarea, ya que el cómputo serverless admite init scripts para librerías personalizadas.",
+"ro": "Adaugă un init script care rulează pip install pe wheel înainte de pornirea task-ului, deoarece compute-ul serverless acceptă init scripts pentru biblioteci personalizate."
+},
+"Attach the wheel as a cluster library through the Compute UI and rerun the task from the same job.": {
+"es": "Adjunta el wheel como librería de clúster desde la UI de Compute y vuelve a ejecutar la tarea del mismo job.",
+"ro": "Atașează wheel-ul ca bibliotecă de cluster din interfața Compute și rulează din nou task-ul din același job."
+},
+"Rename the wheel to remove the version number so the glob pattern in the task definition matches it.": {
+"es": "Renombra el wheel para quitar el número de versión y que el patrón glob de la definición de la tarea coincida.",
+"ro": "Redenumește wheel-ul pentru a elimina numărul versiunii, astfel încât modelul glob din definiția task-ului să se potrivească."
+},
+"A streaming table fed by Auto Loader, processing each new file once, incrementally.": {
+"es": "Una streaming table alimentada por Auto Loader, que procesa cada archivo nuevo una sola vez, de forma incremental.",
+"ro": "Un streaming table alimentat de Auto Loader, care procesează fiecare fișier nou o singură dată, incremental."
+},
+"A materialized view over read_files(), so the full dataset is recomputed on every refresh and results stay consistent.": {
+"es": "Una vista materializada sobre read_files(), de modo que el conjunto completo se recalcula en cada refresco y los resultados se mantienen consistentes.",
+"ro": "O vedere materializată peste read_files(), astfel încât întregul set de date este recalculat la fiecare refresh și rezultatele rămân consistente."
+},
+"A materialized view with a 1-minute refresh schedule, because MVs always have lower latency than streaming tables.": {
+"es": "Una vista materializada con un refresco programado cada minuto, porque las MV siempre tienen menor latencia que las streaming tables.",
+"ro": "O vedere materializată cu refresh programat la 1 minut, deoarece MV au întotdeauna latență mai mică decât streaming tables."
+},
+"Set track_history_column_list=[\"address\", \"segment\"] so only those columns create new versions.": {
+"es": "Define track_history_column_list=[\"address\", \"segment\"] para que solo esas columnas generen nuevas versiones.",
+"ro": "Setează track_history_column_list=[\"address\", \"segment\"] astfel încât doar acele coloane să creeze versiuni noi."
+},
+"Change stored_as_scd_type to 1, which overwrites rows in place so no history versions are created at all.": {
+"es": "Cambia stored_as_scd_type a 1, que sobrescribe las filas in situ y no crea ninguna versión de historial.",
+"ro": "Schimbă stored_as_scd_type la 1, ceea ce suprascrie rândurile pe loc și nu mai creează deloc versiuni de istoric."
+},
+"AUTO CDC with keys on the primary key, sequence_by on the source commit sequence (LSN or commit timestamp), and SCD type 1.": {
+"es": "AUTO CDC con keys sobre la clave primaria, sequence_by sobre la secuencia de commit del origen (LSN o commit timestamp) y SCD tipo 1.",
+"ro": "AUTO CDC cu keys pe cheia primară, sequence_by pe secvența de commit a sursei (LSN sau commit timestamp) și SCD tip 1."
+},
+"Define silver as an append-only streaming table and deduplicate later in gold with a ROW_NUMBER window over the latest event.": {
+"es": "Define silver como una streaming table de solo append y deduplica después en gold con una ventana ROW_NUMBER sobre el último evento.",
+"ro": "Definește silver ca streaming table doar cu append și deduplică mai târziu în gold cu o fereastră ROW_NUMBER peste ultimul eveniment."
+},
+"Sort each micro-batch by ingestion time before writing it with a plain MERGE INTO inside foreachBatch.": {
+"es": "Ordena cada micro-lote por hora de ingesta antes de escribirlo con un MERGE INTO simple dentro de foreachBatch.",
+"ro": "Sortează fiecare micro-batch după momentul ingerării înainte de a-l scrie cu un MERGE INTO simplu în foreachBatch."
+},
+"Use the legacy APPLY CHANGES INTO syntax, which reorders events automatically while the newer AUTO CDC API does not.": {
+"es": "Usa la sintaxis heredada APPLY CHANGES INTO, que reordena eventos automáticamente mientras que la API AUTO CDC más nueva no.",
+"ro": "Folosește sintaxa veche APPLY CHANGES INTO, care reordonează evenimentele automat, în timp ce noul API AUTO CDC nu o face."
+},
+"Append mode emits a window only after the watermark passes its end, about 15 minutes after the window closes.": {
+"es": "El modo append emite una ventana solo cuando la marca de agua supera su final, unos 15 minutos después de que la ventana se cierre.",
+"ro": "Modul append emite o fereastră doar după ce watermark-ul depășește sfârșitul ei, la aproximativ 15 minute după închiderea ferestrei."
+},
+"The watermark discards all incoming events until the checkpoint has been created for the query.": {
+"es": "La marca de agua descarta todos los eventos entrantes hasta que se crea el checkpoint de la consulta.",
+"ro": "Watermark-ul elimină toate evenimentele primite până când este creat checkpoint-ul interogării."
+},
+"Append mode is not supported for aggregations, so results are buffered until the query is restarted by the scheduler.": {
+"es": "El modo append no se admite para agregaciones, así que los resultados se almacenan en búfer hasta que el planificador reinicia la consulta.",
+"ro": "Modul append nu este acceptat pentru agregări, deci rezultatele sunt păstrate în buffer până când planificatorul repornește interogarea."
+},
+"Set txnAppId (a stable id per target table) and txnVersion = batch_id on each Delta write in the function.": {
+"es": "Define txnAppId (un id estable por tabla destino) y txnVersion = batch_id en cada escritura Delta de la función.",
+"ro": "Setează txnAppId (un id stabil pentru fiecare tabel țintă) și txnVersion = batch_id la fiecare scriere Delta din funcție."
+},
+"Nothing: the checkpoint already guarantees exactly-once for every sink written from foreachBatch, including two tables.": {
+"es": "Nada: el checkpoint ya garantiza exactly-once para cualquier sink escrito desde foreachBatch, incluidas dos tablas.",
+"ro": "Nimic: checkpoint-ul garantează deja exactly-once pentru orice sink scris din foreachBatch, inclusiv două tabele."
+},
+"Generate a new uuid4() as txnAppId on every call so each write is unique and cannot be replayed.": {
+"es": "Genera un uuid4() nuevo como txnAppId en cada llamada para que cada escritura sea única y no pueda repetirse.",
+"ro": "Generează un uuid4() nou ca txnAppId la fiecare apel, astfel încât fiecare scriere să fie unică și să nu poată fi reluată."
+},
+"Switch the query to outputMode(\"complete\") so the tables are overwritten completely on each batch.": {
+"es": "Cambia la consulta a outputMode(\"complete\") para que las tablas se sobrescriban por completo en cada lote.",
+"ro": "Schimbă interogarea la outputMode(\"complete\") astfel încât tabelele să fie suprascrise complet la fiecare batch."
+},
+"Start with a new checkpoint location and reprocess the history; grouping keys of stateful operators cannot change on an existing checkpoint.": {
+"es": "Inicia con una nueva ubicación de checkpoint y reprocesa el histórico; las claves de agrupación de operadores con estado no pueden cambiar en un checkpoint existente.",
+"ro": "Pornește cu o locație nouă de checkpoint și reprocesează istoricul; cheile de grupare ale operatorilor cu stare nu pot fi schimbate pe un checkpoint existent."
+},
+"Delete only the offsets folder inside the checkpoint and restart, keeping the state store so the existing aggregates continue with the new key.": {
+"es": "Borra solo la carpeta offsets dentro del checkpoint y reinicia, conservando el state store para que los agregados existentes continúen con la nueva clave.",
+"ro": "Șterge doar folderul offsets din checkpoint și repornește, păstrând state store-ul astfel încât agregatele existente să continue cu noua cheie."
+},
+"Set spark.sql.shuffle.partitions to a higher value so the state store is repartitioned on restart for the new keys.": {
+"es": "Establece spark.sql.shuffle.partitions a un valor mayor para que el state store se reparticione al reiniciar con las nuevas claves.",
+"ro": "Setează spark.sql.shuffle.partitions la o valoare mai mare, astfel încât state store-ul să fie repartiționat la repornire pentru noile chei."
+},
+"Rewrite it as a Pandas UDF (Series to Series) so rows move in Arrow batches and the model predicts on vectors.": {
+"es": "Reescríbela como una Pandas UDF (Series a Series) para que las filas viajen en lotes Arrow y el modelo prediga sobre vectores.",
+"ro": "Rescrie-o ca Pandas UDF (Series to Series) astfel încât rândurile să fie transferate în batch-uri Arrow, iar modelul să prezică pe vectori."
+},
+"Call collect() and score all the rows on the driver with the model loaded once in memory.": {
+"es": "Llama a collect() y puntúa todas las filas en el driver con el modelo cargado una vez en memoria.",
+"ro": "Apelează collect() și evaluează toate rândurile pe driver cu modelul încărcat o singură dată în memorie."
+},
+"Increase spark.sql.shuffle.partitions to 10,000 so the scoring is spread over more tasks.": {
+"es": "Aumenta spark.sql.shuffle.partitions a 10.000 para que la puntuación se reparta en más tareas.",
+"ro": "Mărește spark.sql.shuffle.partitions la 10.000 astfel încât scorarea să fie distribuită pe mai multe task-uri."
+},
+"Register the same Python UDF with spark.udf.register so that it executes inside the JVM instead of a Python worker.": {
+"es": "Registra la misma UDF de Python con spark.udf.register para que se ejecute dentro de la JVM en lugar de en un worker de Python.",
+"ro": "Înregistrează același UDF Python cu spark.udf.register astfel încât să se execute în JVM, nu într-un worker Python."
+},
+"Create a Unity Catalog SQL function main.util.normalize_phone and grant EXECUTE to the consumer groups.": {
+"es": "Crea una función SQL de Unity Catalog main.util.normalize_phone y concede EXECUTE a los grupos consumidores.",
+"ro": "Creează o funcție SQL Unity Catalog main.util.normalize_phone și acordă EXECUTE grupurilor consumatoare."
+},
+"Register it with spark.udf.register in a shared setup notebook that every job, pipeline and warehouse runs first.": {
+"es": "Regístrala con spark.udf.register en un notebook de configuración compartido que cada job, pipeline y warehouse ejecute primero.",
+"ro": "Înregistreaz-o cu spark.udf.register într-un notebook de configurare comun pe care fiecare job, pipeline și warehouse îl rulează primul."
+},
+"Copy the function into every repository and notebook that needs it, keeping them in sync by hand.": {
+"es": "Copia la función en cada repositorio y notebook que la necesite, manteniéndolas sincronizadas a mano.",
+"ro": "Copiază funcția în fiecare repository și notebook care o necesită, menținându-le sincronizate manual."
+},
+"Operand {{tasks.validate.values.row_count}} > 0; publish depends on the true outcome and notify_empty on the false one.": {
+"es": "Operando {{tasks.validate.values.row_count}} > 0; publish depende del resultado verdadero y notify_empty del falso.",
+"ro": "Operand {{tasks.validate.values.row_count}} > 0; publish depinde de rezultatul adevărat, iar notify_empty de cel fals."
+},
+"Left operand {{job.parameters.row_count}}, because the value set by the validate notebook is stored as a job parameter.": {
+"es": "Operando izquierdo {{job.parameters.row_count}}, porque el valor fijado por el notebook validate se guarda como parámetro del job.",
+"ro": "Operand stâng {{job.parameters.row_count}}, deoarece valoarea setată de notebook-ul validate este stocată ca parametru al job-ului."
+},
+"A For each task over {{tasks.get_regions.values.regions}} with concurrency 8 and a nested notebook task that reads {{input}}.": {
+"es": "Una tarea For each sobre {{tasks.get_regions.values.regions}} con concurrencia 8 y una tarea notebook anidada que lee {{input}}.",
+"ro": "Un task For each peste {{tasks.get_regions.values.regions}} cu concurență 8 și un task notebook imbricat care citește {{input}}."
+},
+"Define 48 static tasks in the job, one per region, and set max_concurrent_runs to 8 on the job.": {
+"es": "Define 48 tareas estáticas en el job, una por región, y fija max_concurrent_runs en 8 en el job.",
+"ro": "Definește 48 de task-uri statice în job, câte unul pe regiune, și setează max_concurrent_runs la 8 pe job."
+},
+"Use Python threads inside one notebook to launch 48 dbutils.notebook.run calls, limited by a pool of 8 workers.": {
+"es": "Usa hilos de Python dentro de un notebook para lanzar 48 llamadas dbutils.notebook.run, limitadas por un pool de 8 workers.",
+"ro": "Folosește thread-uri Python într-un singur notebook pentru a lansa 48 de apeluri dbutils.notebook.run, limitate de un pool de 8 workeri."
+},
+"Trigger the job 48 times from an external scheduler with different parameters, throttled by that scheduler to 8 at a time.": {
+"es": "Lanza el job 48 veces desde un planificador externo con parámetros distintos, limitado por ese planificador a 8 a la vez.",
+"ro": "Declanșează job-ul de 48 de ori dintr-un planificator extern cu parametri diferiți, limitat de acel planificator la 8 simultan."
+},
+"Disable retries for that task (max_retries = 0, serverless auto-optimization off) and handle recovery explicitly.": {
+"es": "Desactiva los reintentos de esa tarea (max_retries = 0, auto-optimización serverless desactivada) y gestiona la recuperación de forma explícita.",
+"ro": "Dezactivează reîncercările pentru acel task (max_retries = 0, auto-optimizare serverless oprită) și gestionează explicit recuperarea."
+},
+"Increase the retry interval to 30 minutes so the second attempt starts after the API settles.": {
+"es": "Aumenta el intervalo de reintento a 30 minutos para que el segundo intento empiece cuando la API se estabilice.",
+"ro": "Mărește intervalul de reîncercare la 30 de minute astfel încât a doua încercare să înceapă după ce API-ul se stabilizează."
+},
+"Switch the task to a high-memory classic cluster so the transient failure no longer happens.": {
+"es": "Cambia la tarea a un clúster clásico de alta memoria para que el fallo transitorio deje de ocurrir.",
+"ro": "Mută task-ul pe un cluster clasic cu memorie mare, astfel încât eroarea tranzitorie să nu se mai producă."
+},
+"Enable performance-optimized mode for serverless so the task finishes before the failure occurs and no retry is needed.": {
+"es": "Activa el modo optimizado para rendimiento en serverless para que la tarea termine antes de que ocurra el fallo y no haga falta reintento.",
+"ro": "Activează modul optimizat pentru performanță în serverless, astfel încât task-ul să se termine înainte de eroare și să nu fie nevoie de reîncercare."
+},
+"Run input_df.transform(add_tax, 0.21) on a small DataFrame and check it with assertDataFrameEqual(actual, expected).": {
+"es": "Ejecuta input_df.transform(add_tax, 0.21) sobre un DataFrame pequeño y compruébalo con assertDataFrameEqual(actual, expected).",
+"ro": "Rulează input_df.transform(add_tax, 0.21) pe un DataFrame mic și verifică-l cu assertDataFrameEqual(actual, expected)."
+},
+"Run the function on the production table and assert that count() > 0, since a non-empty result proves the transformation is correct.": {
+"es": "Ejecuta la función sobre la tabla de producción y comprueba que count() > 0, ya que un resultado no vacío demuestra que la transformación es correcta.",
+"ro": "Rulează funcția pe tabelul de producție și verifică faptul că count() > 0, deoarece un rezultat nevid dovedește că transformarea este corectă."
 }
 }

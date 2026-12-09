@@ -65,11 +65,6 @@ r: [
   ["Leer `system.billing.usage`", "Solo contiene consumo."],
   ["Consultar `information_schema.tables`", "No guarda estado de ejecución."]] }
 ],
-steps: [
-"Ampliación de alertas: crea la alerta (Alerts > Create Alert) con una consulta que devuelva un número, prueba la condición con `Test condition`, activa `Notify on OK` en Advanced settings y observa cuándo cambia a TRIGGERED y de vuelta a OK al modificar los datos de la tabla.",
-"Si tu workspace permite una tarea SQL de tipo Alert en un job, ejecútalo con la alerta en TRIGGERED y observa que la tarea sale Succeeded. Mira en los detalles de la ejecución si aparece un valor de salida con el estado de la alerta. Si tu workspace no ofrece alertas o tareas de alerta, apúntalo (no está verificado para Free Edition).",
-"Con el SDK, imprime también `r.state.life_cycle_state` y comprueba que `result_state` es vacío mientras una ejecución está en curso."
-]
 },
 {
 kind: "new",
@@ -172,14 +167,17 @@ r: [
   ["Declarar `RELY` en todas las claves", "RELY no unifica definiciones de KPIs."]] }
 ],
 e: {
-code: `-- Free Edition (serverless). Catálogo workspace, esquema default.
-CREATE OR REPLACE TABLE workspace.default.dim_customer (
+code: `-- Free Edition: SQL editor o celda %sql. Catálogo workspace, esquema default.
+-- Ejecuta sentencia a sentencia: algunos INSERT deben fallar y un notebook se detendría ahí.
+DROP TABLE IF EXISTS workspace.default.fact_sales;   -- primero la hecho (tiene la FK)
+DROP TABLE IF EXISTS workspace.default.dim_customer;
+CREATE TABLE workspace.default.dim_customer (
   customer_sk BIGINT GENERATED ALWAYS AS IDENTITY,
   customer_id STRING NOT NULL,
   segment     STRING,
   CONSTRAINT pk_dim_customer PRIMARY KEY (customer_sk)
 );
-CREATE OR REPLACE TABLE workspace.default.fact_sales (
+CREATE TABLE workspace.default.fact_sales (
   order_id    STRING NOT NULL,
   customer_sk BIGINT NOT NULL,
   amount      DECIMAL(12,2),
@@ -190,14 +188,18 @@ CREATE OR REPLACE TABLE workspace.default.fact_sales (
 INSERT INTO workspace.default.dim_customer (customer_id, segment) VALUES ('C-77', 'RETAIL'), ('C-90', 'B2B');
 SELECT * FROM workspace.default.dim_customer;
 
--- 1) PREDICE: ¿qué claves sustitutas se asignan?
-INSERT INTO workspace.default.fact_sales VALUES ('A-1', 1, 40.00), ('A-2', 2, 300.00);
+-- 1) PREDICE: ¿qué claves sustituta se asignan? Las hechos buscan la clave en la dimensión (no la supongas)
+INSERT INTO workspace.default.fact_sales
+SELECT 'A-1', customer_sk, 40.00 FROM workspace.default.dim_customer WHERE customer_id = 'C-77';
+INSERT INTO workspace.default.fact_sales
+SELECT 'A-2', customer_sk, 300.00 FROM workspace.default.dim_customer WHERE customer_id = 'C-90';
 
 -- 2) PREDICE: ¿falla un hecho huérfano (customer_sk 999)?
 INSERT INTO workspace.default.fact_sales VALUES ('A-3', 999, 10.00);
 
 -- 3) PREDICE: ¿falla un importe negativo?
-INSERT INTO workspace.default.fact_sales VALUES ('A-4', 1, -5.00);
+INSERT INTO workspace.default.fact_sales
+SELECT 'A-4', customer_sk, -5.00 FROM workspace.default.dim_customer WHERE customer_id = 'C-77';
 
 -- 4) Fan-out: la misma clave de negocio dos veces en la dimensión, unida por customer_id
 INSERT INTO workspace.default.dim_customer (customer_id, segment) VALUES ('C-90', 'B2B');
@@ -207,12 +209,12 @@ JOIN workspace.default.dim_customer c ON f.customer_sk = c.customer_sk
 JOIN workspace.default.dim_customer d ON c.customer_id = d.customer_id
 GROUP BY d.segment;`,
 steps: [
-"PREDICE antes de ejecutar: qué valores toma customer_sk (¿1 y 2?) y cuáles de los tres INSERT de hechos fallan (A-1/A-2, A-3 huérfano, A-4 negativo).",
-"Ejecuta paso a paso. Observa que el huérfano (999) entra sin error, porque la FK es informativa, y que el importe negativo falla por el CHECK, que sí se aplica.",
-"Rómpelo: intenta `INSERT INTO workspace.default.dim_customer (customer_sk, customer_id) VALUES (50, 'X')`. ¿Qué pasa con una columna GENERATED ALWAYS? Luego intenta `UPDATE workspace.default.dim_customer SET customer_sk = 99 WHERE customer_id = 'C-90'`.",
-"PREDICE el paso 4: C-90 está dos veces en la dimensión (con otra clave sustituta cada vez). Cada fila de la hecho de C-90 se empareja con las dos filas de la segunda unión, así que el total de B2B sale 600 en vez de 300. Ninguna restricción lo impidió (customer_id no tiene unicidad declarada, y aunque la tuviera sería informativa).",
-"Comprueba las restricciones declaradas con `DESCRIBE TABLE EXTENDED workspace.default.fact_sales` o `SHOW CREATE TABLE`.",
-"Limpia: DROP TABLE workspace.default.fact_sales; DROP TABLE workspace.default.dim_customer."
+"PREDICE antes de ejecutar: qué valores toma `customer_sk` (mira el `SELECT` de la dimensión: suelen empezar en 1, pero la documentación solo garantiza que son únicos, no contiguos) y cuáles de los INSERT de hechos fallan (A-1/A-2, A-3 huérfano, A-4 negativo).",
+"Ejecuta paso a paso. Observa que el huérfano (999) entra sin error, porque la FK es informativa, y que el importe negativo falla por el CHECK (`DELTA_VIOLATE_CONSTRAINT...`), que sí se aplica. Confirma con `SELECT * FROM workspace.default.fact_sales`: deben estar A-1, A-2 y A-3.",
+"Rómpelo: intenta `INSERT INTO workspace.default.dim_customer (customer_sk, customer_id) VALUES (50, 'X')`. Observa el error de una columna GENERATED ALWAYS. Luego intenta `UPDATE workspace.default.dim_customer SET customer_sk = 99 WHERE customer_id = 'C-90'` (tampoco se pueden actualizar).",
+"PREDICE el paso 4: C-90 está dos veces en la dimensión (con otra clave sustituta cada vez). Cada fila de la hecho de C-90 se empareja con las dos filas de la segunda unión, así que el total de B2B sale 600 en vez de 300 (y RETAIL 40: el huérfano A-3 no casa con nada). Ninguna restricción lo impidió (`customer_id` no tiene unicidad declarada, y aunque la tuviera sería informativa).",
+"Comprueba las restricciones declaradas con `DESCRIBE TABLE EXTENDED workspace.default.fact_sales` (sección de restricciones), con `SHOW CREATE TABLE` o en Catalog Explorer, pestaña `Overview` o `Details` de la tabla.",
+"Limpia: `DROP TABLE workspace.default.fact_sales;` y después `DROP TABLE workspace.default.dim_customer;` (primero la hecho, que lleva la FK)."
 ]
 }
 }

@@ -17,10 +17,10 @@ o:[["Es difícil de auditar y de mantener: se crea un grupo, se concede al grupo
 ["Ninguno: los GRANT individuales son más seguros que los de grupo","Los GRANT por usuario solo multiplican el trabajo y los olvidos."],
 ["Unity Catalog no permite más de 25 GRANT por tabla","No existe ese límite."],
 ["Hay que dar SELECT a `account users` para simplificar","Eso sería lo contrario del mínimo privilegio: lo lee toda la cuenta."]]},
-{q:"Ana tiene CAN RUN sobre un job que lee `finanzas.nomina`. Ana no tiene ningún permiso sobre esa tabla y el job corre con el service principal `sp_etl`, que sí lo tiene. ¿Qué ocurre cuando Ana lanza el job?",
-o:[["El job funciona: los datos se leen con la identidad con la que corre el job, y Ana solo necesita poder lanzarlo","Correcta. CAN RUN es un permiso del recurso (job). El acceso a datos lo decide la identidad de ejecución."],
+{q:"Ana tiene `CAN MANAGE RUN` sobre un job que lee `finanzas.nomina`. Ana no tiene ningún permiso sobre esa tabla y el job corre con el service principal `sp_etl`, que sí lo tiene. ¿Qué ocurre cuando Ana lanza el job?",
+o:[["El job funciona: los datos se leen con la identidad con la que corre el job, y Ana solo necesita poder lanzarlo","Correcta. `CAN MANAGE RUN` es un permiso del recurso (job). El acceso a datos lo decide la identidad de ejecución."],
 ["Falla, porque Ana necesita SELECT sobre la tabla","El acceso a la tabla se evalúa con la identidad del job, no con quien pulsa Ejecutar."],
-["Falla, porque CAN RUN solo permite ver los resultados","CAN RUN permite lanzar el job."],
+["Falla, porque `CAN MANAGE RUN` solo permite ver los resultados","`CAN MANAGE RUN` permite lanzar el job."],
 ["Funciona y además Ana hereda SELECT sobre la tabla","Lanzar un job no concede permisos de datos a nadie."]]}]},
 
 "ABAC con governed tags, row filters y column masks": {
@@ -55,9 +55,10 @@ o:[["`TO account users EXCEPT privacy_officers`","Correcta. TO fija a quién se 
 ["`WHEN is_member('privacy_officers')`","WHEN filtra qué tablas del ámbito entran en la política mediante tags, no quién la sufre."],
 ["`ON COLUMN privacy_officers`","ON COLUMN nombra el alias de la columna a enmascarar."],
 ["`USING COLUMNS (privacy_officers)`","USING COLUMNS pasa argumentos (columnas o literales) a la UDF."]]}],
-e:{code:`-- Free Edition: SQL editor o notebook (serverless). Catálogo workspace, esquema default.
-CREATE OR REPLACE TABLE workspace.default.clientes (id INT, email STRING, pais STRING);
-INSERT INTO workspace.default.clientes VALUES
+e:{code:`-- Free Edition: SQL editor o celda %sql. Catálogo workspace, esquema default. Ejecuta por bloques: un notebook solo muestra el resultado de la última sentencia.
+DROP TABLE IF EXISTS workspace.default.clientes_abac;
+CREATE TABLE workspace.default.clientes_abac (id INT, email STRING, pais STRING);
+INSERT INTO workspace.default.clientes_abac VALUES
   (1,'ana@acme.com','ES'),(2,'luis@acme.com','FR'),(3,'eva@acme.com','ES');
 
 CREATE OR REPLACE FUNCTION workspace.default.mask_email(e STRING)
@@ -65,24 +66,24 @@ RETURNS STRING
 RETURN CASE WHEN is_account_group_member('privacy_officers') THEN e
             ELSE regexp_replace(e, '^[^@]+', '***') END;
 
-ALTER TABLE workspace.default.clientes
+ALTER TABLE workspace.default.clientes_abac
   ALTER COLUMN email SET MASK workspace.default.mask_email;
 
-SELECT * FROM workspace.default.clientes;
+SELECT * FROM workspace.default.clientes_abac;
 
 -- Row filter: solo filas de ES
 CREATE OR REPLACE FUNCTION workspace.default.solo_es(p STRING)
 RETURNS BOOLEAN RETURN p = 'ES';
-ALTER TABLE workspace.default.clientes
+ALTER TABLE workspace.default.clientes_abac
   SET ROW FILTER workspace.default.solo_es ON (pais);
-SELECT * FROM workspace.default.clientes;`,
-steps:["Predice antes de ejecutar: ¿qué ve tu usuario en `email`? Eres el único usuario y no estás en ningún grupo `privacy_officers`.",
-"Ejecuta y comprueba. Luego cambia la UDF para comparar `current_user() = 'tu-correo'` en lugar del grupo y vuelve a leer: ahora ves el dato real. Así simulas grupos con un solo usuario.",
-"Rómpelo: cambia el parámetro del row filter a `p INT` y vuelve a aplicarlo. Lee la tabla y observa. Compara con lo que dice la documentación sobre tipos que no coinciden.",
-"Prueba `SELECT * FROM workspace.default.clientes VERSION AS OF 0` y observa. La documentación indica que el time travel no está soportado con filtros o máscaras de tabla.",
-"Prueba aplicar `SET MASK` sobre una vista creada con `CREATE VIEW`. Observa el resultado.",
-"ABAC (`CREATE POLICY` y governed tags): no he podido verificar que esté disponible en Free Edition. Si tu workspace muestra la sección de governed tags, prueba la política del ejemplo de la documentación. Si no, quédate con máscaras y filtros de tabla.",
-"Limpia: `ALTER TABLE ... DROP ROW FILTER`, `ALTER COLUMN email DROP MASK`, `DROP TABLE` y `DROP FUNCTION` de las dos funciones."]}},
+SELECT * FROM workspace.default.clientes_abac;`,
+steps:["Predice antes de ejecutar: ¿qué ve tu usuario en `email` y cuántas filas devuelve la última consulta? Eres el único usuario y no estás en ningún grupo `privacy_officers`: debería salir `***@acme.com` y solo las 2 filas de `ES`. Nota: la máscara y el filtro también se aplican al propietario de la tabla.",
+"Simula otro lector: cambia la UDF con `CREATE OR REPLACE FUNCTION workspace.default.mask_email(e STRING) RETURNS STRING RETURN CASE WHEN current_user() = 'tu-correo' THEN e ELSE regexp_replace(e, '^[^@]+', '***') END;` (pon tu correo de acceso) y vuelve a leer: ves el dato real. Cambiando el correo por otro ves la máscara. Con un solo usuario no puedes probar un lector distinto de verdad: esto lo simula. Si tu workspace te deja crear grupos de cuenta, otra opción es crear `privacy_officers` y añadirte.",
+"Rómpelo (row filter con tipo que no coincide): `ALTER TABLE workspace.default.clientes_abac DROP ROW FILTER;`, crea `CREATE OR REPLACE FUNCTION workspace.default.solo_es_int(p INT) RETURNS BOOLEAN RETURN p IS NULL;`, aplícala con `ALTER TABLE workspace.default.clientes_abac SET ROW FILTER workspace.default.solo_es_int ON (pais);` y lee la tabla. En serverless ANSI mode viene activado, así que lo esperable es un error de conversión de `pais` (STRING) a INT. El caso de la lección (devuelve todas las filas) solo ocurre con ANSI desactivado: prueba `SET spark.sql.ansi.enabled = false;` en la misma sesión y vuelve a leer (ese ajuste sí se puede cambiar en serverless).",
+"Prueba `SELECT * FROM workspace.default.clientes_abac VERSION AS OF 1`. La documentación indica que el time travel no está soportado con filtros o máscaras de tabla, así que debería fallar; anota el mensaje real.",
+"Prueba aplicar `SET MASK` sobre una vista: `CREATE OR REPLACE VIEW workspace.default.v_clientes AS SELECT * FROM workspace.default.clientes_abac;` y después `ALTER TABLE workspace.default.v_clientes ALTER COLUMN email SET MASK workspace.default.mask_email;`. Observa el error: las máscaras no se aplican a vistas.",
+"ABAC (`CREATE POLICY` y governed tags): no he podido verificar que esté disponible en Free Edition. Si el Catalog Explorer muestra governed tags en tu workspace, prueba la política del ejemplo de la documentación. Si no, quédate con máscaras y filtros de tabla.",
+"Limpia: `DROP VIEW IF EXISTS workspace.default.v_clientes;`, `ALTER TABLE workspace.default.clientes_abac DROP ROW FILTER;` (si sigue puesto), `ALTER TABLE workspace.default.clientes_abac ALTER COLUMN email DROP MASK;`, `DROP TABLE workspace.default.clientes_abac;` y `DROP FUNCTION` de `mask_email`, `solo_es` y `solo_es_int` (todas en `workspace.default`)."]}},
 
 "Anonimización, pseudonimización y pipelines PII": {
 g:[
@@ -111,7 +112,7 @@ o:[["Valores enmascarados: la máscara se aplica al leer la tabla, sea batch o s
 ["Valores reales, porque streaming no pasa por Unity Catalog","Una lectura de la tabla sí pasa por Unity Catalog."],
 ["Un error siempre: las máscaras no soportan streaming","No es lo que plantea el diseño recomendado."],
 ["Valores reales hasta el siguiente micro-batch","No existe ese retraso."]]}],
-e:{code:`-- Free Edition. Compara técnicas de pseudonimización.
+e:{code:`-- Free Edition: SQL editor o celda %sql. Compara técnicas de pseudonimización. Ejecuta por bloques (un notebook solo muestra el último resultado).
 CREATE OR REPLACE TABLE workspace.default.pii_a AS
 SELECT * FROM VALUES ('ana@acme.com', 10), ('luis@acme.com', 20) AS t(email, importe);
 CREATE OR REPLACE TABLE workspace.default.pii_b AS
@@ -127,11 +128,12 @@ SELECT a.importe, b.pais
 FROM (SELECT sha2(concat(email,'mi_salt_de_prueba'),256) AS k, importe FROM workspace.default.pii_a) a
 JOIN (SELECT sha2(concat(email,'mi_salt_de_prueba'),256) AS k, pais FROM workspace.default.pii_b) b
 ON a.k = b.k;`,
-steps:["Predice: ¿cuántas filas devuelve el join del paso 2?",
-"Rómpelo: en la tabla b cambia el salt o usa `uuid()` como clave y repite el join. Observa cuántas filas casan.",
-"Simula al atacante: calcula `sha2('ana@acme.com', 256)` y busca ese valor en la columna `sin_salt`. Intenta lo mismo contra `con_salt`.",
-"Para guardar el salt de verdad se usa `secret('scope','clave')` con un secret scope. En Free Edition no he verificado que puedas crearlo, así que aquí se deja literal solo para la práctica. No lo hagas en producción.",
-"Limpia: `DROP TABLE` de las dos tablas."]}},
+steps:["Predice: ¿cuántas filas devuelve el join del paso 2? (deberían ser 2).",
+"Rómpelo: en la subconsulta de la tabla b sustituye `sha2(concat(email,'mi_salt_de_prueba'),256)` por `uuid()` (o cambia el salt por `'otro'`) y repite el join. Debe devolver 0 filas.",
+"Simula al atacante: ejecuta `SELECT email FROM (SELECT email, sha2(email,256) AS sin_salt, sha2(concat(email,'mi_salt_de_prueba'),256) AS con_salt FROM workspace.default.pii_a) WHERE sin_salt = sha2('ana@acme.com',256)` y comprueba que reidentifica a Ana. Repite cambiando `sin_salt` por `con_salt`: sin conocer el salt no encuentra nada.",
+"Generalización: prueba `SELECT split(email,'@')[1] AS dominio, count(*) FROM workspace.default.pii_a GROUP BY 1`. Ya no identifica al cliente, pero no permite unir por persona.",
+"El salt de verdad va en `secret('scope','clave')` con un secret scope. En Free Edition no está verificado que puedas crearlo (ni desde la UI ni con el SDK en un notebook); aquí el salt se deja literal solo para la práctica. No lo hagas en producción.",
+"Limpia: `DROP TABLE workspace.default.pii_a;` y `DROP TABLE workspace.default.pii_b;`."]}},
 
 "Borrado GDPR (derecho al olvido)": {
 g:[
@@ -160,8 +162,10 @@ o:[["El stream espera solo appends y falla ante commits que borran. Se usa `skip
 ["Porque bronze tiene demasiadas versiones","No es la causa."],
 ["Porque los streams no pueden leer tablas con DV","No es lo que dice la documentación."],
 ["Porque falta ejecutar VACUUM en el stream","VACUUM no interviene en este error."]]}],
-e:{code:`-- Free Edition. Comprueba con tus ojos qué borra cada paso.
-CREATE OR REPLACE TABLE workspace.default.gdpr_demo (id INT, nombre STRING)
+e:{code:`-- Free Edition: SQL editor o celda %sql. Comprueba qué borra cada paso. Ejecuta sentencia a sentencia (un notebook solo muestra el último resultado).
+-- v0 CREATE, v1 INSERT, v2 DELETE, v3 REORG
+DROP TABLE IF EXISTS workspace.default.gdpr_demo;
+CREATE TABLE workspace.default.gdpr_demo (id INT, nombre STRING)
 TBLPROPERTIES ('delta.enableDeletionVectors' = 'true');
 INSERT INTO workspace.default.gdpr_demo VALUES (1,'ana'),(42,'luis'),(3,'eva');
 
@@ -174,10 +178,10 @@ REORG TABLE workspace.default.gdpr_demo APPLY (PURGE);
 DESCRIBE HISTORY workspace.default.gdpr_demo;
 
 VACUUM workspace.default.gdpr_demo DRY RUN;                       -- qué borraría ahora`,
-steps:["Predice: tras el DELETE, ¿aparece luis en `VERSION AS OF 1`? ¿Y en la versión actual?",
-"Ejecuta cada bloque y mira `DESCRIBE HISTORY` tras DELETE y tras REORG (operaciones y métricas).",
-"Ejecuta `VACUUM ... DRY RUN` y observa si lista ficheros. Con la retención por defecto de 7 días, lo normal es que no haya nada que borrar todavía.",
-"Rómpelo: intenta `VACUUM ... RETAIN 0 HOURS`. Observa el error. Si decides probar `SET spark.databricks.delta.retentionDurationCheck.enabled = false`, hazlo solo en esta tabla de pruebas, y no he verificado que serverless en Free Edition permita cambiar esa configuración.",
-"Si lo consigues, repite `VERSION AS OF 1` y observa. Es el efecto del time travel perdido.",
-"Limpia: `DROP TABLE workspace.default.gdpr_demo`."]}},
+steps:["Predice: tras el DELETE, ¿aparece luis en `VERSION AS OF 1`? ¿Y en la versión actual? (en la 1 sí, en la actual no).",
+"Ejecuta cada bloque y mira `DESCRIBE HISTORY` tras el DELETE y tras el REORG: operaciones (`DELETE`, `REORG`) y `operationMetrics` (por ejemplo `numDeletionVectorsAdded` o ficheros reescritos).",
+"Ejecuta `VACUUM ... DRY RUN` y observa si lista ficheros. Con la retención por defecto de 7 días lo normal es que no liste nada: el cliente sigue recuperable con time travel.",
+"Rómpelo: intenta `VACUUM workspace.default.gdpr_demo RETAIN 0 HOURS`. Observa el error de comprobación de retención. La lección menciona desactivarla con `SET spark.databricks.delta.retentionDurationCheck.enabled = false`, pero en serverless solo se pueden cambiar unas pocas configuraciones y esa no está entre ellas, así que lo esperable es que falle.",
+"Alternativa a probar (no verificada): `ALTER TABLE workspace.default.gdpr_demo SET TBLPROPERTIES ('delta.deletedFileRetentionDuration' = 'interval 0 hours');` y de nuevo `VACUUM ... RETAIN 0 HOURS`. Si funciona, ejecuta otra vez `VERSION AS OF 1`: debe fallar porque los ficheros ya no existen. Es el efecto del time travel perdido. Si no funciona, el resto del experimento sigue siendo válido y el VACUUM real queda solo como teoría.",
+"Limpia: `DROP TABLE workspace.default.gdpr_demo;`."]}},
 };
