@@ -81,6 +81,7 @@ b: [
 "Dimensiones de variación lenta (SCD): tipo 1 sobrescribe el atributo (no guarda historia) y tipo 2 conserva el historial con una fila nueva por cambio y un intervalo de vigencia. En Lakeflow Pipelines se implementan con las APIs AUTO CDC (`stored_as_scd_type` 1 o 2; en el tipo 2 se añaden `__START_AT` y `__END_AT`). En la hecho se enlaza con la fila de dimensión vigente en el momento del evento.",
 "Dimensiones conformadas: una misma dimensión (por ejemplo dim_date o dim_customer) compartida por varias tablas de hechos, con las mismas claves y definiciones. Permiten cruzar hechos distintos (ventas y devoluciones por cliente) con resultados comparables.",
 "Restricciones en Unity Catalog: `PRIMARY KEY` y `FOREIGN KEY` son informativas: describen relaciones pero Databricks no las hace cumplir. Solo `NOT NULL` y `CHECK` se aplican y hacen fallar la transacción. Las columnas de una clave primaria son `NOT NULL` implícitamente. La clave foránea debe referenciar una clave primaria (o unique) con el mismo número de columnas y tipos de datos compatibles. No se pueden declarar en un CTAS: usa CREATE TABLE o `ALTER TABLE ... ADD CONSTRAINT`.",
+"Sintaxis: dentro de `CREATE TABLE` solo se declaran `PRIMARY KEY` y `FOREIGN KEY` (y `NOT NULL` en la columna). Un `CHECK` se añade después con `ALTER TABLE t ADD CONSTRAINT nombre CHECK (expr)`: si lo pones en el `CREATE TABLE`, falla con `ONLY_PRIMARY_KEY_AND_FOREIGN_KEY_CONSTRAINTS_SUPPORTED`. Al añadirlo, las filas existentes deben cumplirlo.",
 "`RELY`: `PRIMARY KEY ... RELY` (el valor por defecto es `NORELY`) permite al optimizador aprovechar la restricción para reescribir consultas, bajo tu responsabilidad: si no se cumple, el resultado puede ser incorrecto. Esas optimizaciones requieren warehouses pro o serverless, o cómputo serverless. Además las claves documentan el modelo y las usan herramientas de BI y el Catalog Explorer.",
 "Conexión con Databricks: la capa gold de la arquitectura medallion es el sitio natural del modelo dimensional (bronze: crudo, silver: limpio y conformado, gold: estrellas listas para analítica). Una materialized view precalcula de forma incremental agregaciones y joins de la hecho con sus dimensiones (rendimiento). Una metric view define de forma gobernada dimensiones y medidas sobre esa estrella con joins declarados en YAML (consistencia).",
 "En una metric view, la fuente es la tabla de hechos y cada dimensión se declara en `joins` con su `source` y una condición `on` (o `using`); los campos usan las columnas de la dimensión (`customer.c_name`). Un join muchos a uno que se rompe (clave duplicada en la dimensión) hace que las medidas devuelvan resultados incorrectos."
@@ -101,9 +102,10 @@ CREATE OR REPLACE TABLE workspace.default.fact_sales (
   quantity    INT,
   amount      DECIMAL(12,2),
   CONSTRAINT pk_fact_sales PRIMARY KEY (order_id, line_no),
-  CONSTRAINT fk_sales_customer FOREIGN KEY (customer_sk) REFERENCES workspace.default.dim_customer,
-  CONSTRAINT amount_pos CHECK (amount >= 0)
+  CONSTRAINT fk_sales_customer FOREIGN KEY (customer_sk) REFERENCES workspace.default.dim_customer
 );
+-- CHECK no se declara dentro de CREATE TABLE (ahí solo PRIMARY KEY y FOREIGN KEY): se añade después
+ALTER TABLE workspace.default.fact_sales ADD CONSTRAINT amount_pos CHECK (amount >= 0);
 
 -- Metric view sobre la estrella (fuente: hecho, dimensión por join)
 CREATE VIEW workspace.default.sales_metrics
@@ -181,9 +183,10 @@ CREATE TABLE workspace.default.fact_sales (
   order_id    STRING NOT NULL,
   customer_sk BIGINT NOT NULL,
   amount      DECIMAL(12,2),
-  CONSTRAINT fk_sales_customer FOREIGN KEY (customer_sk) REFERENCES workspace.default.dim_customer,
-  CONSTRAINT amount_pos CHECK (amount >= 0)
+  CONSTRAINT fk_sales_customer FOREIGN KEY (customer_sk) REFERENCES workspace.default.dim_customer
 );
+-- CHECK no se declara dentro de CREATE TABLE (ahí solo PRIMARY KEY y FOREIGN KEY): se añade después
+ALTER TABLE workspace.default.fact_sales ADD CONSTRAINT amount_pos CHECK (amount >= 0);
 
 INSERT INTO workspace.default.dim_customer (customer_id, segment) VALUES ('C-77', 'RETAIL'), ('C-90', 'B2B');
 SELECT * FROM workspace.default.dim_customer;

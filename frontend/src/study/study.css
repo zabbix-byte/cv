@@ -41,8 +41,17 @@ a {
   text-underline-offset: 0.18em;
   text-decoration-color: var(--color-ink-2);
 }
-a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .lm-node:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 6px 0 var(--color-ink);
+  }
+}
+/* Hover only where there is a pointer: on a phone it would stick after a tap. */
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 :focus-visible {
   outline: 2px solid var(--color-focus);
@@ -201,8 +210,11 @@ h2 {
   text-decoration: none;
   touch-action: manipulation;
 }
-.st-btn:hover {
-  background: var(--color-bg-sunk);
+/* Hover only where there is a pointer: on a phone it would stick after a tap. */
+@media (hover: hover) {
+  .st-btn:hover {
+    background: var(--color-bg-sunk);
+  }
 }
 .st-btn:disabled {
   opacity: 0.35;
@@ -210,7 +222,7 @@ h2 {
   background: transparent;
 }
 .st-btn--ink,
-.st-btn--ink:hover {
+.st-btn--ink:active {
   background: var(--color-ink);
   color: var(--color-bg);
 }
@@ -307,8 +319,11 @@ h2 {
   gap: 0.35rem;
   text-align: left;
 }
-button.st-mode:hover {
-  border-color: var(--color-ink);
+/* Hover only where there is a pointer: on a phone it would stick after a tap. */
+@media (hover: hover) {
+  button.st-mode:hover {
+    border-color: var(--color-ink);
+  }
 }
 .st-mode__fig {
   font-size: var(--primitive-size-3xl);
@@ -532,8 +547,11 @@ button.st-mode:hover {
   line-height: 1.45;
   touch-action: manipulation;
 }
-button.st-opt:hover {
-  border-color: var(--color-ink-2);
+/* Hover only where there is a pointer: on a phone it would stick after a tap. */
+@media (hover: hover) {
+  button.st-opt:hover {
+    border-color: var(--color-ink-2);
+  }
 }
 .st-opt__l {
   display: inline-grid;
@@ -1701,6 +1719,7 @@ h2 .st-tr {
   padding: 0.5rem 1rem 1.25rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
   background: linear-gradient(var(--color-rule), var(--color-rule)) 0 4.6rem / 100% 2px no-repeat;
 }
 .lm-node {
@@ -1719,7 +1738,6 @@ h2 .st-tr {
   box-shadow: 3px 3px 0 var(--color-rule);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.lm-node:hover,
 .lm-node:focus-visible {
   transform: translateY(-3px);
   box-shadow: 4px 6px 0 var(--color-ink);
@@ -2593,7 +2611,7 @@ body.ls-open {
   white-space: nowrap;
 }
 @media (max-width: 520px) {
-  .ls-top { gap: 0.4rem; padding-inline: 0.6rem; }
+  .ls-top { gap: 0.4rem; }
   .ls-voice .st-sel { max-width: 4.2rem; }
 }
 .mk-field__v {
@@ -2654,7 +2672,7 @@ button,
     top: 0;
     z-index: 5;
     padding-top: env(safe-area-inset-top);
-    background: color-mix(in srgb, var(--color-bg-raised) 90%, transparent);
+    background: color-mix(in srgb, var(--color-bg-raised) 97%, transparent);
     -webkit-backdrop-filter: saturate(1.6) blur(14px);
     backdrop-filter: saturate(1.6) blur(14px);
   }
@@ -2728,4 +2746,23 @@ button,
 /* The exam's top bar too. */
 .st-bar {
   padding-top: env(safe-area-inset-top);
+}
+
+/* Phone margins: room from the screen's rounded edges, like an iOS app (about 22px). */
+@media (max-width: 699px) {
+  .st-wrap {
+    padding-inline: max(1.375rem, env(safe-area-inset-left)) max(1.375rem, env(safe-area-inset-right));
+  }
+  .ls-card__in {
+    padding-inline: 1.375rem;
+  }
+  .ls-top,
+  .ls-bottom {
+    padding-inline: max(1.125rem, env(safe-area-inset-left)) max(1.125rem, env(safe-area-inset-right));
+  }
+  .lm {
+    margin-inline: -1.375rem;
+    padding-inline: 1.375rem;
+    scroll-padding-inline: 1.375rem;
+  }
 }

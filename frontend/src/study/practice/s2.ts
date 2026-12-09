@@ -33,7 +33,7 @@ o:[["No tumba el stream: el valor que no encaja se recoge en _rescued_data","Cor
 ["El stream falla siempre con un error de cast","Con la columna de rescate habilitada los desajustes de tipo no lanzan error; solo el JSON corrupto sí."],
 ["Auto Loader cambia el tipo de id a STRING en el esquema","En rescue el esquema no evoluciona."],
 ["La fila se descarta sin dejar rastro","Se rescata, no se descarta."]]}],
-e:{code:`# Free Edition (serverless). Pega y ejecuta por bloques.
+e:{code:`# Free Edition (serverless). CELDA 1: pega hasta la marca de CELDA 2.
 spark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.dp_lab")
 base = "/Volumes/workspace/default/dp_lab/al"
 dbutils.fs.rm(base, True)
@@ -57,20 +57,20 @@ run("rescue"); run("addNewColumns")
 
 # 2) Llega un fichero con un campo nuevo
 dbutils.fs.put(base + "/in/b.json", '{"id":2,"name":"luis","email":"l@x.com"}', True)
-
-# 3) PREDICE: que hace cada modo?
 run("rescue")
-try:
-    run("addNewColumns")
-except Exception as e:
-    print("FALLO:", type(e).__name__, str(e)[:300])
-run("addNewColumns")   # reinicio
 
+# ---------- CELDA 2 (nueva celda) ----------
+# 3) PREDICE: ¿qué hace addNewColumns con el campo nuevo?
+run("addNewColumns")
+
+# ---------- CELDA 3 (nueva celda) ----------
+# 4) Reinicio: la misma llamada otra vez
+run("addNewColumns")
 spark.table("workspace.default.al_rescue").show(truncate=False)
 spark.table("workspace.default.al_addNewColumns").show(truncate=False)`,
 steps:["Antes de ejecutar el paso 3, escribe qué columnas esperas en cada tabla y si algún modo falla.",
-"Ejecuta todo. Mira `al_rescue` (columna `_rescued_data` con el email, sin columna nueva) y `al_addNewColumns` (columna `email` nueva). Lee el mensaje impreso tras `FALLO:`: ¿falló la primera ejecución de `addNewColumns` y con qué excepción? ¿Y la segunda?",
-"Rómpelo con `failOnNewColumns`: en una celda nueva ejecuta `dbutils.fs.rm(base + \"/in/b.json\")`, luego `run(\"failOnNewColumns\")` (primera carga solo con a.json), vuelve a crear b.json con `dbutils.fs.put(base + \"/in/b.json\", '{\"id\":2,\"name\":\"luis\",\"email\":\"l@x.com\"}', True)` y ejecuta otra vez `run(\"failOnNewColumns\")`: falla. Reinicia sin tocar nada: sigue fallando. Ahora borra b.json con `dbutils.fs.rm` y reinicia: arranca.",
+"Ejecuta la CELDA 1 y luego la CELDA 2. La CELDA 2 falla a propósito con `UNKNOWN_FIELD_EXCEPTION.NEW_FIELDS_IN_RECORD_WITH_FILE_PATH`: Auto Loader ya ha guardado el esquema con `email`, pero detiene el stream. Ejecuta la CELDA 3 (el mismo `run` otra vez): ahora funciona. Compara: `al_addNewColumns` tiene la columna `email` nueva y `al_rescue` no tiene columna nueva, el email queda dentro de `_rescued_data`.",
+"Rómpelo con `failOnNewColumns`: en una celda nueva ejecuta `dbutils.fs.rm(base + \"/in/b.json\")`, luego `run(\"failOnNewColumns\")` (primera carga solo con a.json), vuelve a crear b.json con `dbutils.fs.put(base + \"/in/b.json\", '{\"id\":2,\"name\":\"luis\",\"email\":\"l@x.com\"}', True)` y ejecuta otra vez `run(\"failOnNewColumns\")`: falla. Reinicia sin tocar nada: sigue fallando, a diferencia de `addNewColumns`. Según la documentación solo vuelve a arrancar si actualizas el esquema o quitas el fichero que lo rompe.",
 "Prueba un tipo incorrecto: escribe `c.json` en `base + \"/in\"` con `{\"id\":\"12x\",\"name\":\"eva\"}` y ejecuta `run(\"rescue\")`. Consulta `spark.table(\"workspace.default.al_rescue\").show(truncate=False)`: `id` sale NULL y el valor original queda en `_rescued_data`.",
 "En serverless el trigger es `availableNow` (no hay `processingTime`). File notification no se prueba en este experimento.",
 "Limpia (celda `%sql` o `spark.sql(...)`): `DROP TABLE` de `workspace.default.al_rescue`, `al_addNewColumns` y `al_failOnNewColumns` (una a una) y `DROP VOLUME workspace.default.dp_lab` (borra también ficheros y checkpoints)."]}},
@@ -197,17 +197,20 @@ o:[["Falla: la federación es de solo lectura","Correcta. La documentación indi
 ["Funciona y escribe en la base remota","Las consultas federadas son solo lectura."],
 ["Se escribe en una copia local en Delta","Federation no mantiene copias."],
 ["Funciona si tienes USE CONNECTION","Ese privilegio no habilita escritura."]]}],
-e:{code:`-- Free Edition: Clean Rooms NO esta soportado. Federation y OpenSharing: NO verificado para Free Edition,
--- prueba y anota que te deja hacer.
+e:{code:`-- Free Edition (probado): se crean shares y se les añaden tablas y vistas, pero no destinatarios.
+-- Clean Rooms no está soportado y Federation necesita una base externa.
 CREATE TABLE IF NOT EXISTS workspace.default.share_demo AS SELECT 1 AS id, 'a' AS v;
 CREATE SHARE IF NOT EXISTS dp_share;
-ALTER SHARE dp_share ADD TABLE workspace.default.share_demo;
+ALTER SHARE dp_share ADD TABLE workspace.default.share_demo;   -- 1) PREDICE: ¿funciona?
+GRANT USE CATALOG ON CATALOG workspace TO \`account users\`;
+GRANT USE SCHEMA ON SCHEMA workspace.default TO \`account users\`;
+ALTER SHARE dp_share ADD TABLE workspace.default.share_demo;   -- 2) y ahora
 SHOW ALL IN SHARE dp_share;
-CREATE RECIPIENT IF NOT EXISTS dp_recipient;
-DESCRIBE RECIPIENT dp_recipient;`,
-steps:["Clean Rooms no está soportado en Free Edition y Lakehouse Federation no se puede probar sin una base externa accesible; este experimento solo prueba OpenSharing. Para OpenSharing no hay confirmación documentada en Free Edition: ejecuta el bloque en un notebook SQL (o en el SQL editor), sentencia a sentencia, y anota cada error.",
-"Predice antes: ¿qué sentencia fallará primero (`CREATE SHARE`, `ALTER SHARE ... ADD TABLE` o `CREATE RECIPIENT`)? Si todo funciona, anota que Free Edition permite crear shares y destinatarios.",
-"Si funciona, ejecuta `DESCRIBE RECIPIENT dp_recipient` y mira las columnas del resultado (para un destinatario abierto hay un enlace de activación para descargar su credencial). Compáralo con lo que necesitaría un destinatario D2D: `CREATE RECIPIENT r USING ID '<sharing identifier>'` (no puedes ejecutarlo sin un sharing identifier real).",
-"Rómpelo: `CREATE OR REPLACE TEMP VIEW v_tmp AS SELECT 1 AS id;` y luego `ALTER SHARE dp_share ADD VIEW v_tmp;`. Debe fallar porque una vista temporal no es un objeto del catálogo: lee el mensaje.",
-"Limpia: `DROP RECIPIENT IF EXISTS dp_recipient`, `DROP SHARE IF EXISTS dp_share`, `DROP TABLE IF EXISTS workspace.default.share_demo` (la vista temporal desaparece con la sesión)."]}},
+CREATE RECIPIENT IF NOT EXISTS dp_recipient;                    -- 3) PREDICE`,
+steps:["Ejecuta sentencia a sentencia (SQL editor, o selecciona cada una en una celda `%sql`). Clean Rooms no está soportado en Free Edition y Lakehouse Federation necesita una base externa, así que aquí solo se prueba OpenSharing.",
+"Paso 1: el primer `ALTER SHARE ... ADD TABLE` falla con `PERMISSION_DENIED: ... please grant yourself USE_CATALOG / USE_SCHEMA privileges`. Para compartir una tabla, el dueño del share necesita `USE CATALOG` y `USE SCHEMA` concedidos de forma explícita; en Free Edition solo los tienes por un grupo interno del workspace (míralo con `SHOW GRANTS ON CATALOG workspace`).",
+"Paso 2: tras los dos `GRANT` el mismo `ALTER SHARE` funciona. En `SHOW ALL IN SHARE` mira las columnas `type` (TABLE), `history_sharing` (ENABLED por defecto en tablas: el destinatario puede usar time travel) y `cdf_shared`.",
+"Paso 3: `CREATE RECIPIENT` falla con `External Delta Sharing is not enabled on the metastore`. En Free Edition no puedes crear destinatarios; en un workspace de empresa lo habilita el admin del metastore. Para el examen: un destinatario abierto recibe un enlace de activación con su credencial, y uno Databricks-to-Databricks se crea con `CREATE RECIPIENT r USING ID '<sharing identifier>'`.",
+"Rómpelo: ejecuta `CREATE OR REPLACE TEMP VIEW v_tmp AS SELECT 1 AS id` y luego `ALTER SHARE dp_share ADD VIEW v_tmp`: falla con `TABLE_DOES_NOT_EXIST`, porque una vista temporal no está en el catálogo. Con una vista normal (`CREATE VIEW workspace.default.v_share AS SELECT * FROM workspace.default.share_demo`) sí funciona, y avisa de que las vistas compartidas solo admiten parte de las funciones.",
+"Limpia: `DROP SHARE IF EXISTS dp_share`, `DROP VIEW IF EXISTS workspace.default.v_share` y `DROP TABLE IF EXISTS workspace.default.share_demo`."]}},
 };

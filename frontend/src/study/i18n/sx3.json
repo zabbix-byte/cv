@@ -1106,5 +1106,9 @@
  "El job se ejecuta con la identidad de Run as. Lo recomendable es un service principal con acceso solo a los datos que necesita.": {
   "en": "The job runs with the identity of Run as. The recommended option is a service principal with access only to the data it needs.",
   "ro": "Jobul rulează cu identitatea din Run as. Recomandat este un service principal cu acces doar la datele de care are nevoie."
+ },
+ "Sintaxis: dentro de `CREATE TABLE` solo se declaran `PRIMARY KEY` y `FOREIGN KEY` (y `NOT NULL` en la columna). Un `CHECK` se añade después con `ALTER TABLE t ADD CONSTRAINT nombre CHECK (expr)`: si lo pones en el `CREATE TABLE`, falla con `ONLY_PRIMARY_KEY_AND_FOREIGN_KEY_CONSTRAINTS_SUPPORTED`. Al añadirlo, las filas existentes deben cumplirlo.": {
+  "en": "Syntax: inside `CREATE TABLE` you only declare `PRIMARY KEY` and `FOREIGN KEY` (and `NOT NULL` on the column). A `CHECK` is added afterwards with `ALTER TABLE t ADD CONSTRAINT name CHECK (expr)`: if you put it in the `CREATE TABLE`, it fails with `ONLY_PRIMARY_KEY_AND_FOREIGN_KEY_CONSTRAINTS_SUPPORTED`. When you add it, the existing rows must satisfy it.",
+  "ro": "Sintaxă: în `CREATE TABLE` se declară doar `PRIMARY KEY` și `FOREIGN KEY` (și `NOT NULL` pe coloană). Un `CHECK` se adaugă după aceea cu `ALTER TABLE t ADD CONSTRAINT nume CHECK (expr)`: dacă îl pui în `CREATE TABLE`, eșuează cu `ONLY_PRIMARY_KEY_AND_FOREIGN_KEY_CONSTRAINTS_SUPPORTED`. Când îl adaugi, rândurile existente trebuie să îl respecte."
  }
 }

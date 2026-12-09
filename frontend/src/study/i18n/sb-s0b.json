@@ -899,10 +899,6 @@
   "en": "Change `dp.expect` to `dp.expect_or_fail`, add `p2.json` with `{\"id\":null,\"amount\":3}` to the volume and run: the update should fail. Read the error in the event log.",
   "ro": "Schimbă `dp.expect` în `dp.expect_or_fail`, adaugă `p2.json` cu `{\"id\":null,\"amount\":3}` în volum și rulează: update-ul trebuie să eșueze. Citește eroarea în event log."
  },
- "Cambia `id_presente` a `dp.expect_or_drop` y vuelve a ejecutar: ahora `p2.json` se procesa y su fila con id nulo se descarta sin fallar. Compara con el comportamiento warn del paso 2.": {
-  "en": "Change `id_presente` to `dp.expect_or_drop` and run again: now `p2.json` is processed and its row with a null id is dropped without failing. Compare with the warn behaviour from step 2.",
-  "ro": "Schimbă `id_presente` în `dp.expect_or_drop` și rulează din nou: acum `p2.json` este procesat, iar rândul lui cu id nul este eliminat fără eșec. Compară cu comportamentul warn de la pasul 2."
- },
  "Borra `p1.json` del volumen y lanza un Full refresh (Run pipeline con opciones): bronze se vacía y se reprocesa solo lo que queda en la fuente, así que las filas de `p1.json` desaparecen del destino. Ese es el riesgo del full refresh.": {
   "en": "Delete `p1.json` from the volume and launch a Full refresh (Run pipeline with options): bronze is emptied and only what remains in the source is reprocessed, so the rows of `p1.json` disappear from the target. That is the risk of full refresh.",
   "ro": "Șterge `p1.json` din volum și lansează un Full refresh (Run pipeline with options): bronze este golit și se reprocesează doar ce a rămas în sursă, deci rândurile din `p1.json` dispar din destinație. Acesta este riscul full refresh."
@@ -2182,5 +2178,9 @@
  "El job espera para siempre porque el timeout solo avisa y no detiene la tarea": {
   "en": "The job waits forever because the timeout only warns and does not stop the task",
   "ro": "Jobul așteaptă la nesfârșit pentru că timeout-ul doar avertizează și nu oprește task-ul"
+ },
+ "Cambia `id_presente` a `dp.expect_or_drop` y vuelve a ejecutar: ahora `p2.json` se procesa y su fila con id nulo se descarta sin fallar. Compara con el comportamiento warn del paso 2. La fila con id nulo de `p1.json` (amount 7) sigue en silver: una streaming table no reprocesa lo que ya leyó.": {
+  "en": "Change `id_presente` to `dp.expect_or_drop` and run again: now `p2.json` is processed and its row with a null id is dropped without failing. Compare with the warn behaviour from step 2. The row with a null id from `p1.json` (amount 7) is still in silver: a streaming table does not reprocess what it already read.",
+  "ro": "Schimbă `id_presente` în `dp.expect_or_drop` și rulează din nou: acum `p2.json` este procesat, iar rândul lui cu id nul este eliminat fără eșec. Compară cu comportamentul warn de la pasul 2. Rândul cu id nul din `p1.json` (amount 7) rămâne în silver: un streaming table nu reprocesează ce a citit deja."
  }
 }

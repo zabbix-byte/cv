@@ -502,7 +502,7 @@ def gold_total():
             "Ejecuta la celda A para crear `p1.json`. Crea un pipeline con el archivo de abajo (catálogo `workspace`, esquema `default`) y pulsa Run. Mira el grafo: bronze, silver y gold.",
             "Consulta `silver_pedidos`: debe tener 2 filas (id 1 e id nulo); la fila con `amount` -5 se descartó. En el detalle del dataset verás los fallos de `id_presente` (warn) y los descartes de `importe_positivo`. `gold_total` vale 17.",
             "Cambia `dp.expect` por `dp.expect_or_fail`, añade `p2.json` con `{\"id\":null,\"amount\":3}` al volumen y ejecuta: el update debe fallar. Lee el error en el event log.",
-            "Cambia `id_presente` a `dp.expect_or_drop` y vuelve a ejecutar: ahora `p2.json` se procesa y su fila con id nulo se descarta sin fallar. Compara con el comportamiento warn del paso 2.",
+            "Cambia `id_presente` a `dp.expect_or_drop` y vuelve a ejecutar: ahora `p2.json` se procesa y su fila con id nulo se descarta sin fallar. Compara con el comportamiento warn del paso 2. La fila con id nulo de `p1.json` (amount 7) sigue en silver: una streaming table no reprocesa lo que ya leyó.",
             "Borra `p1.json` del volumen y lanza un Full refresh (Run pipeline con opciones): bronze se vacía y se reprocesa solo lo que queda en la fuente, así que las filas de `p1.json` desaparecen del destino. Ese es el riesgo del full refresh.",
           ],
         },

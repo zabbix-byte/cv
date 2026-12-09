@@ -343,8 +343,8 @@ function Home({ onStart }: { onStart: (mode: Mode, dom?: number) => void }) {
       </div>
 
       <p className="st-cta">
-        ¿Primero quieres estudiar? Tienes <a href="#estudiar-s1">apuntes por dominio</a>, con la sintaxis clave y las
-        trampas típicas, y un <a href="#plan">plan de 21 días</a>.
+        ¿Primero quieres estudiar? Tienes <a href="#estudiar-s0">apuntes por dominio</a>, con la sintaxis clave y las
+        trampas típicas, y un <a href="#plan">plan día a día hasta el examen</a>.
       </p>
 
       <section className="st-block" aria-labelledby="weights-title">
