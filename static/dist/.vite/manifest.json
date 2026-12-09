@@ -69,7 +69,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-D9PmH8PF.js",
+    "file": "assets/main-BVvYYVY2.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -85,7 +85,7 @@
       "src/islands/scroll-art.ts"
     ],
     "css": [
-      "assets/main-BzAo69K5.css"
+      "assets/main-DQD9WD1c.css"
     ]
   },
   "src/pages/home.ts": {
@@ -178,6 +178,18 @@
     "src": "src/study/i18n/s9.json",
     "isDynamicEntry": true
   },
+  "src/study/i18n/sb-s0a.json": {
+    "file": "assets/sb-s0a-m5bKAggK.js",
+    "name": "sb-s0a",
+    "src": "src/study/i18n/sb-s0a.json",
+    "isDynamicEntry": true
+  },
+  "src/study/i18n/sb-s0b.json": {
+    "file": "assets/sb-s0b-DUh53Fl4.js",
+    "name": "sb-s0b",
+    "src": "src/study/i18n/sb-s0b.json",
+    "isDynamicEntry": true
+  },
   "src/study/i18n/sb-s1a.json": {
     "file": "assets/sb-s1a-BS8xLtSG.js",
     "name": "sb-s1a",
@@ -251,7 +263,7 @@
     "isDynamicEntry": true
   },
   "src/study/main.tsx": {
-    "file": "assets/study-D3trM0oo.js",
+    "file": "assets/study-Dn9wxuhx.js",
     "name": "study",
     "src": "src/study/main.tsx",
     "isEntry": true,
@@ -269,6 +281,8 @@
       "src/study/i18n/s7.json",
       "src/study/i18n/s8.json",
       "src/study/i18n/s9.json",
+      "src/study/i18n/sb-s0a.json",
+      "src/study/i18n/sb-s0b.json",
       "src/study/i18n/sb-s1a.json",
       "src/study/i18n/sb-s1b.json",
       "src/study/i18n/sb-s2.json",

@@ -74,7 +74,7 @@ export const BADGES: Badge[] = [
   { id: "boss1", name: "Boss down", desc: "Superas tu primer jefe de dominio.", won: (g) => Object.values(g.boss).some((p) => p >= 70) },
   { id: "boss3", name: "Triple threat", desc: "3 jefes superados.", won: (g) => Object.values(g.boss).filter((p) => p >= 70).length >= 3 },
   { id: "perfect", name: "Zero skew", desc: "Un jefe al 100%.", won: (g) => Object.values(g.boss).some((p) => p >= 100) },
-  { id: "allboss", name: "Certified (almost)", desc: "Los 9 jefes superados.", won: (g) => Object.values(g.boss).filter((p) => p >= 70).length >= 9 },
+  { id: "allboss", name: "Certified (almost)", desc: "Los 9 jefes superados.", won: (g) => Object.entries(g.boss).filter(([d, p]) => d !== "0" && p >= 70).length >= 9 },
   { id: "days3", name: "Consistent", desc: "3 días seguidos estudiando.", won: (g) => g.days >= 3 },
   { id: "days7", name: "Scheduled job", desc: "7 días seguidos estudiando.", won: (g) => g.days >= 7 },
   { id: "half", name: "Halfway lakehouse", desc: "La mitad de todo acertado.", won: (g, c) => wonShare(g, c) >= 0.5 },

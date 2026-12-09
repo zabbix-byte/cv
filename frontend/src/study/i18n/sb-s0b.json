@@ -1,0 +1,2186 @@
+{
+ "Correcta. El checkpoint es lo único que recuerda lo ya procesado; sin él la consulta empieza de cero y, con un sink append, vuelve a escribir datos ya presentes.": {
+  "en": "Correct. The checkpoint is the only thing that remembers what was already processed; without it the query starts from scratch and, with an append sink, writes data that is already there again.",
+  "ro": "Corect. Checkpoint-ul este singurul care ține minte ce a fost deja procesat; fără el interogarea pornește de la zero și, cu un sink append, scrie din nou date care există deja."
+ },
+ "El log de la tabla destino no guarda los offsets de la fuente; el progreso vive en el checkpoint.": {
+  "en": "The target table's log does not store the source offsets; progress lives in the checkpoint.",
+  "ro": "Log-ul tabelei destinație nu păstrează offset-urile sursei; progresul se află în checkpoint."
+ },
+ "Una carpeta de checkpoint nueva o vacía es válida: Spark la crea y arranca un stream nuevo, no falla.": {
+  "en": "A new or empty checkpoint folder is valid: Spark creates it and starts a new stream, it does not fail.",
+  "ro": "Un folder de checkpoint nou sau gol este valid: Spark îl creează și pornește un stream nou, nu eșuează."
+ },
+ "Eso ocurriría solo con una opción explícita de offset inicial; por defecto se lee desde el principio de la fuente.": {
+  "en": "That would only happen with an explicit starting offset option; by default it reads from the beginning of the source.",
+  "ro": "Asta s-ar întâmpla doar cu o opțiune explicită de offset inițial; implicit se citește de la începutul sursei."
+ },
+ "Streaming: borrar el checkpoint reprocesa todo": {
+  "en": "Streaming: deleting the checkpoint reprocesses everything",
+  "ro": "Streaming: ștergerea checkpoint-ului reprocesează tot"
+ },
+ "Correcta. Procesa todo lo disponible y detiene la consulta; el job programado cada hora da la cadencia y serverless solo admite AvailableNow y Once.": {
+  "en": "Correct. It processes everything available and stops the query; the job scheduled every hour provides the cadence, and serverless only supports AvailableNow and Once.",
+  "ro": "Corect. Procesează tot ce este disponibil și oprește interogarea; job-ul programat din oră în oră dă cadența, iar serverless acceptă doar AvailableNow și Once."
+ },
+ "La consulta se queda viva esperando el siguiente intervalo (se factura la computación) y serverless no admite processingTime.": {
+  "en": "The query stays alive waiting for the next interval (compute is billed) and serverless does not support processingTime.",
+  "ro": "Interogarea rămâne activă așteptând următorul interval (se facturează compute-ul), iar serverless nu acceptă processingTime."
+ },
+ "Continuous es un modo experimental de baja latencia que no recomienda Databricks; mantiene la consulta siempre activa.": {
+  "en": "Continuous is an experimental low-latency mode that Databricks does not recommend; it keeps the query always active.",
+  "ro": "Continuous este un mod experimental cu latență mică pe care Databricks nu îl recomandă; ține interogarea mereu activă."
+ },
+ "Streaming: availableNow para carga incremental programada": {
+  "en": "Streaming: availableNow for scheduled incremental loads",
+  "ro": "Streaming: availableNow pentru încărcare incrementală programată"
+ },
+ "Correcta. Sin watermark un resultado agregado nunca es definitivo, así que append no es válido; con una agregación simple se usa complete o update.": {
+  "en": "Correct. Without a watermark an aggregated result is never final, so append is not valid; with a simple aggregation you use complete or update.",
+  "ro": "Corect. Fără watermark, un rezultat agregat nu este niciodată final, deci append nu este valid; cu o agregare simplă se folosește complete sau update."
+ },
+ "Eso exigiría que las filas fueran finales; el conteo por tienda cambia con cada lote, por eso Spark lo rechaza.": {
+  "en": "That would require the rows to be final; the count per store changes with every batch, which is why Spark rejects it.",
+  "ro": "Asta ar cere ca rândurile să fie finale; numărătoarea pe magazin se schimbă la fiecare batch, de aceea Spark o respinge."
+ },
+ "Spark no cambia el modo por su cuenta: valida el modo pedido y lanza un error.": {
+  "en": "Spark does not change the mode on its own: it validates the requested mode and raises an error.",
+  "ro": "Spark nu schimbă modul de unul singur: validează modul cerut și aruncă o eroare."
+ },
+ "toTable admite agregaciones; el problema es el output mode, no el método de escritura.": {
+  "en": "toTable supports aggregations; the problem is the output mode, not the write method.",
+  "ro": "toTable acceptă agregări; problema este output mode-ul, nu metoda de scriere."
+ },
+ "Streaming: append con agregación exige watermark": {
+  "en": "Streaming: append with aggregation requires a watermark",
+  "ro": "Streaming: append cu agregare cere watermark"
+ },
+ "Correcta. Ignora los commits que modifican o borran filas y procesa solo los appends; Databricks lo recomienda para cargas nuevas.": {
+  "en": "Correct. It ignores commits that modify or delete rows and processes only the appends; Databricks recommends it for new workloads.",
+  "ro": "Corect. Ignoră commit-urile care modifică sau șterg rânduri și procesează doar append-urile; Databricks îl recomandă pentru workload-uri noi."
+ },
+ "El change data feed entrega también los cambios (updates y deletes); no sirve para quedarse solo con los appends.": {
+  "en": "The change data feed also delivers the changes (updates and deletes); it is not useful for keeping only the appends.",
+  "ro": "Change data feed livrează și modificările (updates și deletes); nu e util pentru a păstra doar append-urile."
+ },
+ "El output mode actúa en la escritura; el fallo viene de que la fuente tiene commits que modifican datos.": {
+  "en": "The output mode acts on the write; the failure comes from the source having commits that modify data.",
+  "ro": "Output mode-ul acționează la scriere; eșecul vine de la faptul că sursa are commit-uri care modifică datele."
+ },
+ "Reprocesaría toda la fuente y duplicaría datos; el commit con cambios seguiría rompiendo el stream.": {
+  "en": "It would reprocess the whole source and duplicate data; the commit with changes would still break the stream.",
+  "ro": "Ar reprocesa toată sursa și ar duplica datele; commit-ul cu modificări ar continua să strice stream-ul."
+ },
+ "Streaming: skipChangeCommits ante updates en la fuente": {
+  "en": "Streaming: skipChangeCommits for updates in the source",
+  "ro": "Streaming: skipChangeCommits pentru updates în sursă"
+ },
+ "Correcta. El lado estático es una tabla Delta que se vuelve a leer en cada micro-lote; la unión es sin estado y no necesita watermark.": {
+  "en": "Correct. The static side is a Delta table that is read again in each micro-batch; the join is stateless and needs no watermark.",
+  "ro": "Corect. Partea statică este o tabelă Delta care se recitește la fiecare micro-batch; join-ul nu are stare și nu necesită watermark."
+ },
+ "Para una tabla Delta estática se usa la versión más reciente en cada micro-lote, sin borrar el checkpoint.": {
+  "en": "For a static Delta table the latest version is used in each micro-batch, without deleting the checkpoint.",
+  "ro": "Pentru o tabelă Delta statică se folosește cea mai recentă versiune la fiecare micro-batch, fără a șterge checkpoint-ul."
+ },
+ "Eso describe un stream-stream join; en stream-static el lado estático es una lectura normal.": {
+  "en": "That describes a stream-stream join; in stream-static the static side is a normal read.",
+  "ro": "Aceasta descrie un stream-stream join; în stream-static partea statică este o citire normală."
+ },
+ "Los eventos ya procesados no se reemiten; solo las filas nuevas del stream disparan la unión.": {
+  "en": "Events that were already processed are not re-emitted; only new rows from the stream trigger the join.",
+  "ro": "Evenimentele deja procesate nu se reemit; doar rândurile noi din stream declanșează join-ul."
+ },
+ "Streaming: stream-static join con tabla Delta": {
+  "en": "Streaming: stream-static join with a Delta table",
+  "ro": "Streaming: stream-static join cu tabelă Delta"
+ },
+ "Correcta. Fuente reproducible, checkpoint y sink Delta transaccional dan exactly-once: un lote sin commit no deja datos visibles y se repite.": {
+  "en": "Correct. A replayable source, a checkpoint and a transactional Delta sink give exactly-once: a batch without a commit leaves no visible data and is repeated.",
+  "ro": "Corect. O sursă reluabilă, un checkpoint și un sink Delta tranzacțional oferă exactly-once: un batch fără commit nu lasă date vizibile și se repetă."
+ },
+ "Delta no deduplica filas por sí solo; las duplicaciones se evitan por el commit atómico y el checkpoint.": {
+  "en": "Delta does not deduplicate rows on its own; duplicates are avoided by the atomic commit and the checkpoint.",
+  "ro": "Delta nu deduplică rândurile singur; duplicatele se evită prin commit-ul atomic și checkpoint."
+ },
+ "La memoria del driver se pierde al matar el job; el estado de progreso es el checkpoint.": {
+  "en": "Driver memory is lost when the job is killed; the progress state is the checkpoint.",
+  "ro": "Memoria driver-ului se pierde când job-ul este oprit; starea progresului este checkpoint-ul."
+ },
+ "Un trigger solo decide cuándo se ejecutan los lotes; no deduplica nada.": {
+  "en": "A trigger only decides when the batches run; it does not deduplicate anything.",
+  "ro": "Un trigger decide doar când rulează batch-urile; nu deduplică nimic."
+ },
+ "Streaming: exactly-once con checkpoint y Delta": {
+  "en": "Streaming: exactly-once with checkpoint and Delta",
+  "ro": "Streaming: exactly-once cu checkpoint și Delta"
+ },
+ "Correcta. Bronze guarda el dato tal como llega; silver limpia, valida, deduplica y conforma; gold agrega para negocio.": {
+  "en": "Correct. Bronze stores the data as it arrives; silver cleans, validates, deduplicates and conforms; gold aggregates for the business.",
+  "ro": "Corect. Bronze păstrează datele așa cum sosesc; silver curăță, validează, deduplică și conformează; gold agregă pentru business."
+ },
+ "Si bronze ya se transforma pierdes la copia fiel y no puedes reprocesar cuando cambian las reglas.": {
+  "en": "If bronze is already transformed you lose the faithful copy and cannot reprocess when the rules change.",
+  "ro": "Dacă bronze este deja transformat, pierzi copia fidelă și nu poți reprocesa când se schimbă regulile."
+ },
+ "Gold contiene agregados para consumo; limpiar tarde lo haría en cada tabla gold en vez de una vez.": {
+  "en": "Gold holds aggregates for consumption; cleaning late would do it in every gold table instead of once.",
+  "ro": "Gold conține agregate pentru consum; curățarea târzie ar face-o în fiecare tabelă gold în loc de o singură dată."
+ },
+ "Cada informe repetiría reglas y podría darse resultados distintos; la limpieza se centraliza en silver.": {
+  "en": "Each report would repeat rules and could give different results; cleaning is centralized in silver.",
+  "ro": "Fiecare raport ar repeta regulile și ar putea da rezultate diferite; curățarea se centralizează în silver."
+ },
+ "Medallion: la limpieza va en silver": {
+  "en": "Medallion: cleaning belongs in silver",
+  "ro": "Medallion: curățarea se face în silver"
+ },
+ "Correcta. La materialized view se refresca para reflejar el estado actual de la fuente (de forma incremental cuando puede); ideal para agregaciones.": {
+  "en": "Correct. The materialized view is refreshed to reflect the current state of the source (incrementally when it can); ideal for aggregations.",
+  "ro": "Corect. Materialized view se reîmprospătează pentru a reflecta starea curentă a sursei (incremental când poate); ideal pentru agregări."
+ },
+ "La streaming table espera fuente append-only y procesa cada fila una vez; las correcciones en silver romperían o no se verían.": {
+  "en": "The streaming table expects an append-only source and processes each row once; corrections in silver would break it or would not show up.",
+  "ro": "Streaming table așteaptă o sursă append-only și procesează fiecare rând o dată; corecțiile din silver ar strica fluxul sau nu s-ar vedea."
+ },
+ "Una vista temporal no guarda datos y solo existe dentro del pipeline; no sirve como tabla gold consultable.": {
+  "en": "A temporary view does not store data and only exists inside the pipeline; it does not work as a queryable gold table.",
+  "ro": "O view temporară nu stochează date și există doar în interiorul pipeline-ului; nu servește drept tabelă gold interogabilă."
+ },
+ "Ignoraría las correcciones en lugar de reflejarlas, justo lo contrario de lo pedido.": {
+  "en": "It would ignore the corrections instead of reflecting them, exactly the opposite of what was asked.",
+  "ro": "Ar ignora corecțiile în loc să le reflecte, exact opusul a ceea ce s-a cerut."
+ },
+ "Pipelines: materialized view para gold": {
+  "en": "Pipelines: materialized view for gold",
+  "ro": "Pipelines: materialized view pentru gold"
+ },
+ "Correcta. La fila con id nulo se descarta (DROP ROW); la de amount negativo solo avisa (warn por defecto): se escribe y se cuenta como fallo.": {
+  "en": "Correct. The row with a null id is dropped (DROP ROW); the one with a negative amount only warns (warn by default): it is written and counted as a failure.",
+  "ro": "Corect. Rândul cu id nul este eliminat (DROP ROW); cel cu amount negativ doar avertizează (warn implicit): se scrie și se numără ca eșec."
+ },
+ "valid_id tiene ON VIOLATION DROP ROW, así que la fila con order_id nulo no llega a la tabla.": {
+  "en": "valid_id has ON VIOLATION DROP ROW, so the row with a null order_id does not reach the table.",
+  "ro": "valid_id are ON VIOLATION DROP ROW, deci rândul cu order_id nul nu ajunge în tabelă."
+ },
+ "Solo se descarta con ON VIOLATION DROP ROW; positive_amount es warn y la fila se escribe.": {
+  "en": "It is only dropped with ON VIOLATION DROP ROW; positive_amount is warn and the row is written.",
+  "ro": "Se elimină doar cu ON VIOLATION DROP ROW; positive_amount este warn și rândul se scrie."
+ },
+ "DROP ROW descarta las filas que NO cumplen la condición, y la de order_id nulo es la que no la cumple.": {
+  "en": "DROP ROW drops the rows that do NOT meet the condition, and the one with a null order_id is the one that does not meet it.",
+  "ro": "DROP ROW elimină rândurile care NU îndeplinesc condiția, iar cel cu order_id nul este cel care nu o îndeplinește."
+ },
+ "Expectations: warn frente a drop": {
+  "en": "Expectations: warn versus drop",
+  "ro": "Expectations: warn față de drop"
+ },
+ "Correcta. FAIL UPDATE hace que un registro inválido impida que la actualización termine y se revierte la transacción de la tabla.": {
+  "en": "Correct. FAIL UPDATE means an invalid record prevents the update from finishing and the table transaction is rolled back.",
+  "ro": "Corect. FAIL UPDATE face ca o înregistrare invalidă să împiedice finalizarea actualizării și tranzacția tabelei este anulată."
+ },
+ "DROP ROW sigue adelante y solo descarta las filas inválidas; la actualización no se detiene.": {
+  "en": "DROP ROW moves on and only drops the invalid rows; the update does not stop.",
+  "ro": "DROP ROW merge mai departe și elimină doar rândurile invalide; actualizarea nu se oprește."
+ },
+ "Sin cláusula es warn: las filas inválidas se escriben y solo se cuentan en las métricas.": {
+  "en": "Without a clause it is warn: invalid rows are written and only counted in the metrics.",
+  "ro": "Fără clauză este warn: rândurile invalide se scriu și doar se numără în metrici."
+ },
+ "Esa sintaxis no existe; la acción de fallo se escribe FAIL UPDATE.": {
+  "en": "That syntax does not exist; the failure action is written FAIL UPDATE.",
+  "ro": "Această sintaxă nu există; acțiunea de eșec se scrie FAIL UPDATE."
+ },
+ "Expectations: FAIL UPDATE detiene la actualización": {
+  "en": "Expectations: FAIL UPDATE stops the update",
+  "ro": "Expectations: FAIL UPDATE oprește actualizarea"
+ },
+ "Correcta. Full refresh borra los datos de la streaming table y sus checkpoints y reprocesa desde la fuente; lo que ya expiró en Kafka no se recupera.": {
+  "en": "Correct. Full refresh deletes the streaming table's data and its checkpoints and reprocesses from the source; what already expired in Kafka is not recovered.",
+  "ro": "Corect. Full refresh șterge datele streaming table și checkpoint-urile ei și reprocesează din sursă; ce a expirat deja în Kafka nu se recuperează."
+ },
+ "El full refresh vacía la tabla además de reiniciar el checkpoint, así que no hay duplicados, sino pérdida.": {
+  "en": "Full refresh empties the table as well as resetting the checkpoint, so there are no duplicates, just loss.",
+  "ro": "Full refresh golește tabela pe lângă resetarea checkpoint-ului, deci nu apar duplicate, ci pierdere."
+ },
+ "Eso es el refresh normal; el full refresh reprocesa todo lo que la fuente aún tenga.": {
+  "en": "That is the normal refresh; full refresh reprocesses everything the source still has.",
+  "ro": "Acesta este refresh-ul normal; full refresh reprocesează tot ce mai are sursa."
+ },
+ "El full refresh es un tipo de actualización; no cambia el modo triggered o continuous.": {
+  "en": "Full refresh is a type of update; it does not change the triggered or continuous mode.",
+  "ro": "Full refresh este un tip de actualizare; nu schimbă modul triggered sau continuous."
+ },
+ "Pipelines: full refresh y retención de la fuente": {
+  "en": "Pipelines: full refresh and source retention",
+  "ro": "Pipelines: full refresh și retenția sursei"
+ },
+ "Correcta. SCD tipo 2 conserva las versiones anteriores de cada clave y marca su periodo de validez; el tipo 1 solo guarda la última.": {
+  "en": "Correct. SCD type 2 keeps the previous versions of each key and marks their validity period; type 1 only keeps the latest.",
+  "ro": "Corect. SCD tip 2 păstrează versiunile anterioare ale fiecărei chei și marchează perioada lor de valabilitate; tipul 1 păstrează doar ultima."
+ },
+ "Eso es SCD tipo 1, que actualiza en el sitio.": {
+  "en": "That is SCD type 1, which updates in place.",
+  "ro": "Acesta este SCD tip 1, care actualizează pe loc."
+ },
+ "KEYS y SEQUENCE BY son obligatorias: identifican la fila y ordenan eventos fuera de orden.": {
+  "en": "KEYS and SEQUENCE BY are mandatory: they identify the row and order out-of-order events.",
+  "ro": "KEYS și SEQUENCE BY sunt obligatorii: identifică rândul și ordonează evenimentele sosite în altă ordine."
+ },
+ "AUTO CDC no borra por ausencia; los borrados llegan con una condición explícita como APPLY AS DELETE WHEN.": {
+  "en": "AUTO CDC does not delete by absence; deletes arrive with an explicit condition such as APPLY AS DELETE WHEN.",
+  "ro": "AUTO CDC nu șterge prin absență; ștergerile vin cu o condiție explicită precum APPLY AS DELETE WHEN."
+ },
+ "AUTO CDC: SCD tipo 2 conserva el histórico": {
+  "en": "AUTO CDC: SCD type 2 keeps the history",
+  "ro": "AUTO CDC: SCD tip 2 păstrează istoricul"
+ },
+ "Correcta. Para leer una tabla hace falta SELECT en ella más los permisos de uso en el esquema y el catálogo que la contienen.": {
+  "en": "Correct. To read a table you need SELECT on it plus usage privileges on the schema and catalog that contain it.",
+  "ro": "Corect. Pentru a citi o tabelă ai nevoie de SELECT pe ea plus privilegii de utilizare pe schema și catalogul care o conțin."
+ },
+ "Sin USE CATALOG y USE SCHEMA el grupo no puede llegar a la tabla, aunque tenga SELECT.": {
+  "en": "Without USE CATALOG and USE SCHEMA the group cannot reach the table, even with SELECT.",
+  "ro": "Fără USE CATALOG și USE SCHEMA grupul nu poate ajunge la tabelă, chiar dacă are SELECT."
+ },
+ "Concede mucho más de lo necesario (crear, modificar, etc. en todo el catálogo): rompe el mínimo privilegio.": {
+  "en": "It grants far more than needed (create, modify, etc. across the whole catalog): it breaks least privilege.",
+  "ro": "Acordă mult mai mult decât e necesar (creare, modificare etc. în tot catalogul): încalcă privilegiul minim."
+ },
+ "MODIFY permite insertar, actualizar y borrar; no sustituye a SELECT y faltaría USE SCHEMA.": {
+  "en": "MODIFY allows insert, update and delete; it does not replace SELECT and USE SCHEMA would be missing.",
+  "ro": "MODIFY permite insert, update și delete; nu înlocuiește SELECT și ar lipsi USE SCHEMA."
+ },
+ "Unity Catalog: permisos mínimos para leer una tabla": {
+  "en": "Unity Catalog: minimum permissions to read a table",
+  "ro": "Unity Catalog: permisiuni minime pentru a citi o tabelă"
+ },
+ "Correcta. En una tabla externa Unity Catalog gobierna solo los metadatos: el DROP no borra los ficheros, que hay que borrar a mano.": {
+  "en": "Correct. In an external table Unity Catalog governs only the metadata: DROP does not delete the files, which must be deleted by hand.",
+  "ro": "Corect. Într-o tabelă externă Unity Catalog guvernează doar metadatele: DROP nu șterge fișierele, care trebuie șterse manual."
+ },
+ "Eso no ocurre con las externas; la eliminación de ficheros la gestiona UC solo en las tablas gestionadas.": {
+  "en": "That does not happen with external tables; UC handles file deletion only for managed tables.",
+  "ro": "Asta nu se întâmplă la tabelele externe; UC gestionează ștergerea fișierelor doar pentru tabelele gestionate."
+ },
+ "Ese purgado afecta a los ficheros de las tablas gestionadas; en las externas los ficheros quedan hasta que los borres.": {
+  "en": "That purge affects the files of managed tables; for external ones the files stay until you delete them.",
+  "ro": "Acea purjare afectează fișierele tabelelor gestionate; la cele externe fișierele rămân până le ștergi."
+ },
+ "El DROP no migra nada a hive_metastore.": {
+  "en": "DROP does not migrate anything to hive_metastore.",
+  "ro": "DROP nu migrează nimic în hive_metastore."
+ },
+ "Unity Catalog: DROP de tabla externa deja los ficheros": {
+  "en": "Unity Catalog: DROP of an external table leaves the files",
+  "ro": "Unity Catalog: DROP pe o tabelă externă lasă fișierele"
+ },
+ "Correcta. Un permiso concedido en un contenedor se hereda por todos sus objetos hijos, también los creados después.": {
+  "en": "Correct. A privilege granted on a container is inherited by all its child objects, including those created later.",
+  "ro": "Corect. Un privilegiu acordat pe un container este moștenit de toate obiectele sale copil, inclusiv cele create ulterior."
+ },
+ "La herencia evita repetir el GRANT en cada tabla nueva.": {
+  "en": "Inheritance avoids repeating the GRANT on each new table.",
+  "ro": "Moștenirea evită repetarea GRANT pe fiecare tabelă nouă."
+ },
+ "No es una foto de las tablas existentes: cubre también las futuras.": {
+  "en": "It is not a snapshot of the existing tables: it also covers future ones.",
+  "ro": "Nu este o fotografie a tabelelor existente: acoperă și pe cele viitoare."
+ },
+ "Quién crea la tabla no condiciona el acceso heredado del esquema.": {
+  "en": "Who creates the table does not affect the access inherited from the schema.",
+  "ro": "Cine creează tabela nu influențează accesul moștenit de la schemă."
+ },
+ "Unity Catalog: herencia de privilegios del esquema": {
+  "en": "Unity Catalog: inheritance of schema privileges",
+  "ro": "Unity Catalog: moștenirea privilegiilor schemei"
+ },
+ "Correcta. La credencial da acceso al almacenamiento y la external location vincula una ruta con esa credencial; los permisos sobre ella gobiernan las tablas externas.": {
+  "en": "Correct. The credential gives access to the storage and the external location links a path to that credential; permissions on it govern the external tables.",
+  "ro": "Corect. Credențialul oferă acces la stocare, iar external location leagă o cale de acel credențial; permisiunile pe ea guvernează tabelele externe."
+ },
+ "Un managed volume usa el almacenamiento gestionado de UC; no registra una ruta existente.": {
+  "en": "A managed volume uses UC's managed storage; it does not register an existing path.",
+  "ro": "Un managed volume folosește stocarea gestionată de UC; nu înregistrează o cale existentă."
+ },
+ "Los montajes con dbutils.fs.mount son el enfoque antiguo y no los gobierna Unity Catalog.": {
+  "en": "Mounts with dbutils.fs.mount are the old approach and are not governed by Unity Catalog.",
+  "ro": "Mount-urile cu dbutils.fs.mount sunt abordarea veche și nu sunt guvernate de Unity Catalog."
+ },
+ "hive_metastore es el metastore heredado, sin el gobierno de Unity Catalog.": {
+  "en": "hive_metastore is the legacy metastore, without Unity Catalog governance.",
+  "ro": "hive_metastore este metastore-ul vechi, fără guvernanța Unity Catalog."
+ },
+ "Unity Catalog: storage credential y external location": {
+  "en": "Unity Catalog: storage credential and external location",
+  "ro": "Unity Catalog: storage credential și external location"
+ },
+ "Correcta. Unity Catalog es de nivel de cuenta: los grupos de cuenta se pueden usar en todos los workspaces asignados al metastore.": {
+  "en": "Correct. Unity Catalog works at the account level: account groups can be used in all workspaces assigned to the metastore.",
+  "ro": "Corect. Unity Catalog funcționează la nivel de cont: grupurile de cont pot fi folosite în toate workspace-urile atribuite metastore-ului."
+ },
+ "Los grupos locales de workspace son heredados, no se pueden usar para conceder privilegios de UC.": {
+  "en": "Local workspace groups are legacy; they cannot be used to grant UC privileges.",
+  "ro": "Grupurile locale de workspace sunt vechi; nu pot fi folosite pentru a acorda privilegii UC."
+ },
+ "Las ACL de tablas son del metastore heredado y no gobiernan catálogos de Unity Catalog.": {
+  "en": "Table ACLs belong to the legacy metastore and do not govern Unity Catalog catalogs.",
+  "ro": "ACL-urile pe tabele aparțin metastore-ului vechi și nu guvernează catalogurile Unity Catalog."
+ },
+ "Funcionaría pero obliga a repetir cada alta o baja en todos los permisos; los grupos centralizan la pertenencia.": {
+  "en": "It would work but forces you to repeat every join or leave across all the permissions; groups centralize membership.",
+  "ro": "Ar funcționa, dar te obligă să repeți fiecare intrare sau ieșire în toate permisiunile; grupurile centralizează apartenența."
+ },
+ "Unity Catalog: grupos a nivel de cuenta": {
+  "en": "Unity Catalog: account-level groups",
+  "ro": "Unity Catalog: grupuri la nivel de cont"
+ },
+ "Correcta. Los reintentos son una opción de cada tarea (máximo de reintentos e intervalo mínimo); por defecto no se reintenta.": {
+  "en": "Correct. Retries are a per-task option (maximum retries and minimum interval); by default nothing is retried.",
+  "ro": "Corect. Reîncercările sunt o opțiune a fiecărui task (număr maxim de reîncercări și interval minim); implicit nu se reîncearcă nimic."
+ },
+ "Las ejecuciones concurrentes permiten solapar runs del job; no reintentan una tarea.": {
+  "en": "Concurrent runs allow job runs to overlap; they do not retry a task.",
+  "ro": "Rulările concurente permit suprapunerea run-urilor job-ului; nu reîncearcă un task."
+ },
+ "El timeout marca la tarea como Timed Out si tarda demasiado; no la reejecuta por sí solo.": {
+  "en": "The timeout marks the task as Timed Out if it takes too long; it does not re-run it by itself.",
+  "ro": "Timeout-ul marchează task-ul ca Timed Out dacă durează prea mult; nu îl reexecută de unul singur."
+ },
+ "Una programación crea runs nuevos del job entero, no reintenta solo la tarea fallida.": {
+  "en": "A schedule creates new runs of the whole job, it does not retry only the failed task.",
+  "ro": "O programare creează run-uri noi ale întregului job, nu reîncearcă doar task-ul eșuat."
+ },
+ "Jobs: reintentos por tarea": {
+  "en": "Jobs: retries per task",
+  "ro": "Jobs: reîncercări per task"
+ },
+ "Correcta. La tarea se ejecuta cuando todas sus dependencias terminan, sea cual sea el resultado.": {
+  "en": "Correct. The task runs when all its dependencies finish, whatever the result.",
+  "ro": "Corect. Task-ul rulează când toate dependențele sale se termină, indiferent de rezultat."
+ },
+ "Es el valor por defecto: si la ingesta falla, la limpieza se marca como Upstream failed y no se ejecuta.": {
+  "en": "It is the default: if ingestion fails, cleanup is marked as Upstream failed and does not run.",
+  "ro": "Este valoarea implicită: dacă ingestia eșuează, curățarea este marcată Upstream failed și nu rulează."
+ },
+ "Solo se ejecuta si alguna dependencia falla; con una ingesta correcta, la limpieza quedaría excluida.": {
+  "en": "It only runs if some dependency fails; with a successful ingestion, cleanup would be excluded.",
+  "ro": "Rulează doar dacă o dependență eșuează; cu o ingestie reușită, curățarea ar fi exclusă."
+ },
+ "Exige que no haya fallado ninguna dependencia, así que tampoco se ejecuta si la ingesta falla.": {
+  "en": "It requires that no dependency has failed, so it does not run either if ingestion fails.",
+  "ro": "Cere ca nicio dependență să nu fi eșuat, deci nici ea nu rulează dacă ingestia eșuează."
+ },
+ "Jobs: Run if All done": {
+  "en": "Jobs: Run if All done",
+  "ro": "Jobs: Run if All done"
+ },
+ "Correcta. Repair run reejecuta solo las tareas fallidas y las que dependen de ellas, con la configuración actual del job.": {
+  "en": "Correct. Repair run re-executes only the failed tasks and those that depend on them, with the job's current configuration.",
+  "ro": "Corect. Repair run reexecută doar task-urile eșuate și pe cele care depind de ele, cu configurația curentă a job-ului."
+ },
+ "Run now repite también las tareas 1 a 3 que ya habían ido bien, con más coste y tiempo.": {
+  "en": "Run now also repeats tasks 1 to 3, which had already gone well, with more cost and time.",
+  "ro": "Run now repetă și task-urile 1 până la 3, care mersese bine, cu mai mult cost și timp."
+ },
+ "Funcionaría pero cambia la definición y crea un job nuevo; Repair run está pensado para esto.": {
+  "en": "It would work but changes the definition and creates a new job; Repair run is designed for this.",
+  "ro": "Ar funcționa, dar schimbă definiția și creează un job nou; Repair run este făcut pentru asta."
+ },
+ "Las tareas 5 y 6 quedarían sin ejecutar y el run seguiría sin completarse.": {
+  "en": "Tasks 5 and 6 would stay unexecuted and the run would still not complete.",
+  "ro": "Task-urile 5 și 6 ar rămâne neexecutate și run-ul tot nu s-ar finaliza."
+ },
+ "Jobs: Repair run": {
+  "en": "Jobs: Repair run",
+  "ro": "Jobs: Repair run"
+ },
+ "Correcta. El trigger de llegada de ficheros lanza el job cuando aparecen ficheros nuevos en una ubicación de Unity Catalog (volumen o external location).": {
+  "en": "Correct. The file arrival trigger launches the job when new files appear in a Unity Catalog location (volume or external location).",
+  "ro": "Corect. Trigger-ul de sosire a fișierelor lansează job-ul când apar fișiere noi într-o locație Unity Catalog (volum sau external location)."
+ },
+ "Continuous arranca otra ejecución en cuanto termina la anterior: el job está siempre en marcha.": {
+  "en": "Continuous starts another run as soon as the previous one ends: the job is always running.",
+  "ro": "Continuous pornește un alt run imediat ce se termină cel anterior: job-ul rulează mereu."
+ },
+ "Es un sondeo: lanza runs aunque no haya ficheros y lo que se pidió era evitarlo.": {
+  "en": "It is polling: it launches runs even when there are no files, and avoiding that was the requirement.",
+  "ro": "Este polling: lansează run-uri chiar și când nu există fișiere, iar cerința era să se evite asta."
+ },
+ "Reacciona a cambios de una tabla, no a la llegada de ficheros a un volumen.": {
+  "en": "It reacts to changes in a table, not to files arriving in a volume.",
+  "ro": "Reacționează la modificări ale unei tabele, nu la sosirea fișierelor într-un volum."
+ },
+ "Jobs: trigger de llegada de ficheros": {
+  "en": "Jobs: file arrival trigger",
+  "ro": "Jobs: trigger de sosire a fișierelor"
+ },
+ "Correcta. Los task values se referencian como {{tasks.<tarea>.values.<clave>}} en los parámetros de las tareas posteriores.": {
+  "en": "Correct. Task values are referenced as {{tasks.<task>.values.<key>}} in the parameters of later tasks.",
+  "ro": "Corect. Task values se referențiază ca {{tasks.<task>.values.<key>}} în parametrii task-urilor următoare."
+ },
+ "Los job parameters se definen a nivel de job antes del run; no recogen valores publicados por una tarea.": {
+  "en": "Job parameters are defined at job level before the run; they do not pick up values published by a task.",
+  "ro": "Job parameters se definesc la nivel de job înainte de run; nu preiau valori publicate de un task."
+ },
+ "Falta el segmento values en la referencia.": {
+  "en": "The values segment is missing from the reference.",
+  "ro": "Lipsește segmentul values din referință."
+ },
+ "No es una referencia válida: la forma es tasks (plural), nombre de tarea, values y clave.": {
+  "en": "It is not a valid reference: the form is tasks (plural), task name, values and key.",
+  "ro": "Nu este o referință validă: forma este tasks (plural), numele task-ului, values și cheia."
+ },
+ "Jobs: task values y referencias dinámicas": {
+  "en": "Jobs: task values and dynamic references",
+  "ro": "Jobs: task values și referințe dinamice"
+ },
+ "Correcta. bundle deploy sube el código y crea o actualiza en el workspace los recursos definidos en el bundle para ese target.": {
+  "en": "Correct. bundle deploy uploads the code and creates or updates in the workspace the resources defined in the bundle for that target.",
+  "ro": "Corect. bundle deploy încarcă codul și creează sau actualizează în workspace resursele definite în bundle pentru acel target."
+ },
+ "run ejecuta un recurso ya desplegado; no lo crea ni lo actualiza.": {
+  "en": "run executes an already deployed resource; it does not create or update it.",
+  "ro": "run execută o resursă deja desfășurată; nu o creează și nu o actualizează."
+ },
+ "sync solo copia ficheros al workspace; no crea ni actualiza jobs ni demás recursos.": {
+  "en": "sync only copies files to the workspace; it does not create or update jobs or other resources.",
+  "ro": "sync doar copiază fișiere în workspace; nu creează și nu actualizează joburi sau alte resurse."
+ },
+ "jobs create no lee el databricks.yml ni conoce el concepto de target.": {
+  "en": "jobs create does not read databricks.yml and has no concept of target.",
+  "ro": "jobs create nu citește databricks.yml și nu cunoaște conceptul de target."
+ },
+ "Bundles: databricks bundle deploy": {
+  "en": "Bundles: databricks bundle deploy",
+  "ro": "Bundles: databricks bundle deploy"
+ },
+ "Fundamentos 5: Structured Streaming básico (checkpoint, triggers, output modes)": {
+  "en": "Fundamentals 5: Basic Structured Streaming (checkpoint, triggers, output modes)",
+  "ro": "Fundamente 5: Structured Streaming de bază (checkpoint, triggers, output modes)"
+ },
+ "`spark.readStream` crea un DataFrame de streaming y `writeStream` lo escribe. Piensa en una tabla sin fin a la que se añaden filas: cada micro-lote procesa lo que llegó desde el anterior. En el Professional todo lo incremental (Auto Loader, pipelines, CDC) se apoya en esto.": {
+  "en": "`spark.readStream` creates a streaming DataFrame and `writeStream` writes it. Think of an endless table to which rows are added: each micro-batch processes what arrived since the previous one. In the Professional exam everything incremental (Auto Loader, pipelines, CDC) builds on this.",
+  "ro": "`spark.readStream` creează un DataFrame de streaming, iar `writeStream` îl scrie. Gândește-te la un tabel fără sfârșit la care se adaugă rânduri: fiecare micro-lot procesează ce a sosit de la cel anterior. La Professional tot ce este incremental (Auto Loader, pipelines, CDC) se bazează pe acest mecanism."
+ },
+ "`checkpointLocation` es la carpeta donde la consulta guarda su progreso (offsets leídos y estado). Con una fuente reproducible y un sink transaccional como Delta da exactly-once: si el stream se para y se reinicia, continúa donde quedó, sin repetir ni saltarse datos. Un checkpoint por consulta, nunca compartido.": {
+  "en": "`checkpointLocation` is the folder where the query stores its progress (offsets read and state). With a replayable source and a transactional sink such as Delta it gives exactly-once: if the stream stops and restarts, it continues where it left off, without repeating or skipping data. One checkpoint per query, never shared.",
+  "ro": "`checkpointLocation` este folderul în care interogarea își salvează progresul (offseturile citite și starea). Cu o sursă reproductibilă și un sink tranzacțional precum Delta oferă exactly-once: dacă stream-ul se oprește și repornește, continuă de unde a rămas, fără să repete sau să sară date. Un checkpoint per interogare, niciodată partajat."
+ },
+ "Borrar el checkpoint no 'reinicia' el stream: lo convierte en uno nuevo que lee la fuente desde el principio y, con un sink append, duplica lo que ya estaba en el destino. Si cambias de destino o de lógica incompatible, usa un checkpoint nuevo a propósito.": {
+  "en": "Deleting the checkpoint does not 'restart' the stream: it turns it into a new one that reads the source from the beginning and, with an append sink, duplicates what was already in the target. If you change the target or the logic incompatibly, use a new checkpoint on purpose.",
+  "ro": "Ștergerea checkpoint-ului nu „repornește” stream-ul: îl transformă într-unul nou care citește sursa de la început și, cu un sink append, duplică ce exista deja în destinație. Dacă schimbi destinația sau logica în mod incompatibil, folosește intenționat un checkpoint nou."
+ },
+ "Output modes: `append` (por defecto) solo escribe filas nuevas que ya no cambiarán; `complete` reescribe todo el resultado en cada lote y solo tiene sentido con agregaciones; `update` escribe solo las filas que cambiaron. Un `groupBy` en modo `append` exige watermark; sin él, Spark lanza un error de análisis.": {
+  "en": "Output modes: `append` (default) only writes new rows that will no longer change; `complete` rewrites the whole result in every batch and only makes sense with aggregations; `update` writes only the rows that changed. A `groupBy` in `append` mode requires a watermark; without it, Spark raises an analysis error.",
+  "ro": "Output modes: `append` (implicit) scrie doar rânduri noi care nu se vor mai schimba; `complete` rescrie întregul rezultat la fiecare lot și are sens doar cu agregări; `update` scrie doar rândurile care s-au schimbat. Un `groupBy` în modul `append` cere watermark; fără el, Spark aruncă o eroare de analiză."
+ },
+ "Leer de una tabla Delta: `spark.readStream.table(\"catalog.schema.t\")`. La fuente debe ser append-only: si alguien hace `UPDATE`, `DELETE` o `MERGE` sobre ella, el stream falla en cuanto procesa ese commit, porque solo acepta entradas que añaden filas.": {
+  "en": "Reading from a Delta table: `spark.readStream.table(\"catalog.schema.t\")`. The source must be append-only: if someone runs `UPDATE`, `DELETE` or `MERGE` on it, the stream fails as soon as it processes that commit, because it only accepts inputs that add rows.",
+  "ro": "Citirea dintr-un tabel Delta: `spark.readStream.table(\"catalog.schema.t\")`. Sursa trebuie să fie append-only: dacă cineva execută `UPDATE`, `DELETE` sau `MERGE` pe ea, stream-ul eșuează imediat ce procesează acel commit, deoarece acceptă doar intrări care adaugă rânduri."
+ },
+ "`.option(\"skipChangeCommits\", \"true\")` en el `readStream` ignora los commits que modifican o borran filas y procesa solo los appends; los cambios NO se propagan al destino. Es lo que recomienda Databricks para cargas nuevas. `ignoreChanges` (legado, reemite ficheros reescritos y puede duplicar) e `ignoreDeletes` (solo borrados de partición completa) son opciones antiguas. Para propagar cambios, usa el change data feed o una materialized view.": {
+  "en": "`.option(\"skipChangeCommits\", \"true\")` on the `readStream` ignores commits that modify or delete rows and processes only appends; the changes are NOT propagated to the target. It is what Databricks recommends for new workloads. `ignoreChanges` (legacy, re-emits rewritten files and may duplicate) and `ignoreDeletes` (only full-partition deletes) are old options. To propagate changes, use the change data feed or a materialized view.",
+  "ro": "`.option(\"skipChangeCommits\", \"true\")` pe `readStream` ignoră commit-urile care modifică sau șterg rânduri și procesează doar append-urile; modificările NU se propagă în destinație. Este ce recomandă Databricks pentru sarcini noi. `ignoreChanges` (legacy, re-emite fișierele rescrise și poate duplica) și `ignoreDeletes` (doar ștergeri de partiție completă) sunt opțiuni vechi. Pentru a propaga modificările, folosește change data feed sau o materialized view."
+ },
+ "Estado y watermark (solo concepto): agregaciones por ventana, deduplicación y joins stream-stream guardan estado en el checkpoint. `withWatermark(\"event_time\", \"10 minutes\")` indica cuánto retraso toleras y permite descartar estado antiguo; las filas más tardías pueden ignorarse.": {
+  "en": "State and watermark (concept only): window aggregations, deduplication and stream-stream joins keep state in the checkpoint. `withWatermark(\"event_time\", \"10 minutes\")` says how much lateness you tolerate and allows old state to be dropped; later rows may be ignored.",
+  "ro": "Stare și watermark (doar conceptul): agregările pe ferestre, deduplicarea și join-urile stream-stream păstrează stare în checkpoint. `withWatermark(\"event_time\", \"10 minutes\")` indică cât de multă întârziere tolerezi și permite eliminarea stării vechi; rândurile mai întârziate pot fi ignorate."
+ },
+ "Stream-static join: unir un stream con una tabla Delta estática (una dimensión). En cada micro-lote se lee la versión más reciente de la tabla estática, no se guarda estado y no hace falta watermark. Solo las filas nuevas del stream disparan la unión: si la dimensión cambia, los eventos ya procesados no se reemiten.": {
+  "en": "Stream-static join: joining a stream with a static Delta table (a dimension). In each micro-batch the latest version of the static table is read, no state is kept and no watermark is needed. Only new rows of the stream trigger the join: if the dimension changes, already processed events are not re-emitted.",
+  "ro": "Stream-static join: unirea unui stream cu un tabel Delta static (o dimensiune). În fiecare micro-lot se citește cea mai recentă versiune a tabelului static, nu se păstrează stare și nu este nevoie de watermark. Doar rândurile noi ale stream-ului declanșează join-ul: dacă dimensiunea se schimbă, evenimentele deja procesate nu se re-emit."
+ },
+ "Borrar el checkpoint no 'sigue donde estaba': empieza de cero y puede duplicar datos en el destino.": {
+  "en": "Deleting the checkpoint does not 'pick up where it left off': it starts from zero and may duplicate data in the target.",
+  "ro": "Ștergerea checkpoint-ului nu „continuă de unde a rămas”: pornește de la zero și poate duplica date în destinație."
+ },
+ "`availableNow` no es continuous ni un batch normal: usa checkpoint, procesa solo lo nuevo desde la última vez y luego se detiene.": {
+  "en": "`availableNow` is neither continuous nor a plain batch: it uses a checkpoint, processes only what is new since the last time and then stops.",
+  "ro": "`availableNow` nu este nici continuous, nici un batch obișnuit: folosește checkpoint, procesează doar ce este nou de la ultima rulare și apoi se oprește."
+ },
+ "Una fuente Delta con `UPDATE`, `DELETE` o `MERGE` rompe el stream; `skipChangeCommits` evita el error pero NO propaga esos cambios al destino.": {
+  "en": "A Delta source with `UPDATE`, `DELETE` or `MERGE` breaks the stream; `skipChangeCommits` avoids the error but does NOT propagate those changes to the target.",
+  "ro": "O sursă Delta cu `UPDATE`, `DELETE` sau `MERGE` strică stream-ul; `skipChangeCommits` evită eroarea, dar NU propagă acele modificări în destinație."
+ },
+ "`complete` no es 'más seguro': reescribe todo el resultado cada lote y requiere agregaciones. `append` con `groupBy` sin watermark da error.": {
+  "en": "`complete` is not 'safer': it rewrites the whole result every batch and requires aggregations. `append` with `groupBy` without a watermark gives an error.",
+  "ro": "`complete` nu este „mai sigur”: rescrie întregul rezultat la fiecare lot și cere agregări. `append` cu `groupBy` fără watermark dă eroare."
+ },
+ "En serverless (y Free Edition) `trigger(processingTime=...)` no está soportado: solo `availableNow` y `Once`.": {
+  "en": "On serverless (and Free Edition) `trigger(processingTime=...)` is not supported: only `availableNow` and `Once`.",
+  "ro": "Pe serverless (și Free Edition) `trigger(processingTime=...)` nu este acceptat: doar `availableNow` și `Once`."
+ },
+ "Streaming con tablas Delta": {
+  "en": "Streaming with Delta tables",
+  "ro": "Streaming cu tabele Delta"
+ },
+ "Triggers de Structured Streaming": {
+  "en": "Structured Streaming triggers",
+  "ro": "Triggers în Structured Streaming"
+ },
+ "Checkpoints": {
+  "en": "Checkpoints",
+  "ro": "Checkpoints"
+ },
+ "Una tabla fuente `src` tiene 3 filas. Ejecutas un stream con `availableNow` hacia `dst`, lo ejecutas otra vez sin tocar nada, insertas 2 filas en `src` y lo ejecutas una tercera vez (mismo checkpoint). ¿Cuántas filas tiene `dst` tras cada ejecución?": {
+  "en": "A source table `src` has 3 rows. You run a stream with `availableNow` into `dst`, run it again without touching anything, insert 2 rows into `src` and run it a third time (same checkpoint). How many rows does `dst` have after each run?",
+  "ro": "Un tabel sursă `src` are 3 rânduri. Rulezi un stream cu `availableNow` către `dst`, îl rulezi din nou fără să atingi nimic, inserezi 2 rânduri în `src` și îl rulezi a treia oară (același checkpoint). Câte rânduri are `dst` după fiecare rulare?"
+ },
+ "3, 3 y 5": {
+  "en": "3, 3 and 5",
+  "ro": "3, 3 și 5"
+ },
+ "El checkpoint recuerda lo procesado: la segunda ejecución no encuentra nada nuevo y la tercera solo añade las 2 filas nuevas.": {
+  "en": "The checkpoint remembers what was processed: the second run finds nothing new and the third only adds the 2 new rows.",
+  "ro": "Checkpoint-ul își amintește ce a fost procesat: a doua rulare nu găsește nimic nou, iar a treia adaugă doar cele 2 rânduri noi."
+ },
+ "3, 6 y 8": {
+  "en": "3, 6 and 8",
+  "ro": "3, 6 și 8"
+ },
+ "Sería reprocesar toda la fuente cada vez, que es lo que evita el checkpoint.": {
+  "en": "That would mean reprocessing the whole source every time, which is exactly what the checkpoint avoids.",
+  "ro": "Ar însemna reprocesarea întregii surse de fiecare dată, exact ce evită checkpoint-ul."
+ },
+ "3, 3 y 3": {
+  "en": "3, 3 and 3",
+  "ro": "3, 3 și 3"
+ },
+ "La tercera ejecución sí ve las filas nuevas: availableNow procesa todo lo disponible desde el último offset.": {
+  "en": "The third run does see the new rows: availableNow processes everything available since the last offset.",
+  "ro": "A treia rulare vede rândurile noi: availableNow procesează tot ce este disponibil de la ultimul offset."
+ },
+ "3, un error y 5": {
+  "en": "3, an error and 5",
+  "ro": "3, o eroare și 5"
+ },
+ "Una consulta que ya terminó se puede volver a lanzar con el mismo checkpoint sin ningún error.": {
+  "en": "A query that has already finished can be launched again with the same checkpoint without any error.",
+  "ro": "O interogare deja terminată poate fi lansată din nou cu același checkpoint fără nicio eroare."
+ },
+ "El stream anterior lee `src` con el trigger `availableNow`. Alguien ejecuta `DELETE FROM src WHERE id = 1` y vuelves a lanzar el stream sin ninguna opción nueva. ¿Qué pasa?": {
+  "en": "The previous stream reads `src` with the `availableNow` trigger. Someone runs `DELETE FROM src WHERE id = 1` and you launch the stream again with no new option. What happens?",
+  "ro": "Stream-ul anterior citește `src` cu trigger-ul `availableNow`. Cineva execută `DELETE FROM src WHERE id = 1`, iar tu lansezi din nou stream-ul fără nicio opțiune nouă. Ce se întâmplă?"
+ },
+ "Un DELETE reescribe ficheros de la fuente; sin `skipChangeCommits` el stream lanza una excepción.": {
+  "en": "A DELETE rewrites files in the source; without `skipChangeCommits` the stream throws an exception.",
+  "ro": "Un DELETE rescrie fișiere din sursă; fără `skipChangeCommits` stream-ul aruncă o excepție."
+ },
+ "El streaming no propaga borrados al destino ni siquiera con opciones: solo lee filas añadidas.": {
+  "en": "Streaming does not propagate deletes to the target even with options: it only reads added rows.",
+  "ro": "Streaming-ul nu propagă ștergerile în destinație nici măcar cu opțiuni: citește doar rândurile adăugate."
+ },
+ "Eso lo haría `ignoreChanges` (legado), no el comportamiento por defecto.": {
+  "en": "`ignoreChanges` (legacy) would do that, not the default behaviour.",
+  "ro": "Asta ar face `ignoreChanges` (legacy), nu comportamentul implicit."
+ },
+ "El commit de borrado se detecta al leer el log de la fuente y provoca el error.": {
+  "en": "The delete commit is detected when reading the source log and causes the error.",
+  "ro": "Commit-ul de ștergere este detectat la citirea log-ului sursei și provoacă eroarea."
+ },
+ "Repites el caso anterior pero con `.option(\"skipChangeCommits\", \"true\")` en el `readStream`, y además insertas la fila 4 en `src`. ¿Qué contiene `dst` al terminar?": {
+  "en": "You repeat the previous case but with `.option(\"skipChangeCommits\", \"true\")` on the `readStream`, and you also insert row 4 into `src`. What does `dst` contain at the end?",
+  "ro": "Repeți cazul anterior, dar cu `.option(\"skipChangeCommits\", \"true\")` pe `readStream`, și inserezi și rândul 4 în `src`. Ce conține `dst` la final?"
+ },
+ "Las filas que ya tenía, incluida la 1, más la fila 4": {
+  "en": "The rows it already had, including 1, plus row 4",
+  "ro": "Rândurile pe care le avea deja, inclusiv 1, plus rândul 4"
+ },
+ "El commit del DELETE se ignora, así que la fila 1 sigue en `dst`; solo se procesan los appends.": {
+  "en": "The DELETE commit is ignored, so row 1 stays in `dst`; only appends are processed.",
+  "ro": "Commit-ul DELETE este ignorat, deci rândul 1 rămâne în `dst`; se procesează doar append-urile."
+ },
+ "El destino no recibe el borrado: `skipChangeCommits` lo ignora, no lo propaga.": {
+  "en": "The target does not receive the delete: `skipChangeCommits` ignores it, it does not propagate it.",
+  "ro": "Destinația nu primește ștergerea: `skipChangeCommits` o ignoră, nu o propagă."
+ },
+ "El destino conserva lo ya escrito; el stream no vacía `dst`.": {
+  "en": "The target keeps what was already written; the stream does not empty `dst`.",
+  "ro": "Destinația păstrează ce a fost deja scris; stream-ul nu golește `dst`."
+ },
+ "Justo ese error es el que evita la opción.": {
+  "en": "That is exactly the error the option avoids.",
+  "ro": "Exact această eroare o evită opțiunea."
+ },
+ "Un stream hace `.groupBy(\"k\").count()` y lo escribe con `.outputMode(\"append\")` sin watermark. ¿Qué ocurre al arrancar?": {
+  "en": "A stream does `.groupBy(\"k\").count()` and writes it with `.outputMode(\"append\")` without a watermark. What happens on start?",
+  "ro": "Un stream execută `.groupBy(\"k\").count()` și îl scrie cu `.outputMode(\"append\")` fără watermark. Ce se întâmplă la pornire?"
+ },
+ "El conteo por clave cambia con cada lote, así que no hay filas finales que añadir sin una watermark.": {
+  "en": "The count per key changes with every batch, so there are no final rows to append without a watermark.",
+  "ro": "Numărătoarea pe cheie se schimbă la fiecare lot, deci nu există rânduri finale de adăugat fără watermark."
+ },
+ "Spark rechaza la combinación antes de procesar datos.": {
+  "en": "Spark rejects the combination before processing any data.",
+  "ro": "Spark respinge combinația înainte de a procesa date."
+ },
+ "El trigger no cambia la regla del output mode.": {
+  "en": "The trigger does not change the output mode rule.",
+  "ro": "Trigger-ul nu schimbă regula output mode."
+ },
+ "Spark no cambia el modo pedido: lo valida y falla.": {
+  "en": "Spark does not change the requested mode: it validates it and fails.",
+  "ro": "Spark nu schimbă modul cerut: îl validează și eșuează."
+ },
+ "Ejecuta la celda: `dst_ss` tiene las filas 1, 2 y 3. Ejecuta solo `correr()` otra vez: no cambia nada porque el checkpoint recuerda lo procesado.": {
+  "en": "Run the cell: `dst_ss` has rows 1, 2 and 3. Run only `correr()` again: nothing changes because the checkpoint remembers what was processed.",
+  "ro": "Rulează celula: `dst_ss` are rândurile 1, 2 și 3. Rulează din nou doar `correr()`: nu se schimbă nimic, deoarece checkpoint-ul își amintește ce a fost procesat."
+ },
+ "En otra celda: `spark.sql(\"INSERT INTO workspace.default.src_ss VALUES (4)\")` y `correr()`. Solo llega la fila 4.": {
+  "en": "In another cell: `spark.sql(\"INSERT INTO workspace.default.src_ss VALUES (4)\")` and `correr()`. Only row 4 arrives.",
+  "ro": "Într-o altă celulă: `spark.sql(\"INSERT INTO workspace.default.src_ss VALUES (4)\")` și `correr()`. Sosește doar rândul 4."
+ },
+ "Haz `spark.sql(\"DELETE FROM workspace.default.src_ss WHERE id = 1\")` y `correr()`. Debe fallar: lee el mensaje sobre el commit que modifica datos.": {
+  "en": "Run `spark.sql(\"DELETE FROM workspace.default.src_ss WHERE id = 1\")` and `correr()`. It must fail: read the message about the commit that modifies data.",
+  "ro": "Rulează `spark.sql(\"DELETE FROM workspace.default.src_ss WHERE id = 1\")` și `correr()`. Trebuie să eșueze: citește mesajul despre commit-ul care modifică date."
+ },
+ "Inserta la fila 5 y ejecuta `correr(skipChangeCommits=\"true\")`. Ahora funciona: `dst_ss` conserva la fila 1 (el borrado no se propaga) y recibe la 5.": {
+  "en": "Insert row 5 and run `correr(skipChangeCommits=\"true\")`. Now it works: `dst_ss` keeps row 1 (the delete is not propagated) and receives 5.",
+  "ro": "Inserează rândul 5 și rulează `correr(skipChangeCommits=\"true\")`. Acum funcționează: `dst_ss` păstrează rândul 1 (ștergerea nu se propagă) și primește rândul 5."
+ },
+ "Borra el checkpoint con `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ss\", True)` y ejecuta `correr()`: el stream empieza de cero y las filas 2, 3, 4 y 5 aparecen duplicadas.": {
+  "en": "Delete the checkpoint with `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ss\", True)` and run `correr()`: the stream starts from zero and rows 2, 3, 4 and 5 appear duplicated.",
+  "ro": "Șterge checkpoint-ul cu `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ss\", True)` și rulează `correr()`: stream-ul pornește de la zero, iar rândurile 2, 3, 4 și 5 apar duplicate."
+ },
+ "Un micro-lote con checkpoint": {
+  "en": "A micro-batch with a checkpoint",
+  "ro": "Un micro-lot cu checkpoint"
+ },
+ "Si el job muere antes del commit, el lote se repite; sin checkpoint, la consulta empieza de cero.": {
+  "en": "If the job dies before the commit, the batch is repeated; without a checkpoint, the query starts from zero.",
+  "ro": "Dacă jobul se oprește înainte de commit, lotul se repetă; fără checkpoint, interogarea pornește de la zero."
+ },
+ "Fuente": {
+  "en": "Source",
+  "ro": "Sursă"
+ },
+ "tabla Delta, ficheros (Auto Loader), Kafka": {
+  "en": "Delta table, files (Auto Loader), Kafka",
+  "ro": "tabel Delta, fișiere (Auto Loader), Kafka"
+ },
+ "Lee lo nuevo": {
+  "en": "Reads the new data",
+  "ro": "Citește datele noi"
+ },
+ "desde los offsets guardados": {
+  "en": "from the saved offsets",
+  "ro": "de la offseturile salvate"
+ },
+ "Transforma": {
+  "en": "Transforms",
+  "ro": "Transformă"
+ },
+ "filtros, joins, agregaciones": {
+  "en": "filters, joins, aggregations",
+  "ro": "filtre, join-uri, agregări"
+ },
+ "Escribe": {
+  "en": "Writes",
+  "ro": "Scrie"
+ },
+ "`toTable`: commit atómico en Delta": {
+  "en": "`toTable`: atomic commit in Delta",
+  "ro": "`toTable`: commit atomic în Delta"
+ },
+ "Checkpoint": {
+  "en": "Checkpoint",
+  "ro": "Checkpoint"
+ },
+ "guarda offsets y estado del lote": {
+  "en": "saves the batch offsets and state",
+  "ro": "salvează offseturile și starea lotului"
+ },
+ "Output modes": {
+  "en": "Output modes",
+  "ro": "Output modes"
+ },
+ "En Delta lo habitual es `append`; `complete` reescribe la tabla entera cada lote.": {
+  "en": "In Delta the usual choice is `append`; `complete` rewrites the whole table every batch.",
+  "ro": "În Delta alegerea obișnuită este `append`; `complete` rescrie întregul tabel la fiecare lot."
+ },
+ "Modo": {
+  "en": "Mode",
+  "ro": "Mod"
+ },
+ "Qué escribe": {
+  "en": "What it writes",
+  "ro": "Ce scrie"
+ },
+ "Cuándo": {
+  "en": "When",
+  "ro": "Când"
+ },
+ "append": {
+  "en": "append",
+  "ro": "append"
+ },
+ "Solo filas nuevas ya finales": {
+  "en": "Only new, final rows",
+  "ro": "Doar rânduri noi, deja finale"
+ },
+ "Por defecto; con agregación exige watermark": {
+  "en": "Default; with an aggregation it requires a watermark",
+  "ro": "Implicit; cu agregare cere watermark"
+ },
+ "complete": {
+  "en": "complete",
+  "ro": "complete"
+ },
+ "Todo el resultado en cada lote": {
+  "en": "The whole result in every batch",
+  "ro": "Întregul rezultat la fiecare lot"
+ },
+ "Solo agregaciones": {
+  "en": "Aggregations only",
+  "ro": "Doar agregări"
+ },
+ "update": {
+  "en": "update",
+  "ro": "update"
+ },
+ "Solo las filas que cambiaron": {
+  "en": "Only the rows that changed",
+  "ro": "Doar rândurile care s-au schimbat"
+ },
+ "Agregaciones; el upsert en Delta se hace con `foreachBatch` + `MERGE`": {
+  "en": "Aggregations; the upsert into Delta is done with `foreachBatch` + `MERGE`",
+  "ro": "Agregări; upsert-ul în Delta se face cu `foreachBatch` + `MERGE`"
+ },
+ "Fundamentos 6: Arquitectura medallion y Lakeflow Declarative Pipelines (ST, MV, expectations)": {
+  "en": "Fundamentals 6: Medallion architecture and Lakeflow Declarative Pipelines (ST, MV, expectations)",
+  "ro": "Fundamente 6: Arhitectura medallion și Lakeflow Declarative Pipelines (ST, MV, expectations)"
+ },
+ "Arquitectura medallion: bronze es el dato crudo tal como llega (copia fiel, normalmente append, para poder reprocesar); silver es el dato limpio, validado, deduplicado y conformado; gold son agregados y modelos listos para negocio y BI. Cada capa es una tabla Delta y la calidad sube de capa en capa.": {
+  "en": "Medallion architecture: bronze is the raw data as it arrives (a faithful copy, usually append, so it can be reprocessed); silver is clean, validated, deduplicated and conformed data; gold are aggregates and models ready for business and BI. Each layer is a Delta table and quality rises from layer to layer.",
+  "ro": "Arhitectura medallion: bronze este datul brut așa cum sosește (copie fidelă, de obicei append, pentru a putea fi reprocesat); silver este datul curat, validat, deduplicat și conformat; gold sunt agregări și modele gata pentru business și BI. Fiecare strat este un tabel Delta, iar calitatea crește de la un strat la altul."
+ },
+ "Lakeflow Spark Declarative Pipelines (antes Delta Live Tables) es un framework declarativo: defines datasets en SQL o Python y la plataforma resuelve el orden, el paralelismo, los checkpoints y los reintentos. En Python se importa `from pyspark import pipelines as dp` (antes `import dlt`) y se usan decoradores como `@dp.table` y `@dp.materialized_view`.": {
+  "en": "Lakeflow Spark Declarative Pipelines (formerly Delta Live Tables) is a declarative framework: you define datasets in SQL or Python and the platform resolves the order, parallelism, checkpoints and retries. In Python you import `from pyspark import pipelines as dp` (formerly `import dlt`) and use decorators such as `@dp.table` and `@dp.materialized_view`.",
+  "ro": "Lakeflow Spark Declarative Pipelines (fost Delta Live Tables) este un framework declarativ: definești dataseturi în SQL sau Python, iar platforma rezolvă ordinea, paralelismul, checkpoint-urile și reîncercările. În Python se importă `from pyspark import pipelines as dp` (înainte `import dlt`) și se folosesc decoratori precum `@dp.table` și `@dp.materialized_view`."
+ },
+ "Streaming table (ST): lee una fuente append-only de forma incremental y procesa cada registro una sola vez; es lo natural para ingesta (bronze) y para silver. SQL: `CREATE OR REFRESH STREAMING TABLE bronze_orders AS SELECT * FROM STREAM read_files('/Volumes/main/raw/orders', format => 'json')`.": {
+  "en": "Streaming table (ST): reads an append-only source incrementally and processes each record only once; it is the natural choice for ingestion (bronze) and for silver. SQL: `CREATE OR REFRESH STREAMING TABLE bronze_orders AS SELECT * FROM STREAM read_files('/Volumes/main/raw/orders', format => 'json')`.",
+  "ro": "Streaming table (ST): citește incremental o sursă append-only și procesează fiecare înregistrare o singură dată; este alegerea naturală pentru ingestie (bronze) și pentru silver. SQL: `CREATE OR REFRESH STREAMING TABLE bronze_orders AS SELECT * FROM STREAM read_files('/Volumes/main/raw/orders', format => 'json')`."
+ },
+ "Materialized view (MV): el resultado de una consulta batch que se refresca para reflejar el estado actual de la fuente (de forma incremental cuando puede). Es lo natural para gold: agregaciones y joins, y sigue siendo correcta aunque la fuente tenga updates o deletes. SQL: `CREATE MATERIALIZED VIEW daily_sales AS SELECT ...`.": {
+  "en": "Materialized view (MV): the result of a batch query that is refreshed to reflect the current state of the source (incrementally when it can). It is the natural choice for gold: aggregations and joins, and it stays correct even if the source has updates or deletes. SQL: `CREATE MATERIALIZED VIEW daily_sales AS SELECT ...`.",
+  "ro": "Materialized view (MV): rezultatul unei interogări batch care este reîmprospătat pentru a reflecta starea curentă a sursei (incremental când poate). Este alegerea naturală pentru gold: agregări și join-uri, și rămâne corectă chiar dacă sursa are update-uri sau delete-uri. SQL: `CREATE MATERIALIZED VIEW daily_sales AS SELECT ...`."
+ },
+ "View: no guarda datos, se evalúa cada vez que se consulta; una `@dp.temporary_view` solo existe dentro del pipeline y sirve para pasos intermedios. En el Professional se pregunta cuándo usar cada tipo: ingesta append-only = ST; resultado derivado que debe reflejar el estado actual = MV; paso intermedio sin persistir = view.": {
+  "en": "View: stores no data, it is evaluated every time it is queried; a `@dp.temporary_view` only exists inside the pipeline and is used for intermediate steps. The Professional exam asks when to use each type: append-only ingestion = ST; derived result that must reflect the current state = MV; intermediate step with no persistence = view.",
+  "ro": "View: nu stochează date, este evaluată la fiecare interogare; o `@dp.temporary_view` există doar în interiorul pipeline-ului și servește pentru pași intermediari. La Professional se întreabă când se folosește fiecare tip: ingestie append-only = ST; rezultat derivat care trebuie să reflecte starea curentă = MV; pas intermediar fără persistență = view."
+ },
+ "Expectations: reglas de calidad sobre cada fila. Sin acción es warn: la fila inválida se escribe y se cuenta. `ON VIOLATION DROP ROW` descarta la fila inválida. `ON VIOLATION FAIL UPDATE` hace que el update falle y se revierta. SQL: `CONSTRAINT valid_id EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW`. Python: `@dp.expect`, `@dp.expect_or_drop`, `@dp.expect_or_fail` (con versiones `expect_all*` para varios a la vez).": {
+  "en": "Expectations: quality rules on every row. With no action it is warn: the invalid row is written and counted. `ON VIOLATION DROP ROW` discards the invalid row. `ON VIOLATION FAIL UPDATE` makes the update fail and roll back. SQL: `CONSTRAINT valid_id EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW`. Python: `@dp.expect`, `@dp.expect_or_drop`, `@dp.expect_or_fail` (with `expect_all*` versions for several at once).",
+  "ro": "Expectations: reguli de calitate pe fiecare rând. Fără acțiune este warn: rândul invalid se scrie și se numără. `ON VIOLATION DROP ROW` elimină rândul invalid. `ON VIOLATION FAIL UPDATE` face ca update-ul să eșueze și să fie anulat. SQL: `CONSTRAINT valid_id EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW`. Python: `@dp.expect`, `@dp.expect_or_drop`, `@dp.expect_or_fail` (cu versiunile `expect_all*` pentru mai multe deodată)."
+ },
+ "Las métricas de expectations de warn y drop se registran en el event log (eventos `flow_progress`); fail no registra métricas porque el update se detiene. El event log se consulta con `SELECT * FROM event_log(<pipeline_id>)` o desde la UI del pipeline, y también contiene linaje (`flow_definition`) y acciones de usuario (`user_action`).": {
+  "en": "The metrics of warn and drop expectations are recorded in the event log (`flow_progress` events); fail records no metrics because the update stops. The event log is queried with `SELECT * FROM event_log(<pipeline_id>)` or from the pipeline UI, and it also contains lineage (`flow_definition`) and user actions (`user_action`).",
+  "ro": "Metricile expectations de tip warn și drop se înregistrează în event log (evenimente `flow_progress`); fail nu înregistrează metrici deoarece update-ul se oprește. Event log se interoghează cu `SELECT * FROM event_log(<pipeline_id>)` sau din UI-ul pipeline-ului și conține și lineage (`flow_definition`) și acțiuni ale utilizatorului (`user_action`)."
+ },
+ "Modo del pipeline: triggered (por defecto) refresca los datos disponibles y se detiene, ideal con un schedule o un job; continuous mantiene las tablas frescas conforme llegan los datos, con la computación siempre encendida. Se elige continuous solo con una necesidad real de baja latencia.": {
+  "en": "Pipeline mode: triggered (default) refreshes the available data and stops, ideal with a schedule or a job; continuous keeps the tables fresh as data arrives, with compute always on. Choose continuous only with a real low-latency need.",
+  "ro": "Modul pipeline-ului: triggered (implicit) reîmprospătează datele disponibile și se oprește, ideal cu un schedule sau un job; continuous menține tabelele proaspete pe măsură ce sosesc datele, cu compute mereu pornit. Alege continuous doar cu o nevoie reală de latență mică."
+ },
+ "Desarrollo frente a producción: al lanzar un update a mano desde la UI el pipeline reutiliza el clúster (dos horas por defecto) y desactiva los reintentos para ver los errores enseguida (lo que antes se llamaba modo development); en jobs, API y pipelines continuos hay reintentos automáticos y la computación se apaga al terminar (producción).": {
+  "en": "Development versus production: when you launch an update by hand from the UI the pipeline reuses the cluster (two hours by default) and disables retries so you see errors right away (what used to be called development mode); in jobs, the API and continuous pipelines there are automatic retries and the compute shuts down when finished (production).",
+  "ro": "Development versus production: când lansezi manual un update din UI, pipeline-ul reutilizează clusterul (două ore implicit) și dezactivează reîncercările pentru a vedea erorile imediat (ceea ce se numea înainte modul development); în joburi, API și pipeline-uri continue există reîncercări automate, iar compute-ul se oprește la final (production)."
+ },
+ "Refresh normal: procesa los datos nuevos (las streaming tables solo lo nuevo; las MV de forma incremental si pueden). Full refresh: borra los datos de las streaming tables y sus checkpoints y reprocesa todo desde la fuente; si la fuente ya no tiene esos datos (retención de Kafka, ficheros borrados) se pierden. `pipelines.reset.allowed = false` lo bloquea en una tabla.": {
+  "en": "Normal refresh: processes the new data (streaming tables only what is new; MVs incrementally if they can). Full refresh: deletes the data of the streaming tables and their checkpoints and reprocesses everything from the source; if the source no longer has that data (Kafka retention, deleted files) it is lost. `pipelines.reset.allowed = false` blocks it on a table.",
+  "ro": "Refresh normal: procesează datele noi (streaming tables doar ce este nou; MV-urile incremental dacă pot). Full refresh: șterge datele streaming tables și checkpoint-urile lor și reprocesează totul din sursă; dacă sursa nu mai are acele date (retenție Kafka, fișiere șterse), se pierd. `pipelines.reset.allowed = false` îl blochează pe un tabel."
+ },
+ "AUTO CDC (antes APPLY CHANGES, misma sintaxis) aplica un feed de cambios a una tabla destino, con claves `KEYS`, orden `SEQUENCE BY` y `STORED AS SCD TYPE 1` (última versión) o `TYPE 2` (histórico con `__START_AT` y `__END_AT`). Python: `dp.create_auto_cdc_flow`. Aquí basta con saber qué resuelve: eventos fuera de orden y SCD sin escribir `MERGE` a mano.": {
+  "en": "AUTO CDC (formerly APPLY CHANGES, same syntax) applies a change feed to a target table, with `KEYS` keys, `SEQUENCE BY` ordering and `STORED AS SCD TYPE 1` (latest version) or `TYPE 2` (history with `__START_AT` and `__END_AT`). Python: `dp.create_auto_cdc_flow`. Here it is enough to know what it solves: out-of-order events and SCD without writing `MERGE` by hand.",
+  "ro": "AUTO CDC (fost APPLY CHANGES, aceeași sintaxă) aplică un flux de modificări unui tabel destinație, cu chei `KEYS`, ordonare `SEQUENCE BY` și `STORED AS SCD TYPE 1` (ultima versiune) sau `TYPE 2` (istoric cu `__START_AT` și `__END_AT`). Python: `dp.create_auto_cdc_flow`. Aici este suficient să știi ce rezolvă: evenimente în afara ordinii și SCD fără a scrie `MERGE` manual."
+ },
+ "Una ST espera una fuente append-only y procesa cada fila una vez; para un resultado que debe reflejar correcciones usa una materialized view.": {
+  "en": "An ST expects an append-only source and processes each row once; for a result that must reflect corrections use a materialized view.",
+  "ro": "O ST așteaptă o sursă append-only și procesează fiecare rând o singură dată; pentru un rezultat care trebuie să reflecte corecții folosește o materialized view."
+ },
+ "Sin cláusula `ON VIOLATION`, la expectation es warn: la fila inválida SÍ se escribe y solo se cuenta en las métricas.": {
+  "en": "Without an `ON VIOLATION` clause, the expectation is warn: the invalid row IS written and only counted in the metrics.",
+  "ro": "Fără clauza `ON VIOLATION`, expectation-ul este warn: rândul invalid SE scrie și este doar numărat în metrici."
+ },
+ "Full refresh borra datos y checkpoints de las streaming tables: si la fuente ya expiró esos datos, desaparecen del destino.": {
+  "en": "Full refresh deletes data and checkpoints of the streaming tables: if the source has already expired that data, it disappears from the target.",
+  "ro": "Full refresh șterge datele și checkpoint-urile streaming tables: dacă sursa a expirat deja acele date, dispar din destinație."
+ },
+ "Triggered no es 'sin streaming': refresca lo disponible y para. Continuous mantiene la computación siempre encendida y cuesta más.": {
+  "en": "Triggered is not 'no streaming': it refreshes what is available and stops. Continuous keeps compute always on and costs more.",
+  "ro": "Triggered nu înseamnă „fără streaming”: reîmprospătează ce este disponibil și se oprește. Continuous menține compute-ul mereu pornit și costă mai mult."
+ },
+ "`APPLY CHANGES` y `AUTO CDC` son lo mismo con otro nombre; la acción de fallo se escribe `FAIL UPDATE`, no `FAIL PIPELINE`.": {
+  "en": "`APPLY CHANGES` and `AUTO CDC` are the same thing under a different name; the failure action is written `FAIL UPDATE`, not `FAIL PIPELINE`.",
+  "ro": "`APPLY CHANGES` și `AUTO CDC` sunt același lucru sub nume diferite; acțiunea de eșec se scrie `FAIL UPDATE`, nu `FAIL PIPELINE`."
+ },
+ "Lakeflow Spark Declarative Pipelines": {
+  "en": "Lakeflow Spark Declarative Pipelines",
+  "ro": "Lakeflow Spark Declarative Pipelines"
+ },
+ "Expectations": {
+  "en": "Expectations",
+  "ro": "Expectations"
+ },
+ "Updates de un pipeline": {
+  "en": "Pipeline updates",
+  "ro": "Update-urile unui pipeline"
+ },
+ "AUTO CDC": {
+  "en": "AUTO CDC",
+  "ro": "AUTO CDC"
+ },
+ "Un pipeline tiene `CONSTRAINT valid_id EXPECT (id IS NOT NULL)` (sin `ON VIOLATION`) en una streaming table. Llega una fila con `id` nulo. ¿Qué ocurre con ella?": {
+  "en": "A pipeline has `CONSTRAINT valid_id EXPECT (id IS NOT NULL)` (without `ON VIOLATION`) on a streaming table. A row with a null `id` arrives. What happens to it?",
+  "ro": "Un pipeline are `CONSTRAINT valid_id EXPECT (id IS NOT NULL)` (fără `ON VIOLATION`) pe un streaming table. Sosește un rând cu `id` nul. Ce se întâmplă cu el?"
+ },
+ "Sin cláusula `ON VIOLATION` la acción es warn: la fila inválida se conserva y solo se registra.": {
+  "en": "Without an `ON VIOLATION` clause the action is warn: the invalid row is kept and only recorded.",
+  "ro": "Fără clauza `ON VIOLATION` acțiunea este warn: rândul invalid este păstrat și doar înregistrat."
+ },
+ "Eso requiere `ON VIOLATION DROP ROW`.": {
+  "en": "That requires `ON VIOLATION DROP ROW`.",
+  "ro": "Asta necesită `ON VIOLATION DROP ROW`."
+ },
+ "Eso requiere `ON VIOLATION FAIL UPDATE`.": {
+  "en": "That requires `ON VIOLATION FAIL UPDATE`.",
+  "ro": "Asta necesită `ON VIOLATION FAIL UPDATE`."
+ },
+ "Las expectations no crean tablas de cuarentena; esa lógica la programas tú.": {
+  "en": "Expectations do not create quarantine tables; you program that logic yourself.",
+  "ro": "Expectations nu creează tabele de carantină; acea logică o programezi tu."
+ },
+ "El refresh normal solo procesa lo nuevo; el full refresh vacía la tabla y su checkpoint y vuelve a leer toda la fuente.": {
+  "en": "The normal refresh only processes what is new; the full refresh empties the table and its checkpoint and reads the whole source again.",
+  "ro": "Refresh-ul normal procesează doar ce este nou; full refresh golește tabelul și checkpoint-ul lui și citește din nou toată sursa."
+ },
+ "Una streaming table procesa cada registro una sola vez gracias a su checkpoint.": {
+  "en": "A streaming table processes each record only once thanks to its checkpoint.",
+  "ro": "Un streaming table procesează fiecare înregistrare o singură dată datorită checkpoint-ului său."
+ },
+ "El full refresh limpia justo los checkpoints de los flujos.": {
+  "en": "The full refresh clears precisely the flows' checkpoints.",
+  "ro": "Full refresh curăță tocmai checkpoint-urile flow-urilor."
+ },
+ "Un paso intermedio renombra columnas y lo usan dos tablas del mismo pipeline. No quieres guardarlo como tabla en el catálogo. ¿Qué dataset usas?": {
+  "en": "An intermediate step renames columns and is used by two tables in the same pipeline. You do not want to store it as a table in the catalog. Which dataset do you use?",
+  "ro": "Un pas intermediar redenumește coloane și este folosit de două tabele din același pipeline. Nu vrei să îl salvezi ca tabel în catalog. Ce dataset folosești?"
+ },
+ "Una view temporal (`@dp.temporary_view`)": {
+  "en": "A temporary view (`@dp.temporary_view`)",
+  "ro": "Un view temporar (`@dp.temporary_view`)"
+ },
+ "No persiste datos, solo existe dentro del pipeline y se evalúa donde se usa.": {
+  "en": "It does not persist data, exists only inside the pipeline and is evaluated where it is used.",
+  "ro": "Nu persistă date, există doar în interiorul pipeline-ului și este evaluat unde este folosit."
+ },
+ "Guarda una tabla en el catálogo, justo lo que no quieres.": {
+  "en": "It stores a table in the catalog, exactly what you do not want.",
+  "ro": "Salvează un tabel în catalog, exact ce nu vrei."
+ },
+ "También persiste su resultado como tabla.": {
+  "en": "It also persists its result as a table.",
+  "ro": "Își persistă și el rezultatul ca tabel."
+ },
+ "Es un tipo de update, no un tipo de dataset.": {
+  "en": "It is a kind of update, not a kind of dataset.",
+  "ro": "Este un tip de update, nu un tip de dataset."
+ },
+ "Ejecuta la celda A para crear `p1.json`. Crea un pipeline con el archivo de abajo (catálogo `workspace`, esquema `default`) y pulsa Run. Mira el grafo: bronze, silver y gold.": {
+  "en": "Run cell A to create `p1.json`. Create a pipeline with the file below (catalog `workspace`, schema `default`) and press Run. Look at the graph: bronze, silver and gold.",
+  "ro": "Rulează celula A pentru a crea `p1.json`. Creează un pipeline cu fișierul de mai jos (catalog `workspace`, schema `default`) și apasă Run. Privește graful: bronze, silver și gold."
+ },
+ "Consulta `silver_pedidos`: debe tener 2 filas (id 1 e id nulo); la fila con `amount` -5 se descartó. En el detalle del dataset verás los fallos de `id_presente` (warn) y los descartes de `importe_positivo`. `gold_total` vale 17.": {
+  "en": "Query `silver_pedidos`: it should have 2 rows (id 1 and null id); the row with `amount` -5 was dropped. In the dataset detail you will see the failures of `id_presente` (warn) and the drops of `importe_positivo`. `gold_total` is 17.",
+  "ro": "Interoghează `silver_pedidos`: trebuie să aibă 2 rânduri (id 1 și id nul); rândul cu `amount` -5 a fost eliminat. În detaliul dataset-ului vei vedea eșecurile `id_presente` (warn) și eliminările `importe_positivo`. `gold_total` este 17."
+ },
+ "Cambia `dp.expect` por `dp.expect_or_fail`, añade `p2.json` con `{\"id\":null,\"amount\":3}` al volumen y ejecuta: el update debe fallar. Lee el error en el event log.": {
+  "en": "Change `dp.expect` to `dp.expect_or_fail`, add `p2.json` with `{\"id\":null,\"amount\":3}` to the volume and run: the update should fail. Read the error in the event log.",
+  "ro": "Schimbă `dp.expect` în `dp.expect_or_fail`, adaugă `p2.json` cu `{\"id\":null,\"amount\":3}` în volum și rulează: update-ul trebuie să eșueze. Citește eroarea în event log."
+ },
+ "Cambia `id_presente` a `dp.expect_or_drop` y vuelve a ejecutar: ahora `p2.json` se procesa y su fila con id nulo se descarta sin fallar. Compara con el comportamiento warn del paso 2.": {
+  "en": "Change `id_presente` to `dp.expect_or_drop` and run again: now `p2.json` is processed and its row with a null id is dropped without failing. Compare with the warn behaviour from step 2.",
+  "ro": "Schimbă `id_presente` în `dp.expect_or_drop` și rulează din nou: acum `p2.json` este procesat, iar rândul lui cu id nul este eliminat fără eșec. Compară cu comportamentul warn de la pasul 2."
+ },
+ "Borra `p1.json` del volumen y lanza un Full refresh (Run pipeline con opciones): bronze se vacía y se reprocesa solo lo que queda en la fuente, así que las filas de `p1.json` desaparecen del destino. Ese es el riesgo del full refresh.": {
+  "en": "Delete `p1.json` from the volume and launch a Full refresh (Run pipeline with options): bronze is emptied and only what remains in the source is reprocessed, so the rows of `p1.json` disappear from the target. That is the risk of full refresh.",
+  "ro": "Șterge `p1.json` din volum și lansează un Full refresh (Run pipeline with options): bronze este golit și se reprocesează doar ce a rămas în sursă, deci rândurile din `p1.json` dispar din destinație. Acesta este riscul full refresh."
+ },
+ "Medallion en un pipeline": {
+  "en": "Medallion in a pipeline",
+  "ro": "Medallion într-un pipeline"
+ },
+ "El pipeline ordena las tablas por dependencias; no escribes el orden de ejecución.": {
+  "en": "The pipeline orders the tables by dependencies; you do not write the execution order.",
+  "ro": "Pipeline-ul ordonează tabelele după dependențe; tu nu scrii ordinea de execuție."
+ },
+ "ficheros en un volumen, Kafka, tablas": {
+  "en": "files in a volume, Kafka, tables",
+  "ro": "fișiere într-un volum, Kafka, tabele"
+ },
+ "Bronze (ST)": {
+  "en": "Bronze (ST)",
+  "ro": "Bronze (ST)"
+ },
+ "dato crudo tal cual, solo añade": {
+  "en": "raw data as is, append only",
+  "ro": "date brute ca atare, doar adaugă"
+ },
+ "Silver (ST)": {
+  "en": "Silver (ST)",
+  "ro": "Silver (ST)"
+ },
+ "limpio, validado con expectations, deduplicado": {
+  "en": "clean, validated with expectations, deduplicated",
+  "ro": "curate, validate cu expectations, deduplicate"
+ },
+ "Gold (MV)": {
+  "en": "Gold (MV)",
+  "ro": "Gold (MV)"
+ },
+ "agregados para BI, refrescados": {
+  "en": "aggregates for BI, refreshed",
+  "ro": "agregate pentru BI, reîmprospătate"
+ },
+ "Qué hace cada expectation con una fila inválida": {
+  "en": "What each expectation does with an invalid row",
+  "ro": "Ce face fiecare expectation cu un rând invalid"
+ },
+ "Python: `expect`, `expect_or_drop` y `expect_or_fail`.": {
+  "en": "Python: `expect`, `expect_or_drop` and `expect_or_fail`.",
+  "ro": "Python: `expect`, `expect_or_drop` și `expect_or_fail`."
+ },
+ "EXPECT (warn)": {
+  "en": "EXPECT (warn)",
+  "ro": "EXPECT (warn)"
+ },
+ "La fila se escribe en la tabla": {
+  "en": "The row is written to the table",
+  "ro": "Rândul este scris în tabel"
+ },
+ "Se cuenta como fallo en el event log": {
+  "en": "It is counted as a failure in the event log",
+  "ro": "Este numărat ca eșec în event log"
+ },
+ "Es la acción por defecto": {
+  "en": "It is the default action",
+  "ro": "Este acțiunea implicită"
+ },
+ "ON VIOLATION DROP ROW": {
+  "en": "ON VIOLATION DROP ROW",
+  "ro": "ON VIOLATION DROP ROW"
+ },
+ "La fila se descarta": {
+  "en": "The row is dropped",
+  "ro": "Rândul este eliminat"
+ },
+ "Se registra cuántas se descartaron": {
+  "en": "The number of dropped rows is recorded",
+  "ro": "Se înregistrează câte au fost eliminate"
+ },
+ "El update continúa": {
+  "en": "The update continues",
+  "ro": "Update-ul continuă"
+ },
+ "ON VIOLATION FAIL UPDATE": {
+  "en": "ON VIOLATION FAIL UPDATE",
+  "ro": "ON VIOLATION FAIL UPDATE"
+ },
+ "El update falla y se revierte": {
+  "en": "The update fails and is rolled back",
+  "ro": "Update-ul eșuează și este anulat (rollback)"
+ },
+ "No se registran métricas": {
+  "en": "No metrics are recorded",
+  "ro": "Nu se înregistrează metrici"
+ },
+ "Para reglas críticas": {
+  "en": "For critical rules",
+  "ro": "Pentru reguli critice"
+ },
+ "Fundamentos 7: Unity Catalog básico (catalog.schema.table, managed vs external, GRANT)": {
+  "en": "Foundations 7: Basic Unity Catalog (catalog.schema.table, managed vs external, GRANT)",
+  "ro": "Fundamente 7: Unity Catalog de bază (catalog.schema.table, managed vs external, GRANT)"
+ },
+ "Jerarquía de Unity Catalog: metastore (uno por región, asignado a workspaces de la cuenta) > catalog > schema > objetos (tables, views, volumes, functions, models). Los objetos se nombran con tres niveles: `catalog.schema.table`. Credenciales de almacenamiento, external locations, connections y shares cuelgan directamente del metastore, no del espacio de nombres.": {
+  "en": "Unity Catalog hierarchy: metastore (one per region, assigned to the account's workspaces) > catalog > schema > objects (tables, views, volumes, functions, models). Objects are named with three levels: `catalog.schema.table`. Storage credentials, external locations, connections and shares hang directly from the metastore, not from the namespace.",
+  "ro": "Ierarhia Unity Catalog: metastore (unul per regiune, atribuit workspace-urilor contului) > catalog > schema > obiecte (tables, views, volumes, functions, models). Obiectele se numesc pe trei niveluri: `catalog.schema.table`. Storage credentials, external locations, connections și shares atârnă direct de metastore, nu de spațiul de nume."
+ },
+ "Tabla externa (external): los datos viven en una ruta de almacenamiento que tú gestionas y UC solo gobierna metadatos y acceso. `DROP TABLE` la quita de UC pero los ficheros se quedan en el almacenamiento. Se crea con `LOCATION` sobre una ruta cubierta por una external location.": {
+  "en": "External table: the data lives in a storage path that you manage and UC only governs metadata and access. `DROP TABLE` removes it from UC but the files stay in storage. It is created with `LOCATION` over a path covered by an external location.",
+  "ro": "Tabel extern (external): datele se află într-o cale de stocare pe care o gestionezi tu, iar UC guvernează doar metadatele și accesul. `DROP TABLE` îl elimină din UC, dar fișierele rămân în stocare. Se creează cu `LOCATION` peste o cale acoperită de un external location."
+ },
+ "Storage credential: objeto que guarda cómo acceder al almacenamiento cloud (por ejemplo un rol IAM). External location: vincula una ruta cloud con una storage credential. Los permisos se conceden sobre la external location (`CREATE EXTERNAL TABLE`, `READ FILES`, `WRITE FILES`), no sobre los ficheros.": {
+  "en": "Storage credential: object that stores how to access cloud storage (for example an IAM role). External location: links a cloud path with a storage credential. Permissions are granted on the external location (`CREATE EXTERNAL TABLE`, `READ FILES`, `WRITE FILES`), not on the files.",
+  "ro": "Storage credential: obiect care păstrează cum se accesează stocarea cloud (de exemplu un rol IAM). External location: leagă o cale cloud de un storage credential. Permisiunile se acordă pe external location (`CREATE EXTERNAL TABLE`, `READ FILES`, `WRITE FILES`), nu pe fișiere."
+ },
+ "Volumes: gobiernan ficheros no tabulares (CSV, JSON, imágenes, modelos) con la ruta `/Volumes/<catalog>/<schema>/<volume>/...`. Un managed volume usa el almacenamiento gestionado de UC; un external volume se registra sobre una ruta existente y al borrarlo los ficheros se quedan. Permisos: `READ VOLUME` y `WRITE VOLUME`.": {
+  "en": "Volumes: govern non-tabular files (CSV, JSON, images, models) with the path `/Volumes/<catalog>/<schema>/<volume>/...`. A managed volume uses UC-managed storage; an external volume is registered over an existing path and when it is dropped the files stay. Permissions: `READ VOLUME` and `WRITE VOLUME`.",
+  "ro": "Volumes: guvernează fișiere non-tabulare (CSV, JSON, imagini, modele) cu calea `/Volumes/<catalog>/<schema>/<volume>/...`. Un managed volume folosește stocarea gestionată de UC; un external volume se înregistrează peste o cale existentă, iar la ștergere fișierele rămân. Permisiuni: `READ VOLUME` și `WRITE VOLUME`."
+ },
+ "Privilegios básicos: `USE CATALOG` y `USE SCHEMA` permiten llegar a los objetos (sin ellos no entras aunque tengas `SELECT`); `SELECT` lee una tabla o vista; `MODIFY` inserta, actualiza y borra; `CREATE TABLE` crea tablas en un esquema; `ALL PRIVILEGES` es el conjunto de permisos básicos del objeto (no incluye `MANAGE`).": {
+  "en": "Basic privileges: `USE CATALOG` and `USE SCHEMA` let you reach the objects (without them you cannot get in even if you have `SELECT`); `SELECT` reads a table or view; `MODIFY` inserts, updates and deletes; `CREATE TABLE` creates tables in a schema; `ALL PRIVILEGES` is the set of basic permissions of the object (it does not include `MANAGE`).",
+  "ro": "Privilegii de bază: `USE CATALOG` și `USE SCHEMA` permit accesul la obiecte (fără ele nu intri chiar dacă ai `SELECT`); `SELECT` citește un tabel sau view; `MODIFY` inserează, actualizează și șterge; `CREATE TABLE` creează tabele într-o schemă; `ALL PRIVILEGES` este setul de permisiuni de bază ale obiectului (nu include `MANAGE`)."
+ },
+ "Sintaxis: `GRANT SELECT ON TABLE main.sales.orders TO analysts`, `REVOKE SELECT ON TABLE main.sales.orders FROM analysts`, `SHOW GRANTS ON TABLE main.sales.orders`. Los privilegios se heredan hacia abajo: `GRANT SELECT ON SCHEMA main.sales` cubre todas las tablas y vistas actuales y futuras del esquema.": {
+  "en": "Syntax: `GRANT SELECT ON TABLE main.sales.orders TO analysts`, `REVOKE SELECT ON TABLE main.sales.orders FROM analysts`, `SHOW GRANTS ON TABLE main.sales.orders`. Privileges are inherited downwards: `GRANT SELECT ON SCHEMA main.sales` covers all current and future tables and views in the schema.",
+  "ro": "Sintaxă: `GRANT SELECT ON TABLE main.sales.orders TO analysts`, `REVOKE SELECT ON TABLE main.sales.orders FROM analysts`, `SHOW GRANTS ON TABLE main.sales.orders`. Privilegiile se moștenesc în jos: `GRANT SELECT ON SCHEMA main.sales` acoperă toate tabelele și view-urile actuale și viitoare din schemă."
+ },
+ "Propietario (owner): quien crea un objeto es su owner y tiene todos los privilegios sobre él y puede concederlos. Se cambia con `ALTER TABLE ... OWNER TO`. Buena práctica: que el owner sea un grupo, no una persona.": {
+  "en": "Owner: whoever creates an object is its owner, has all privileges on it and can grant them. It is changed with `ALTER TABLE ... OWNER TO`. Good practice: make the owner a group, not a person.",
+  "ro": "Proprietar (owner): cine creează un obiect este owner-ul lui, are toate privilegiile asupra lui și le poate acorda. Se schimbă cu `ALTER TABLE ... OWNER TO`. Bună practică: owner-ul să fie un grup, nu o persoană."
+ },
+ "Principales (usuarios, service principals, grupos) y grupos: Unity Catalog es de cuenta, así que se recomienda crear grupos a nivel de cuenta y conceder privilegios a grupos. Los grupos locales de workspace son heredados y no sirven para privilegios de UC.": {
+  "en": "Principals (users, service principals, groups) and groups: Unity Catalog is account-level, so it is recommended to create groups at account level and grant privileges to groups. Workspace-local groups are legacy and do not work for UC privileges.",
+  "ro": "Principali (utilizatori, service principals, grupuri) și grupuri: Unity Catalog este la nivel de cont, deci se recomandă crearea grupurilor la nivel de cont și acordarea privilegiilor grupurilor. Grupurile locale de workspace sunt moștenite (legacy) și nu servesc pentru privilegii UC."
+ },
+ "`information_schema` de cada catálogo (y `system.information_schema` con todo el metastore) expone metadatos por SQL: `tables`, `columns`, `table_privileges`, etc., filtrados por lo que el usuario puede ver. `SHOW GRANTS` y `DESCRIBE TABLE EXTENDED` (muestra el tipo MANAGED o EXTERNAL y la ubicación) complementan.": {
+  "en": "The `information_schema` of each catalog (and `system.information_schema` with the whole metastore) exposes metadata through SQL: `tables`, `columns`, `table_privileges`, etc., filtered by what the user can see. `SHOW GRANTS` and `DESCRIBE TABLE EXTENDED` (shows the MANAGED or EXTERNAL type and the location) complement it.",
+  "ro": "`information_schema` al fiecărui catalog (și `system.information_schema` cu întreg metastore-ul) expune metadate prin SQL: `tables`, `columns`, `table_privileges`, etc., filtrate după ce poate vedea utilizatorul. Îl completează `SHOW GRANTS` și `DESCRIBE TABLE EXTENDED` (arată tipul MANAGED sau EXTERNAL și locația)."
+ },
+ "Conceptos que el Professional da por sabidos: Delta Sharing comparte datos con otras organizaciones sin copiarlos; Lakehouse Federation consulta bases de datos externas (por ejemplo PostgreSQL) mediante una connection y un foreign catalog; `hive_metastore` es el metastore heredado de cada workspace, sin el gobierno de UC, y se migra a Unity Catalog.": {
+  "en": "Concepts the Professional takes for granted: Delta Sharing shares data with other organizations without copying it; Lakehouse Federation queries external databases (for example PostgreSQL) through a connection and a foreign catalog; `hive_metastore` is each workspace's legacy metastore, without UC governance, and is migrated to Unity Catalog.",
+  "ro": "Concepte pe care examenul Professional le consideră cunoscute: Delta Sharing partajează date cu alte organizații fără a le copia; Lakehouse Federation interoghează baze de date externe (de exemplu PostgreSQL) printr-o connection și un foreign catalog; `hive_metastore` este metastore-ul moștenit al fiecărui workspace, fără guvernanța UC, și se migrează la Unity Catalog."
+ },
+ "`SELECT` sin `USE CATALOG` y `USE SCHEMA` en los contenedores no da acceso a la tabla.": {
+  "en": "`SELECT` without `USE CATALOG` and `USE SCHEMA` on the containers does not give access to the table.",
+  "ro": "`SELECT` fără `USE CATALOG` și `USE SCHEMA` pe containere nu dă acces la tabel."
+ },
+ "`DROP TABLE` de una tabla externa NO borra los ficheros; en una gestionada se purgan tras el periodo de recuperación (7 días por defecto).": {
+  "en": "`DROP TABLE` on an external table does NOT delete the files; on a managed one they are purged after the recovery period (7 days by default).",
+  "ro": "`DROP TABLE` pe un tabel extern NU șterge fișierele; la unul gestionat ele sunt șterse după perioada de recuperare (7 zile implicit)."
+ },
+ "Un `GRANT` en un esquema o catálogo se hereda por los objetos actuales y futuros; no hay que repetirlo en cada tabla nueva.": {
+  "en": "A `GRANT` on a schema or catalog is inherited by current and future objects; you do not have to repeat it on each new table.",
+  "ro": "Un `GRANT` pe o schemă sau un catalog este moștenit de obiectele actuale și viitoare; nu trebuie repetat pe fiecare tabel nou."
+ },
+ "Los grupos de workspace locales no sirven para privilegios de Unity Catalog; usa grupos de cuenta.": {
+  "en": "Local workspace groups do not work for Unity Catalog privileges; use account groups.",
+  "ro": "Grupurile locale de workspace nu servesc pentru privilegii Unity Catalog; folosește grupuri de cont."
+ },
+ "Los volumes son para ficheros no tabulares; las tablas externas necesitan una external location sobre la ruta, y los montajes con `dbutils.fs.mount` son el enfoque antiguo no gobernado por UC.": {
+  "en": "Volumes are for non-tabular files; external tables need an external location over the path, and mounts with `dbutils.fs.mount` are the old approach not governed by UC.",
+  "ro": "Volumes sunt pentru fișiere non-tabulare; tabelele externe necesită un external location peste cale, iar montările cu `dbutils.fs.mount` sunt abordarea veche, negestionată de UC."
+ },
+ "Qué es Unity Catalog": {
+  "en": "What is Unity Catalog",
+  "ro": "Ce este Unity Catalog"
+ },
+ "Privilegios y securables": {
+  "en": "Privileges and securables",
+  "ro": "Privilegii și securables"
+ },
+ "Tablas gestionadas": {
+  "en": "Managed tables",
+  "ro": "Tabele gestionate"
+ },
+ "Volumes": {
+  "en": "Volumes",
+  "ro": "Volumes"
+ },
+ "El grupo `analysts` tiene `SELECT` sobre `main.sales.orders` y `USE SCHEMA` sobre `main.sales`, pero ningún permiso en el catálogo `main`. Un analista ejecuta `SELECT * FROM main.sales.orders`. ¿Qué pasa?": {
+  "en": "The group `analysts` has `SELECT` on `main.sales.orders` and `USE SCHEMA` on `main.sales`, but no permission on the catalog `main`. An analyst runs `SELECT * FROM main.sales.orders`. What happens?",
+  "ro": "Grupul `analysts` are `SELECT` pe `main.sales.orders` și `USE SCHEMA` pe `main.sales`, dar nicio permisiune pe catalogul `main`. Un analist rulează `SELECT * FROM main.sales.orders`. Ce se întâmplă?"
+ },
+ "Falla por falta de `USE CATALOG` sobre `main`": {
+  "en": "It fails for lack of `USE CATALOG` on `main`",
+  "ro": "Eșuează din lipsa `USE CATALOG` pe `main`"
+ },
+ "Hacen falta permisos de uso en todos los contenedores: catálogo y esquema, además de `SELECT`.": {
+  "en": "Usage permissions are needed on all containers: catalog and schema, in addition to `SELECT`.",
+  "ro": "Sunt necesare permisiuni de utilizare pe toate containerele: catalog și schemă, pe lângă `SELECT`."
+ },
+ "Funciona, porque `SELECT` en la tabla es suficiente": {
+  "en": "It works, because `SELECT` on the table is enough",
+  "ro": "Funcționează, deoarece `SELECT` pe tabel este suficient"
+ },
+ "Sin `USE CATALOG` no se puede llegar al esquema ni a la tabla.": {
+  "en": "Without `USE CATALOG` you cannot reach the schema or the table.",
+  "ro": "Fără `USE CATALOG` nu poți ajunge la schemă sau la tabel."
+ },
+ "Funciona pero devuelve 0 filas": {
+  "en": "It works but returns 0 rows",
+  "ro": "Funcționează, dar returnează 0 rânduri"
+ },
+ "El resultado no se filtra en silencio: la consulta se rechaza por permisos.": {
+  "en": "The result is not silently filtered: the query is rejected for permissions.",
+  "ro": "Rezultatul nu este filtrat în tăcere: interogarea este respinsă din cauza permisiunilor."
+ },
+ "Funciona solo si el analista es el owner del esquema": {
+  "en": "It works only if the analyst is the owner of the schema",
+  "ro": "Funcționează doar dacă analistul este owner-ul schemei"
+ },
+ "Ser owner daría acceso, pero no es lo que se pregunta; sin ser owner falla.": {
+  "en": "Being the owner would give access, but that is not what is asked; without being the owner it fails.",
+  "ro": "Faptul de a fi owner ar da acces, dar nu asta se întreabă; fără a fi owner eșuează."
+ },
+ "Creas una tabla gestionada `workspace.uc_lab.pedidos`, la borras con `DROP TABLE` y, dos días después, ejecutas `UNDROP TABLE workspace.uc_lab.pedidos`. ¿Qué ocurre con los datos?": {
+  "en": "You create a managed table `workspace.uc_lab.pedidos`, drop it with `DROP TABLE` and, two days later, run `UNDROP TABLE workspace.uc_lab.pedidos`. What happens to the data?",
+  "ro": "Creezi un tabel gestionat `workspace.uc_lab.pedidos`, îl ștergi cu `DROP TABLE` și, două zile mai târziu, rulezi `UNDROP TABLE workspace.uc_lab.pedidos`. Ce se întâmplă cu datele?"
+ },
+ "En UC los ficheros de una tabla gestionada se purgan de forma asíncrona tras el periodo de recuperación (7 días por defecto).": {
+  "en": "In UC the files of a managed table are purged asynchronously after the recovery period (7 days by default).",
+  "ro": "În UC fișierele unui tabel gestionat sunt șterse asincron după perioada de recuperare (7 zile implicit)."
+ },
+ "UC conserva los ficheros durante el periodo de recuperación.": {
+  "en": "UC keeps the files during the recovery period.",
+  "ro": "UC păstrează fișierele pe durata perioadei de recuperare."
+ },
+ "Se recuperan también los datos mientras no se haya purgado.": {
+  "en": "The data is recovered too as long as it has not been purged.",
+  "ro": "Se recuperează și datele cât timp nu au fost șterse."
+ },
+ "`UNDROP` es para gestionadas (y externas); aquí aplica a la gestionada.": {
+  "en": "`UNDROP` is for managed (and external) tables; here it applies to the managed one.",
+  "ro": "`UNDROP` este pentru tabele gestionate (și externe); aici se aplică celui gestionat."
+ },
+ "Ejecutas `GRANT SELECT ON SCHEMA main.sales TO analysts` y luego `REVOKE SELECT ON TABLE main.sales.orders FROM analysts`. ¿Pueden los analysts leer `orders`?": {
+  "en": "You run `GRANT SELECT ON SCHEMA main.sales TO analysts` and then `REVOKE SELECT ON TABLE main.sales.orders FROM analysts`. Can the analysts read `orders`?",
+  "ro": "Rulezi `GRANT SELECT ON SCHEMA main.sales TO analysts` și apoi `REVOKE SELECT ON TABLE main.sales.orders FROM analysts`. Pot analiștii să citească `orders`?"
+ },
+ "El REVOKE solo retira un privilegio concedido directamente en la tabla; el heredado del esquema permanece.": {
+  "en": "The REVOKE only removes a privilege granted directly on the table; the one inherited from the schema remains.",
+  "ro": "REVOKE retrage doar un privilegiu acordat direct pe tabel; cel moștenit de la schemă rămâne."
+ },
+ "UC no tiene permisos de denegación: la herencia se mantiene.": {
+  "en": "UC has no deny permissions: inheritance is kept.",
+  "ro": "UC nu are permisiuni de tip deny: moștenirea se păstrează."
+ },
+ "Son concesiones en objetos distintos.": {
+  "en": "They are grants on different objects.",
+  "ro": "Sunt acordări pe obiecte diferite."
+ },
+ "El owner puede conceder, pero no hay aprobaciones pendientes.": {
+  "en": "The owner can grant, but there are no pending approvals.",
+  "ro": "Owner-ul poate acorda, dar nu există aprobări în așteptare."
+ },
+ "Ejecuta la celda. En `DESCRIBE TABLE EXTENDED` busca `Type` (MANAGED) y `Location`: es almacenamiento gestionado por UC. En el resultado de `information_schema` busca `pedidos` y su `table_type`.": {
+  "en": "Run the cell. In `DESCRIBE TABLE EXTENDED` look for `Type` (MANAGED) and `Location`: it is UC-managed storage. In the `information_schema` result look for `pedidos` and its `table_type`.",
+  "ro": "Rulează celula. În `DESCRIBE TABLE EXTENDED` caută `Type` (MANAGED) și `Location`: este stocare gestionată de UC. În rezultatul `information_schema` caută `pedidos` și `table_type`-ul său."
+ },
+ "Ejecuta `SHOW GRANTS ON TABLE workspace.uc_lab.pedidos` y luego `SHOW GRANTS ON SCHEMA workspace.uc_lab`: observa quién es el owner y qué privilegios aparecen.": {
+  "en": "Run `SHOW GRANTS ON TABLE workspace.uc_lab.pedidos` and then `SHOW GRANTS ON SCHEMA workspace.uc_lab`: see who the owner is and which privileges appear.",
+  "ro": "Rulează `SHOW GRANTS ON TABLE workspace.uc_lab.pedidos` și apoi `SHOW GRANTS ON SCHEMA workspace.uc_lab`: observă cine este owner-ul și ce privilegii apar."
+ },
+ "Ejecuta `DROP TABLE workspace.uc_lab.pedidos` y luego un `SELECT` sobre ella: falla. Ejecuta `UNDROP TABLE workspace.uc_lab.pedidos` y comprueba que los datos vuelven.": {
+  "en": "Run `DROP TABLE workspace.uc_lab.pedidos` and then a `SELECT` on it: it fails. Run `UNDROP TABLE workspace.uc_lab.pedidos` and check that the data comes back.",
+  "ro": "Rulează `DROP TABLE workspace.uc_lab.pedidos` și apoi un `SELECT` pe ea: eșuează. Rulează `UNDROP TABLE workspace.uc_lab.pedidos` și verifică dacă datele revin."
+ },
+ "Crea un volume con `CREATE VOLUME workspace.uc_lab.docs`, escribe un fichero con `dbutils.fs.put(\"/Volumes/workspace/uc_lab/docs/a.txt\", \"hola\", True)` y léelo. Compara la ruta de un volume con la de una tabla (`catalog.schema.table`).": {
+  "en": "Create a volume with `CREATE VOLUME workspace.uc_lab.docs`, write a file with `dbutils.fs.put(\"/Volumes/workspace/uc_lab/docs/a.txt\", \"hola\", True)` and read it. Compare the path of a volume with that of a table (`catalog.schema.table`).",
+  "ro": "Creează un volume cu `CREATE VOLUME workspace.uc_lab.docs`, scrie un fișier cu `dbutils.fs.put(\"/Volumes/workspace/uc_lab/docs/a.txt\", \"hola\", True)` și citește-l. Compară calea unui volume cu cea a unui tabel (`catalog.schema.table`)."
+ },
+ "Jerarquía de Unity Catalog": {
+  "en": "Unity Catalog hierarchy",
+  "ro": "Ierarhia Unity Catalog"
+ },
+ "`USE CATALOG` y `USE SCHEMA` abren el camino; `SELECT` y demás actúan sobre el objeto y se heredan hacia abajo.": {
+  "en": "`USE CATALOG` and `USE SCHEMA` open the way; `SELECT` and the others act on the object and are inherited downwards.",
+  "ro": "`USE CATALOG` și `USE SCHEMA` deschid calea; `SELECT` și celelalte acționează asupra obiectului și se moștenesc în jos."
+ },
+ "Metastore": {
+  "en": "Metastore",
+  "ro": "Metastore"
+ },
+ "uno por región; contiene credenciales, external locations, shares": {
+  "en": "one per region; holds credentials, external locations, shares",
+  "ro": "unul per regiune; conține credentials, external locations, shares"
+ },
+ "Catalog": {
+  "en": "Catalog",
+  "ro": "Catalog"
+ },
+ "primer nivel del nombre: `main`": {
+  "en": "first level of the name: `main`",
+  "ro": "primul nivel al numelui: `main`"
+ },
+ "Schema": {
+  "en": "Schema",
+  "ro": "Schema"
+ },
+ "segundo nivel: `main.sales`": {
+  "en": "second level: `main.sales`",
+  "ro": "al doilea nivel: `main.sales`"
+ },
+ "Table / View": {
+  "en": "Table / View",
+  "ro": "Table / View"
+ },
+ "`main.sales.orders`": {
+  "en": "`main.sales.orders`",
+  "ro": "`main.sales.orders`"
+ },
+ "Volume": {
+  "en": "Volume",
+  "ro": "Volume"
+ },
+ "`/Volumes/main/sales/raw`": {
+  "en": "`/Volumes/main/sales/raw`",
+  "ro": "`/Volumes/main/sales/raw`"
+ },
+ "Function / Model": {
+  "en": "Function / Model",
+  "ro": "Function / Model"
+ },
+ "otros objetos del esquema": {
+  "en": "other objects of the schema",
+  "ro": "alte obiecte ale schemei"
+ },
+ "Tabla gestionada frente a externa": {
+  "en": "Managed table versus external table",
+  "ro": "Tabel managed versus tabel external"
+ },
+ "`DESCRIBE TABLE EXTENDED` muestra el tipo y la ubicación.": {
+  "en": "`DESCRIBE TABLE EXTENDED` shows the type and the location.",
+  "ro": "`DESCRIBE TABLE EXTENDED` arată tipul și locația."
+ },
+ "Managed": {
+  "en": "Managed",
+  "ro": "Managed"
+ },
+ "UC gestiona los ficheros": {
+  "en": "UC manages the files",
+  "ro": "UC gestionează fișierele"
+ },
+ "`DROP`: purgado tras 7 días (`UNDROP` posible)": {
+  "en": "`DROP`: purged after 7 days (`UNDROP` possible)",
+  "ro": "`DROP`: șters definitiv după 7 zile (`UNDROP` posibil)"
+ },
+ "Almacenamiento del metastore, catálogo o esquema": {
+  "en": "Storage of the metastore, catalog or schema",
+  "ro": "Stocarea metastore-ului, a catalogului sau a schemei"
+ },
+ "External": {
+  "en": "External",
+  "ro": "External"
+ },
+ "Tú gestionas la ruta; UC gobierna acceso": {
+  "en": "You manage the path; UC governs access",
+  "ro": "Tu gestionezi calea; UC guvernează accesul"
+ },
+ "`DROP`: los ficheros se quedan": {
+  "en": "`DROP`: the files stay",
+  "ro": "`DROP`: fișierele rămân"
+ },
+ "`LOCATION` + external location + storage credential": {
+  "en": "`LOCATION` + external location + storage credential",
+  "ro": "`LOCATION` + external location + storage credential"
+ },
+ "Fundamentos 8: Lakeflow Jobs básico (tareas, dependencias, reintentos, programación)": {
+  "en": "Fundamentals 8: Basic Lakeflow Jobs (tasks, dependencies, retries, scheduling)",
+  "ro": "Fundamente 8: Lakeflow Jobs de bază (tasks, dependențe, reîncercări, programare)"
+ },
+ "Un job de Lakeflow Jobs es la unidad de orquestación: un conjunto de tareas (tasks) con dependencias que forman un DAG (grafo dirigido sin ciclos). Un job puede tener hasta 1000 tareas. Cada ejecución del job es un run.": {
+  "en": "A Lakeflow Jobs job is the unit of orchestration: a set of tasks with dependencies that form a DAG (directed acyclic graph). A job can have up to 1000 tasks. Each execution of the job is a run.",
+  "ro": "Un job din Lakeflow Jobs este unitatea de orchestrare: un set de tasks cu dependențe care formează un DAG (graf orientat aciclic). Un job poate avea până la 1000 de tasks. Fiecare execuție a jobului este un run."
+ },
+ "Tipos de tarea: notebook, Python script, Python wheel, SQL (consulta, alerta, dashboard), pipeline (ejecuta un pipeline declarativo), dbt, JAR, Run Job (llama a otro job). Tareas de control: If/else (rama según una condición sobre un valor) y For each (repite una tarea para cada elemento de una lista, en paralelo hasta una concurrencia).": {
+  "en": "Task types: notebook, Python script, Python wheel, SQL (query, alert, dashboard), pipeline (runs a declarative pipeline), dbt, JAR, Run Job (calls another job). Control tasks: If/else (branch based on a condition on a value) and For each (repeats a task for each element of a list, in parallel up to a concurrency).",
+  "ro": "Tipuri de task: notebook, Python script, Python wheel, SQL (interogare, alertă, dashboard), pipeline (rulează un pipeline declarativ), dbt, JAR, Run Job (apelează alt job). Taskuri de control: If/else (ramură în funcție de o condiție asupra unei valori) și For each (repetă un task pentru fiecare element dintr-o listă, în paralel până la o anumită concurență)."
+ },
+ "Dependencias: cada tarea declara de qué otras depende (`depends_on`); las que no dependen entre sí corren en paralelo. La condición `Run if` decide cuándo corre una tarea según sus dependencias: All succeeded (por defecto), At least one succeeded, None failed, All done, At least one failed, All failed. Si no se cumple, la tarea queda como Upstream failed o Excluded.": {
+  "en": "Dependencies: each task declares which others it depends on (`depends_on`); those that do not depend on each other run in parallel. The `Run if` condition decides when a task runs according to its dependencies: All succeeded (default), At least one succeeded, None failed, All done, At least one failed, All failed. If it is not met, the task ends up as Upstream failed or Excluded.",
+  "ro": "Dependențe: fiecare task declară de care altele depinde (`depends_on`); cele care nu depind unele de altele rulează în paralel. Condiția `Run if` decide când rulează un task în funcție de dependențele sale: All succeeded (implicit), At least one succeeded, None failed, All done, At least one failed, All failed. Dacă nu este îndeplinită, task-ul ajunge în starea Upstream failed sau Excluded."
+ },
+ "Computación: serverless (Databricks gestiona los recursos; es lo más simple y se escala solo, y lo que usa Free Edition), job cluster clásico (se crea para el run y se destruye al terminar, más barato que all-purpose) o all-purpose (clúster interactivo compartido, caro y no recomendado para producción).": {
+  "en": "Compute: serverless (Databricks manages the resources; it is the simplest and scales on its own, and it is what Free Edition uses), classic job cluster (created for the run and destroyed when it finishes, cheaper than all-purpose) or all-purpose (shared interactive cluster, expensive and not recommended for production).",
+  "ro": "Compute: serverless (Databricks gestionează resursele; este cel mai simplu și se scalează singur, și este ceea ce folosește Free Edition), job cluster clasic (creat pentru run și distrus la final, mai ieftin decât all-purpose) sau all-purpose (cluster interactiv partajat, scump și nerecomandat pentru producție)."
+ },
+ "Triggers: schedule (cron con zona horaria; se escribe en Quartz cron), file arrival (lanza el job cuando llegan ficheros nuevos a un volumen o external location de Unity Catalog; no usa comodines ni se dispara por sobrescrituras), table update (cuando cambian tablas fuente) y continuous (siempre hay un run activo; al terminar o fallar arranca otro). Por defecto, un job permite un solo run activo a la vez.": {
+  "en": "Triggers: schedule (cron with time zone; written in Quartz cron), file arrival (launches the job when new files arrive in a Unity Catalog volume or external location; it uses no wildcards and is not triggered by overwrites), table update (when source tables change) and continuous (there is always an active run; when it finishes or fails another starts). By default, a job allows only one active run at a time.",
+  "ro": "Triggers: schedule (cron cu fus orar; se scrie în Quartz cron), file arrival (pornește jobul când sosesc fișiere noi într-un volume sau external location din Unity Catalog; nu folosește wildcards și nu este declanșat de suprascrieri), table update (când se schimbă tabelele sursă) și continuous (există mereu un run activ; când se termină sau eșuează, pornește altul). Implicit, un job permite un singur run activ la un moment dat."
+ },
+ "Notificaciones: aviso por email, Slack o webhooks al empezar, tener éxito, fallar o tardar demasiado. En el Professional se usan para alertar de fallos sin mirar la UI.": {
+  "en": "Notifications: alert by email, Slack or webhooks when starting, succeeding, failing or taking too long. In the Professional exam they are used to alert about failures without looking at the UI.",
+  "ro": "Notificări: avertizare prin email, Slack sau webhooks la pornire, succes, eșec sau durată prea mare. La examenul Professional se folosesc pentru a alerta despre eșecuri fără a te uita în UI."
+ },
+ "Parámetros: los job parameters son pares clave-valor del job que llegan a las tareas (`{{job.parameters.fecha}}`). Los task values permiten pasar datos entre tareas: `dbutils.jobs.taskValues.set(key=\"filas\", value=42)` en una tarea y `{{tasks.ingest.values.filas}}` en los parámetros de las siguientes. Un valor ocupa como máximo 48 KiB en JSON.": {
+  "en": "Parameters: job parameters are key-value pairs of the job that reach the tasks (`{{job.parameters.fecha}}`). Task values let you pass data between tasks: `dbutils.jobs.taskValues.set(key=\"filas\", value=42)` in one task and `{{tasks.ingest.values.filas}}` in the parameters of the following ones. A value takes at most 48 KiB in JSON.",
+  "ro": "Parametri: job parameters sunt perechi cheie-valoare ale jobului care ajung la taskuri (`{{job.parameters.fecha}}`). Task values permit transmiterea datelor între taskuri: `dbutils.jobs.taskValues.set(key=\"filas\", value=42)` într-un task și `{{tasks.ingest.values.filas}}` în parametrii celor următoare. O valoare ocupă cel mult 48 KiB în JSON."
+ },
+ "Repair run: tras un fallo, vuelve a ejecutar solo las tareas fallidas y las que dependen de ellas, con la configuración actual del job; las tareas que ya fueron bien no se repiten. Solo en jobs de dos o más tareas. Si una tarea no es idempotente, repararla puede duplicar datos.": {
+  "en": "Repair run: after a failure, it re-runs only the failed tasks and those that depend on them, with the job's current configuration; tasks that already succeeded are not repeated. Only in jobs with two or more tasks. If a task is not idempotent, repairing it can duplicate data.",
+  "ro": "Repair run: după un eșec, rulează din nou doar taskurile eșuate și cele care depind de ele, cu configurația curentă a jobului; taskurile care au reușit deja nu se repetă. Doar în joburi cu două sau mai multe taskuri. Dacă un task nu este idempotent, repararea lui poate duplica datele."
+ },
+ "Run as: la identidad con la que se ejecuta el job (el usuario que lo creó o un service principal, que es lo recomendable en producción). Los permisos que cuentan son los de esa identidad sobre tablas y volúmenes, no los de quien pulsa Run now.": {
+  "en": "Run as: the identity the job runs with (the user who created it or a service principal, which is the recommended choice in production). The permissions that count are those of that identity over tables and volumes, not those of whoever presses Run now.",
+  "ro": "Run as: identitatea cu care rulează jobul (utilizatorul care l-a creat sau un service principal, ceea ce este recomandat în producție). Permisiunile care contează sunt cele ale acelei identități asupra tabelelor și volumelor, nu cele ale celui care apasă Run now."
+ },
+ "Declarative Automation Bundles (antes Databricks Asset Bundles): defines jobs, pipelines y demás en un `databricks.yml` (más YAMLs de recursos) en tu repo y los despliegas como código con la CLI: `databricks bundle validate`, `databricks bundle deploy -t dev` y `databricks bundle run -t dev <recurso>`. Un target es un entorno (dev, prod) con sus ajustes.": {
+  "en": "Declarative Automation Bundles (formerly Databricks Asset Bundles): you define jobs, pipelines and the rest in a `databricks.yml` (plus resource YAMLs) in your repo and deploy them as code with the CLI: `databricks bundle validate`, `databricks bundle deploy -t dev` and `databricks bundle run -t dev <recurso>`. A target is an environment (dev, prod) with its settings.",
+  "ro": "Declarative Automation Bundles (anterior Databricks Asset Bundles): definești joburi, pipelines și restul într-un `databricks.yml` (plus YAML-uri de resurse) în repo-ul tău și le implementezi ca cod cu CLI: `databricks bundle validate`, `databricks bundle deploy -t dev` și `databricks bundle run -t dev <recurso>`. Un target este un mediu (dev, prod) cu setările sale."
+ },
+ "Por defecto una tarea fallida no se reintenta; los reintentos se configuran en cada tarea, no en el job.": {
+  "en": "By default a failed task is not retried; retries are configured on each task, not on the job.",
+  "ro": "Implicit un task eșuat nu este reîncercat; reîncercările se configurează pe fiecare task, nu pe job."
+ },
+ "`Run if` por defecto es All succeeded: una tarea de limpieza que debe correr siempre necesita All done.": {
+  "en": "`Run if` defaults to All succeeded: a cleanup task that must always run needs All done.",
+  "ro": "`Run if` este implicit All succeeded: un task de curățare care trebuie să ruleze mereu are nevoie de All done."
+ },
+ "Repair run repite solo lo fallido y sus dependientes; Run now repite todo el job desde el principio.": {
+  "en": "Repair run repeats only what failed and its dependents; Run now repeats the whole job from the beginning.",
+  "ro": "Repair run repetă doar ce a eșuat și dependentele sale; Run now repetă întregul job de la început."
+ },
+ "File arrival y continuous no son lo mismo: file arrival reacciona a ficheros nuevos en UC; continuous mantiene siempre un run activo.": {
+  "en": "File arrival and continuous are not the same: file arrival reacts to new files in UC; continuous always keeps an active run.",
+  "ro": "File arrival și continuous nu sunt același lucru: file arrival reacționează la fișiere noi în UC; continuous menține mereu un run activ."
+ },
+ "`bundle deploy` crea o actualiza los recursos; `bundle run` ejecuta un recurso ya desplegado; `bundle init` solo genera el proyecto de la plantilla.": {
+  "en": "`bundle deploy` creates or updates the resources; `bundle run` runs an already deployed resource; `bundle init` only generates the project from the template.",
+  "ro": "`bundle deploy` creează sau actualizează resursele; `bundle run` rulează o resursă deja implementată; `bundle init` doar generează proiectul din șablon."
+ },
+ "Lakeflow Jobs": {
+  "en": "Lakeflow Jobs",
+  "ro": "Lakeflow Jobs"
+ },
+ "Triggers de jobs": {
+  "en": "Job triggers",
+  "ro": "Triggers pentru joburi"
+ },
+ "Reparar ejecuciones fallidas": {
+  "en": "Repairing failed runs",
+  "ro": "Repararea rulărilor eșuate"
+ },
+ "Declarative Automation Bundles": {
+  "en": "Declarative Automation Bundles",
+  "ro": "Declarative Automation Bundles"
+ },
+ "Un job tiene la tarea `A` y la tarea `B` (que depende de `A` con Run if por defecto). `A` falla. ¿Qué estado tiene `B`?": {
+  "en": "A job has task `A` and task `B` (which depends on `A` with the default Run if). `A` fails. What state does `B` have?",
+  "ro": "Un job are task-ul `A` și task-ul `B` (care depinde de `A` cu Run if implicit). `A` eșuează. Ce stare are `B`?"
+ },
+ "Upstream failed: no se ejecuta": {
+  "en": "Upstream failed: it does not run",
+  "ro": "Upstream failed: nu rulează"
+ },
+ "Con All succeeded, una dependencia fallida impide que la tarea corra y queda como Upstream failed.": {
+  "en": "With All succeeded, a failed dependency prevents the task from running and it ends up as Upstream failed.",
+  "ro": "Cu All succeeded, o dependență eșuată împiedică rularea task-ului, care ajunge în starea Upstream failed."
+ },
+ "Se ejecuta igualmente, porque `B` es independiente del resultado": {
+  "en": "It runs anyway, because `B` is independent of the result",
+  "ro": "Rulează oricum, deoarece `B` este independent de rezultat"
+ },
+ "Eso requeriría Run if All done.": {
+  "en": "That would require Run if All done.",
+  "ro": "Asta ar necesita Run if All done."
+ },
+ "Failed, igual que `A`": {
+  "en": "Failed, same as `A`",
+  "ro": "Failed, la fel ca `A`"
+ },
+ "`B` no llegó a ejecutarse, así que no es un fallo propio.": {
+  "en": "`B` never got to run, so it is not a failure of its own.",
+  "ro": "`B` nu a apucat să ruleze, deci nu este un eșec propriu."
+ },
+ "Excluded, porque Run if no se cumplió": {
+  "en": "Excluded, because Run if was not met",
+  "ro": "Excluded, deoarece Run if nu a fost îndeplinit"
+ },
+ "Excluded se usa cuando no se cumple una condición de fallo como At least one failed, no con All succeeded.": {
+  "en": "Excluded is used when a failure condition such as At least one failed is not met, not with All succeeded.",
+  "ro": "Excluded se folosește când nu este îndeplinită o condiție de eșec precum At least one failed, nu cu All succeeded."
+ },
+ "Se aplica a cada intento, no a la suma.": {
+  "en": "It applies to each attempt, not to the sum.",
+  "ro": "Se aplică fiecărei încercări, nu sumei."
+ },
+ "El timeout detiene la tarea; lo que solo avisa es el umbral de duración esperada.": {
+  "en": "The timeout stops the task; what only warns is the expected duration threshold.",
+  "ro": "Timeout-ul oprește task-ul; ceea ce doar avertizează este pragul de durată așteptată."
+ },
+ "Un job de seis tareas falla en la 4. Corriges el código y pulsas Repair run. ¿Qué se ejecuta?": {
+  "en": "A six-task job fails at task 4. You fix the code and press Repair run. What runs?",
+  "ro": "Un job cu șase taskuri eșuează la task-ul 4. Corectezi codul și apeși Repair run. Ce rulează?"
+ },
+ "La tarea 4 y las que dependen de ella": {
+  "en": "Task 4 and those that depend on it",
+  "ro": "Task-ul 4 și cele care depind de el"
+ },
+ "Repair run repite las tareas fallidas y sus dependientes, con la configuración actual del job.": {
+  "en": "Repair run repeats the failed tasks and their dependents, with the job's current configuration.",
+  "ro": "Repair run repetă taskurile eșuate și dependentele lor, cu configurația curentă a jobului."
+ },
+ "Las seis tareas desde el principio": {
+  "en": "All six tasks from the beginning",
+  "ro": "Toate cele șase taskuri de la început"
+ },
+ "Eso es Run now.": {
+  "en": "That is Run now.",
+  "ro": "Asta este Run now."
+ },
+ "Solo la tarea 4, y las dependientes quedan sin ejecutar": {
+  "en": "Only task 4, and the dependents are left unrun",
+  "ro": "Doar task-ul 4, iar dependentele rămân nerulate"
+ },
+ "Las dependientes también se repiten para completar el run.": {
+  "en": "The dependents are also repeated to complete the run.",
+  "ro": "Dependentele se repetă și ele pentru a finaliza run-ul."
+ },
+ "Solo las tareas anteriores a la 4": {
+  "en": "Only the tasks before task 4",
+  "ro": "Doar taskurile dinainte de task-ul 4"
+ },
+ "Esas ya terminaron bien y no se repiten.": {
+  "en": "Those already finished successfully and are not repeated.",
+  "ro": "Acestea s-au terminat deja cu succes și nu se repetă."
+ },
+ "Crea dos notebooks con el código de A y de B. En Jobs & Pipelines, crea un job con la tarea `A` (notebook A, parámetro `fallar` = `si`) y la tarea `B` (notebook B, depende de `A`, parámetro `n` = `{{tasks.A.values.filas}}`).": {
+  "en": "Create two notebooks with the code of A and B. In Jobs & Pipelines, create a job with task `A` (notebook A, parameter `fallar` = `si`) and task `B` (notebook B, depends on `A`, parameter `n` = `{{tasks.A.values.filas}}`).",
+  "ro": "Creează două notebooks cu codul lui A și al lui B. În Jobs & Pipelines, creează un job cu task-ul `A` (notebook A, parametrul `fallar` = `si`) și task-ul `B` (notebook B, depinde de `A`, parametrul `n` = `{{tasks.A.values.filas}}`)."
+ },
+ "Ejecuta el job con Run now: `A` falla y `B` queda como Upstream failed. En la vista del run mira los estados de las dos tareas.": {
+  "en": "Run the job with Run now: `A` fails and `B` ends up as Upstream failed. In the run view, look at the states of the two tasks.",
+  "ro": "Rulează jobul cu Run now: `A` eșuează, iar `B` ajunge în starea Upstream failed. În vizualizarea run-ului, uită-te la stările celor două taskuri."
+ },
+ "Pulsa Repair run, cambia el parámetro `fallar` a `no` y confirma: solo se repiten `A` y `B`. Comprueba en la salida de `B` que recibió `n = 42`.": {
+  "en": "Press Repair run, change the parameter `fallar` to `no` and confirm: only `A` and `B` are repeated. Check in the output of `B` that it received `n = 42`.",
+  "ro": "Apasă Repair run, schimbă parametrul `fallar` în `no` și confirmă: se repetă doar `A` și `B`. Verifică în ieșirea lui `B` că a primit `n = 42`."
+ },
+ "Añade una tarea `limpieza` que dependa de `A` con Run if = All done, lanza con `fallar` = `si` y comprueba que se ejecuta aunque `A` falle. Repite con la condición por defecto y compara.": {
+  "en": "Add a task `limpieza` that depends on `A` with Run if = All done, launch with `fallar` = `si` and check that it runs even if `A` fails. Repeat with the default condition and compare.",
+  "ro": "Adaugă un task `limpieza` care depinde de `A` cu Run if = All done, pornește cu `fallar` = `si` și verifică dacă rulează chiar dacă `A` eșuează. Repetă cu condiția implicită și compară."
+ },
+ "Un DAG de job con rama condicional": {
+  "en": "A job DAG with a conditional branch",
+  "ro": "Un DAG de job cu ramură condițională"
+ },
+ "Las tareas sin dependencia entre sí se ejecutan en paralelo.": {
+  "en": "Tasks with no dependency on each other run in parallel.",
+  "ro": "Taskurile fără dependență între ele rulează în paralel."
+ },
+ "ingest": {
+  "en": "ingest",
+  "ro": "ingest"
+ },
+ "notebook; publica `row_count` como task value": {
+  "en": "notebook; publishes `row_count` as a task value",
+  "ro": "notebook; publică `row_count` ca task value"
+ },
+ "check": {
+  "en": "check",
+  "ro": "check"
+ },
+ "If/else: `{{tasks.ingest.values.row_count}}` > 0": {
+  "en": "If/else: `{{tasks.ingest.values.row_count}}` > 0",
+  "ro": "If/else: `{{tasks.ingest.values.row_count}}` > 0"
+ },
+ "publish (true)": {
+  "en": "publish (true)",
+  "ro": "publish (true)"
+ },
+ "se ejecuta si hay filas": {
+  "en": "runs if there are rows",
+  "ro": "rulează dacă există rânduri"
+ },
+ "notify (false)": {
+  "en": "notify (false)",
+  "ro": "notify (false)"
+ },
+ "avisa de que no hubo datos": {
+  "en": "warns that there was no data",
+  "ro": "avertizează că nu au existat date"
+ },
+ "Run if según el resultado de las dependencias": {
+  "en": "Run if according to the result of the dependencies",
+  "ro": "Run if în funcție de rezultatul dependențelor"
+ },
+ "Para limpiezas o notificaciones que deben correr siempre, usa All done.": {
+  "en": "For cleanups or notifications that must always run, use All done.",
+  "ro": "Pentru curățări sau notificări care trebuie să ruleze mereu, folosește All done."
+ },
+ "Condición": {
+  "en": "Condition",
+  "ro": "Condiție"
+ },
+ "Se ejecuta cuando": {
+  "en": "Runs when",
+  "ro": "Rulează când"
+ },
+ "Si no se cumple": {
+  "en": "If not met",
+  "ro": "Dacă nu este îndeplinită"
+ },
+ "All succeeded (por defecto)": {
+  "en": "All succeeded (default)",
+  "ro": "All succeeded (implicit)"
+ },
+ "Todas las dependencias fueron bien": {
+  "en": "All dependencies succeeded",
+  "ro": "Toate dependențele au reușit"
+ },
+ "Upstream failed": {
+  "en": "Upstream failed",
+  "ro": "Upstream failed"
+ },
+ "None failed": {
+  "es": "None failed",
+  "ro": "None failed"
+ },
+ "Ninguna falló y al menos una se ejecutó": {
+  "en": "None failed and at least one ran",
+  "ro": "Niciuna nu a eșuat și cel puțin una a rulat"
+ },
+ "All done": {
+  "es": "All done",
+  "ro": "All done"
+ },
+ "Todas terminaron, sea cual sea el resultado": {
+  "en": "All finished, whatever the result",
+  "ro": "Toate s-au terminat, indiferent de rezultat"
+ },
+ "Siempre corre": {
+  "en": "Always runs",
+  "ro": "Rulează întotdeauna"
+ },
+ "At least one failed": {
+  "es": "At least one failed",
+  "ro": "At least one failed"
+ },
+ "Alguna dependencia falló": {
+  "en": "Some dependency failed",
+  "ro": "O dependență a eșuat"
+ },
+ "Excluded": {
+  "en": "Excluded",
+  "ro": "Excluded"
+ },
+ "The query starts as a new stream, reads the source from the beginning and may duplicate rows already in the target.": {
+  "es": "La consulta arranca como un stream nuevo, lee la fuente desde el principio y puede duplicar filas que ya están en el destino.",
+  "ro": "Interogarea pornește ca un stream nou, citește sursa de la început și poate duplica rânduri deja existente în destinație."
+ },
+ "The query resumes from the last committed batch, because the Delta transaction log of the target stores the offsets.": {
+  "es": "La consulta continúa desde el último lote confirmado, porque el log de transacciones Delta del destino guarda los offsets.",
+  "ro": "Interogarea continuă de la ultimul batch confirmat, deoarece jurnalul de tranzacții Delta al destinației păstrează offseturile."
+ },
+ "The query fails with an error until the missing checkpoint folder is restored from a backup.": {
+  "es": "La consulta falla con un error hasta que se restaure la carpeta de checkpoint desde una copia de seguridad.",
+  "ro": "Interogarea eșuează cu o eroare până când folderul de checkpoint lipsă este restaurat dintr-o copie de rezervă."
+ },
+ "The query skips everything already in the source and processes only records that arrive after the restart.": {
+  "es": "La consulta omite todo lo que ya hay en la fuente y procesa solo los registros que lleguen después del reinicio.",
+  "ro": "Interogarea omite tot ce există deja în sursă și procesează doar înregistrările care sosesc după repornire."
+ },
+ ".trigger(availableNow=True)": {
+  "es": ".trigger(availableNow=True)",
+  "ro": ".trigger(availableNow=True)"
+ },
+ ".trigger(processingTime=\"1 hour\")": {
+  "es": ".trigger(processingTime=\"1 hour\")",
+  "ro": ".trigger(processingTime=\"1 hour\")"
+ },
+ ".trigger(continuous=\"1 hour\")": {
+  "es": ".trigger(continuous=\"1 hour\")",
+  "ro": ".trigger(continuous=\"1 hour\")"
+ },
+ "No trigger, and call awaitTermination() in the notebook.": {
+  "es": "Sin trigger, y llamar a awaitTermination() en el notebook.",
+  "ro": "Fără trigger, și apelarea awaitTermination() în notebook."
+ },
+ "It fails with an analysis error: append with a streaming aggregation needs a watermark.": {
+  "es": "Falla con un error de análisis: append con una agregación en streaming necesita una watermark.",
+  "ro": "Eșuează cu o eroare de analiză: append cu o agregare în streaming necesită un watermark."
+ },
+ "It runs and appends one row per store each micro-batch, never changing rows already written.": {
+  "es": "Se ejecuta y añade una fila por tienda en cada micro-lote, sin cambiar nunca las filas ya escritas.",
+  "ro": "Rulează și adaugă un rând per magazin la fiecare micro-batch, fără a modifica vreodată rândurile deja scrise."
+ },
+ "It runs and silently switches to update mode, so the counts in sales_counts stay current.": {
+  "es": "Se ejecuta y cambia en silencio al modo update, de modo que los conteos de sales_counts se mantienen al día.",
+  "ro": "Rulează și trece în tăcere la modul update, astfel încât numărătorile din sales_counts rămân actualizate."
+ },
+ "It fails because toTable cannot be used together with groupBy on a streaming DataFrame.": {
+  "es": "Falla porque toTable no se puede usar junto con groupBy en un DataFrame de streaming.",
+  "ro": "Eșuează deoarece toTable nu poate fi folosit împreună cu groupBy pe un DataFrame de streaming."
+ },
+ "Add .option(\"skipChangeCommits\", \"true\") to the readStream.": {
+  "es": "Añadir .option(\"skipChangeCommits\", \"true\") al readStream.",
+  "ro": "Adaugă .option(\"skipChangeCommits\", \"true\") la readStream."
+ },
+ "Add .option(\"readChangeFeed\", \"true\") to the readStream.": {
+  "es": "Añadir .option(\"readChangeFeed\", \"true\") al readStream.",
+  "ro": "Adaugă .option(\"readChangeFeed\", \"true\") la readStream."
+ },
+ "Switch the writer to .outputMode(\"update\").": {
+  "es": "Cambiar el escritor a .outputMode(\"update\").",
+  "ro": "Schimbă writer-ul la .outputMode(\"update\")."
+ },
+ "Delete the checkpoint so the stream forgets the modified commit.": {
+  "es": "Borrar el checkpoint para que el stream olvide el commit modificado.",
+  "ro": "Șterge checkpoint-ul pentru ca stream-ul să uite commit-ul modificat."
+ },
+ "Each micro-batch joins against the latest version of the table, and no state is kept for it.": {
+  "es": "Cada micro-lote se une con la versión más reciente de la tabla y no se guarda estado para ella.",
+  "ro": "Fiecare micro-batch face join cu cea mai recentă versiune a tabelului și nu se păstrează stare pentru el."
+ },
+ "The table is read once when the query starts, so nightly changes are invisible until the checkpoint is deleted.": {
+  "es": "La tabla se lee una sola vez al arrancar la consulta, así que los cambios nocturnos no se ven hasta borrar el checkpoint.",
+  "ro": "Tabelul se citește o singură dată la pornirea interogării, deci modificările de noapte nu se văd până la ștergerea checkpoint-ului."
+ },
+ "The table must also be read with readStream, and both sides need a watermark.": {
+  "es": "La tabla también debe leerse con readStream, y ambos lados necesitan una watermark.",
+  "ro": "Tabelul trebuie citit și el cu readStream, iar ambele părți necesită un watermark."
+ },
+ "Every change to products re-emits the old events so that they are enriched again.": {
+  "es": "Cada cambio en products vuelve a emitir los eventos antiguos para enriquecerlos de nuevo.",
+  "ro": "Fiecare modificare din products reemite evenimentele vechi pentru a fi îmbogățite din nou."
+ },
+ "The checkpoint tracks batch progress and the Delta commit is atomic, so the batch is rerun.": {
+  "es": "El checkpoint registra el progreso de los lotes y el commit de Delta es atómico, así que el lote se repite.",
+  "ro": "Checkpoint-ul urmărește progresul batch-urilor, iar commit-ul Delta este atomic, deci batch-ul se reia."
+ },
+ "Delta compares each incoming row with the existing rows and removes the ones that are identical.": {
+  "es": "Delta compara cada fila entrante con las existentes y elimina las que son idénticas.",
+  "ro": "Delta compară fiecare rând primit cu rândurile existente și le elimină pe cele identice."
+ },
+ "Spark keeps the unfinished batch in driver memory and writes it after the restart.": {
+  "es": "Spark guarda el lote sin terminar en la memoria del driver y lo escribe tras el reinicio.",
+  "ro": "Spark păstrează batch-ul neterminat în memoria driverului și îl scrie după repornire."
+ },
+ "availableNow deduplicates the records by primary key before writing to the target.": {
+  "es": "availableNow deduplica los registros por clave primaria antes de escribir en el destino.",
+  "ro": "availableNow deduplică înregistrările după cheia primară înainte de a scrie în destinație."
+ },
+ "In the silver layer, keeping bronze as a raw copy of the source.": {
+  "es": "En la capa silver, manteniendo bronze como copia cruda de la fuente.",
+  "ro": "În stratul silver, păstrând bronze ca o copie brută a sursei."
+ },
+ "In the bronze layer, before the first write, so that bad data never lands.": {
+  "es": "En la capa bronze, antes de la primera escritura, para que nunca entren datos malos.",
+  "ro": "În stratul bronze, înainte de prima scriere, pentru ca datele greșite să nu ajungă niciodată."
+ },
+ "In the gold layer, because aggregates need exact values to be correct.": {
+  "es": "En la capa gold, porque los agregados necesitan valores exactos para ser correctos.",
+  "ro": "În stratul gold, deoarece agregatele au nevoie de valori exacte pentru a fi corecte."
+ },
+ "In the dashboard queries, so every report applies its own cleaning rules.": {
+  "es": "En las consultas de los paneles, para que cada informe aplique sus propias reglas de limpieza.",
+  "ro": "În interogările dashboard-urilor, astfel încât fiecare raport să aplice propriile reguli de curățare."
+ },
+ "A materialized view over silver_orders.": {
+  "es": "Una materialized view sobre silver_orders.",
+  "ro": "O materialized view peste silver_orders."
+ },
+ "A streaming table reading silver_orders with a stream.": {
+  "es": "Una streaming table que lee silver_orders con un stream.",
+  "ro": "O streaming table care citește silver_orders cu un stream."
+ },
+ "A temporary view in the pipeline.": {
+  "es": "Una vista temporal en el pipeline.",
+  "ro": "O view temporară în pipeline."
+ },
+ "A streaming table with the skipChangeCommits option.": {
+  "es": "Una streaming table con la opción skipChangeCommits.",
+  "ro": "O streaming table cu opțiunea skipChangeCommits."
+ },
+ "Only the row with order_id 5, and positive_amount is counted as violated.": {
+  "es": "Solo la fila con order_id 5, y positive_amount se cuenta como incumplida.",
+  "ro": "Doar rândul cu order_id 5, iar positive_amount este numărat ca încălcat."
+ },
+ "Both rows, with both violations recorded in the event log.": {
+  "es": "Las dos filas, con ambas violaciones registradas en el event log.",
+  "ro": "Ambele rânduri, cu ambele încălcări înregistrate în event log."
+ },
+ "Neither row, because any violated constraint drops the row.": {
+  "es": "Ninguna fila, porque cualquier restricción incumplida descarta la fila.",
+  "ro": "Niciun rând, deoarece orice constrângere încălcată elimină rândul."
+ },
+ "Only the row with amount -3, because DROP ROW removes the rows that satisfy the constraint.": {
+  "es": "Solo la fila con amount -3, porque DROP ROW elimina las filas que cumplen la restricción.",
+  "ro": "Doar rândul cu amount -3, deoarece DROP ROW elimină rândurile care respectă constrângerea."
+ },
+ "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION FAIL UPDATE": {
+  "es": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION FAIL UPDATE",
+  "ro": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION FAIL UPDATE"
+ },
+ "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION DROP ROW": {
+  "es": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION DROP ROW",
+  "ro": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION DROP ROW"
+ },
+ "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL)": {
+  "es": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL)",
+  "ro": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL)"
+ },
+ "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION FAIL PIPELINE": {
+  "es": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION FAIL PIPELINE",
+  "ro": "CONSTRAINT valid_customer EXPECT (customer_id IS NOT NULL) ON VIOLATION FAIL PIPELINE"
+ },
+ "Data past Kafka retention is gone from the source, so it vanishes from the table too.": {
+  "es": "Los datos fuera de la retención de Kafka ya no están en la fuente, así que también desaparecen de la tabla.",
+  "ro": "Datele din afara retenției Kafka nu mai există în sursă, deci dispar și din tabel."
+ },
+ "The table keeps old rows but the checkpoint is reset, so duplicates appear for the last 7 days.": {
+  "es": "La tabla conserva las filas antiguas pero el checkpoint se reinicia, así que aparecen duplicados de los últimos 7 días.",
+  "ro": "Tabelul păstrează rândurile vechi, dar checkpoint-ul este resetat, deci apar duplicate pentru ultimele 7 zile."
+ },
+ "The full refresh only processes new records after the last update, so nothing changes.": {
+  "es": "El full refresh solo procesa los registros nuevos tras la última actualización, así que no cambia nada.",
+  "ro": "Full refresh procesează doar înregistrările noi de după ultima actualizare, deci nu se schimbă nimic."
+ },
+ "The pipeline switches to continuous mode, which leaves the compute running and raises costs.": {
+  "es": "El pipeline pasa a modo continuous, lo que deja la computación encendida y aumenta los costes.",
+  "ro": "Pipeline-ul trece în modul continuous, ceea ce lasă calculul pornit și crește costurile."
+ },
+ "It keeps each key's history as versioned rows, with __START_AT and __END_AT columns.": {
+  "es": "Conserva el historial de cada clave como filas con versiones, con las columnas __START_AT y __END_AT.",
+  "ro": "Păstrează istoricul fiecărei chei ca rânduri versionate, cu coloanele __START_AT și __END_AT."
+ },
+ "It overwrites the existing row of each key with the latest change and keeps no history.": {
+  "es": "Sobrescribe la fila existente de cada clave con el último cambio y no guarda historial.",
+  "ro": "Suprascrie rândul existent al fiecărei chei cu ultima modificare și nu păstrează istoric."
+ },
+ "It appends every change event as a new row and ignores the KEYS and SEQUENCE BY clauses.": {
+  "es": "Añade cada evento de cambio como una fila nueva e ignora las cláusulas KEYS y SEQUENCE BY.",
+  "ro": "Adaugă fiecare eveniment de modificare ca un rând nou și ignoră clauzele KEYS și SEQUENCE BY."
+ },
+ "It deletes the keys that no longer appear in the source and keeps only current customers.": {
+  "es": "Borra las claves que ya no aparecen en la fuente y deja solo los clientes actuales.",
+  "ro": "Șterge cheile care nu mai apar în sursă și păstrează doar clienții actuali."
+ },
+ "USE CATALOG on main, USE SCHEMA on main.sales and SELECT on main.sales.orders.": {
+  "es": "USE CATALOG en main, USE SCHEMA en main.sales y SELECT en main.sales.orders.",
+  "ro": "USE CATALOG pe main, USE SCHEMA pe main.sales și SELECT pe main.sales.orders."
+ },
+ "SELECT on main.sales.orders, with no other privilege on the schema or the catalog.": {
+  "es": "SELECT en main.sales.orders, sin ningún otro privilegio en el esquema ni en el catálogo.",
+  "ro": "SELECT pe main.sales.orders, fără niciun alt privilegiu pe schemă sau pe catalog."
+ },
+ "ALL PRIVILEGES on the catalog main, so the group can read every table inside it.": {
+  "es": "ALL PRIVILEGES en el catálogo main, de modo que el grupo pueda leer todas las tablas que contiene.",
+  "ro": "ALL PRIVILEGES pe catalogul main, astfel încât grupul să poată citi toate tabelele din el."
+ },
+ "USE CATALOG on main and MODIFY on main.sales.orders, without any other privilege.": {
+  "es": "USE CATALOG en main y MODIFY en main.sales.orders, sin ningún otro privilegio.",
+  "ro": "USE CATALOG pe main și MODIFY pe main.sales.orders, fără niciun alt privilegiu."
+ },
+ "The table is removed from Unity Catalog, and the data files stay in cloud storage.": {
+  "es": "La tabla se elimina de Unity Catalog y los ficheros de datos permanecen en el almacenamiento cloud.",
+  "ro": "Tabelul este eliminat din Unity Catalog, iar fișierele de date rămân în stocarea cloud."
+ },
+ "The metadata and the data files are deleted immediately.": {
+  "es": "Los metadatos y los ficheros de datos se borran de inmediato.",
+  "ro": "Metadatele și fișierele de date sunt șterse imediat."
+ },
+ "The data files are deleted by an asynchronous purge after the 7-day recovery period.": {
+  "es": "Los ficheros de datos se borran con una purga asíncrona tras el periodo de recuperación de 7 días.",
+  "ro": "Fișierele de date sunt șterse printr-o purjare asincronă după perioada de recuperare de 7 zile."
+ },
+ "The table is moved to hive_metastore with its files, as a legacy table.": {
+  "es": "La tabla se mueve a hive_metastore con sus ficheros, como tabla heredada.",
+  "ro": "Tabelul este mutat în hive_metastore împreună cu fișierele sale, ca tabel legacy."
+ },
+ "Yes, because a schema-level grant is inherited by current and future tables.": {
+  "es": "Sí, porque un permiso concedido en el esquema lo heredan las tablas actuales y futuras.",
+  "ro": "Da, deoarece un grant la nivel de schemă este moștenit de tabelele actuale și viitoare."
+ },
+ "No, the grant has to be repeated on each new table in the schema.": {
+  "es": "No, el permiso hay que repetirlo en cada tabla nueva del esquema.",
+  "ro": "Nu, grant-ul trebuie repetat pentru fiecare tabel nou din schemă."
+ },
+ "No, SELECT on a schema applies only to the tables that existed when the grant ran.": {
+  "es": "No, SELECT en un esquema solo se aplica a las tablas que existían cuando se ejecutó el GRANT.",
+  "ro": "Nu, SELECT pe o schemă se aplică doar tabelelor care existau când a rulat GRANT."
+ },
+ "Yes, but only if the engineer who created the table is also a member of analysts.": {
+  "es": "Sí, pero solo si el ingeniero que creó la tabla también es miembro de analysts.",
+  "ro": "Da, dar doar dacă inginerul care a creat tabelul este și membru al grupului analysts."
+ },
+ "A storage credential for access, plus an external location pointing to the path.": {
+  "es": "Una storage credential para el acceso y una external location que apunte a la ruta.",
+  "ro": "O storage credential pentru acces și o external location care indică spre cale."
+ },
+ "A managed volume in the schema, which UC fills with the existing files.": {
+  "es": "Un managed volume en el esquema, que UC rellena con los ficheros existentes.",
+  "ro": "Un managed volume în schemă, pe care UC îl umple cu fișierele existente."
+ },
+ "A catalog with a managed location, plus a mount created with dbutils.fs.mount on the cluster.": {
+  "es": "Un catálogo con una managed location y un montaje creado con dbutils.fs.mount en el clúster.",
+  "ro": "Un catalog cu o managed location și un mount creat cu dbutils.fs.mount pe cluster."
+ },
+ "A new schema in hive_metastore, with a table whose LOCATION is the path.": {
+  "es": "Un esquema nuevo en hive_metastore, con una tabla cuyo LOCATION es la ruta.",
+  "ro": "O schemă nouă în hive_metastore, cu un tabel al cărui LOCATION este calea."
+ },
+ "At the account level, then grant the catalog privileges to that group.": {
+  "es": "A nivel de cuenta, y después conceder los privilegios del catálogo a ese grupo.",
+  "ro": "La nivel de cont, apoi acordă privilegiile catalogului acelui grup."
+ },
+ "As a workspace-local group in each workspace, with the grants repeated in each one.": {
+  "es": "Como grupo local de workspace en cada workspace, repitiendo los permisos en cada uno.",
+  "ro": "Ca grup local de workspace în fiecare workspace, repetând grant-urile în fiecare."
+ },
+ "As a table ACL group in hive_metastore, then mapped to the catalog by an admin.": {
+  "es": "Como grupo de ACL de tablas en hive_metastore, que un administrador asigna después al catálogo.",
+  "ro": "Ca grup de ACL de tabele în hive_metastore, asociat apoi catalogului de un administrator."
+ },
+ "No group: grant the catalog privileges to each user individually, one by one.": {
+  "es": "Sin grupo: conceder los privilegios del catálogo a cada usuario individualmente, uno a uno.",
+  "ro": "Fără grup: acordă privilegiile catalogului fiecărui utilizator în parte, unul câte unul."
+ },
+ "In the task's retry policy: maximum retries plus a minimum interval between them.": {
+  "es": "En la política de reintentos de la tarea: máximo de reintentos más un intervalo mínimo entre ellos.",
+  "ro": "În politica de reîncercări a task-ului: numărul maxim de reîncercări plus un interval minim între ele."
+ },
+ "In the job's maximum concurrent runs setting, raised to 3 so that retries can overlap.": {
+  "es": "En el ajuste de ejecuciones concurrentes máximas del job, subido a 3 para que los reintentos se solapen.",
+  "ro": "În setarea de rulări concurente maxime a job-ului, crescută la 3 pentru ca reîncercările să se suprapună."
+ },
+ "In the task's timeout, set to 5 minutes, so that a hung attempt is retried.": {
+  "es": "En el timeout de la tarea, fijado en 5 minutos, para que un intento colgado se reintente.",
+  "ro": "În timeout-ul task-ului, setat la 5 minute, pentru ca o încercare blocată să fie reluată."
+ },
+ "In a schedule that triggers the whole job again every 5 minutes after a failure.": {
+  "es": "En una programación que lanza el job completo otra vez cada 5 minutos tras un fallo.",
+  "ro": "Într-un schedule care relansează întregul job la fiecare 5 minute după un eșec."
+ },
+ "All succeeded": {
+  "es": "All succeeded",
+  "ro": "All succeeded"
+ },
+ "Use Repair run to re-run task 4 and its dependents, keeping the successful tasks.": {
+  "es": "Usar Repair run para reejecutar la tarea 4 y sus dependientes, conservando las tareas correctas.",
+  "ro": "Folosește Repair run pentru a relua task-ul 4 și dependentele sale, păstrând task-urile reușite."
+ },
+ "Use Run now, so that the whole job is executed again starting from task 1.": {
+  "es": "Usar Run now, de modo que todo el job se ejecute de nuevo desde la tarea 1.",
+  "ro": "Folosește Run now, astfel încât întregul job să ruleze din nou începând cu task-ul 1."
+ },
+ "Clone the job and delete tasks 1 to 3 from the copy before running the copy.": {
+  "es": "Clonar el job y borrar las tareas 1 a 3 de la copia antes de ejecutarla.",
+  "ro": "Clonează job-ul și șterge task-urile 1 la 3 din copie înainte de a rula copia."
+ },
+ "Re-run task 4 on its own as a notebook run, and leave tasks 5 and 6 as they are.": {
+  "es": "Reejecutar la tarea 4 por separado como una ejecución de notebook y dejar las tareas 5 y 6 como están.",
+  "ro": "Reia task-ul 4 separat, ca rulare de notebook, și lasă task-urile 5 și 6 așa cum sunt."
+ },
+ "A file arrival trigger on the volume path.": {
+  "es": "Un trigger de llegada de ficheros sobre la ruta del volumen.",
+  "ro": "Un trigger de sosire a fișierelor pe calea volumului."
+ },
+ "A continuous trigger.": {
+  "es": "Un trigger continuous.",
+  "ro": "Un trigger continuous."
+ },
+ "A scheduled trigger with a cron expression that runs every minute.": {
+  "es": "Un trigger programado con una expresión cron que se ejecuta cada minuto.",
+  "ro": "Un trigger programat cu o expresie cron care rulează în fiecare minut."
+ },
+ "A table update trigger on a Delta table that the files feed.": {
+  "es": "Un trigger de actualización de tabla sobre una tabla Delta que alimentan los ficheros.",
+  "ro": "Un trigger de actualizare a tabelului pe un tabel Delta alimentat de fișiere."
+ },
+ "With the dynamic value reference {{tasks.ingest.values.row_count}}.": {
+  "es": "Con la referencia de valor dinámico {{tasks.ingest.values.row_count}}.",
+  "ro": "Cu referința de valoare dinamică {{tasks.ingest.values.row_count}}."
+ },
+ "With {{job.parameters.row_count}} in the parameters of the next task.": {
+  "es": "Con {{job.parameters.row_count}} en los parámetros de la tarea siguiente.",
+  "ro": "Cu {{job.parameters.row_count}} în parametrii task-ului următor."
+ },
+ "With {{tasks.ingest.row_count}} in the parameters of the next task.": {
+  "es": "Con {{tasks.ingest.row_count}} en los parámetros de la tarea siguiente.",
+  "ro": "Cu {{tasks.ingest.row_count}} în parametrii task-ului următor."
+ },
+ "With {{task.values.ingest.row_count}} in the parameters of the next task.": {
+  "es": "Con {{task.values.ingest.row_count}} en los parámetros de la tarea siguiente.",
+  "ro": "Cu {{task.values.ingest.row_count}} în parametrii task-ului următor."
+ },
+ "databricks bundle deploy -t dev": {
+  "es": "databricks bundle deploy -t dev",
+  "ro": "databricks bundle deploy -t dev"
+ },
+ "databricks bundle run -t dev my_job": {
+  "es": "databricks bundle run -t dev my_job",
+  "ro": "databricks bundle run -t dev my_job"
+ },
+ "databricks bundle sync -t dev --watch": {
+  "es": "databricks bundle sync -t dev --watch",
+  "ro": "databricks bundle sync -t dev --watch"
+ },
+ "databricks jobs create -t dev": {
+  "es": "databricks jobs create -t dev",
+  "ro": "databricks jobs create -t dev"
+ },
+ "A streaming query writes to a Delta table with a checkpointLocation. A cleanup script accidentally deletes the checkpoint folder, and the engineer restarts the same code against the same source and target. What happens?": {
+  "es": "Una consulta de streaming escribe en una tabla Delta con un checkpointLocation. Un script de limpieza borra por error la carpeta del checkpoint y el ingeniero reinicia el mismo código contra la misma fuente y el mismo destino. ¿Qué ocurre?",
+  "ro": "O interogare de streaming scrie într-un tabel Delta cu un checkpointLocation. Un script de curățare șterge din greșeală folderul de checkpoint, iar inginerul repornește același cod pe aceeași sursă și aceeași destinație. Ce se întâmplă?"
+ },
+ "A Lakeflow job on serverless compute must pick up new files from a volume once an hour and then stop, so that no compute is billed between runs. Which trigger setting fits?": {
+  "es": "Un job de Lakeflow en computación serverless debe recoger una vez por hora los ficheros nuevos de un volumen y después terminar, para no pagar computación entre ejecuciones. ¿Qué trigger encaja?",
+  "ro": "Un job Lakeflow pe calcul serverless trebuie să preia fișierele noi dintr-un volum o dată pe oră și apoi să se oprească, astfel încât să nu se factureze calcul între rulări. Ce setare de trigger se potrivește?"
+ },
+ "What does this code do when it runs?": {
+  "es": "¿Qué hace este código al ejecutarse?",
+  "ro": "Ce face acest cod atunci când rulează?"
+ },
+ "A stream reads a Delta table silver.orders. A nightly MERGE updates existing orders in that table, and the next stream run fails. The engineer wants the stream to keep running and process only the appended rows. What should they do?": {
+  "es": "Un stream lee una tabla Delta silver.orders. Un MERGE nocturno actualiza pedidos existentes en esa tabla y la siguiente ejecución del stream falla. El ingeniero quiere que siga funcionando y procese solo las filas añadidas. ¿Qué debe hacer?",
+  "ro": "Un stream citește un tabel Delta silver.orders. Un MERGE de noapte actualizează comenzi existente din acel tabel, iar următoarea rulare a stream-ului eșuează. Inginerul vrea ca stream-ul să continue și să proceseze doar rândurile adăugate. Ce trebuie să facă?"
+ },
+ "A streaming query joins an events stream with a Delta table products that a batch job refreshes every night (a stream-static join). How is the products side handled?": {
+  "es": "Una consulta de streaming une un stream de eventos con una tabla Delta products que un job por lotes refresca cada noche (stream-static join). ¿Cómo se trata el lado products?",
+  "ro": "O interogare de streaming face join între un stream de evenimente și un tabel Delta products pe care un job batch îl reîmprospătează în fiecare noapte (un stream-static join). Cum este tratată partea products?"
+ },
+ "A streaming job into a Delta table is killed in the middle of a micro-batch and restarted with the same checkpoint. Why does the target not end up with duplicated rows?": {
+  "es": "Un job de streaming hacia una tabla Delta se mata en mitad de un micro-lote y se reinicia con el mismo checkpoint. ¿Por qué el destino no acaba con filas duplicadas?",
+  "ro": "Un job de streaming către un tabel Delta este oprit forțat în mijlocul unui micro-batch și repornit cu același checkpoint. De ce nu ajunge destinația cu rânduri duplicate?"
+ },
+ "A team ingests raw JSON events. They want a faithful copy to reprocess if business rules change, then cleaned data with duplicates removed, then daily aggregates for dashboards. Where should deduplication and type casting happen?": {
+  "es": "Un equipo ingiere eventos JSON crudos. Quiere una copia fiel para reprocesar si cambian las reglas de negocio, luego datos limpios sin duplicados y luego agregados diarios para paneles. ¿Dónde deben hacerse la deduplicación y el casteo de tipos?",
+  "ro": "O echipă ingerează evenimente JSON brute. Vrea o copie fidelă pentru a reprocesa dacă se schimbă regulile de business, apoi date curățate fără duplicate, apoi agregate zilnice pentru dashboard-uri. Unde trebuie făcute deduplicarea și conversia tipurilor?"
+ },
+ "In a pipeline, a gold dataset must hold revenue per day computed from silver_orders, and it must reflect corrections that are later applied to rows in silver_orders. Which dataset type fits best?": {
+  "es": "En un pipeline, un dataset gold debe guardar los ingresos por día calculados desde silver_orders y debe reflejar las correcciones que luego se apliquen a filas de silver_orders. ¿Qué tipo de dataset encaja mejor?",
+  "ro": "Într-un pipeline, un dataset gold trebuie să conțină veniturile pe zi calculate din silver_orders și să reflecte corecțiile aplicate ulterior rândurilor din silver_orders. Ce tip de dataset se potrivește cel mai bine?"
+ },
+ "A pipeline defines the streaming table below. The stream receives two rows: (order_id NULL, amount 10) and (order_id 5, amount -3). What does silver_orders contain after the update?": {
+  "es": "Un pipeline define la streaming table de abajo. El stream recibe dos filas: (order_id NULL, amount 10) y (order_id 5, amount -3). ¿Qué contiene silver_orders tras la actualización?",
+  "ro": "Un pipeline definește streaming table-ul de mai jos. Stream-ul primește două rânduri: (order_id NULL, amount 10) și (order_id 5, amount -3). Ce conține silver_orders după actualizare?"
+ },
+ "A pipeline must stop its update and publish nothing new if any record has a NULL customer_id, because downstream reports would be wrong. Which clause implements this?": {
+  "es": "Un pipeline debe detener su actualización y no publicar nada nuevo si algún registro tiene customer_id NULL, porque los informes posteriores serían incorrectos. ¿Qué cláusula lo implementa?",
+  "ro": "Un pipeline trebuie să-și oprească actualizarea și să nu publice nimic nou dacă vreo înregistrare are customer_id NULL, deoarece rapoartele din aval ar fi greșite. Ce clauză implementează acest lucru?"
+ },
+ "A bronze streaming table ingests from a Kafka topic that keeps only 7 days of data. The team runs a full refresh of the pipeline to fix a bug. What is the main risk?": {
+  "es": "Una streaming table bronze ingiere de un topic de Kafka que conserva solo 7 días de datos. El equipo ejecuta un full refresh del pipeline para corregir un fallo. ¿Cuál es el riesgo principal?",
+  "ro": "Un streaming table bronze ingerează dintr-un topic Kafka care păstrează doar 7 zile de date. Echipa rulează un full refresh al pipeline-ului pentru a repara o eroare. Care este riscul principal?"
+ },
+ "A pipeline applies the flow below to a source of customer changes. What does STORED AS SCD TYPE 2 do in the target table?": {
+  "es": "Un pipeline aplica el flujo de abajo a una fuente de cambios de clientes. ¿Qué hace STORED AS SCD TYPE 2 en la tabla destino?",
+  "ro": "Un pipeline aplică fluxul de mai jos unei surse de modificări ale clienților. Ce face STORED AS SCD TYPE 2 în tabelul țintă?"
+ },
+ "A group named analysts must be able to run SELECT on main.sales.orders and nothing else, following least privilege. Which set of grants achieves this?": {
+  "es": "Un grupo llamado analysts debe poder ejecutar SELECT sobre main.sales.orders y nada más, siguiendo el mínimo privilegio. ¿Qué conjunto de permisos lo consigue?",
+  "ro": "Un grup numit analysts trebuie să poată rula SELECT pe main.sales.orders și nimic altceva, respectând privilegiul minim. Ce set de grant-uri realizează acest lucru?"
+ },
+ "A team runs DROP TABLE on an external table whose files live in a cloud storage path registered as an external location. What happens?": {
+  "es": "Un equipo ejecuta DROP TABLE sobre una tabla externa cuyos ficheros están en una ruta de almacenamiento registrada como external location. ¿Qué ocurre?",
+  "ro": "O echipă rulează DROP TABLE pe un tabel extern ale cărui fișiere se află într-o cale de stocare cloud înregistrată ca external location. Ce se întâmplă?"
+ },
+ "An admin runs the statement below. Later a new table main.sales.returns is created in that schema. Members of analysts already have USE CATALOG and USE SCHEMA. Can they query returns?": {
+  "es": "Un administrador ejecuta la sentencia de abajo. Más tarde se crea una tabla nueva main.sales.returns en ese esquema. Los miembros de analysts ya tienen USE CATALOG y USE SCHEMA. ¿Pueden consultar returns?",
+  "ro": "Un administrator rulează instrucțiunea de mai jos. Mai târziu se creează un tabel nou main.sales.returns în acea schemă. Membrii analysts au deja USE CATALOG și USE SCHEMA. Pot interoga returns?"
+ },
+ "A team wants Unity Catalog to govern existing files in a cloud storage path and to create external tables on top of them. Which securable objects are needed?": {
+  "es": "Un equipo quiere que Unity Catalog gobierne ficheros ya existentes en una ruta de almacenamiento cloud y crear tablas externas sobre ellos. ¿Qué securables hacen falta?",
+  "ro": "O echipă vrea ca Unity Catalog să guverneze fișiere existente dintr-o cale de stocare cloud și să creeze tabele externe peste ele. Ce obiecte securizabile sunt necesare?"
+ },
+ "An admin wants a set of users across several workspaces to share the same access to a catalog and to manage membership in one place. Where should the group be created?": {
+  "es": "Un administrador quiere que un conjunto de usuarios de varios workspaces comparta el mismo acceso a un catálogo y gestionar la pertenencia en un solo sitio. ¿Dónde debe crear el grupo?",
+  "ro": "Un administrator vrea ca un set de utilizatori din mai multe workspace-uri să aibă același acces la un catalog și să gestioneze apartenența într-un singur loc. Unde trebuie creat grupul?"
+ },
+ "A task in a job occasionally fails because of a transient network error. The engineer wants the task to be re-run automatically up to 2 times, waiting 5 minutes between attempts. Where is this configured?": {
+  "es": "Una tarea de un job falla de vez en cuando por un error de red transitorio. El ingeniero quiere que se reejecute automáticamente hasta 2 veces, esperando 5 minutos entre intentos. ¿Dónde se configura?",
+  "ro": "Un task dintr-un job eșuează ocazional din cauza unei erori de rețea tranzitorii. Inginerul vrea ca task-ul să fie reluat automat de până la 2 ori, cu 5 minute de așteptare între încercări. Unde se configurează acest lucru?"
+ },
+ "In a job, a cleanup task depends on an ingest task. The cleanup must always run, whether ingest succeeds or fails. Which Run if setting should the cleanup task use?": {
+  "es": "En un job, una tarea de limpieza depende de una tarea de ingesta. La limpieza debe ejecutarse siempre, tenga éxito o falle la ingesta. ¿Qué ajuste Run if debe usar?",
+  "ro": "Într-un job, un task de curățare depinde de un task de ingestie. Curățarea trebuie să ruleze întotdeauna, indiferent dacă ingestia reușește sau eșuează. Ce setare Run if trebuie să folosească task-ul de curățare?"
+ },
+ "A job has six tasks. Tasks 1 to 3 succeeded, task 4 failed because of a bug, and tasks 5 and 6 depend on task 4. The engineer fixes the bug. What is the cheapest way to finish the run?": {
+  "es": "Un job tiene seis tareas. Las tareas 1 a 3 terminaron bien, la 4 falló por un error de código y las 5 y 6 dependen de la 4. El ingeniero corrige el error. ¿Cuál es la forma más barata de terminar la ejecución?",
+  "ro": "Un job are șase task-uri. Task-urile 1 la 3 au reușit, task-ul 4 a eșuat din cauza unei erori, iar task-urile 5 și 6 depind de task-ul 4. Inginerul repară eroarea. Care este cea mai ieftină cale de a termina rularea?"
+ },
+ "Data files land in a Unity Catalog volume at irregular times. A job must start soon after files arrive, without polling on a cron schedule and without a run that is always on. Which trigger fits?": {
+  "es": "Unos ficheros llegan a un volumen de Unity Catalog a horas irregulares. Un job debe arrancar poco después de llegar los ficheros, sin sondeo con cron y sin una ejecución siempre activa. ¿Qué trigger encaja?",
+  "ro": "Fișierele de date ajung într-un volum Unity Catalog la momente neregulate. Un job trebuie să pornească la scurt timp după sosirea fișierelor, fără polling cu un schedule cron și fără o rulare mereu activă. Ce trigger se potrivește?"
+ },
+ "A notebook task named ingest runs dbutils.jobs.taskValues.set(key=\"row_count\", value=42). How can a downstream task receive that value as a parameter?": {
+  "es": "Una tarea notebook llamada ingest ejecuta dbutils.jobs.taskValues.set(key=\"row_count\", value=42). ¿Cómo puede la tarea siguiente recibir ese valor como parámetro?",
+  "ro": "Un task notebook numit ingest rulează dbutils.jobs.taskValues.set(key=\"row_count\", value=42). Cum poate un task din aval să primească acea valoare ca parametru?"
+ },
+ "A repo contains a databricks.yml that defines a job and a target named dev. Which command deploys the job definition to the dev target?": {
+  "es": "Un repositorio contiene un databricks.yml que define un job y un target llamado dev. ¿Qué comando despliega la definición del job en el target dev?",
+  "ro": "Un repository conține un databricks.yml care definește un job și un target numit dev. Ce comandă desfășoară definiția job-ului în target-ul dev?"
+ },
+ "En serverless un stream sin trigger explícito falla (el trigger por defecto no está soportado); en otros clústeres los micro-lotes se encadenan sin parar y la consulta no termina.": {
+  "en": "On serverless a stream without an explicit trigger fails (the default trigger is not supported); on other clusters micro-batches chain without stopping and the query never ends.",
+  "ro": "Pe serverless un stream fără trigger explicit eșuează (trigger-ul implicit nu este suportat); pe alte clustere micro-loturile se înlănțuie fără oprire și interogarea nu se termină."
+ },
+ "Triggers: sin trigger, los micro-lotes se encadenan sin pausa (en serverless da error: hay que fijar uno); `processingTime=\"10 seconds\"` lanza un lote por intervalo y la consulta sigue viva; `availableNow=True` procesa todo lo disponible y se detiene (ideal para carga incremental programada con un job); `continuous` es experimental y Databricks no lo recomienda. En serverless y en Free Edition solo se admite `availableNow` (y `Once`, obsoleto).": {
+  "en": "Triggers: with no trigger, micro-batches run back to back (on serverless this errors: one must be set); `processingTime=\"10 seconds\"` launches one batch per interval and the query stays alive; `availableNow=True` processes everything available and stops (ideal for scheduled incremental loads with a job); `continuous` is experimental and Databricks does not recommend it. On serverless and in Free Edition only `availableNow` (and `Once`, deprecated) is supported.",
+  "ro": "Triggers: fără trigger, micro-loturile se înlănțuie fără pauză (pe serverless dă eroare: trebuie setat unul); `processingTime=\"10 seconds\"` lansează un lot pe interval, iar interogarea rămâne activă; `availableNow=True` procesează tot ce este disponibil și se oprește (ideal pentru încărcare incrementală programată cu un job); `continuous` este experimental și Databricks nu îl recomandă. Pe serverless și în Free Edition se acceptă doar `availableNow` (și `Once`, depreciat)."
+ },
+ "`toTable(\"catalog.schema.t\")` arranca el stream y escribe en una tabla (la crea si no existe); `start(\"ruta\")` escribe en una ruta. Ambos devuelven un `StreamingQuery`; `awaitTermination()` bloquea hasta que termina la consulta (con `availableNow` hace que la celda o la tarea espere a que acabe la carga).": {
+  "en": "`toTable(\"catalog.schema.t\")` starts the stream and writes to a table (creating it if it does not exist); `start(\"path\")` writes to a path. Both return a `StreamingQuery`; `awaitTermination()` blocks until the query finishes (with `availableNow` it makes the cell or task wait for the load to complete).",
+  "ro": "`toTable(\"catalog.schema.t\")` pornește stream-ul și scrie într-un tabel (îl creează dacă nu există); `start(\"ruta\")` scrie într-o cale. Ambele returnează un `StreamingQuery`; `awaitTermination()` blochează până se termină interogarea (cu `availableNow` face ca celula sau task-ul să aștepte finalizarea încărcării)."
+ },
+ "Cambia el trigger a `.trigger(processingTime=\"5 seconds\")` en la función y ejecuta: serverless lo rechaza con el error `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED` (solo admite `availableNow` y `Once`); dejar la consulta sin trigger tampoco vale.": {
+  "en": "Change the trigger to `.trigger(processingTime=\"5 seconds\")` in the function and run: serverless rejects it with the error `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED` (it only supports `availableNow` and `Once`); leaving the query without a trigger does not work either.",
+  "ro": "Schimbă trigger-ul în `.trigger(processingTime=\"5 seconds\")` în funcție și rulează: serverless îl respinge cu eroarea `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED` (acceptă doar `availableNow` și `Once`); nici lăsarea interogării fără trigger nu funcționează."
+ },
+ "Una tarea tiene timeout de 30 minutos, 2 reintentos y la opción de reintentar al agotar el timeout activada. Un intento se queda colgado. ¿Qué pasa?": {
+  "en": "A task has a 30-minute timeout, 2 retries and the retry-on-timeout option enabled. One attempt hangs. What happens?",
+  "ro": "Un task are timeout de 30 de minute, 2 reîncercări și opțiunea de reîncercare la expirarea timeout-ului activată. O încercare se blochează. Ce se întâmplă?"
+ },
+ "Si configuras timeout y reintentos, el timeout se aplica a cada reintento; con reintentar al agotar el timeout activado, el intento Timed Out se vuelve a lanzar.": {
+  "en": "If you configure timeout and retries, the timeout applies to each retry; with retry-on-timeout enabled, the Timed Out attempt is launched again.",
+  "ro": "Dacă configurezi timeout și reîncercări, timeout-ul se aplică fiecărei reîncercări; cu reîncercarea la expirarea timeout-ului activată, încercarea Timed Out este lansată din nou."
+ },
+ "Con la opción de reintentar al agotar el timeout activada, el timeout sí dispara los reintentos; no los anula.": {
+  "en": "With retry-on-timeout enabled, the timeout does trigger the retries; it does not cancel them.",
+  "ro": "Cu opțiunea de reîncercare la expirarea timeout-ului activată, timeout-ul declanșează reîncercările; nu le anulează."
+ },
+ "Reintentos y timeouts por tarea: por defecto no se reintenta. Se configura el máximo de reintentos y el intervalo mínimo entre ellos; el timeout marca la tarea como Timed Out y, si hay reintentos, aplica a cada intento (con la opción de reintentar al agotar el timeout, ese intento se vuelve a lanzar). Los jobs serverless optimizan los reintentos de forma automática.": {
+  "en": "Retries and timeouts per task: by default there are no retries. You configure the maximum number of retries and the minimum interval between them; the timeout marks the task as Timed Out and, if there are retries, applies to each attempt (with the retry-on-timeout option, that attempt is launched again). Serverless jobs optimize retries automatically.",
+  "ro": "Reîncercări și timeouts per task: implicit nu se face nicio reîncercare. Se configurează numărul maxim de reîncercări și intervalul minim dintre ele; timeout-ul marchează task-ul ca Timed Out și, dacă există reîncercări, se aplică fiecărei încercări (cu opțiunea de reîncercare la expirarea timeout-ului, încercarea este lansată din nou). Joburile serverless optimizează automat reîncercările."
+ },
+ "Tabla gestionada (managed): Unity Catalog controla el almacenamiento y el ciclo de vida de los ficheros (normalmente Delta). `DROP TABLE` la quita y sus ficheros se purgan pasado el periodo de recuperación (7 días por defecto, `UNDROP TABLE` dentro de ese plazo). Es la opción recomendada por defecto.": {
+  "en": "Managed table: Unity Catalog controls the storage and the lifecycle of the files (normally Delta). `DROP TABLE` removes it and its files are purged after the recovery period (7 days by default, `UNDROP TABLE` within that window). It is the recommended default option.",
+  "ro": "Tabel gestionat (managed): Unity Catalog controlează stocarea și ciclul de viață al fișierelor (de obicei Delta). `DROP TABLE` îl elimină, iar fișierele lui sunt șterse după perioada de recuperare (7 zile implicit, `UNDROP TABLE` în acel interval). Este opțiunea recomandată implicit."
+ },
+ "Prueba a conceder SELECT sobre la tabla al grupo `account users` con `GRANT SELECT ON TABLE workspace.uc_lab.pedidos TO` seguido del nombre entre acentos graves (lleva un espacio) y mira `SHOW GRANTS`; después haz el `REVOKE` equivalente con `FROM`. Si tu workspace no lo permite, anota el mensaje.": {
+  "en": "Try granting SELECT on the table to the group `account users` with `GRANT SELECT ON TABLE workspace.uc_lab.pedidos TO` followed by the name in backticks (it contains a space) and look at `SHOW GRANTS`; then run the equivalent `REVOKE` with `FROM`. If your workspace does not allow it, note the message.",
+  "ro": "Încearcă să acorzi SELECT pe tabel grupului `account users` cu `GRANT SELECT ON TABLE workspace.uc_lab.pedidos TO` urmat de nume între backticks (conține un spațiu) și uită-te la `SHOW GRANTS`; apoi rulează `REVOKE` echivalent cu `FROM`. Dacă workspace-ul tău nu permite acest lucru, notează mesajul."
+ },
+ "Añade a `A` un reintento: Max retries 1. Vuelve a lanzar con `fallar` = `si` y observa que se hacen dos intentos antes de marcar la tarea como fallida (en serverless los reintentos pueden optimizarse solos: si no ves dos intentos, revisa ese ajuste).": {
+  "en": "Add a retry to `A`: Max retries 1. Launch again with `fallar` = `si` and observe that two attempts are made before the task is marked as failed (on serverless retries can be auto-optimized: if you do not see two attempts, check that setting).",
+  "ro": "Adaugă o reîncercare lui `A`: Max retries 1. Pornește din nou cu `fallar` = `si` și observă că se fac două încercări înainte ca task-ul să fie marcat ca eșuat (pe serverless reîncercările pot fi optimizate automat: dacă nu vezi două încercări, verifică acea setare)."
+ },
+ "Falla: la fuente tiene un commit que modifica datos y el stream solo acepta appends": {
+  "en": "It fails: the source has a commit that modifies data and the stream only accepts appends",
+  "ro": "Eșuează: sursa are un commit care modifică date, iar stream-ul acceptă doar append-uri"
+ },
+ "Funciona y borra también la fila 1 de `dst`, porque el stream propaga el borrado al destino": {
+  "en": "It works and also deletes row 1 from `dst`, because the stream propagates the delete to the target",
+  "ro": "Funcționează și șterge și rândul 1 din `dst`, pentru că stream-ul propagă ștergerea în destinație"
+ },
+ "Funciona y vuelve a escribir en `dst` todas las filas restantes de `src`, duplicando las anteriores": {
+  "en": "It works and writes all the remaining rows of `src` to `dst` again, duplicating the earlier ones",
+  "ro": "Funcționează și scrie din nou în `dst` toate rândurile rămase din `src`, duplicându-le pe cele anterioare"
+ },
+ "Funciona y simplemente no hay datos nuevos que procesar, porque el borrado no añade filas": {
+  "en": "It works and there is simply no new data to process, because the delete adds no rows",
+  "ro": "Funcționează și pur și simplu nu există date noi de procesat, pentru că ștergerea nu adaugă rânduri"
+ },
+ "Las filas que ya tenía, pero sin la fila 1, y además la fila 4": {
+  "en": "The rows it already had, but without row 1, plus row 4",
+  "ro": "Rândurile pe care le avea deja, dar fără rândul 1, plus rândul 4"
+ },
+ "Solo la fila 4, porque el stream vacía `dst` antes de escribir": {
+  "en": "Only row 4, because the stream empties `dst` before writing",
+  "ro": "Doar rândul 4, pentru că stream-ul golește `dst` înainte de a scrie"
+ },
+ "Un error, porque el commit del borrado sigue estando en la fuente": {
+  "en": "An error, because the delete commit is still in the source",
+  "ro": "O eroare, pentru că commit-ul de ștergere încă există în sursă"
+ },
+ "Error de análisis: append con agregación exige una watermark": {
+  "en": "Analysis error: append with a streaming aggregation requires a watermark",
+  "ro": "Eroare de analiză: append cu agregare în streaming cere un watermark"
+ },
+ "Funciona y añade una fila por clave en cada lote, sin cambiar las ya escritas": {
+  "en": "It works and appends one row per key in each batch, without changing those already written",
+  "ro": "Funcționează și adaugă un rând per cheie în fiecare lot, fără a le schimba pe cele deja scrise"
+ },
+ "Funciona, pero solo si el trigger es `availableNow` en lugar del de defecto": {
+  "en": "It works, but only if the trigger is `availableNow` instead of the default one",
+  "ro": "Funcționează, dar doar dacă trigger-ul este `availableNow` în loc de cel implicit"
+ },
+ "Spark cambia solo el modo a `complete` y la consulta sigue funcionando": {
+  "en": "Spark switches the mode to `complete` on its own and the query keeps working",
+  "ro": "Spark schimbă singur modul în `complete` și interogarea continuă să funcționeze"
+ },
+ "Se escribe y se cuenta como violación en las métricas": {
+  "en": "It is written and counted as a violation in the metrics",
+  "ro": "Este scris și numărat ca încălcare în metrici"
+ },
+ "Se descarta de la tabla y el update continúa con el resto de filas": {
+  "en": "It is dropped from the table and the update continues with the remaining rows",
+  "ro": "Este eliminat din tabel și update-ul continuă cu restul rândurilor"
+ },
+ "El update falla y se revierte la transacción de la tabla": {
+  "en": "The update fails and the table transaction is rolled back",
+  "ro": "Update-ul eșuează și tranzacția tabelului este anulată"
+ },
+ "Se mueve a una tabla de cuarentena creada automáticamente": {
+  "en": "It is moved to an automatically created quarantine table",
+  "ro": "Este mutat într-un tabel de carantină creat automat"
+ },
+ "Tienes una streaming table bronze alimentada con ficheros JSON de un volumen y ya cargaste todos los ficheros con un primer refresh. Ejecutas dos refreshes normales más sin ficheros nuevos y luego un full refresh. ¿En cuál de esos tres refreshes se vuelven a leer los ficheros ya procesados?": {
+  "en": "You have a bronze streaming table fed with JSON files from a volume, and you already loaded all the files with a first refresh. You run two more normal refreshes with no new files and then a full refresh. In which of those three refreshes are the already processed files read again?",
+  "ro": "Ai un streaming table bronze alimentat cu fișiere JSON dintr-un volum și ai încărcat deja toate fișierele cu un prim refresh. Rulezi încă două refresh-uri normale fără fișiere noi și apoi un full refresh. În care dintre aceste trei refresh-uri sunt citite din nou fișierele deja procesate?"
+ },
+ "Solo en el full refresh, que reprocesa todo desde la fuente": {
+  "en": "Only in the full refresh, which reprocesses everything from the source",
+  "ro": "Doar în full refresh, care reprocesează totul din sursă"
+ },
+ "En los tres, porque la tabla vuelve a leer todos los ficheros": {
+  "en": "In all three, because the table reads all the files again",
+  "ro": "În toate trei, pentru că tabelul citește din nou toate fișierele"
+ },
+ "En ninguno, porque el full refresh respeta el checkpoint existente": {
+  "en": "In none, because the full refresh respects the existing checkpoint",
+  "ro": "În niciunul, pentru că full refresh respectă checkpoint-ul existent"
+ },
+ "Solo en el primer refresh normal, que revisa de nuevo los ficheros": {
+  "en": "Only in the first normal refresh, which checks the files again",
+  "ro": "Doar în primul refresh normal, care verifică din nou fișierele"
+ },
+ "Los refreshes normales solo procesan ficheros nuevos; el checkpoint evita releer los ya procesados.": {
+  "en": "Normal refreshes only process new files; the checkpoint avoids rereading the ones already processed.",
+  "ro": "Refresh-urile normale procesează doar fișiere noi; checkpoint-ul evită recitirea celor deja procesate."
+ },
+ "Una streaming table que guarde el resultado intermedio": {
+  "en": "A streaming table that stores the intermediate result",
+  "ro": "Un streaming table care stochează rezultatul intermediar"
+ },
+ "Una materialized view que persista el resultado": {
+  "en": "A materialized view that persists the result",
+  "ro": "O materialized view care persistă rezultatul"
+ },
+ "Un full refresh de la tabla bronze de origen": {
+  "en": "A full refresh of the source bronze table",
+  "ro": "Un full refresh al tabelului bronze sursă"
+ },
+ "Se recupera con sus datos, porque sigue dentro del periodo de 7 días": {
+  "en": "It is recovered with its data, because it is still within the 7-day period",
+  "ro": "Este recuperat cu datele lui, pentru că este încă în perioada de 7 zile"
+ },
+ "No se puede: `DROP TABLE` borra los ficheros al instante y para siempre": {
+  "en": "It cannot be done: `DROP TABLE` deletes the files instantly and for good",
+  "ro": "Nu se poate: `DROP TABLE` șterge fișierele instantaneu și definitiv"
+ },
+ "Se recupera solo el esquema de columnas, pero la tabla queda sin filas": {
+  "en": "Only the column schema is recovered, but the table is left without rows",
+  "ro": "Se recuperează doar schema coloanelor, dar tabelul rămâne fără rânduri"
+ },
+ "Solo funciona con tablas externas, no con tablas gestionadas": {
+  "en": "It only works with external tables, not with managed tables",
+  "ro": "Funcționează doar cu tabele externe, nu cu tabele gestionate"
+ },
+ "Sí: el permiso heredado del esquema sigue vigente; el REVOKE no lo quita": {
+  "en": "Yes: the privilege inherited from the schema remains in force; the REVOKE does not remove it",
+  "ro": "Da: privilegiul moștenit de la schemă rămâne în vigoare; REVOKE nu îl elimină"
+ },
+ "No: el REVOKE sobre la tabla es más específico y siempre gana al del esquema": {
+  "en": "No: the REVOKE on the table is more specific and always wins over the schema one",
+  "ro": "Nu: REVOKE pe tabel este mai specific și câștigă întotdeauna în fața celui de pe schemă"
+ },
+ "No: el REVOKE de la tabla elimina también el GRANT concedido en el esquema": {
+  "en": "No: the REVOKE on the table also removes the GRANT given on the schema",
+  "ro": "Nu: REVOKE pe tabel elimină și GRANT-ul acordat pe schemă"
+ },
+ "Depende del owner de la tabla, que debe aprobar el REVOKE antes de aplicarse": {
+  "en": "It depends on the table owner, who must approve the REVOKE before it applies",
+  "ro": "Depinde de owner-ul tabelului, care trebuie să aprobe REVOKE înainte să se aplice"
+ },
+ "Se marca Timed Out a los 30 minutos y se reintenta, con timeout en cada intento": {
+  "en": "It is marked Timed Out after 30 minutes and retried, with a timeout on each attempt",
+  "ro": "Este marcat Timed Out după 30 de minute și reîncercat, cu timeout pe fiecare încercare"
+ },
+ "El timeout se aplica a todos los intentos sumados: 30 minutos en total para la tarea": {
+  "en": "The timeout applies to all attempts added together: 30 minutes in total for the task",
+  "ro": "Timeout-ul se aplică tuturor încercărilor însumate: 30 de minute în total pentru task"
+ },
+ "No se reintenta nunca: el timeout cancela los reintentos pendientes de la tarea": {
+  "en": "It is never retried: the timeout cancels the task's pending retries",
+  "ro": "Nu se reîncearcă niciodată: timeout-ul anulează reîncercările în așteptare ale task-ului"
+ },
+ "El job espera para siempre porque el timeout solo avisa y no detiene la tarea": {
+  "en": "The job waits forever because the timeout only warns and does not stop the task",
+  "ro": "Jobul așteaptă la nesfârșit pentru că timeout-ul doar avertizează și nu oprește task-ul"
+ }
+}

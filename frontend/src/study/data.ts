@@ -16,6 +16,7 @@ export type Question = { d: number; q: string; es: string; code?: string; o: [st
 export type Topic = { t: string; s: string; b: string[]; c?: string; x?: string[]; l: [string, string][] };
 
 export const DOM: Domain[] = [
+{n:0,en:"Foundations (Associate level)",es:"Fase 0: fundamentos de nivel Associate",w:0,q:0},
 {n:1,en:"Developing Code for Data Processing using Python and SQL",es:"Desarrollo de código (Python y SQL)",w:23,q:14},
 {n:2,en:"Data Ingestion & Acquisition",es:"Ingesta y adquisición de datos",w:12,q:7},
 {n:3,en:"Data Manipulation",es:"Manipulación de datos",w:12,q:7},

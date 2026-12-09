@@ -518,6 +518,14 @@ const SCENES: Record<string, () => ReactNode> = {
 
 /** Which drawing goes with each topic (by its title in data.ts). */
 export const SCENE_OF: Record<string, string> = {
+  "Fundamentos 1: Lakehouse, cómputo y workspace (clusters, SQL warehouses, serverless)": "cluster",
+  "Fundamentos 2: Delta Lake (ACID, transaction log, time travel, MERGE, OPTIMIZE y VACUUM)": "log",
+  "Fundamentos 3: Spark SQL y DataFrames (CTAS, vistas, joins, agregaciones, JSON y arrays)": "tree",
+  "Fundamentos 4: Ingesta incremental (COPY INTO, Auto Loader, read_files)": "ingest",
+  "Fundamentos 5: Structured Streaming básico (checkpoint, triggers, output modes)": "stream",
+  "Fundamentos 6: Arquitectura medallion y Lakeflow Declarative Pipelines (ST, MV, expectations)": "pipeline",
+  "Fundamentos 7: Unity Catalog básico (catalog.schema.table, managed vs external, GRANT)": "key",
+  "Fundamentos 8: Lakeflow Jobs básico (tareas, dependencias, reintentos, programación)": "dag",
   "Declarative Automation Bundles (databricks.yml)": "deploy",
   "Dependencias: PyPI, wheels y serverless": "packages",
   "UDFs: nativas, Python, Pandas y Unity Catalog": "udf",

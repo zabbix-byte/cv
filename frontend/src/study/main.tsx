@@ -276,7 +276,7 @@ function Home({ onStart }: { onStart: (mode: Mode, dom?: number) => void }) {
     <main className="st-wrap st-main">
       <h1 className="st-title">Data Engineer Professional</h1>
       <p className="st-lead">
-        {Q.length} preguntas originales con los 9 dominios y los pesos de la guía del examen. Cada examen saca{" "}
+        {Q.length} preguntas originales con los 9 dominios (y una fase 0 de fundamentos) y los pesos de la guía del examen. Cada examen saca{" "}
         {EXAM_SIZE}, primero las que aún no has visto y luego las que fallaste. Los enunciados están en inglés, como en
         el examen, con traducción y explicaciones en español.
       </p>
@@ -324,7 +324,7 @@ function Home({ onStart }: { onStart: (mode: Mode, dom?: number) => void }) {
       <section className="st-block" aria-labelledby="weights-title">
         <h2 id="weights-title">Pesos del examen</h2>
         <ol className="st-weights">
-          {DOM.map((d) => (
+          {DOM.filter((d) => d.w > 0).map((d) => (
             <li key={d.n}>
               <span className="st-num st-weights__n">S{d.n}</span>
               <span className="st-weights__name">
@@ -1920,7 +1920,7 @@ function Study({
       <div className="st-study__body">
         <header>
           <p className="st-q__meta">
-            Sección {d.n}: {d.w}% del examen, {d.q} preguntas
+            {d.w ? `Sección ${d.n}: ${d.w}% del examen, ${d.q} preguntas` : "Fase previa: lo que el Professional da por sabido (no entra en el simulador)"}
           </p>
           <h1 className="st-title st-title--sm">{d.en}</h1>
           <LessonMap dn={d.n} st={st} />
@@ -1939,9 +1939,9 @@ function Study({
           </div>
           <div className="st-row">
             <button className="st-btn st-btn--ink" onClick={() => practice(d.n)}>
-              Practicar S{d.n} ({d.q} preguntas)
+              Practicar S{d.n} ({byDomain(d.n).length} preguntas)
             </button>
-            {d.n > 1 && (
+            {d.n > DOM[0].n && (
               <a className="st-btn" href={"#estudiar-s" + (d.n - 1)}>
                 Anterior: S{d.n - 1}
               </a>
