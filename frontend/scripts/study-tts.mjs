@@ -3,7 +3,7 @@
 // (and at what the account has left). The page falls back to the browser voice for anything missing.
 //
 // Usage (from frontend/):
-//   ELEVENLABS_API_KEY=... node scripts/study-tts.mjs --set traps [--budget 35000] [--voice <id>] [--model <id>] [--dry]
+//   node scripts/study-tts.mjs --set traps [--budget 35000] [--voice <id>] [--model <id>] [--dry]
 // Sets: traps (exam traps of every topic), points (key points), titles, screens (notes of the recreated
 // screens). Several: --set traps,titles.
 // Output: ../static/audio/study/<id>.mp3 and index.json (the list of ids). id = fnv1a(English text),
@@ -25,9 +25,12 @@ const budget = Number(arg("--budget", "1000000"));
 const voice = arg("--voice", "Xb7hH8MSUJpSbSDYk0k2");
 const model = arg("--model", "eleven_multilingual_v2");
 const dry = process.argv.includes("--dry");
-const key = process.env.ELEVENLABS_API_KEY;
+// The key: ELEVENLABS_API_KEY from the environment or from frontend/.env.local (git-ignored).
+const envFile = join(here, "..", ".env.local");
+const fromFile = existsSync(envFile) ? /^ELEVENLABS_API_KEY=(.+)$/m.exec(readFileSync(envFile, "utf8"))?.[1]?.trim() : undefined;
+const key = process.env.ELEVENLABS_API_KEY || fromFile;
 if (!dry && !key) {
-  console.log("Falta ELEVENLABS_API_KEY (o usa --dry para ver cuánto costaría).");
+  console.log("Falta ELEVENLABS_API_KEY (en el entorno o en frontend/.env.local), o usa --dry.");
   process.exit(1);
 }
 
