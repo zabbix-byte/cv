@@ -4,7 +4,7 @@
 //
 // Usage (from frontend/):
 //   node scripts/study-tts.mjs --set traps [--budget 35000] [--voice <id>] [--model <id>] [--dry]
-//   node scripts/study-tts.mjs --set all --dump <file.json>   (texts still to record, for study-tts-local.py)
+//   node scripts/study-tts.mjs --set all --dump <file.json> [--lang es]   (texts still to record, for study-tts-local.py)
 // Sets: titles, points, traps, figs (diagrams), quiz (challenges and bank questions), labs (experiment
 // steps), screens (notes of the recreated screens); all = every one. Several: --set traps,titles.
 // Output: ../static/audio/study/<id>.mp3 and index.json (the list of ids). id = fnv1a(English text),
@@ -23,6 +23,8 @@ const arg = (k, d) => {
 const ALL = ["titles", "points", "traps", "figs", "quiz", "labs", "screens"];
 const sets = arg("--set", "traps") === "all" ? ALL : arg("--set", "traps").split(",");
 const dump = arg("--dump", "");
+// --lang es: the Spanish of each text (what the page reads in Spanish), id = fnv("es|" + text).
+const lang = arg("--lang", "en");
 const budget = Number(arg("--budget", "1000000"));
 // Alice: clear British "educational" voice, a premade voice available on every account.
 const voice = arg("--voice", "Xb7hH8MSUJpSbSDYk0k2");
@@ -75,9 +77,12 @@ const { PRACTICE } = await imp("practice/index.ts");
 const dict = {};
 for (const f of readdirSync(join(study, "i18n")).filter((f) => f.endsWith(".json"))) Object.assign(dict, JSON.parse(readFileSync(join(study, "i18n", f), "utf8")));
 const en = (s) => dict[s]?.en ?? s;
+const es = (s) => (dict[s]?.en != null ? s : dict[s]?.es);
+const say = lang === "es" ? es : en;
+const idOf = (t) => fnv(lang === "es" ? "es|" + t : t);
 
 const texts = [];
-const add = (s) => s && !texts.includes(en(s)) && texts.push(en(s));
+const add = (s) => s && say(s) && !texts.includes(say(s)) && texts.push(say(s));
 const figText = (g) => [
   g.t,
   ...(g.k === "flow" ? g.n.flatMap(([a, b]) => [a, b]) : g.k === "tree" ? g.n.flatMap(([, a, b]) => [a, b]) : g.k === "bars" ? g.n.flatMap(([a, , b]) => [a, b]) : g.k === "compare" ? g.cols.flatMap(([h, p]) => [h, ...p]) : []),
@@ -102,7 +107,7 @@ if (sets.includes("screens")) {
 mkdirSync(out, { recursive: true });
 const indexFile = join(out, "index.json");
 const index = new Set(existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, "utf8")) : []);
-const todo = texts.filter((t) => !index.has(fnv(t)));
+const todo = texts.filter((t) => !index.has(idOf(t)));
 const cost = todo.reduce((a, t) => a + clean(t).length, 0);
 console.log(`${texts.length} textos en [${sets}], ${texts.length - todo.length} ya grabados, faltan ${todo.length} (${cost} caracteres).`);
 
@@ -114,7 +119,7 @@ if (!dry) {
   left = Math.min(budget, acc);
 }
 if (dump) {
-  writeFileSync(dump, JSON.stringify(todo.map((t) => ({ id: fnv(t), say: clean(t) })), null, 1));
+  writeFileSync(dump, JSON.stringify(todo.map((t) => ({ id: idOf(t), say: clean(t) })), null, 1));
   console.log(`Escrito ${dump}`);
 }
 if (dry) process.exit(0);
@@ -135,7 +140,7 @@ for (const t of todo) {
     console.log(`Error ${r.status}: ${(await r.text()).slice(0, 200)}`);
     break;
   }
-  const id = fnv(t);
+  const id = idOf(t);
   writeFileSync(join(out, id + ".mp3"), Buffer.from(await r.arrayBuffer()));
   index.add(id);
   writeFileSync(indexFile, JSON.stringify([...index].sort()));

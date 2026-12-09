@@ -1,0 +1,1754 @@
+{
+ "A PySpark job creates a new Delta table with saveAsTable. The team wants the table to be Liquid Clustered by customer_id and event_date without writing any DDL. Which change to the writer does that?": {
+  "es": "Un job de PySpark crea una tabla Delta nueva con saveAsTable. El equipo quiere que sea una tabla con Liquid Clustering por customer_id y event_date sin escribir DDL. ¿Qué cambio en el writer lo consigue?",
+  "ro": "Un job PySpark creează un tabel Delta nou cu saveAsTable. Echipa vrea ca tabelul să fie cu Liquid Clustering după customer_id și event_date, fără a scrie DDL. Ce modificare a writer-ului realizează acest lucru?"
+ },
+ "Add .clusterBy('customer_id', 'event_date') before saveAsTable.": {
+  "es": "Añadir .clusterBy('customer_id', 'event_date') antes de saveAsTable.",
+  "ro": "Adăugați .clusterBy('customer_id', 'event_date') înainte de saveAsTable."
+ },
+ "Correcta. DataFrameWriter tiene clusterBy, que equivale a CLUSTER BY en el DDL.": {
+  "en": "Correct. DataFrameWriter has clusterBy, which is equivalent to CLUSTER BY in DDL.",
+  "ro": "Corect. DataFrameWriter are clusterBy, echivalent cu CLUSTER BY din DDL."
+ },
+ "Add .partitionBy('customer_id', 'event_date') before saveAsTable.": {
+  "es": "Añadir .partitionBy('customer_id', 'event_date') antes de saveAsTable.",
+  "ro": "Adăugați .partitionBy('customer_id', 'event_date') înainte de saveAsTable."
+ },
+ "Eso particiona por carpetas; con customer_id (alta cardinalidad) crearía small files y no es Liquid Clustering.": {
+  "en": "That partitions by folders; with customer_id (high cardinality) it would create small files and it is not Liquid Clustering.",
+  "ro": "Aceasta partiționează pe foldere; cu customer_id (cardinalitate mare) ar crea fișiere mici și nu este Liquid Clustering."
+ },
+ "Add .option('clusterBy', 'customer_id,event_date') to the writer.": {
+  "es": "Añadir .option('clusterBy', 'customer_id,event_date') al writer.",
+  "ro": "Adăugați .option('clusterBy', 'customer_id,event_date') la writer."
+ },
+ "clusterBy no es una opción de escritura: es un método del writer.": {
+  "en": "clusterBy is not a write option: it is a writer method.",
+  "ro": "clusterBy nu este o opțiune de scriere: este o metodă a writer-ului."
+ },
+ "Add .sortBy('customer_id', 'event_date') before saveAsTable.": {
+  "es": "Añadir .sortBy('customer_id', 'event_date') antes de saveAsTable.",
+  "ro": "Adăugați .sortBy('customer_id', 'event_date') înainte de saveAsTable."
+ },
+ "sortBy solo se usa junto con bucketBy y crea tablas con buckets, no agrupación por clustering.": {
+  "en": "sortBy is only used together with bucketBy and creates bucketed tables, not clustering-based grouping.",
+  "ro": "sortBy se folosește doar împreună cu bucketBy și creează tabele cu bucket-uri, nu grupare prin clustering."
+ },
+ "Liquid Clustering desde DataFrameWriter: clusterBy": {
+  "en": "Liquid Clustering from DataFrameWriter: clusterBy",
+  "ro": "Liquid Clustering din DataFrameWriter: clusterBy"
+ },
+ "Two engineers debate whether CLUSTER BY (event_date, customer_id) behaves differently from CLUSTER BY (customer_id, event_date) on a new table. Queries mostly filter on customer_id and a range of event_date. Which statement is correct?": {
+  "es": "Dos ingenieros discuten si CLUSTER BY (event_date, customer_id) se comporta distinto de CLUSTER BY (customer_id, event_date) en una tabla nueva. Las consultas filtran sobre todo por customer_id y un rango de event_date. ¿Qué afirmación es correcta?",
+  "ro": "Doi ingineri dezbat dacă CLUSTER BY (event_date, customer_id) se comportă diferit de CLUSTER BY (customer_id, event_date) pe un tabel nou. Interogările filtrează în mare parte după customer_id și un interval de event_date. Care afirmație este corectă?"
+ },
+ "The order does not matter: all clustering keys are treated equally, so both definitions give the same benefit.": {
+  "es": "El orden no importa: todas las claves de clustering se tratan por igual, así que ambas definiciones dan el mismo beneficio.",
+  "ro": "Ordinea nu contează: toate cheile de clustering sunt tratate la fel, deci ambele definiții oferă același beneficiu."
+ },
+ "Correcta. Las claves de clustering se pueden definir en cualquier orden, a diferencia de un índice compuesto.": {
+  "en": "Correct. Clustering keys can be defined in any order, unlike a composite index.",
+  "ro": "Corect. Cheile de clustering pot fi definite în orice ordine, spre deosebire de un index compus."
+ },
+ "The first key dominates the layout, so customer_id must come first because it is the most frequent filter in the queries.": {
+  "es": "La primera clave domina la disposición, así que customer_id debe ir primero porque es el filtro más frecuente en las consultas.",
+  "ro": "Prima cheie domină aranjarea datelor, deci customer_id trebuie să fie prima, fiindcă este cel mai frecvent filtru din interogări."
+ },
+ "Esa es la lógica de un índice compuesto u ordenación lineal; en Liquid Clustering no hay clave dominante.": {
+  "en": "That is the logic of a composite index or linear sorting; in Liquid Clustering there is no dominant key.",
+  "ro": "Aceasta este logica unui index compus sau a sortării liniare; în Liquid Clustering nu există o cheie dominantă."
+ },
+ "Keys must follow the column order of the table schema, otherwise the CREATE TABLE statement is rejected.": {
+  "es": "Las claves deben seguir el orden de columnas del esquema de la tabla, de lo contrario se rechaza la sentencia CREATE TABLE.",
+  "ro": "Cheile trebuie să respecte ordinea coloanelor din schema tabelului, altfel instrucțiunea CREATE TABLE este respinsă."
+ },
+ "No hay restricción de orden respecto al esquema de la tabla.": {
+  "en": "There is no ordering restriction with respect to the table schema.",
+  "ro": "Nu există nicio restricție de ordine față de schema tabelului."
+ },
+ "The lowest-cardinality key must come first, because Liquid Clustering builds a directory tree from it.": {
+  "es": "La clave de menor cardinalidad debe ir primero, porque Liquid Clustering construye un árbol de directorios a partir de ella.",
+  "ro": "Cheia cu cea mai mică cardinalitate trebuie să fie prima, deoarece Liquid Clustering construiește un arbore de directoare pornind de la ea."
+ },
+ "Liquid Clustering no crea carpetas por valor; no hay árbol de directorios.": {
+  "en": "Liquid Clustering does not create folders per value; there is no directory tree.",
+  "ro": "Liquid Clustering nu creează foldere pentru fiecare valoare; nu există un arbore de directoare."
+ },
+ "Liquid Clustering: el orden de las claves no importa": {
+  "en": "Liquid Clustering: key order does not matter",
+  "ro": "Liquid Clustering: ordinea cheilor nu contează"
+ },
+ "A nightly Lakeflow Job runs OPTIMIZE on 300 Liquid Clustered managed tables using a large cluster, although most tables received little new data. The team wants to cut compute cost and operational work. What should they do?": {
+  "es": "Un Lakeflow Job nocturno ejecuta OPTIMIZE sobre 300 tablas gestionadas con Liquid Clustering en un clúster grande, aunque la mayoría recibió pocos datos nuevos. El equipo quiere reducir coste y trabajo operativo. ¿Qué deben hacer?",
+  "ro": "Un Lakeflow Job nocturn rulează OPTIMIZE pe 300 de tabele gestionate cu Liquid Clustering folosind un cluster mare, deși majoritatea tabelelor au primit puține date noi. Echipa vrea să reducă costul de calcul și munca operațională. Ce ar trebui să facă?"
+ },
+ "Enable Predictive Optimization on the catalog and retire the scheduled OPTIMIZE job.": {
+  "es": "Habilitar Predictive Optimization en el catálogo y retirar el job OPTIMIZE programado.",
+  "ro": "Activați Predictive Optimization pe catalog și eliminați job-ul OPTIMIZE programat."
+ },
+ "Correcta. Predictive Optimization ejecuta OPTIMIZE solo en las tablas que lo necesitan, también con clustering, y se recomienda quitar los OPTIMIZE programados.": {
+  "en": "Correct. Predictive Optimization runs OPTIMIZE only on the tables that need it, including clustered ones, and removing scheduled OPTIMIZE jobs is recommended.",
+  "ro": "Corect. Predictive Optimization rulează OPTIMIZE doar pe tabelele care au nevoie, inclusiv pe cele cu clustering, și se recomandă eliminarea job-urilor OPTIMIZE programate."
+ },
+ "Keep the job but add ZORDER BY on the clustering keys so each run touches fewer files.": {
+  "es": "Mantener el job pero añadir ZORDER BY sobre las claves de clustering para que cada ejecución toque menos ficheros.",
+  "ro": "Păstrați job-ul, dar adăugați ZORDER BY pe cheile de clustering, astfel încât fiecare rulare să atingă mai puține fișiere."
+ },
+ "ZORDER no es compatible con tablas con Liquid Clustering y no reduce el trabajo.": {
+  "en": "ZORDER is not compatible with Liquid Clustered tables and does not reduce the work.",
+  "ro": "ZORDER nu este compatibil cu tabelele cu Liquid Clustering și nu reduce munca."
+ },
+ "Run the same job on a spot-only cluster and let OPTIMIZE retry when workers are reclaimed.": {
+  "es": "Ejecutar el mismo job en un clúster solo con instancias spot y dejar que OPTIMIZE reintente cuando se recuperen los workers.",
+  "ro": "Rulați același job pe un cluster doar cu instanțe spot și lăsați OPTIMIZE să reîncerce când worker-ii sunt recuperați."
+ },
+ "Abarata la hora de cómputo, pero se sigue optimizando a ciegas todas las tablas y se mantiene el job.": {
+  "en": "It makes compute hours cheaper, but all tables are still optimized blindly and the job is kept.",
+  "ro": "Face orele de calcul mai ieftine, dar toate tabelele sunt în continuare optimizate orbește, iar job-ul se păstrează."
+ },
+ "Run CLUSTER BY NONE on the tables that received little data so OPTIMIZE skips them.": {
+  "es": "Ejecutar CLUSTER BY NONE en las tablas que recibieron pocos datos para que OPTIMIZE las omita.",
+  "ro": "Rulați CLUSTER BY NONE pe tabelele care au primit puține date, astfel încât OPTIMIZE să le ignore."
+ },
+ "CLUSTER BY NONE quita las claves de clustering y perdería el data skipping; no selecciona tablas.": {
+  "en": "CLUSTER BY NONE removes the clustering keys and would lose data skipping; it does not select tables.",
+  "ro": "CLUSTER BY NONE elimină cheile de clustering și s-ar pierde data skipping; nu selectează tabele."
+ },
+ "Predictive Optimization sustituye los OPTIMIZE programados": {
+  "en": "Predictive Optimization replaces scheduled OPTIMIZE jobs",
+  "ro": "Predictive Optimization înlocuiește job-urile OPTIMIZE programate"
+ },
+ "Predictive Optimization is enabled on the catalog main. The schema main.scratch holds temporary tables that must never be optimized or vacuumed automatically, while every other schema must keep the current behavior. What is the most direct change?": {
+  "es": "Predictive Optimization está activo en el catálogo main. El esquema main.scratch contiene tablas temporales que nunca deben optimizarse ni vacuarse automáticamente, y el resto de esquemas debe mantener el comportamiento actual. ¿Cuál es el cambio más directo?",
+  "ro": "Predictive Optimization este activat pe catalogul main. Schema main.scratch conține tabele temporare care nu trebuie niciodată optimizate sau curățate cu VACUUM automat, în timp ce toate celelalte scheme trebuie să păstreze comportamentul actual. Care este cea mai directă modificare?"
+ },
+ "Run ALTER SCHEMA main.scratch DISABLE PREDICTIVE OPTIMIZATION.": {
+  "es": "Ejecutar ALTER SCHEMA main.scratch DISABLE PREDICTIVE OPTIMIZATION.",
+  "ro": "Rulați ALTER SCHEMA main.scratch DISABLE PREDICTIVE OPTIMIZATION."
+ },
+ "Correcta. Se puede habilitar, deshabilitar o heredar a nivel de catálogo y de esquema; el valor del esquema prevalece sobre el del catálogo.": {
+  "en": "Correct. It can be enabled, disabled or inherited at catalog and schema level; the schema value takes precedence over the catalog value.",
+  "ro": "Corect. Poate fi activat, dezactivat sau moștenit la nivel de catalog și de schemă; valoarea din schemă are prioritate față de cea din catalog."
+ },
+ "Run ALTER SCHEMA main.scratch INHERIT PREDICTIVE OPTIMIZATION.": {
+  "es": "Ejecutar ALTER SCHEMA main.scratch INHERIT PREDICTIVE OPTIMIZATION.",
+  "ro": "Rulați ALTER SCHEMA main.scratch INHERIT PREDICTIVE OPTIMIZATION."
+ },
+ "INHERIT hace que el esquema herede el valor del catálogo, que está activo, así que seguiría activo.": {
+  "en": "INHERIT makes the schema inherit the catalog value, which is enabled, so it would stay enabled.",
+  "ro": "INHERIT face ca schema să moștenească valoarea catalogului, care este activă, deci ar rămâne activă."
+ },
+ "Run ALTER CATALOG main DISABLE PREDICTIVE OPTIMIZATION and enable it on each other schema.": {
+  "es": "Ejecutar ALTER CATALOG main DISABLE PREDICTIVE OPTIMIZATION y habilitarlo en cada uno de los demás esquemas.",
+  "ro": "Rulați ALTER CATALOG main DISABLE PREDICTIVE OPTIMIZATION și activați-l pe fiecare dintre celelalte scheme."
+ },
+ "Funciona, pero apaga todo el catálogo y obliga a habilitar cada esquema: no es el cambio más directo.": {
+  "en": "It works, but it turns off the whole catalog and forces enabling each schema: it is not the most direct change.",
+  "ro": "Funcționează, dar dezactivează întregul catalog și obligă la activarea fiecărei scheme: nu este cea mai directă modificare."
+ },
+ "Revoke SELECT on main.scratch from the Predictive Optimization service principal.": {
+  "es": "Revocar SELECT sobre main.scratch al service principal de Predictive Optimization.",
+  "ro": "Revocați SELECT pe main.scratch de la service principal-ul Predictive Optimization."
+ },
+ "No se gestiona con permisos SELECT de un principal visible; se controla con la sentencia ALTER.": {
+  "en": "It is not managed with SELECT permissions of a visible principal; it is controlled with the ALTER statement.",
+  "ro": "Nu se gestionează prin permisiuni SELECT ale unui principal vizibil; se controlează cu instrucțiunea ALTER."
+ },
+ "Predictive Optimization: ENABLE, DISABLE o INHERIT por esquema": {
+  "en": "Predictive Optimization: ENABLE, DISABLE or INHERIT per schema",
+  "ro": "Predictive Optimization: ENABLE, DISABLE sau INHERIT per schemă"
+ },
+ "Auditors need to query a managed table as it was up to 30 days ago. Predictive Optimization is enabled and nobody ran VACUUM manually, yet a VERSION AS OF query for a 12-day-old version fails because data files are missing. What should the team do?": {
+  "es": "Los auditores necesitan consultar una tabla gestionada tal como estaba hasta 30 días atrás. Predictive Optimization está activo y nadie ejecutó VACUUM a mano, pero una consulta VERSION AS OF de una versión de hace 12 días falla porque faltan ficheros de datos. ¿Qué debe hacer el equipo?",
+  "ro": "Auditorii trebuie să interogheze un tabel gestionat așa cum era în urmă cu până la 30 de zile. Predictive Optimization este activ și nimeni nu a rulat VACUUM manual, dar o interogare VERSION AS OF pentru o versiune veche de 12 zile eșuează deoarece lipsesc fișiere de date. Ce ar trebui să facă echipa?"
+ },
+ "Set delta.deletedFileRetentionDuration to 'interval 30 days' so the automatic VACUUM keeps files that long.": {
+  "es": "Establecer delta.deletedFileRetentionDuration en 'interval 30 days' para que el VACUUM automático conserve los ficheros ese tiempo.",
+  "ro": "Setați delta.deletedFileRetentionDuration la 'interval 30 days', astfel încât VACUUM automat să păstreze fișierele atât timp."
+ },
+ "Correcta. El VACUUM, incluido el de Predictive Optimization, respeta esta propiedad, cuyo valor por defecto es 7 días.": {
+  "en": "Correct. VACUUM, including the one run by Predictive Optimization, respects this property, whose default value is 7 days.",
+  "ro": "Corect. VACUUM, inclusiv cel rulat de Predictive Optimization, respectă această proprietate, a cărei valoare implicită este de 7 zile."
+ },
+ "Set delta.logRetentionDuration to 'interval 30 days' so that the transaction log keeps the old versions of the table.": {
+  "es": "Establecer delta.logRetentionDuration en 'interval 30 days' para que el log de transacciones conserve las versiones antiguas de la tabla.",
+  "ro": "Setați delta.logRetentionDuration la 'interval 30 days', astfel încât jurnalul de tranzacții să păstreze versiunile vechi ale tabelului."
+ },
+ "El log ya se conserva 30 días por defecto; lo que falta son los ficheros de datos, que dependen de deletedFileRetentionDuration.": {
+  "en": "The log is already kept for 30 days by default; what is missing are the data files, which depend on deletedFileRetentionDuration.",
+  "ro": "Jurnalul se păstrează deja 30 de zile implicit; ceea ce lipsește sunt fișierele de date, care depind de deletedFileRetentionDuration."
+ },
+ "Run VACUUM ... RETAIN 720 HOURS after every Predictive Optimization run to restore the files that were removed.": {
+  "es": "Ejecutar VACUUM ... RETAIN 720 HOURS después de cada ejecución de Predictive Optimization para restaurar los ficheros eliminados.",
+  "ro": "Rulați VACUUM ... RETAIN 720 HOURS după fiecare rulare Predictive Optimization pentru a restaura fișierele eliminate."
+ },
+ "VACUUM borra ficheros, no los restaura; los ficheros ya eliminados por el VACUUM automático no vuelven.": {
+  "en": "VACUUM deletes files, it does not restore them; files already removed by the automatic VACUUM do not come back.",
+  "ro": "VACUUM șterge fișiere, nu le restaurează; fișierele deja eliminate de VACUUM automat nu revin."
+ },
+ "Disable deletion vectors on the table so that compaction no longer removes old versions of the data files.": {
+  "es": "Desactivar los deletion vectors en la tabla para que la compactación deje de eliminar versiones antiguas de los ficheros de datos.",
+  "ro": "Dezactivați deletion vectors pe tabel, astfel încât compactarea să nu mai elimine versiunile vechi ale fișierelor de date."
+ },
+ "Los deletion vectors no determinan cuánto tiempo se conservan los ficheros antiguos.": {
+  "en": "Deletion vectors do not determine how long old files are kept.",
+  "ro": "Deletion vectors nu determină cât timp sunt păstrate fișierele vechi."
+ },
+ "Time travel de 30 días: deletedFileRetentionDuration": {
+  "en": "30-day time travel: deletedFileRetentionDuration",
+  "ro": "Time travel de 30 de zile: deletedFileRetentionDuration"
+ },
+ "After a one-time OPTIMIZE on a large external Delta table, the storage bill grows by about 30% instead of shrinking. What explains it?": {
+  "es": "Tras un OPTIMIZE puntual en una tabla Delta externa grande, la factura de almacenamiento sube un 30% en lugar de bajar. ¿Qué lo explica?",
+  "ro": "După un OPTIMIZE unic pe un tabel Delta extern mare, factura de stocare crește cu aproximativ 30% în loc să scadă. Ce explică acest lucru?"
+ },
+ "The old small files stay in storage, referenced by earlier table versions, until VACUUM removes them.": {
+  "es": "Los ficheros pequeños antiguos siguen en el almacenamiento, referenciados por versiones anteriores de la tabla, hasta que VACUUM los elimina.",
+  "ro": "Fișierele mici vechi rămân în stocare, referențiate de versiunile anterioare ale tabelului, până când VACUUM le elimină."
+ },
+ "Correcta. OPTIMIZE escribe ficheros nuevos y solo los desreferencia; el almacenamiento se libera con VACUUM tras la retención (7 días por defecto).": {
+  "en": "Correct. OPTIMIZE writes new files and only dereferences the old ones; storage is freed with VACUUM after the retention period (7 days by default).",
+  "ro": "Corect. OPTIMIZE scrie fișiere noi și doar le dereferențiază pe cele vechi; stocarea se eliberează cu VACUUM după perioada de retenție (implicit 7 zile)."
+ },
+ "OPTIMIZE keeps a full second copy of the table in a hidden folder so that it can be rolled back later on.": {
+  "es": "OPTIMIZE guarda una segunda copia completa de la tabla en una carpeta oculta para poder revertirla más adelante.",
+  "ro": "OPTIMIZE păstrează o a doua copie completă a tabelului într-un folder ascuns, pentru a o putea reveni ulterior."
+ },
+ "No existe tal copia oculta; los ficheros antiguos son los de las versiones previas.": {
+  "en": "There is no such hidden copy; the old files are those of the previous versions.",
+  "ro": "Nu există o astfel de copie ascunsă; fișierele vechi sunt cele ale versiunilor anterioare."
+ },
+ "OPTIMIZE adds ZORDER index files for every column of the table, and those files are larger than the data.": {
+  "es": "OPTIMIZE añade ficheros de índice ZORDER para cada columna de la tabla, y esos ficheros son más grandes que los datos.",
+  "ro": "OPTIMIZE adaugă fișiere de index ZORDER pentru fiecare coloană a tabelului, iar aceste fișiere sunt mai mari decât datele."
+ },
+ "OPTIMIZE a secas no crea ficheros de índice por columna.": {
+  "en": "Plain OPTIMIZE does not create per-column index files.",
+  "ro": "OPTIMIZE simplu nu creează fișiere de index pe coloană."
+ },
+ "OPTIMIZE enables deletion vectors on the table, which keep a duplicate of every affected row.": {
+  "es": "OPTIMIZE activa los deletion vectors en la tabla, que guardan un duplicado de cada fila afectada.",
+  "ro": "OPTIMIZE activează deletion vectors pe tabel, care păstrează un duplicat al fiecărui rând afectat."
+ },
+ "OPTIMIZE no activa deletion vectors, y estos no duplican filas.": {
+  "en": "OPTIMIZE does not enable deletion vectors, and they do not duplicate rows.",
+  "ro": "OPTIMIZE nu activează deletion vectors, iar acestea nu duplică rânduri."
+ },
+ "OPTIMIZE deja ficheros antiguos hasta VACUUM": {
+  "en": "OPTIMIZE leaves old files until VACUUM",
+  "ro": "OPTIMIZE lasă fișierele vechi până la VACUUM"
+ },
+ "An engineer drops the managed table main.sales.orders by mistake. The table was dropped two days ago and no backup exists. What is the simplest way to recover it?": {
+  "es": "Un ingeniero borra por error la tabla gestionada main.sales.orders. Se borró hace dos días y no hay copia de seguridad. ¿Cuál es la forma más sencilla de recuperarla?",
+  "ro": "Un inginer șterge din greșeală tabelul gestionat main.sales.orders. Tabelul a fost șters acum două zile și nu există nicio copie de rezervă. Care este cea mai simplă modalitate de a-l recupera?"
+ },
+ "Run UNDROP TABLE main.sales.orders, which works within the default 7-day recovery period.": {
+  "es": "Ejecutar UNDROP TABLE main.sales.orders, que funciona dentro del periodo de recuperación de 7 días por defecto.",
+  "ro": "Rulați UNDROP TABLE main.sales.orders, care funcționează în perioada de recuperare implicită de 7 zile."
+ },
+ "Correcta. Unity Catalog permite recuperar tablas borradas dentro del periodo de recuperación, 7 días por defecto.": {
+  "en": "Correct. Unity Catalog allows recovering dropped tables within the recovery period, 7 days by default.",
+  "ro": "Corect. Unity Catalog permite recuperarea tabelelor șterse în perioada de recuperare, implicit 7 zile."
+ },
+ "Run RESTORE TABLE main.sales.orders TO VERSION AS OF 0, which rebuilds it from the Delta log.": {
+  "es": "Ejecutar RESTORE TABLE main.sales.orders TO VERSION AS OF 0, que la reconstruye desde el log de Delta.",
+  "ro": "Rulați RESTORE TABLE main.sales.orders TO VERSION AS OF 0, care îl reconstruiește din jurnalul Delta."
+ },
+ "RESTORE actúa sobre una tabla existente; una tabla borrada ya no está en el catálogo.": {
+  "en": "RESTORE acts on an existing table; a dropped table is no longer in the catalog.",
+  "ro": "RESTORE acționează asupra unui tabel existent; un tabel șters nu mai este în catalog."
+ },
+ "Run CREATE TABLE main.sales.orders DEEP CLONE from the catalog trash folder.": {
+  "es": "Ejecutar CREATE TABLE main.sales.orders DEEP CLONE desde la carpeta papelera del catálogo.",
+  "ro": "Rulați CREATE TABLE main.sales.orders DEEP CLONE din folderul de coș al catalogului."
+ },
+ "No existe una carpeta papelera de la que clonar.": {
+  "en": "There is no trash folder to clone from.",
+  "ro": "Nu există un folder de coș din care să se cloneze."
+ },
+ "Open a support ticket, because managed tables are removed from storage at DROP time.": {
+  "es": "Abrir un ticket de soporte, porque las tablas gestionadas se eliminan del almacenamiento en el momento del DROP.",
+  "ro": "Deschideți un tichet de suport, deoarece tabelele gestionate sunt eliminate din stocare în momentul DROP."
+ },
+ "Con UNDROP no hace falta soporte, y los datos se conservan durante el periodo de recuperación.": {
+  "en": "With UNDROP support is not needed, and the data is kept during the recovery period.",
+  "ro": "Cu UNDROP nu este nevoie de suport, iar datele se păstrează în perioada de recuperare."
+ },
+ "UNDROP TABLE: recuperar tablas en 7 días": {
+  "en": "UNDROP TABLE: recover tables within 7 days",
+  "ro": "UNDROP TABLE: recuperarea tabelelor în 7 zile"
+ },
+ "A streaming job appends a few MB every minute to an external Delta table, leaving thousands of small files. The team wants the files already written to be combined right after each write, by the same job and without a separate maintenance job. Which setting fits?": {
+  "es": "Un job de streaming añade unos pocos MB cada minuto a una tabla Delta externa y deja miles de ficheros pequeños. El equipo quiere que los ficheros ya escritos se combinen justo después de cada escritura, en el mismo job y sin un job de mantenimiento aparte. ¿Qué ajuste encaja?",
+  "ro": "Un job de streaming adaugă câțiva MB în fiecare minut într-un tabel Delta extern, lăsând mii de fișiere mici. Echipa vrea ca fișierele deja scrise să fie combinate imediat după fiecare scriere, în același job și fără un job de mentenanță separat. Ce setare se potrivește?"
+ },
+ "Set the table property delta.autoOptimize.autoCompact = true, which compacts small files after each successful write.": {
+  "es": "Establecer la propiedad de tabla delta.autoOptimize.autoCompact = true, que compacta los ficheros pequeños tras cada escritura correcta.",
+  "ro": "Setați proprietatea de tabel delta.autoOptimize.autoCompact = true, care compactează fișierele mici după fiecare scriere reușită."
+ },
+ "Correcta. Auto compaction se ejecuta de forma síncrona en el clúster que escribe, tras el éxito de la escritura, y combina ficheros pequeños existentes.": {
+  "en": "Correct. Auto compaction runs synchronously on the writing cluster, after the write succeeds, and combines existing small files.",
+  "ro": "Corect. Auto compaction rulează sincron pe clusterul care scrie, după succesul scrierii, și combină fișierele mici existente."
+ },
+ "Set delta.autoOptimize.optimizeWrite = true, which creates larger files in each batch by shuffling data before writing.": {
+  "es": "Establecer delta.autoOptimize.optimizeWrite = true, que crea ficheros más grandes en cada lote mezclando los datos antes de escribir.",
+  "ro": "Setați delta.autoOptimize.optimizeWrite = true, care creează fișiere mai mari în fiecare batch prin redistribuirea datelor înainte de scriere."
+ },
+ "Optimized writes mejora el tamaño de los ficheros que se escriben, pero no combina los ficheros pequeños que ya existen.": {
+  "en": "Optimized writes improves the size of the files being written, but it does not combine the small files that already exist.",
+  "ro": "Optimized writes îmbunătățește dimensiunea fișierelor scrise, dar nu combină fișierele mici care există deja."
+ },
+ "Enable Predictive Optimization on the table so that serverless compute compacts the files after each micro-batch.": {
+  "es": "Habilitar Predictive Optimization en la tabla para que el cómputo serverless compacte los ficheros tras cada micro-lote.",
+  "ro": "Activați Predictive Optimization pe tabel, astfel încât compute-ul serverless să compacteze fișierele după fiecare micro-batch."
+ },
+ "Predictive Optimization solo actúa en tablas gestionadas y se ejecuta de forma asíncrona, no tras cada micro-lote.": {
+  "en": "Predictive Optimization only acts on managed tables and runs asynchronously, not after each micro-batch.",
+  "ro": "Predictive Optimization acționează doar pe tabele gestionate și rulează asincron, nu după fiecare micro-batch."
+ },
+ "Add OPTIMIZE ... ZORDER BY to the end of every micro-batch in the same job.": {
+  "es": "Añadir OPTIMIZE ... ZORDER BY al final de cada micro-lote en el mismo job.",
+  "ro": "Adăugați OPTIMIZE ... ZORDER BY la sfârșitul fiecărui micro-batch în același job."
+ },
+ "Es un job de mantenimiento disfrazado, caro y con ZORDER no incremental.": {
+  "en": "It is a maintenance job in disguise, expensive and with non-incremental ZORDER.",
+  "ro": "Este un job de mentenanță deghizat, costisitor și cu ZORDER neincremental."
+ },
+ "autoCompact frente a optimizeWrite": {
+  "en": "autoCompact versus optimizeWrite",
+  "ro": "autoCompact versus optimizeWrite"
+ },
+ "A data engineer runs the batch read below on a table that has Change Data Feed enabled, and it fails. What is the problem?": {
+  "es": "Un ingeniero ejecuta la lectura batch siguiente sobre una tabla con Change Data Feed activado y falla. ¿Cuál es el problema?",
+  "ro": "Un inginer rulează citirea batch de mai jos pe un tabel cu Change Data Feed activat, iar aceasta eșuează. Care este problema?"
+ },
+ "Batch reads of the change feed require a startingVersion or startingTimestamp.": {
+  "es": "Las lecturas batch del change feed requieren un startingVersion o startingTimestamp.",
+  "ro": "Citirile batch ale change feed-ului necesită un startingVersion sau startingTimestamp."
+ },
+ "Correcta. En lecturas batch del feed es obligatorio indicar la versión o el timestamp de inicio.": {
+  "en": "Correct. In batch reads of the feed, the starting version or timestamp is mandatory.",
+  "ro": "Corect. În citirile batch ale feed-ului este obligatoriu să se indice versiunea sau timestamp-ul de început."
+ },
+ "The read must use format('cdf') on the reader instead of the readChangeFeed option.": {
+  "es": "La lectura debe usar format('cdf') en el reader en lugar de la opción readChangeFeed.",
+  "ro": "Citirea trebuie să folosească format('cdf') pe reader în loc de opțiunea readChangeFeed."
+ },
+ "No existe ese formato: se usa readChangeFeed sobre la lectura Delta.": {
+  "en": "That format does not exist: readChangeFeed is used on the Delta read.",
+  "ro": "Acest format nu există: se folosește readChangeFeed pe citirea Delta."
+ },
+ "readChangeFeed only works with readStream and is never allowed with spark.read.": {
+  "es": "readChangeFeed solo funciona con readStream y nunca se permite con spark.read.",
+  "ro": "readChangeFeed funcționează doar cu readStream și nu este niciodată permis cu spark.read."
+ },
+ "También funciona en batch, siempre que se indique el inicio.": {
+  "en": "It also works in batch, as long as the start is specified.",
+  "ro": "Funcționează și în batch, atât timp cât se indică începutul."
+ },
+ "The table needs OPTIMIZE before its change feed can be read in batch mode at all.": {
+  "es": "La tabla necesita OPTIMIZE antes de que su change feed pueda leerse en modo batch.",
+  "ro": "Tabelul necesită OPTIMIZE înainte ca change feed-ul său să poată fi citit în mod batch."
+ },
+ "OPTIMIZE no tiene relación con la lectura del feed.": {
+  "en": "OPTIMIZE is unrelated to reading the feed.",
+  "ro": "OPTIMIZE nu are legătură cu citirea feed-ului."
+ },
+ "Lectura batch de CDF: startingVersion obligatorio": {
+  "en": "Batch CDF read: startingVersion is mandatory",
+  "ro": "Citire batch CDF: startingVersion este obligatoriu"
+ },
+ "A gold streaming job reads silver.orders as a stream. After the upstream team starts running MERGE statements that update and delete rows in silver.orders, the stream fails. The gold table must also reflect those updates and deletes. What should the team do?": {
+  "es": "Un job de streaming gold lee silver.orders como stream. Cuando el equipo upstream empieza a ejecutar MERGE que actualizan y borran filas de silver.orders, el stream falla. La tabla gold debe reflejar también esas actualizaciones y borrados. ¿Qué debe hacer el equipo?",
+  "ro": "Un job de streaming gold citește silver.orders ca stream. După ce echipa upstream începe să ruleze instrucțiuni MERGE care actualizează și șterg rânduri din silver.orders, stream-ul eșuează. Tabelul gold trebuie să reflecte și aceste actualizări și ștergeri. Ce ar trebui să facă echipa?"
+ },
+ "Enable Change Data Feed on silver.orders, stream it with readChangeFeed and apply the changes to gold with MERGE.": {
+  "es": "Habilitar Change Data Feed en silver.orders, leerlo en streaming con readChangeFeed y aplicar los cambios a gold con MERGE.",
+  "ro": "Activați Change Data Feed pe silver.orders, citiți-l în streaming cu readChangeFeed și aplicați modificările pe gold cu MERGE."
+ },
+ "Correcta. El feed entrega insert, update_postimage y delete como filas, que se pueden propagar con MERGE.": {
+  "en": "Correct. The feed delivers insert, update_postimage and delete as rows, which can be propagated with MERGE.",
+  "ro": "Corect. Feed-ul livrează insert, update_postimage și delete ca rânduri, care pot fi propagate cu MERGE."
+ },
+ "Add the skipChangeCommits option so that the stream keeps running and the updates reach the gold table.": {
+  "es": "Añadir la opción skipChangeCommits para que el stream siga funcionando y las actualizaciones lleguen a la tabla gold.",
+  "ro": "Adăugați opțiunea skipChangeCommits, astfel încât stream-ul să continue să ruleze și actualizările să ajungă în tabelul gold."
+ },
+ "skipChangeCommits ignora los commits que modifican datos: el stream no falla, pero los cambios no llegan a gold.": {
+  "en": "skipChangeCommits ignores commits that modify data: the stream does not fail, but the changes do not reach gold.",
+  "ro": "skipChangeCommits ignoră commit-urile care modifică date: stream-ul nu eșuează, dar modificările nu ajung în gold."
+ },
+ "Add the legacy ignoreChanges option so that the stream re-emits the rewritten files and gold stays current.": {
+  "es": "Añadir la opción heredada ignoreChanges para que el stream reemita los ficheros reescritos y gold se mantenga al día.",
+  "ro": "Adăugați opțiunea veche ignoreChanges, astfel încât stream-ul să reemită fișierele rescrise și gold să rămână actualizat."
+ },
+ "Reemite ficheros reescritos completos y genera duplicados; los borrados siguen sin propagarse.": {
+  "en": "It re-emits whole rewritten files and generates duplicates; deletes are still not propagated.",
+  "ro": "Reemite fișiere rescrise întregi și generează duplicate; ștergerile tot nu se propagă."
+ },
+ "Restart the stream with a fresh checkpoint after every upstream MERGE, to read the whole table again.": {
+  "es": "Reiniciar el stream con un checkpoint nuevo tras cada MERGE upstream, para leer de nuevo toda la tabla.",
+  "ro": "Reporniți stream-ul cu un checkpoint nou după fiecare MERGE upstream, pentru a citi din nou tot tabelul."
+ },
+ "Reprocesa la tabla entera cada vez: caro, y no propaga los borrados a gold sin lógica extra.": {
+  "en": "It reprocesses the whole table every time: expensive, and it does not propagate deletes to gold without extra logic.",
+  "ro": "Reprocesează tot tabelul de fiecare dată: costisitor și nu propagă ștergerile în gold fără logică suplimentară."
+ },
+ "Stream sobre tabla con updates: CDF frente a skipChangeCommits": {
+  "en": "Stream over a table with updates: CDF versus skipChangeCommits",
+  "ro": "Stream pe un tabel cu actualizări: CDF versus skipChangeCommits"
+ },
+ "Analysts repeatedly query 2 TB of CSV and JSON files that land in a volume every hour, on an SSD-backed cluster with the disk cache enabled. Repeated queries are no faster. The results must always include the newest files. What should the team do?": {
+  "es": "Unos analistas consultan repetidamente 2 TB de ficheros CSV y JSON que llegan a un volume cada hora, en un clúster con SSD y la disk cache activada. Las consultas repetidas no se aceleran. Los resultados deben incluir siempre los ficheros más recientes. ¿Qué debe hacer el equipo?",
+  "ro": "Analiștii interoghează repetat 2 TB de fișiere CSV și JSON care ajung într-un volume în fiecare oră, pe un cluster cu SSD și cu disk cache activat. Interogările repetate nu sunt mai rapide. Rezultatele trebuie să includă întotdeauna cele mai noi fișiere. Ce ar trebui să facă echipa?"
+ },
+ "Ingest the files into Delta tables, because the disk cache works on Parquet data files.": {
+  "es": "Ingerir los ficheros en tablas Delta, porque la disk cache funciona con ficheros de datos Parquet.",
+  "ro": "Ingerați fișierele în tabele Delta, deoarece disk cache funcționează cu fișiere de date Parquet."
+ },
+ "Correcta. La disk cache se aplica a ficheros de datos Parquet (incluido Delta) y no a CSV ni JSON.": {
+  "en": "Correct. The disk cache applies to Parquet data files (including Delta) and not to CSV or JSON.",
+  "ro": "Corect. Disk cache se aplică fișierelor de date Parquet (inclusiv Delta) și nu CSV sau JSON."
+ },
+ "Raise the disk cache size on each worker so that the raw text files fit completely on the local SSD.": {
+  "es": "Aumentar el tamaño de la disk cache en cada worker para que los ficheros de texto sin procesar quepan completos en el SSD local.",
+  "ro": "Măriți dimensiunea disk cache pe fiecare worker, astfel încât fișierele text brute să încapă complet pe SSD-ul local."
+ },
+ "El tamaño no es el problema: el formato no es compatible con la caché.": {
+  "en": "Size is not the problem: the format is not supported by the cache.",
+  "ro": "Dimensiunea nu este problema: formatul nu este compatibil cu cache-ul."
+ },
+ "Run df.cache() on the CSV and JSON DataFrames at the start of each notebook session.": {
+  "es": "Ejecutar df.cache() sobre los DataFrames de CSV y JSON al inicio de cada sesión de notebook.",
+  "ro": "Rulați df.cache() pe DataFrame-urile CSV și JSON la începutul fiecărei sesiuni de notebook."
+ },
+ "Es una caché de Spark en memoria, por sesión: puede dejar fuera los ficheros nuevos.": {
+  "en": "It is an in-memory, per-session Spark cache: it may leave out new files.",
+  "ro": "Este un cache Spark în memorie, per sesiune: poate omite fișierele noi."
+ },
+ "Set spark.databricks.io.cache.enabled to true again and restart the cluster to apply it.": {
+  "es": "Volver a establecer spark.databricks.io.cache.enabled en true y reiniciar el clúster para aplicarlo.",
+  "ro": "Setați din nou spark.databricks.io.cache.enabled la true și reporniți clusterul pentru a aplica setarea."
+ },
+ "Ya estaba activa; reiniciar no cambia que el formato no esté soportado.": {
+  "en": "It was already enabled; restarting does not change the fact that the format is not supported.",
+  "ro": "Era deja activat; repornirea nu schimbă faptul că formatul nu este suportat."
+ },
+ "Disk cache solo cachea ficheros Parquet/Delta": {
+  "en": "Disk cache only caches Parquet/Delta files",
+  "ro": "Disk cache face cache doar fișierelor Parquet/Delta"
+ },
+ "A stream reads the change feed of silver.customers with maxFilesPerTrigger set to a small value. A single UPDATE commit produced an update_preimage row and an update_postimage row for the same customer. How are these two rows delivered?": {
+  "es": "Un stream lee el change feed de silver.customers con maxFilesPerTrigger fijado en un valor pequeño. Un único commit UPDATE generó una fila update_preimage y una update_postimage del mismo cliente. ¿Cómo se entregan esas dos filas?",
+  "ro": "Un stream citește change feed-ul tabelei silver.customers cu maxFilesPerTrigger setat la o valoare mică. Un singur commit UPDATE a generat un rând update_preimage și un rând update_postimage pentru același client. Cum sunt livrate aceste două rânduri?"
+ },
+ "In the same micro-batch, because rate limits are applied to whole commits of the change feed.": {
+  "es": "En el mismo micro-lote, porque los límites de tasa se aplican a commits completos del change feed.",
+  "ro": "În același micro-batch, deoarece limitele de rată se aplică commit-urilor întregi din change feed."
+ },
+ "Correcta. Los límites de tasa se aplican a commits completos, de modo que la imagen previa y la posterior de un commit van juntas.": {
+  "en": "Correct. Rate limits are applied to whole commits, so the pre-image and post-image of a commit travel together.",
+  "ro": "Corect. Limitele de rată se aplică commit-urilor întregi, astfel încât imaginea anterioară și cea ulterioară ale unui commit călătoresc împreună."
+ },
+ "In two consecutive micro-batches, because each row counts as one file for the limit.": {
+  "es": "En dos micro-lotes consecutivos, porque cada fila cuenta como un fichero para el límite.",
+  "ro": "În două micro-batch-uri consecutive, deoarece fiecare rând contează ca un fișier pentru limită."
+ },
+ "El límite no parte un commit en filas sueltas.": {
+  "en": "The limit does not split a commit into individual rows.",
+  "ro": "Limita nu împarte un commit în rânduri separate."
+ },
+ "Only the update_postimage row, because the rate limit discards preimages by default.": {
+  "es": "Solo la fila update_postimage, porque el límite de tasa descarta las preimágenes por defecto.",
+  "ro": "Doar rândul update_postimage, deoarece limita de rată elimină implicit preimaginile."
+ },
+ "No se descarta ninguna fila por el límite de tasa.": {
+  "en": "No row is discarded by the rate limit.",
+  "ro": "Niciun rând nu este eliminat de limita de rată."
+ },
+ "In any order across batches, so the target must handle a postimage arriving before its preimage.": {
+  "es": "En cualquier orden entre lotes, por lo que el destino debe tolerar que una postimagen llegue antes que su preimagen.",
+  "ro": "În orice ordine între batch-uri, deci destinația trebuie să gestioneze cazul în care o postimagine ajunge înaintea preimaginii sale."
+ },
+ "No hay reordenación entre lotes dentro de un commit.": {
+  "en": "There is no reordering across batches within a commit.",
+  "ro": "Nu există reordonare între batch-uri în cadrul unui commit."
+ },
+ "CDF en streaming: el límite de tasa respeta commits completos": {
+  "en": "CDF in streaming: the rate limit respects whole commits",
+  "ro": "CDF în streaming: limita de rată respectă commit-urile întregi"
+ },
+ "A query profile shows a Python UDF applied row by row to 3 billion rows, and the stage is the slowest in the job. The UDF only removes non-digit characters from a phone column. What is the best fix?": {
+  "es": "Un perfil de consulta muestra una UDF de Python aplicada fila a fila sobre 3.000 millones de filas, y esa etapa es la más lenta del job. La UDF solo elimina los caracteres no numéricos de una columna de teléfono. ¿Cuál es la mejor solución?",
+  "ro": "Un profil de interogare arată o UDF Python aplicată rând cu rând pe 3 miliarde de rânduri, iar etapa respectivă este cea mai lentă din job. UDF-ul doar elimină caracterele non-numerice dintr-o coloană de telefon. Care este cea mai bună soluție?"
+ },
+ "Replace the UDF with the built-in regexp_replace(col('phone'), '\\\\D', '').": {
+  "es": "Sustituir la UDF por la función nativa regexp_replace(col('phone'), '\\\\D', '').",
+  "ro": "Înlocuiește UDF-ul cu funcția nativă regexp_replace(col('phone'), '\\\\D', '')."
+ },
+ "Correcta. Las funciones nativas se ejecutan dentro del motor (y de Photon) sin serializar cada fila hacia Python.": {
+  "en": "Correct. Native functions run inside the engine (and Photon) without serializing each row to Python.",
+  "ro": "Corect. Funcțiile native se execută în interiorul motorului (și al Photon) fără a serializa fiecare rând către Python."
+ },
+ "Keep the UDF and increase spark.sql.shuffle.partitions to run it with more parallelism.": {
+  "es": "Mantener la UDF y aumentar spark.sql.shuffle.partitions para ejecutarla con más paralelismo.",
+  "ro": "Păstrează UDF-ul și mărește spark.sql.shuffle.partitions pentru a-l rula cu mai mult paralelism."
+ },
+ "La UDF no depende del shuffle: el cuello de botella es la serialización fila a fila.": {
+  "en": "The UDF does not depend on the shuffle: the bottleneck is row-by-row serialization.",
+  "ro": "UDF-ul nu depinde de shuffle: blocajul este serializarea rând cu rând."
+ },
+ "Keep the UDF and wrap the DataFrame with df.cache() before applying it.": {
+  "es": "Mantener la UDF y envolver el DataFrame con df.cache() antes de aplicarla.",
+  "ro": "Păstrează UDF-ul și învelește DataFrame-ul cu df.cache() înainte de a-l aplica."
+ },
+ "Cachear no acelera el cálculo de la UDF sobre cada fila.": {
+  "en": "Caching does not speed up the UDF computation on each row.",
+  "ro": "Memorarea în cache nu accelerează calculul UDF-ului pe fiecare rând."
+ },
+ "Move the same function into a UDF registered with spark.udf.register and call it from SQL.": {
+  "es": "Mover la misma función a una UDF registrada con spark.udf.register y llamarla desde SQL.",
+  "ro": "Mută aceeași funcție într-un UDF înregistrat cu spark.udf.register și apelează-l din SQL."
+ },
+ "Es la misma UDF de Python con la misma sobrecarga.": {
+  "en": "It is the same Python UDF with the same overhead.",
+  "ro": "Este același UDF Python cu aceeași suprasarcină."
+ },
+ "Evitar UDF de Python: usar funciones nativas": {
+  "en": "Avoid Python UDFs: use native functions",
+  "ro": "Evită UDF-urile Python: folosește funcții native"
+ },
+ "A dashboard on a serverless SQL warehouse reruns the same query every minute. The underlying table changes only once an hour. In the Query Profile, most runs finish almost instantly without scanning files. What explains this?": {
+  "es": "Un dashboard en un SQL warehouse serverless repite la misma consulta cada minuto. La tabla subyacente cambia solo una vez por hora. En el Query Profile, la mayoría de las ejecuciones terminan casi al instante sin escanear ficheros. ¿Qué lo explica?",
+  "ro": "Un dashboard pe un SQL warehouse serverless rulează aceeași interogare în fiecare minut. Tabela de bază se schimbă doar o dată pe oră. În Query Profile, majoritatea rulărilor se termină aproape instantaneu, fără a scana fișiere. Ce explică acest lucru?"
+ },
+ "The query result cache returns the stored result until the underlying table changes.": {
+  "es": "La caché de resultados de consultas devuelve el resultado almacenado hasta que cambia la tabla subyacente.",
+  "ro": "Cache-ul de rezultate ale interogărilor returnează rezultatul stocat până când tabela de bază se modifică."
+ },
+ "Correcta. Databricks SQL cachea resultados de consultas idénticas y los invalida cuando cambian las tablas.": {
+  "en": "Correct. Databricks SQL caches results of identical queries and invalidates them when the tables change.",
+  "ro": "Corect. Databricks SQL memorează în cache rezultatele interogărilor identice și le invalidează când tabelele se modifică."
+ },
+ "The disk cache keeps the table files on local SSD storage, so the scan is skipped completely.": {
+  "es": "La disk cache mantiene los ficheros de la tabla en almacenamiento SSD local, por lo que el escaneo se omite por completo.",
+  "ro": "Disk cache păstrează fișierele tabelei pe stocare SSD locală, deci scanarea este omisă complet."
+ },
+ "La disk cache acelera la lectura de ficheros, pero la consulta seguiría escaneando.": {
+  "en": "The disk cache speeds up file reads, but the query would still scan.",
+  "ro": "Disk cache accelerează citirea fișierelor, dar interogarea ar scana în continuare."
+ },
+ "Photon stores intermediate join state in memory across queries run by the same warehouse.": {
+  "es": "Photon almacena en memoria el estado intermedio del join entre consultas ejecutadas por el mismo warehouse.",
+  "ro": "Photon stochează în memorie starea intermediară a join-ului între interogările rulate de același warehouse."
+ },
+ "Photon no conserva estado entre consultas.": {
+  "en": "Photon does not keep state between queries.",
+  "ro": "Photon nu păstrează starea între interogări."
+ },
+ "Predictive Optimization precomputes the dashboard query and stores it as a materialized view.": {
+  "es": "Predictive Optimization precalcula la consulta del dashboard y la guarda como una vista materializada.",
+  "ro": "Predictive Optimization precalculează interogarea dashboardului și o stochează ca vizualizare materializată."
+ },
+ "Predictive Optimization hace mantenimiento de tablas, no precalcula consultas.": {
+  "en": "Predictive Optimization performs table maintenance; it does not precompute queries.",
+  "ro": "Predictive Optimization face întreținerea tabelelor, nu precalculează interogări."
+ },
+ "Query result cache de Databricks SQL": {
+  "en": "Databricks SQL query result cache",
+  "ro": "Cache-ul de rezultate ale interogărilor din Databricks SQL"
+ },
+ "A Lakeflow Job runs a nightly stream with Trigger.AvailableNow from a Delta bronze table. After a three-week outage the first run has 6 TB to process, executors spill heavily and a single huge micro-batch is planned. The cluster size cannot change. Which option helps?": {
+  "es": "Un Lakeflow Job ejecuta un stream nocturno con Trigger.AvailableNow desde una tabla Delta bronze. Tras tres semanas de caída, la primera ejecución tiene 6 TB por procesar, los executors hacen spill y se planifica un único micro-lote enorme. El tamaño del clúster no puede cambiar. ¿Qué opción ayuda?",
+  "ro": "Un Lakeflow Job rulează noaptea un stream cu Trigger.AvailableNow dintr-o tabelă Delta bronze. După o pană de trei săptămâni, prima rulare are 6 TB de procesat, executorii fac spill intens și este planificat un singur micro-batch uriaș. Dimensiunea clusterului nu poate fi schimbată. Ce opțiune ajută?"
+ },
+ "Set maxBytesPerTrigger on the source; AvailableNow then splits the backlog into several micro-batches.": {
+  "es": "Fijar maxBytesPerTrigger en la fuente; AvailableNow divide entonces el atraso en varios micro-lotes.",
+  "ro": "Setează maxBytesPerTrigger pe sursă; AvailableNow împarte apoi restanța în mai multe micro-batch-uri."
+ },
+ "Correcta. AvailableNow respeta los límites de tasa y procesa el atraso en varios micro-lotes dentro de la misma ejecución.": {
+  "en": "Correct. AvailableNow respects rate limits and processes the backlog in several micro-batches within the same run.",
+  "ro": "Corect. AvailableNow respectă limitele de rată și procesează restanța în mai multe micro-batch-uri în aceeași rulare."
+ },
+ "Switch to Trigger.Once, which processes the backlog in several batches sized by the same rate limits.": {
+  "es": "Cambiar a Trigger.Once, que procesa el atraso en varios lotes dimensionados por los mismos límites de tasa.",
+  "ro": "Treci la Trigger.Once, care procesează restanța în mai multe batch-uri dimensionate de aceleași limite de rată."
+ },
+ "Trigger.Once ignora los límites de tasa y procesa todo en un único lote.": {
+  "en": "Trigger.Once ignores rate limits and processes everything in a single batch.",
+  "ro": "Trigger.Once ignoră limitele de rată și procesează totul într-un singur batch."
+ },
+ "Set startingVersion to the latest table version so that the stream skips the whole backlog.": {
+  "es": "Fijar startingVersion en la última versión de la tabla para que el stream se salte todo el atraso.",
+  "ro": "Setează startingVersion la ultima versiune a tabelei, astfel încât stream-ul să sară peste toată restanța."
+ },
+ "Se saltaría los datos del atraso, que se perderían para gold.": {
+  "en": "It would skip the backlog data, which would be lost for gold.",
+  "ro": "Ar sări peste datele din restanță, care s-ar pierde pentru gold."
+ },
+ "Lower spark.sql.shuffle.partitions to 8 so that each task handles a larger share of the data.": {
+  "es": "Bajar spark.sql.shuffle.partitions a 8 para que cada tarea maneje una porción mayor de los datos.",
+  "ro": "Scade spark.sql.shuffle.partitions la 8, astfel încât fiecare task să gestioneze o parte mai mare din date."
+ },
+ "Menos particiones significan tareas mayores y más spill, no menos.": {
+  "en": "Fewer partitions mean larger tasks and more spill, not less.",
+  "ro": "Mai puține partiții înseamnă task-uri mai mari și mai mult spill, nu mai puțin."
+ },
+ "AvailableNow con maxBytesPerTrigger para atrasos": {
+  "en": "AvailableNow with maxBytesPerTrigger for backlogs",
+  "ro": "AvailableNow cu maxBytesPerTrigger pentru restanțe"
+ },
+ "After joining orders to customers on customer_id, a report shows about three times the expected number of rows. The Query Profile shows the join node outputting many more rows than either input. What is the most likely cause and fix?": {
+  "es": "Tras unir orders con customers por customer_id, un informe muestra unas tres veces las filas esperadas. El Query Profile muestra que el nodo del join produce muchas más filas que cualquiera de sus entradas. ¿Cuál es la causa más probable y la solución?",
+  "ro": "După unirea tabelei orders cu customers pe customer_id, un raport arată de aproximativ trei ori mai multe rânduri decât se aștepta. Query Profile arată că nodul de join produce mult mai multe rânduri decât oricare dintre intrările sale. Care este cea mai probabilă cauză și soluție?"
+ },
+ "customers has several rows per customer_id; keep only the current row per key before joining.": {
+  "es": "customers tiene varias filas por customer_id; conservar solo la fila vigente por clave antes del join.",
+  "ro": "customers are mai multe rânduri per customer_id; păstrează doar rândul curent per cheie înainte de join."
+ },
+ "Correcta. Claves duplicadas en la dimensión multiplican las filas del join (explosión); se deduplica por clave antes del join.": {
+  "en": "Correct. Duplicate keys in the dimension multiply the join rows (explosion); deduplicate by key before the join.",
+  "ro": "Corect. Cheile duplicate din dimensiune multiplică rândurile join-ului (explozie); se deduplică după cheie înainte de join."
+ },
+ "The join strategy is sort-merge; forcing a broadcast removes the extra rows from the output.": {
+  "es": "La estrategia de join es sort-merge; forzar un broadcast elimina las filas extra de la salida.",
+  "ro": "Strategia de join este sort-merge; forțarea unui broadcast elimină rândurile în plus din rezultat."
+ },
+ "La estrategia de join cambia el rendimiento, nunca el número de filas del resultado.": {
+  "en": "The join strategy changes performance, never the number of rows in the result.",
+  "ro": "Strategia de join schimbă performanța, niciodată numărul de rânduri din rezultat."
+ },
+ "Shuffle partitions are too few; raising spark.sql.shuffle.partitions removes the duplicated rows.": {
+  "es": "Hay muy pocas particiones de shuffle; subir spark.sql.shuffle.partitions elimina las filas duplicadas.",
+  "ro": "Sunt prea puține partiții de shuffle; mărirea spark.sql.shuffle.partitions elimină rândurile duplicate."
+ },
+ "Las particiones afectan al reparto, no al resultado.": {
+  "en": "Partitions affect distribution, not the result.",
+  "ro": "Partițiile afectează distribuirea, nu rezultatul."
+ },
+ "A left join keeps unmatched rows; switching to an inner join removes the surplus rows.": {
+  "es": "Un left join conserva las filas sin pareja; cambiar a inner join elimina las filas sobrantes.",
+  "ro": "Un left join păstrează rândurile fără corespondent; trecerea la inner join elimină rândurile în plus."
+ },
+ "El inner join solo quita las filas sin pareja, pero la multiplicación por duplicados seguiría.": {
+  "en": "The inner join only removes unmatched rows, but the multiplication from duplicates would remain.",
+  "ro": "Inner join elimină doar rândurile fără corespondent, dar multiplicarea cauzată de duplicate ar rămâne."
+ },
+ "Explosión de filas en un join por claves duplicadas": {
+  "en": "Row explosion in a join due to duplicate keys",
+  "ro": "Explozia de rânduri într-un join din cauza cheilor duplicate"
+ },
+ "In the Spark UI, the final stage after a join shows only 8 tasks, although spark.sql.shuffle.partitions keeps the default of 200 and nobody changed it. What explains this?": {
+  "es": "En la Spark UI, la etapa final tras un join muestra solo 8 tareas, aunque spark.sql.shuffle.partitions mantiene el valor por defecto de 200 y nadie lo cambió. ¿Qué lo explica?",
+  "ro": "În Spark UI, etapa finală după un join arată doar 8 task-uri, deși spark.sql.shuffle.partitions are valoarea implicită 200 și nimeni nu a schimbat-o. Ce explică acest lucru?"
+ },
+ "Adaptive Query Execution coalesced the small shuffle partitions at runtime, using the real map output sizes.": {
+  "es": "Adaptive Query Execution fusionó las particiones de shuffle pequeñas en tiempo de ejecución, usando los tamaños reales de la salida de map.",
+  "ro": "Adaptive Query Execution a comasat partițiile de shuffle mici la runtime, folosind dimensiunile reale ale rezultatului map."
+ },
+ "Correcta. AQE fusiona particiones de shuffle pequeñas al ejecutar, de modo que el número final puede ser menor que el configurado.": {
+  "en": "Correct. AQE coalesces small shuffle partitions at runtime, so the final number can be lower than configured.",
+  "ro": "Corect. AQE comasează partițiile de shuffle mici la execuție, astfel încât numărul final poate fi mai mic decât cel configurat."
+ },
+ "The Delta table was written as 8 files, and Spark always creates one shuffle partition per input file read.": {
+  "es": "La tabla Delta se escribió como 8 ficheros, y Spark siempre crea una partición de shuffle por fichero de entrada leído.",
+  "ro": "Tabela Delta a fost scrisă ca 8 fișiere, iar Spark creează întotdeauna o partiție de shuffle per fișier de intrare citit."
+ },
+ "El número de particiones de shuffle no depende del número de ficheros de entrada.": {
+  "en": "The number of shuffle partitions does not depend on the number of input files.",
+  "ro": "Numărul de partiții de shuffle nu depinde de numărul de fișiere de intrare."
+ },
+ "Photon overrides the shuffle partitions with the number of cores of the cluster.": {
+  "es": "Photon sustituye las particiones de shuffle por el número de núcleos del clúster.",
+  "ro": "Photon înlocuiește partițiile de shuffle cu numărul de nuclee ale clusterului."
+ },
+ "Photon no reemplaza esa configuración por el número de núcleos.": {
+  "en": "Photon does not replace that setting with the number of cores.",
+  "ro": "Photon nu înlocuiește această setare cu numărul de nuclee."
+ },
+ "Dynamic partition pruning removed 192 shuffle partitions that held no matching rows.": {
+  "es": "El dynamic partition pruning eliminó 192 particiones de shuffle que no tenían filas coincidentes.",
+  "ro": "Dynamic partition pruning a eliminat 192 de partiții de shuffle care nu aveau rânduri corespondente."
+ },
+ "El pruning dinámico filtra lecturas de particiones de tabla, no particiones de shuffle.": {
+  "en": "Dynamic pruning filters reads of table partitions, not shuffle partitions.",
+  "ro": "Pruning-ul dinamic filtrează citirile partițiilor tabelei, nu partițiile de shuffle."
+ },
+ "AQE fusiona particiones de shuffle pequeñas": {
+  "en": "AQE coalesces small shuffle partitions",
+  "ro": "AQE comasează partițiile de shuffle mici"
+ },
+ "A nightly classic job cluster of 20 workers runs a 90-minute batch ETL. The team wants to cut the compute bill by roughly half, and the job must still finish if cloud capacity is reclaimed. Which configuration fits?": {
+  "es": "Un clúster de job clásico nocturno de 20 workers ejecuta un ETL batch de 90 minutos. El equipo quiere recortar la factura de cómputo aproximadamente a la mitad, y el job debe terminar aunque se recupere capacidad de la nube. ¿Qué configuración encaja?",
+  "ro": "Un cluster clasic de job nocturn cu 20 de workeri rulează un ETL batch de 90 de minute. Echipa vrea să reducă factura de calcul cu aproximativ jumătate, iar job-ul trebuie să se termine chiar dacă capacitatea cloud este recuperată. Ce configurație se potrivește?"
+ },
+ "Use spot instances for the workers with fallback to on-demand, and keep the driver on-demand.": {
+  "es": "Usar instancias spot para los workers con fallback a on-demand, y mantener el driver on-demand.",
+  "ro": "Folosește instanțe spot pentru workeri cu fallback la on-demand și păstrează driverul on-demand."
+ },
+ "Correcta. Los workers en spot abaratan el coste y el fallback a on-demand cubre la pérdida de capacidad; el driver no debe ir en spot.": {
+  "en": "Correct. Spot workers lower the cost and the on-demand fallback covers the loss of capacity; the driver must not be on spot.",
+  "ro": "Corect. Workerii spot reduc costul, iar fallback-ul la on-demand acoperă pierderea de capacitate; driverul nu trebuie să fie pe spot."
+ },
+ "Use spot instances for all nodes including the driver, since Spark retries lost tasks automatically.": {
+  "es": "Usar instancias spot para todos los nodos, incluido el driver, ya que Spark reintenta automáticamente las tareas perdidas.",
+  "ro": "Folosește instanțe spot pentru toate nodurile, inclusiv driverul, deoarece Spark reîncearcă automat task-urile pierdute."
+ },
+ "Si se pierde el driver se pierde el job entero; el driver debe ser on-demand.": {
+  "en": "If the driver is lost, the whole job is lost; the driver must be on-demand.",
+  "ro": "Dacă se pierde driverul, se pierde întregul job; driverul trebuie să fie on-demand."
+ },
+ "Use on-demand workers and set the autoscaling minimum equal to the maximum.": {
+  "es": "Usar workers on-demand y fijar el mínimo de autoscaling igual al máximo.",
+  "ro": "Folosește workeri on-demand și setează minimul de autoscaling egal cu maximul."
+ },
+ "Con on-demand fijo no baja el coste a la mitad.": {
+  "en": "With fixed on-demand the cost does not drop by half.",
+  "ro": "Cu on-demand fix, costul nu scade la jumătate."
+ },
+ "Move the ETL to an all-purpose cluster shared with analysts, to use idle capacity.": {
+  "es": "Mover el ETL a un clúster all-purpose compartido con analistas, para aprovechar la capacidad ociosa.",
+  "ro": "Mută ETL-ul pe un cluster all-purpose partajat cu analiștii, pentru a folosi capacitatea inactivă."
+ },
+ "Mezclar cargas no reduce el coste del ETL y empeora el aislamiento.": {
+  "en": "Mixing workloads does not reduce the ETL cost and worsens isolation.",
+  "ro": "Amestecarea sarcinilor nu reduce costul ETL-ului și înrăutățește izolarea."
+ },
+ "Coste: workers en spot y driver on-demand": {
+  "en": "Cost: spot workers and on-demand driver",
+  "ro": "Cost: workeri spot și driver on-demand"
+ },
+ "A Delta table has 120 columns. Queries filter on the string column promo_code (column 45) that is not a clustering key, and the Query Profile shows no files pruned. The team sets delta.dataSkippingStatsColumns to include promo_code, but old queries still read every file. What else is required?": {
+  "es": "Una tabla Delta tiene 120 columnas. Las consultas filtran por la columna string promo_code (columna 45), que no es clave de clustering, y el Query Profile no muestra ficheros descartados. El equipo fija delta.dataSkippingStatsColumns para incluir promo_code, pero las consultas siguen leyendo todos los ficheros. ¿Qué más hace falta?",
+  "ro": "O tabelă Delta are 120 de coloane. Interogările filtrează după coloana string promo_code (coloana 45), care nu este cheie de clustering, iar Query Profile nu arată fișiere eliminate. Echipa setează delta.dataSkippingStatsColumns pentru a include promo_code, dar interogările vechi citesc în continuare toate fișierele. Ce mai este necesar?"
+ },
+ "Run ANALYZE TABLE ... COMPUTE DELTA STATISTICS to recompute the stats of the existing files.": {
+  "es": "Ejecutar ANALYZE TABLE ... COMPUTE DELTA STATISTICS para recalcular las estadísticas de los ficheros existentes.",
+  "ro": "Rulează ANALYZE TABLE ... COMPUTE DELTA STATISTICS pentru a recalcula statisticile fișierelor existente."
+ },
+ "Correcta. El cambio solo afecta a escrituras futuras; las estadísticas de los ficheros existentes se recalculan con ANALYZE ... COMPUTE DELTA STATISTICS.": {
+  "en": "Correct. The change only affects future writes; the statistics of existing files are recomputed with ANALYZE ... COMPUTE DELTA STATISTICS.",
+  "ro": "Corect. Modificarea afectează doar scrierile viitoare; statisticile fișierelor existente se recalculează cu ANALYZE ... COMPUTE DELTA STATISTICS."
+ },
+ "Nothing more: the new statistics apply retroactively to all existing files at the next query.": {
+  "es": "Nada más: las nuevas estadísticas se aplican con carácter retroactivo a todos los ficheros existentes en la siguiente consulta.",
+  "ro": "Nimic în plus: noile statistici se aplică retroactiv tuturor fișierelor existente la următoarea interogare."
+ },
+ "No se aplican con carácter retroactivo a los ficheros ya escritos.": {
+  "en": "They are not applied retroactively to files already written.",
+  "ro": "Nu se aplică retroactiv fișierelor deja scrise."
+ },
+ "Run OPTIMIZE ... ZORDER BY (promo_code), which also collects the missing statistics for the old files.": {
+  "es": "Ejecutar OPTIMIZE ... ZORDER BY (promo_code), que también recopila las estadísticas que faltan de los ficheros antiguos.",
+  "ro": "Rulează OPTIMIZE ... ZORDER BY (promo_code), care colectează și statisticile lipsă pentru fișierele vechi."
+ },
+ "ZORDER reordena datos; las estadísticas no se recalculan solo por ello.": {
+  "en": "ZORDER reorders data; statistics are not recomputed just because of that.",
+  "ro": "ZORDER reordonează datele; statisticile nu se recalculează doar din acest motiv."
+ },
+ "Move promo_code to the first 32 columns of the schema with ALTER COLUMN ... FIRST, so stats are collected.": {
+  "es": "Mover promo_code a las primeras 32 columnas del esquema con ALTER COLUMN ... FIRST, para que se recopilen estadísticas.",
+  "ro": "Mută promo_code printre primele 32 de coloane ale schemei cu ALTER COLUMN ... FIRST, pentru ca statisticile să fie colectate."
+ },
+ "Mover columnas no recalcula las estadísticas de los ficheros ya escritos.": {
+  "en": "Moving columns does not recompute the statistics of files already written.",
+  "ro": "Mutarea coloanelor nu recalculează statisticile fișierelor deja scrise."
+ },
+ "dataSkippingStatsColumns y ANALYZE COMPUTE DELTA STATISTICS": {
+  "en": "dataSkippingStatsColumns and ANALYZE COMPUTE DELTA STATISTICS",
+  "ro": "dataSkippingStatsColumns și ANALYZE COMPUTE DELTA STATISTICS"
+ },
+ "A SQL join between a 3 TB fact table and a 40 MB lookup table is planned as a sort-merge join with a full shuffle of the fact table, and the team prefers a configuration fix instead of changing every query. The default autoBroadcastJoinThreshold applies. What should they do?": {
+  "es": "Un join SQL entre una tabla de hechos de 3 TB y una tabla de referencia de 40 MB se planifica como sort-merge con shuffle completo de la tabla de hechos, y el equipo prefiere una solución de configuración en lugar de cambiar cada consulta. Se aplica el valor por defecto de autoBroadcastJoinThreshold. ¿Qué deben hacer?",
+  "ro": "Un join SQL între o tabelă de fapte de 3 TB și o tabelă de referință de 40 MB este planificat ca sort-merge join cu shuffle complet al tabelei de fapte, iar echipa preferă o soluție de configurare în loc să modifice fiecare interogare. Se aplică valoarea implicită autoBroadcastJoinThreshold. Ce ar trebui să facă?"
+ },
+ "Raise spark.sql.autoBroadcastJoinThreshold above 40 MB so the lookup is broadcast automatically.": {
+  "es": "Subir spark.sql.autoBroadcastJoinThreshold por encima de 40 MB para que la tabla de referencia se difunda automáticamente.",
+  "ro": "Mărește spark.sql.autoBroadcastJoinThreshold peste 40 MB, astfel încât tabela de referință să fie difuzată automat prin broadcast."
+ },
+ "Correcta. El umbral por defecto es 10 MB; subirlo por encima del tamaño de la tabla pequeña permite el broadcast automático.": {
+  "en": "Correct. The default threshold is 10 MB; raising it above the size of the small table enables automatic broadcast.",
+  "ro": "Corect. Pragul implicit este de 10 MB; creșterea lui peste dimensiunea tabelei mici permite broadcast automat."
+ },
+ "Set spark.sql.shuffle.partitions to 2000 so the sort-merge join processes the fact table faster.": {
+  "es": "Fijar spark.sql.shuffle.partitions en 2000 para que el sort-merge join procese la tabla de hechos más rápido.",
+  "ro": "Setează spark.sql.shuffle.partitions la 2000, astfel încât sort-merge join-ul să proceseze mai rapid tabela de fapte."
+ },
+ "Seguiría el shuffle completo de los 3 TB.": {
+  "en": "The full shuffle of the 3 TB would still happen.",
+  "ro": "Shuffle-ul complet al celor 3 TB ar continua să aibă loc."
+ },
+ "Run OPTIMIZE ZORDER on the lookup table so that Spark detects that it is small.": {
+  "es": "Ejecutar OPTIMIZE ZORDER en la tabla de referencia para que Spark detecte que es pequeña.",
+  "ro": "Rulează OPTIMIZE ZORDER pe tabela de referință, astfel încât Spark să detecteze că este mică."
+ },
+ "El tamaño ya es conocido; ZORDER no cambia el umbral.": {
+  "en": "The size is already known; ZORDER does not change the threshold.",
+  "ro": "Dimensiunea este deja cunoscută; ZORDER nu schimbă pragul."
+ },
+ "Disable Adaptive Query Execution so that the planner picks a hash join.": {
+  "es": "Desactivar Adaptive Query Execution para que el planificador elija un hash join.",
+  "ro": "Dezactivează Adaptive Query Execution, astfel încât planificatorul să aleagă un hash join."
+ },
+ "Desactivar AQE le quita opciones al optimizador, no activa el broadcast.": {
+  "en": "Disabling AQE removes options from the optimizer; it does not enable broadcast.",
+  "ro": "Dezactivarea AQE îi scoate opțiuni optimizatorului, nu activează broadcast-ul."
+ },
+ "autoBroadcastJoinThreshold para broadcast automático": {
+  "en": "autoBroadcastJoinThreshold for automatic broadcast",
+  "ro": "autoBroadcastJoinThreshold pentru broadcast automat"
+ },
+ "An Auto Loader stream infers column types. A zip_code field holds values like '02134', and the inferred type is an integer, so leading zeros are lost. The rest of the schema should keep being inferred. What is the best fix?": {
+  "es": "Un stream de Auto Loader infiere los tipos de columna. Un campo zip_code contiene valores como '02134' y el tipo inferido es entero, por lo que se pierden los ceros iniciales. El resto del esquema debe seguir infiriéndose. ¿Cuál es la mejor solución?",
+  "ro": "Un stream Auto Loader inferă tipurile coloanelor. Un câmp zip_code conține valori precum '02134', iar tipul inferat este întreg, astfel încât zerourile de la început se pierd. Restul schemei trebuie să continue să fie inferat. Care este cea mai bună soluție?"
+ },
+ "Add .option('cloudFiles.schemaHints', 'zip_code STRING') to pin that column type only.": {
+  "es": "Añadir .option('cloudFiles.schemaHints', 'zip_code STRING') para fijar solo el tipo de esa columna.",
+  "ro": "Adaugă .option('cloudFiles.schemaHints', 'zip_code STRING') pentru a fixa doar tipul acelei coloane."
+ },
+ "Correcta. schemaHints fija el tipo de columnas concretas sin declarar el esquema completo.": {
+  "en": "Correct. schemaHints pins the type of specific columns without declaring the full schema.",
+  "ro": "Corect. schemaHints fixează tipul unor coloane concrete fără a declara schema completă."
+ },
+ "Pass the complete schema with .schema(...) so that every column type is declared explicitly in code.": {
+  "es": "Pasar el esquema completo con .schema(...) para declarar explícitamente en el código el tipo de todas las columnas.",
+  "ro": "Transmite schema completă cu .schema(...), astfel încât tipul fiecărei coloane să fie declarat explicit în cod."
+ },
+ "Funciona para los tipos, pero se declara todo el esquema y se pierde la inferencia y evolución del resto.": {
+  "en": "It works for the types, but the whole schema is declared and inference and evolution of the rest are lost.",
+  "ro": "Funcționează pentru tipuri, dar se declară întreaga schemă și se pierd inferența și evoluția pentru restul."
+ },
+ "Set cloudFiles.schemaEvolutionMode to rescue so the integer values go to the _rescued_data column.": {
+  "es": "Fijar cloudFiles.schemaEvolutionMode en rescue para que los valores enteros vayan a la columna _rescued_data.",
+  "ro": "Setează cloudFiles.schemaEvolutionMode la rescue, astfel încât valorile întregi să ajungă în coloana _rescued_data."
+ },
+ "rescue trata columnas nuevas y tipos incompatibles; no cambia el tipo inferido de una columna.": {
+  "en": "rescue handles new columns and incompatible types; it does not change the inferred type of a column.",
+  "ro": "rescue gestionează coloanele noi și tipurile incompatibile; nu schimbă tipul inferat al unei coloane."
+ },
+ "Set cloudFiles.inferColumnTypes to false so that every column of the JSON files is read as a string.": {
+  "es": "Fijar cloudFiles.inferColumnTypes en false para que todas las columnas de los ficheros JSON se lean como string.",
+  "ro": "Setează cloudFiles.inferColumnTypes la false, astfel încât toate coloanele fișierelor JSON să fie citite ca string."
+ },
+ "Funciona para el código postal, pero convierte todas las columnas en string.": {
+  "en": "It works for the zip code, but turns every column into a string.",
+  "ro": "Funcționează pentru codul poștal, dar transformă toate coloanele în string."
+ },
+ "Auto Loader: cloudFiles.schemaHints para fijar un tipo": {
+  "en": "Auto Loader: cloudFiles.schemaHints to pin a type",
+  "ro": "Auto Loader: cloudFiles.schemaHints pentru a fixa un tip"
+ },
+ "An upstream system rewrites existing files in the landing folder with corrected data, keeping the same file names. The Auto Loader stream ignores the corrections. What must the team change?": {
+  "es": "Un sistema upstream reescribe ficheros existentes de la carpeta de aterrizaje con datos corregidos, manteniendo los mismos nombres. El stream de Auto Loader ignora las correcciones. ¿Qué debe cambiar el equipo?",
+  "ro": "Un sistem upstream rescrie fișierele existente din folderul de aterizare cu date corectate, păstrând aceleași nume de fișier. Stream-ul Auto Loader ignoră corecțiile. Ce trebuie să schimbe echipa?"
+ },
+ "Set cloudFiles.allowOverwrites to true, accepting that rewritten files are processed again.": {
+  "es": "Fijar cloudFiles.allowOverwrites en true, aceptando que los ficheros reescritos se procesan de nuevo.",
+  "ro": "Setează cloudFiles.allowOverwrites la true, acceptând că fișierele rescrise sunt procesate din nou."
+ },
+ "Correcta. Por defecto es false y cada fichero se ingiere una vez; con true se reprocesan los ficheros modificados.": {
+  "en": "Correct. By default it is false and each file is ingested once; with true, modified files are reprocessed.",
+  "ro": "Corect. Implicit este false și fiecare fișier este ingerat o singură dată; cu true, fișierele modificate sunt reprocesate."
+ },
+ "Set cloudFiles.includeExistingFiles to true so that files already seen are read again by the stream.": {
+  "es": "Fijar cloudFiles.includeExistingFiles en true para que el stream vuelva a leer los ficheros ya vistos.",
+  "ro": "Setează cloudFiles.includeExistingFiles la true, astfel încât stream-ul să recitească fișierele deja văzute."
+ },
+ "Solo afecta al arranque inicial, no a ficheros modificados después.": {
+  "en": "It only affects the initial startup, not files modified afterwards.",
+  "ro": "Afectează doar pornirea inițială, nu fișierele modificate ulterior."
+ },
+ "Switch from directory listing to file notification mode, which detects the modified files in the folder.": {
+  "es": "Cambiar del modo de listado de directorios al modo de notificación de ficheros, que detecta los ficheros modificados de la carpeta.",
+  "ro": "Treci de la directory listing la modul de notificare a fișierelor, care detectează fișierele modificate din folder."
+ },
+ "El modo de detección no cambia que un fichero ya procesado no se vuelva a leer.": {
+  "en": "The detection mode does not change the fact that an already processed file is not read again.",
+  "ro": "Modul de detecție nu schimbă faptul că un fișier deja procesat nu este citit din nou."
+ },
+ "Delete the schemaLocation directory so that the stream reloads all the changed files.": {
+  "es": "Borrar el directorio schemaLocation para que el stream recargue todos los ficheros modificados.",
+  "ro": "Șterge directorul schemaLocation, astfel încât stream-ul să reîncarce toate fișierele modificate."
+ },
+ "Eso afecta al esquema inferido, no a los ficheros procesados, que están en el checkpoint.": {
+  "en": "That affects the inferred schema, not the processed files, which are in the checkpoint.",
+  "ro": "Aceasta afectează schema inferată, nu fișierele procesate, care se află în checkpoint."
+ },
+ "Auto Loader: cloudFiles.allowOverwrites": {
+  "en": "Auto Loader: cloudFiles.allowOverwrites",
+  "ro": "Auto Loader: cloudFiles.allowOverwrites"
+ },
+ "A production Auto Loader job uses the default addNewColumns mode. When a producer adds a new field, the job fails with an UnknownFieldException and a data engineer asks whether this is a bug. What is the right answer and action?": {
+  "es": "Un job de producción con Auto Loader usa el modo addNewColumns por defecto. Cuando un productor añade un campo nuevo, el job falla con una UnknownFieldException y un ingeniero pregunta si es un error. ¿Cuál es la respuesta y la acción correctas?",
+  "ro": "Un job de producție Auto Loader folosește modul implicit addNewColumns. Când un producător adaugă un câmp nou, job-ul eșuează cu o UnknownFieldException, iar un inginer de date întreabă dacă este un bug. Care este răspunsul și acțiunea corecte?"
+ },
+ "It is expected: the schema is saved on failure, so configure job retries to restart the stream with it.": {
+  "es": "Es lo esperado: el esquema se guarda al fallar, así que se configuran reintentos del job para reiniciar el stream con él.",
+  "ro": "Este comportamentul așteptat: schema este salvată la eșec, deci se configurează reîncercări ale job-ului pentru a reporni stream-ul cu ea."
+ },
+ "Correcta. addNewColumns falla una vez, guarda el esquema evolucionado y al reiniciar continúa con la columna nueva.": {
+  "en": "Correct. addNewColumns fails once, saves the evolved schema and, on restart, continues with the new column.",
+  "ro": "Correct. addNewColumns eșuează o dată, salvează schema evoluată și, la repornire, continuă cu coloana nouă."
+ },
+ "It is a bug that appears when schemaLocation is missing; adding schemaLocation stops the failure from happening again.": {
+  "es": "Es un error que aparece cuando falta schemaLocation; añadir schemaLocation evita que el fallo vuelva a ocurrir.",
+  "ro": "Este un bug care apare atunci când lipsește schemaLocation; adăugarea schemaLocation împiedică repetarea eșecului."
+ },
+ "Auto Loader exige schemaLocation siempre con inferencia; el fallo es el comportamiento esperado.": {
+  "en": "Auto Loader requires schemaLocation always when inferring; the failure is the expected behavior.",
+  "ro": "Auto Loader cere întotdeauna schemaLocation la inferență; eșecul este comportamentul așteptat."
+ },
+ "The failure means the new field cannot be added; switch to failOnNewColumns to accept new fields automatically.": {
+  "es": "El fallo significa que el campo nuevo no se puede añadir; hay que cambiar a failOnNewColumns para aceptar campos nuevos automáticamente.",
+  "ro": "Eșecul înseamnă că noul câmp nu poate fi adăugat; trebuie să se treacă la failOnNewColumns pentru a accepta automat câmpuri noi."
+ },
+ "failOnNewColumns falla y no evoluciona el esquema hasta una intervención manual.": {
+  "en": "failOnNewColumns fails and does not evolve the schema until a manual intervention.",
+  "ro": "failOnNewColumns eșuează și nu evoluează schema până la o intervenție manuală."
+ },
+ "The new data is lost at that point; the job must be started again from scratch with a new checkpoint.": {
+  "es": "Los datos nuevos se pierden en ese punto; el job debe iniciarse de nuevo desde cero con un checkpoint nuevo.",
+  "ro": "Datele noi se pierd în acest punct; job-ul trebuie pornit din nou de la zero cu un checkpoint nou."
+ },
+ "No se pierden datos: el stream reanuda desde el checkpoint.": {
+  "en": "No data is lost: the stream resumes from the checkpoint.",
+  "ro": "Nu se pierd date: stream-ul reia de la checkpoint."
+ },
+ "addNewColumns: fallo esperado y reintento del job": {
+  "en": "addNewColumns: expected failure and job retry",
+  "ro": "addNewColumns: eșec așteptat și reîncercarea job-ului"
+ },
+ "A team wants a declarative pipeline written in SQL that incrementally ingests new JSON files from a Unity Catalog volume into a bronze table, without writing file-tracking code. Which statement should they use?": {
+  "es": "Un equipo quiere un pipeline declarativo en SQL que ingiera de forma incremental ficheros JSON nuevos de un volumen de Unity Catalog en una tabla bronze, sin escribir código de seguimiento de ficheros. ¿Qué sentencia deben usar?",
+  "ro": "O echipă vrea un pipeline declarativ scris în SQL care ingerează incremental fișiere JSON noi dintr-un volum Unity Catalog într-un tabel bronze, fără a scrie cod de urmărire a fișierelor. Ce instrucțiune ar trebui să folosească?"
+ },
+ "CREATE OR REFRESH STREAMING TABLE bronze AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');": {
+  "es": "CREATE OR REFRESH STREAMING TABLE bronze AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');",
+  "ro": "CREATE OR REFRESH STREAMING TABLE bronze AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');"
+ },
+ "Correcta. STREAM read_files usa Auto Loader y la streaming table procesa solo los ficheros nuevos en cada actualización.": {
+  "en": "Correct. STREAM read_files uses Auto Loader and the streaming table processes only the new files in each update.",
+  "ro": "Correct. STREAM read_files folosește Auto Loader, iar streaming table procesează doar fișierele noi la fiecare actualizare."
+ },
+ "CREATE TABLE bronze AS SELECT * FROM read_files('/Volumes/main/raw/events/', format => 'json', mode => 'FAILFAST');": {
+  "es": "CREATE TABLE bronze AS SELECT * FROM read_files('/Volumes/main/raw/events/', format => 'json', mode => 'FAILFAST');",
+  "ro": "CREATE TABLE bronze AS SELECT * FROM read_files('/Volumes/main/raw/events/', format => 'json', mode => 'FAILFAST');"
+ },
+ "Un CTAS carga los ficheros una sola vez y no es incremental.": {
+  "en": "A CTAS loads the files only once and is not incremental.",
+  "ro": "Un CTAS încarcă fișierele o singură dată și nu este incremental."
+ },
+ "CREATE OR REFRESH MATERIALIZED VIEW bronze AS SELECT * FROM read_files('/Volumes/main/raw/events/', format => 'json');": {
+  "es": "CREATE OR REFRESH MATERIALIZED VIEW bronze AS SELECT * FROM read_files('/Volumes/main/raw/events/', format => 'json');",
+  "ro": "CREATE OR REFRESH MATERIALIZED VIEW bronze AS SELECT * FROM read_files('/Volumes/main/raw/events/', format => 'json');"
+ },
+ "Una vista materializada define el resultado de una consulta; no es una ingesta incremental de tipo append.": {
+  "en": "A materialized view defines the result of a query; it is not an incremental append-type ingestion.",
+  "ro": "O materialized view definește rezultatul unei interogări; nu este o ingestie incrementală de tip append."
+ },
+ "CREATE TEMPORARY VIEW bronze AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');": {
+  "es": "CREATE TEMPORARY VIEW bronze AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');",
+  "ro": "CREATE TEMPORARY VIEW bronze AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');"
+ },
+ "Una vista temporal no persiste datos, así que no hay tabla bronze.": {
+  "en": "A temporary view does not persist data, so there is no bronze table.",
+  "ro": "O vizualizare temporară nu persistă date, deci nu există un tabel bronze."
+ },
+ "STREAM read_files en una streaming table": {
+  "en": "STREAM read_files in a streaming table",
+  "ro": "STREAM read_files într-un streaming table"
+ },
+ "An Auto Loader stream in classic file notification mode (cloudFiles.useNotifications) occasionally misses a file that was written to the bucket, because an event notification was lost. The team needs guaranteed completeness without moving to directory listing. What should they configure?": {
+  "es": "Un stream de Auto Loader en modo clásico de notificación de ficheros (cloudFiles.useNotifications) pierde de vez en cuando un fichero escrito en el bucket porque se perdió una notificación de evento. El equipo necesita garantizar la completitud sin pasar a directory listing. ¿Qué deben configurar?",
+  "ro": "Un stream Auto Loader în modul clasic de notificare a fișierelor (cloudFiles.useNotifications) pierde ocazional un fișier scris în bucket, deoarece o notificare de eveniment s-a pierdut. Echipa are nevoie de completitudine garantată fără a trece la directory listing. Ce ar trebui să configureze?"
+ },
+ "Set cloudFiles.backfillInterval, for example to 1 day, so that Auto Loader runs periodic backfills.": {
+  "es": "Configurar cloudFiles.backfillInterval, por ejemplo a 1 día, para que Auto Loader ejecute backfills periódicos.",
+  "ro": "Setarea cloudFiles.backfillInterval, de exemplu la 1 zi, astfel încât Auto Loader să ruleze backfill-uri periodice."
+ },
+ "Correcta. Los backfills asíncronos periódicos detectan los ficheros cuyo evento se perdió.": {
+  "en": "Correct. Periodic asynchronous backfills detect the files whose event was lost.",
+  "ro": "Correct. Backfill-urile asincrone periodice detectează fișierele al căror eveniment s-a pierdut."
+ },
+ "Set cloudFiles.includeExistingFiles to true, which rescans the whole folder at every micro-batch.": {
+  "es": "Configurar cloudFiles.includeExistingFiles a true, lo que reexplora toda la carpeta en cada micro-lote.",
+  "ro": "Setarea cloudFiles.includeExistingFiles la true, ceea ce rescanează tot folderul la fiecare micro-batch."
+ },
+ "Solo se aplica en el primer arranque, no en cada micro-lote.": {
+  "en": "It only applies on the first start, not on every micro-batch.",
+  "ro": "Se aplică doar la prima pornire, nu la fiecare micro-batch."
+ },
+ "Increase cloudFiles.maxFilesPerTrigger so the queue is drained faster than the events are lost.": {
+  "es": "Aumentar cloudFiles.maxFilesPerTrigger para que la cola se vacíe más rápido de lo que se pierden los eventos.",
+  "ro": "Creșterea cloudFiles.maxFilesPerTrigger astfel încât coada să fie golită mai repede decât se pierd evenimentele."
+ },
+ "Ese límite regula el tamaño de lote; no recupera eventos perdidos.": {
+  "en": "That limit regulates the batch size; it does not recover lost events.",
+  "ro": "Această limită reglează dimensiunea batch-ului; nu recuperează evenimentele pierdute."
+ },
+ "Delete the checkpoint every night so that the next run lists all the files again from scratch.": {
+  "es": "Borrar el checkpoint cada noche para que la siguiente ejecución liste de nuevo todos los ficheros desde cero.",
+  "ro": "Ștergerea checkpoint-ului în fiecare noapte, astfel încât următoarea rulare să listeze din nou toate fișierele de la zero."
+ },
+ "Reprocesaría todos los datos y generaría duplicados.": {
+  "en": "It would reprocess all the data and generate duplicates.",
+  "ro": "Ar reprocesa toate datele și ar genera duplicate."
+ },
+ "Auto Loader en notificaciones: backfillInterval": {
+  "en": "Auto Loader with notifications: backfillInterval",
+  "ro": "Auto Loader cu notificări: backfillInterval"
+ },
+ "A team on Azure must ingest events from Azure Event Hubs into a bronze Delta table with Structured Streaming, using the connector that is already used for other message buses. Which approach fits?": {
+  "es": "Un equipo en Azure debe ingerir eventos de Azure Event Hubs en una tabla Delta bronze con Structured Streaming, usando el conector que ya se usa para otros buses de mensajes. ¿Qué enfoque encaja?",
+  "ro": "O echipă pe Azure trebuie să ingereze evenimente din Azure Event Hubs într-un tabel Delta bronze cu Structured Streaming, folosind conectorul deja utilizat pentru alte magistrale de mesaje. Ce abordare se potrivește?"
+ },
+ "Use the Kafka source on the Event Hubs Kafka-compatible endpoint, with SASL_SSL.": {
+  "es": "Usar la fuente Kafka sobre el endpoint de Event Hubs compatible con Kafka, con SASL_SSL.",
+  "ro": "Utilizarea sursei Kafka pe endpoint-ul Event Hubs compatibil cu Kafka, cu SASL_SSL."
+ },
+ "Correcta. Event Hubs expone un endpoint compatible con Kafka, de modo que se lee con format('kafka') y SASL_SSL.": {
+  "en": "Correct. Event Hubs exposes a Kafka-compatible endpoint, so it is read with format('kafka') and SASL_SSL.",
+  "ro": "Correct. Event Hubs expune un endpoint compatibil cu Kafka, deci se citește cu format('kafka') și SASL_SSL."
+ },
+ "Use format('eventhubs') built into Databricks Runtime with the namespace connection string as option.": {
+  "es": "Usar format('eventhubs') integrado en Databricks Runtime con la cadena de conexión del namespace como opción.",
+  "ro": "Utilizarea format('eventhubs') integrat în Databricks Runtime, cu șirul de conexiune al namespace-ului ca opțiune."
+ },
+ "No hay un formato eventhubs integrado en el runtime; se usa el endpoint Kafka.": {
+  "en": "There is no built-in eventhubs format in the runtime; the Kafka endpoint is used.",
+  "ro": "Nu există un format eventhubs integrat în runtime; se folosește endpoint-ul Kafka."
+ },
+ "Use Auto Loader with cloudFiles.format set to eventhubs on the namespace URL of the hub.": {
+  "es": "Usar Auto Loader con cloudFiles.format establecido a eventhubs sobre la URL del namespace del hub.",
+  "ro": "Utilizarea Auto Loader cu cloudFiles.format setat la eventhubs pe URL-ul namespace-ului hub-ului."
+ },
+ "Auto Loader lee ficheros de almacenamiento, no buses de mensajes.": {
+  "en": "Auto Loader reads files from storage, not message buses.",
+  "ro": "Auto Loader citește fișiere din stocare, nu din magistrale de mesaje."
+ },
+ "Use format('pubsub') with the Event Hubs namespace as the subscription id.": {
+  "es": "Usar format('pubsub') con el namespace de Event Hubs como id de suscripción.",
+  "ro": "Utilizarea format('pubsub') cu namespace-ul Event Hubs ca id de abonament."
+ },
+ "pubsub es el conector de Google Cloud Pub/Sub.": {
+  "en": "pubsub is the Google Cloud Pub/Sub connector.",
+  "ro": "pubsub este conectorul Google Cloud Pub/Sub."
+ },
+ "Event Hubs mediante el endpoint compatible con Kafka": {
+  "en": "Event Hubs through the Kafka-compatible endpoint",
+  "ro": "Event Hubs prin endpoint-ul compatibil cu Kafka"
+ },
+ "A streaming query reads a Kafka topic with JSON messages and fails with a data type mismatch in from_json. What change fixes it?": {
+  "es": "Una consulta de streaming lee un topic de Kafka con mensajes JSON y falla con un error de tipo de datos en from_json. ¿Qué cambio lo soluciona?",
+  "ro": "O interogare de streaming citește un topic Kafka cu mesaje JSON și eșuează cu o nepotrivire de tip de date în from_json. Ce modificare o rezolvă?"
+ },
+ "Cast value to string first: from_json(col('value').cast('string'), schema).": {
+  "es": "Convertir value a string primero: from_json(col('value').cast('string'), schema).",
+  "ro": "Convertirea mai întâi a lui value în string: from_json(col('value').cast('string'), schema)."
+ },
+ "Correcta. value llega como binario y from_json espera una cadena.": {
+  "en": "Correct. value arrives as binary and from_json expects a string.",
+  "ro": "Correct. value ajunge ca binar, iar from_json așteaptă un șir."
+ },
+ "Set startingOffsets to earliest so that the value column is deserialized as text by the source.": {
+  "es": "Establecer startingOffsets a earliest para que la fuente deserialice la columna value como texto.",
+  "ro": "Setarea startingOffsets la earliest astfel încât sursa să deserializeze coloana value ca text."
+ },
+ "startingOffsets controla desde dónde leer, no el tipo de value.": {
+  "en": "startingOffsets controls where to start reading from, not the type of value.",
+  "ro": "startingOffsets controlează de unde se începe citirea, nu tipul lui value."
+ },
+ "Add .option('value.deserializer', 'StringDeserializer') to the reader so that value is not binary.": {
+  "es": "Añadir .option('value.deserializer', 'StringDeserializer') al lector para que value no sea binario.",
+  "ro": "Adăugarea .option('value.deserializer', 'StringDeserializer') la reader astfel încât value să nu fie binar."
+ },
+ "Las opciones de deserializador están fijadas en el conector; value siempre llega como bytes.": {
+  "en": "The deserializer options are fixed in the connector; value always arrives as bytes.",
+  "ro": "Opțiunile deserializatorului sunt fixate în conector; value ajunge întotdeauna ca octeți."
+ },
+ "Use the key column as input, because key is deserialized to a string by default.": {
+  "es": "Usar la columna key como entrada, porque key se deserializa a string por defecto.",
+  "ro": "Utilizarea coloanei key ca intrare, deoarece key este deserializat implicit ca string."
+ },
+ "key también es binario.": {
+  "en": "key is also binary.",
+  "ro": "key este de asemenea binar."
+ },
+ "Kafka: value es binario, castear antes de from_json": {
+  "en": "Kafka: value is binary, cast before from_json",
+  "ro": "Kafka: value este binar, se face cast înainte de from_json"
+ },
+ "A central platform team owns a Lakeflow Connect connection to Salesforce. Data engineers must create ingestion pipelines that use it, following least privilege. Which grants should they receive?": {
+  "es": "Un equipo de plataforma central es propietario de una conexión de Lakeflow Connect a Salesforce. Los ingenieros de datos deben crear pipelines de ingesta que la usen, con mínimo privilegio. ¿Qué permisos deben recibir?",
+  "ro": "O echipă centrală de platformă deține o conexiune Lakeflow Connect la Salesforce. Inginerii de date trebuie să creeze pipeline-uri de ingestie care o folosesc, respectând principiul privilegiului minim. Ce permisiuni ar trebui să primească?"
+ },
+ "USE CONNECTION on it, plus the privileges to create tables in the target catalog and schema.": {
+  "es": "USE CONNECTION sobre ella, más los privilegios para crear tablas en el catálogo y esquema de destino.",
+  "ro": "USE CONNECTION pe aceasta, plus privilegiile pentru a crea tabele în catalogul și schema țintă."
+ },
+ "Correcta. USE CONNECTION permite usar la conexión en pipelines de ingesta sin ver las credenciales.": {
+  "en": "Correct. USE CONNECTION allows using the connection in ingestion pipelines without seeing the credentials.",
+  "ro": "Correct. USE CONNECTION permite folosirea conexiunii în pipeline-uri de ingestie fără a vedea credențialele."
+ },
+ "CREATE CONNECTION on the metastore, so that each engineer can create their own Salesforce connection.": {
+  "es": "CREATE CONNECTION en el metastore, para que cada ingeniero pueda crear su propia conexión a Salesforce.",
+  "ro": "CREATE CONNECTION pe metastore, astfel încât fiecare inginer să-și poată crea propria conexiune la Salesforce."
+ },
+ "Da más de lo necesario y multiplica credenciales; basta con usar la conexión existente.": {
+  "en": "It gives more than needed and multiplies credentials; using the existing connection is enough.",
+  "ro": "Oferă mai mult decât este necesar și multiplică credențialele; este suficientă folosirea conexiunii existente."
+ },
+ "MANAGE on the connection, so that the engineers can also grant it to the rest of the team.": {
+  "es": "MANAGE en la conexión, para que los ingenieros también puedan concederla al resto del equipo.",
+  "ro": "MANAGE pe conexiune, astfel încât inginerii să o poată acorda și restului echipei."
+ },
+ "MANAGE permite administrar y conceder, más de lo que necesitan para ingerir.": {
+  "en": "MANAGE allows administering and granting, more than they need to ingest.",
+  "ro": "MANAGE permite administrarea și acordarea de permisiuni, mai mult decât au nevoie pentru ingestie."
+ },
+ "Metastore admin, because ingestion pipelines are always created by metastore administrators.": {
+  "es": "Administrador del metastore, porque los pipelines de ingesta siempre los crean los administradores del metastore.",
+  "ro": "Administrator de metastore, deoarece pipeline-urile de ingestie sunt create întotdeauna de administratorii metastore-ului."
+ },
+ "No hace falta ser administrador: es un exceso de privilegio.": {
+  "en": "Being an administrator is not necessary: it is excess privilege.",
+  "ro": "Nu este necesar să fii administrator: este un exces de privilegii."
+ },
+ "Lakeflow Connect: USE CONNECTION con mínimo privilegio": {
+  "en": "Lakeflow Connect: USE CONNECTION with least privilege",
+  "ro": "Lakeflow Connect: USE CONNECTION cu privilegiu minim"
+ },
+ "A provider shares a Databricks-to-Open share with a partner that reads it with a bearer token. A leaked token must not be usable from outside the partner's office network. What should the provider configure?": {
+  "es": "Un proveedor comparte un share Databricks-to-Open con un socio que lo lee con un bearer token. Un token filtrado no debe poder usarse desde fuera de la red de oficinas del socio. ¿Qué debe configurar el proveedor?",
+  "ro": "Un furnizor partajează un share Databricks-to-Open cu un partener care îl citește cu un bearer token. Un token scurs nu trebuie să poată fi folosit din afara rețelei de birouri a partenerului. Ce ar trebui să configureze furnizorul?"
+ },
+ "An IP access list on that recipient that allows only the partner's office address range.": {
+  "es": "Una lista de acceso por IP en ese recipient que permita solo el rango de direcciones de la oficina del socio.",
+  "ro": "O listă de acces IP pe acel recipient care permite doar intervalul de adrese al biroului partenerului."
+ },
+ "Correcta. Los recipients abiertos admiten listas de IP permitidas, que bloquean el uso del token desde otras direcciones.": {
+  "en": "Correct. Open recipients support IP allow lists, which block the use of the token from other addresses.",
+  "ro": "Correct. Recipienții deschiși acceptă liste de IP permise, care blochează utilizarea token-ului de la alte adrese."
+ },
+ "An IP access list on the provider workspace that allows only the partner's office range.": {
+  "es": "Una lista de acceso por IP en el workspace del proveedor que permita solo el rango de la oficina del socio.",
+  "ro": "O listă de acces IP pe workspace-ul furnizorului care permite doar intervalul biroului partenerului."
+ },
+ "Las listas del workspace controlan el acceso al workspace, no al servidor de sharing para ese recipient.": {
+  "en": "Workspace lists control access to the workspace, not to the sharing server for that recipient.",
+  "ro": "Listele workspace-ului controlează accesul la workspace, nu la serverul de sharing pentru acel recipient."
+ },
+ "A GRANT SELECT with a row filter that checks the caller's IP address on every shared table.": {
+  "es": "Un GRANT SELECT con un row filter que compruebe la dirección IP del llamante en cada tabla compartida.",
+  "ro": "Un GRANT SELECT cu un row filter care verifică adresa IP a apelantului pe fiecare tabel partajat."
+ },
+ "Un row filter no ve la IP, y las tablas con row filters no se pueden compartir.": {
+  "en": "A row filter does not see the IP, and tables with row filters cannot be shared.",
+  "ro": "Un row filter nu vede IP-ul, iar tabelele cu row filters nu pot fi partajate."
+ },
+ "A network rule on the storage account so that only Databricks compute can read the files.": {
+  "es": "Una regla de red en la cuenta de almacenamiento para que solo el cómputo de Databricks pueda leer los ficheros.",
+  "ro": "O regulă de rețea pe contul de stocare astfel încât doar compute-ul Databricks să poată citi fișierele."
+ },
+ "Los destinatarios abiertos leen mediante URLs prefirmadas; una regla de almacenamiento rompería la lectura.": {
+  "en": "Open recipients read through presigned URLs; a storage rule would break the read.",
+  "ro": "Recipienții deschiși citesc prin URL-uri presemnate; o regulă de stocare ar întrerupe citirea."
+ },
+ "OpenSharing: lista de IP en el recipient": {
+  "en": "OpenSharing: IP list on the recipient",
+  "ro": "OpenSharing: listă de IP pe recipient"
+ },
+ "A provider keeps one table sales with a country column. Each of 30 recipients must see only the rows of its own country through a single share, without creating 30 shares or copies of the data. What should the provider use?": {
+  "es": "Un proveedor tiene una tabla sales con una columna country. Cada uno de 30 destinatarios debe ver solo las filas de su país mediante un único share, sin crear 30 shares ni copias de los datos. ¿Qué debe usar el proveedor?",
+  "ro": "Un furnizor are un tabel sales cu o coloană country. Fiecare dintre cei 30 de destinatari trebuie să vadă doar rândurile propriei țări printr-un singur share, fără a crea 30 de share-uri sau copii ale datelor. Ce ar trebui să folosească furnizorul?"
+ },
+ "Partition sharing with PARTITION (country = CURRENT_RECIPIENT().country) and a country property per recipient.": {
+  "es": "Compartición por partición con PARTITION (country = CURRENT_RECIPIENT().country) y una propiedad country por recipient.",
+  "ro": "Partajare pe partiții cu PARTITION (country = CURRENT_RECIPIENT().country) și o proprietate country pentru fiecare recipient."
+ },
+ "Correcta. Se comparte la tabla una vez y cada destinatario ve solo la partición que coincide con su propiedad.": {
+  "en": "Correct. The table is shared once and each recipient sees only the partition that matches its property.",
+  "ro": "Correct. Tabelul este partajat o singură dată, iar fiecare destinatar vede doar partiția care corespunde proprietății sale."
+ },
+ "A row filter on sales that compares country with the recipient identity, then ADD TABLE to the share.": {
+  "es": "Un row filter en sales que compare country con la identidad del destinatario, y luego ADD TABLE al share.",
+  "ro": "Un row filter pe sales care compară country cu identitatea destinatarului, apoi ADD TABLE la share."
+ },
+ "Las tablas con row filters de tabla no se pueden compartir.": {
+  "en": "Tables with table row filters cannot be shared.",
+  "ro": "Tabelele cu row filters de tabel nu pot fi partajate."
+ },
+ "WITH HISTORY on the table, so that each recipient can time travel to the rows of its own country.": {
+  "es": "WITH HISTORY en la tabla, para que cada destinatario pueda hacer time travel a las filas de su propio país.",
+  "ro": "WITH HISTORY pe tabel, astfel încât fiecare destinatar să poată face time travel la rândurile propriei țări."
+ },
+ "WITH HISTORY permite time travel y streaming, no filtra filas.": {
+  "en": "WITH HISTORY allows time travel and streaming; it does not filter rows.",
+  "ro": "WITH HISTORY permite time travel și streaming; nu filtrează rânduri."
+ },
+ "One Clean Room per country, with the same notebook approved in every one of the clean rooms.": {
+  "es": "Una Clean Room por país, con el mismo notebook aprobado en cada una de las clean rooms.",
+  "ro": "O Clean Room pentru fiecare țară, cu același notebook aprobat în fiecare dintre clean rooms."
+ },
+ "Es un mecanismo de colaboración y no de compartir una tabla filtrada con 30 destinatarios.": {
+  "en": "It is a collaboration mechanism and not a way of sharing a filtered table with 30 recipients.",
+  "ro": "Este un mecanism de colaborare și nu o modalitate de a partaja un tabel filtrat cu 30 de destinatari."
+ },
+ "OpenSharing: compartición por partición con CURRENT_RECIPIENT": {
+  "en": "OpenSharing: partition sharing with CURRENT_RECIPIENT",
+  "ro": "OpenSharing: partajare pe partiții cu CURRENT_RECIPIENT"
+ },
+ "A nightly MERGE starts failing with DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE after the source began to contain several change rows for the same customer. What is the correct fix?": {
+  "es": "Un MERGE nocturno empieza a fallar con DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE después de que la fuente empezara a contener varias filas de cambio del mismo cliente. ¿Cuál es la solución correcta?",
+  "ro": "Un MERGE nocturn începe să eșueze cu DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE după ce sursa a început să conțină mai multe rânduri de modificare pentru același client. Care este soluția corectă?"
+ },
+ "Deduplicate the source to the latest row per customer_id, for example with ROW_NUMBER, before the MERGE.": {
+  "es": "Deduplicar el origen a la última fila por customer_id, por ejemplo con ROW_NUMBER, antes del MERGE.",
+  "ro": "Deduplicarea sursei la ultimul rând pentru fiecare customer_id, de exemplu cu ROW_NUMBER, înainte de MERGE."
+ },
+ "Correcta. MERGE falla si varias filas de origen coinciden con la misma fila de destino; se preprocesa el origen.": {
+  "en": "Correct. MERGE fails if several source rows match the same target row; the source is preprocessed.",
+  "ro": "Correct. MERGE eșuează dacă mai multe rânduri sursă corespund aceluiași rând țintă; sursa se preprocesează."
+ },
+ "Add a second WHEN MATCHED clause so that each duplicate source row takes its own branch.": {
+  "es": "Añadir una segunda cláusula WHEN MATCHED para que cada fila de origen duplicada tome su propia rama.",
+  "ro": "Adăugarea unei a doua clauze WHEN MATCHED astfel încât fiecare rând sursă duplicat să-și urmeze propria ramură."
+ },
+ "Una sola cláusula coincide por fila de destino; añadir otra no resuelve la ambigüedad.": {
+  "en": "A single clause matches per target row; adding another does not resolve the ambiguity.",
+  "ro": "O singură clauză corespunde pentru fiecare rând țintă; adăugarea alteia nu rezolvă ambiguitatea."
+ },
+ "Add WITH SCHEMA EVOLUTION to the MERGE statement so that the extra source rows are accepted.": {
+  "es": "Añadir WITH SCHEMA EVOLUTION a la sentencia MERGE para que se acepten las filas de origen adicionales.",
+  "ro": "Adăugarea WITH SCHEMA EVOLUTION la instrucțiunea MERGE astfel încât rândurile sursă suplimentare să fie acceptate."
+ },
+ "Eso afecta a columnas nuevas, no a duplicados de clave.": {
+  "en": "That affects new columns, not key duplicates.",
+  "ro": "Aceasta afectează coloanele noi, nu duplicatele de cheie."
+ },
+ "Replace WHEN MATCHED THEN UPDATE SET * with WHEN MATCHED THEN DELETE for the duplicated keys.": {
+  "es": "Sustituir WHEN MATCHED THEN UPDATE SET * por WHEN MATCHED THEN DELETE para las claves duplicadas.",
+  "ro": "Înlocuirea WHEN MATCHED THEN UPDATE SET * cu WHEN MATCHED THEN DELETE pentru cheile duplicate."
+ },
+ "Cambiaría la lógica de negocio, y seguiría la ambigüedad de coincidencias.": {
+  "en": "It would change the business logic, and the matching ambiguity would remain.",
+  "ro": "Ar schimba logica de business, iar ambiguitatea potrivirilor ar rămâne."
+ },
+ "MERGE: duplicados en el origen": {
+  "en": "MERGE: duplicates in the source",
+  "ro": "MERGE: duplicate în sursă"
+ },
+ "Each night a full snapshot of a dimension arrives in snapshot_df. In one MERGE, rows must be upserted and target rows that are missing from the snapshot must be flagged is_active = false instead of deleted. Which clause provides the flagging?": {
+  "es": "Cada noche llega una instantánea completa de una dimensión en snapshot_df. En un único MERGE hay que hacer upsert de las filas y marcar con is_active = false las filas del destino que faltan en la instantánea, en lugar de borrarlas. ¿Qué cláusula realiza el marcado?",
+  "ro": "În fiecare noapte sosește un snapshot complet al unei dimensiuni în snapshot_df. Într-un singur MERGE, rândurile trebuie upsertate, iar rândurile țintă care lipsesc din snapshot trebuie marcate cu is_active = false în loc să fie șterse. Care clauză realizează marcarea?"
+ },
+ "WHEN NOT MATCHED BY SOURCE THEN UPDATE SET is_active = false": {
+  "es": "WHEN NOT MATCHED BY SOURCE THEN UPDATE SET is_active = false",
+  "ro": "WHEN NOT MATCHED BY SOURCE THEN UPDATE SET is_active = false"
+ },
+ "Correcta. Esa cláusula actúa sobre las filas del destino que no tienen pareja en el origen y permite UPDATE o DELETE.": {
+  "en": "Correct. That clause acts on the target rows that have no match in the source and allows UPDATE or DELETE.",
+  "ro": "Correct. Această clauză acționează asupra rândurilor țintă care nu au pereche în sursă și permite UPDATE sau DELETE."
+ },
+ "WHEN NOT MATCHED THEN UPDATE SET is_active = false": {
+  "es": "WHEN NOT MATCHED THEN UPDATE SET is_active = false",
+  "ro": "WHEN NOT MATCHED THEN UPDATE SET is_active = false"
+ },
+ "WHEN NOT MATCHED se refiere a filas del origen sin pareja en el destino, que solo se pueden insertar.": {
+  "en": "WHEN NOT MATCHED refers to source rows with no match in the target, which can only be inserted.",
+  "ro": "WHEN NOT MATCHED se referă la rândurile sursă fără pereche în țintă, care pot fi doar inserate."
+ },
+ "WHEN MATCHED AND s.customer_id IS NULL THEN UPDATE SET is_active = false": {
+  "es": "WHEN MATCHED AND s.customer_id IS NULL THEN UPDATE SET is_active = false",
+  "ro": "WHEN MATCHED AND s.customer_id IS NULL THEN UPDATE SET is_active = false"
+ },
+ "WHEN MATCHED exige que exista fila de origen, así que nunca se evalúa para filas ausentes.": {
+  "en": "WHEN MATCHED requires a source row to exist, so it is never evaluated for absent rows.",
+  "ro": "WHEN MATCHED cere ca un rând sursă să existe, deci nu este evaluată niciodată pentru rândurile absente."
+ },
+ "WHEN NOT MATCHED BY TARGET THEN UPDATE SET is_active = false": {
+  "es": "WHEN NOT MATCHED BY TARGET THEN UPDATE SET is_active = false",
+  "ro": "WHEN NOT MATCHED BY TARGET THEN UPDATE SET is_active = false"
+ },
+ "BY TARGET es el significado normal de NOT MATCHED: filas del origen que faltan en el destino.": {
+  "en": "BY TARGET is the normal meaning of NOT MATCHED: source rows that are missing from the target.",
+  "ro": "BY TARGET este sensul normal al lui NOT MATCHED: rândurile sursă care lipsesc din țintă."
+ },
+ "MERGE: WHEN NOT MATCHED BY SOURCE": {
+  "en": "MERGE: WHEN NOT MATCHED BY SOURCE",
+  "ro": "MERGE: WHEN NOT MATCHED BY SOURCE"
+ },
+ "A readings table has sensor_id, ts and temp, and temp is NULL for some rows. A report needs every NULL replaced by the last known non-null temp of the same sensor in time order. Which expression does this?": {
+  "es": "Una tabla readings tiene sensor_id, ts y temp, y temp es NULL en algunas filas. Un informe necesita sustituir cada NULL por el último temp no nulo conocido del mismo sensor en orden temporal. ¿Qué expresión lo hace?",
+  "ro": "Un tabel readings are sensor_id, ts și temp, iar temp este NULL pentru unele rânduri. Un raport trebuie să înlocuiască fiecare NULL cu ultima valoare temp nenulă cunoscută a aceluiași senzor, în ordine cronologică. Ce expresie face acest lucru?"
+ },
+ "last_value(temp, true) OVER (PARTITION BY sensor_id ORDER BY ts)": {
+  "es": "last_value(temp, true) OVER (PARTITION BY sensor_id ORDER BY ts)",
+  "ro": "last_value(temp, true) OVER (PARTITION BY sensor_id ORDER BY ts)"
+ },
+ "Correcta. Con ignoreNull = true y el frame por defecto (hasta la fila actual) devuelve el último valor no nulo anterior.": {
+  "en": "Correct. With ignoreNull = true and the default frame (up to the current row) it returns the last previous non-null value.",
+  "ro": "Correct. Cu ignoreNull = true și frame-ul implicit (până la rândul curent) returnează ultima valoare nenulă anterioară."
+ },
+ "lag(temp, 1) OVER (PARTITION BY sensor_id ORDER BY ts)": {
+  "es": "lag(temp, 1) OVER (PARTITION BY sensor_id ORDER BY ts)",
+  "ro": "lag(temp, 1) OVER (PARTITION BY sensor_id ORDER BY ts)"
+ },
+ "LAG solo mira la fila anterior, que puede ser también NULL.": {
+  "en": "LAG only looks at the previous row, which can also be NULL.",
+  "ro": "LAG se uită doar la rândul anterior, care poate fi și el NULL."
+ },
+ "last_value(temp) OVER (PARTITION BY sensor_id ORDER BY ts ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)": {
+  "es": "last_value(temp) OVER (PARTITION BY sensor_id ORDER BY ts ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+  "ro": "last_value(temp) OVER (PARTITION BY sensor_id ORDER BY ts ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)"
+ },
+ "Devuelve el último valor de toda la partición y respeta los NULL, no el último conocido en cada fila.": {
+  "en": "It returns the last value of the whole partition and respects NULLs, not the last known one at each row.",
+  "ro": "Returnează ultima valoare din întreaga partiție și respectă NULL-urile, nu ultima valoare cunoscută la fiecare rând."
+ },
+ "coalesce(temp, avg(temp) OVER (PARTITION BY sensor_id))": {
+  "es": "coalesce(temp, avg(temp) OVER (PARTITION BY sensor_id))",
+  "ro": "coalesce(temp, avg(temp) OVER (PARTITION BY sensor_id))"
+ },
+ "Rellena con la media del sensor, no con el último valor conocido.": {
+  "en": "It fills in with the sensor's average, not with the last known value.",
+  "ro": "Completează cu media senzorului, nu cu ultima valoare cunoscută."
+ },
+ "Relleno hacia delante con last_value ignorando NULL": {
+  "en": "Forward fill with last_value ignoring NULL",
+  "ro": "Completare înainte cu last_value ignorând NULL"
+ },
+ "A dashboard counts distinct user_id over about 80 billion events and takes minutes. The business accepts roughly 2% error and wants a much faster, cheaper query. What should the engineer use?": {
+  "es": "Un dashboard cuenta user_id distintos sobre unos 80.000 millones de eventos y tarda minutos. El negocio acepta un error de aproximadamente el 2% y quiere una consulta mucho más rápida y barata. ¿Qué debe usar el ingeniero?",
+  "ro": "Un dashboard numără valorile distincte de user_id pe aproximativ 80 de miliarde de evenimente și durează minute. Business-ul acceptă o eroare de aproximativ 2% și vrea o interogare mult mai rapidă și mai ieftină. Ce ar trebui să folosească inginerul?"
+ },
+ "approx_count_distinct(user_id, 0.02), which uses HyperLogLog++ with that relative error.": {
+  "es": "approx_count_distinct(user_id, 0.02), que usa HyperLogLog++ con ese error relativo.",
+  "ro": "approx_count_distinct(user_id, 0.02), care folosește HyperLogLog++ cu acea eroare relativă."
+ },
+ "Correcta. Estima los distintos sin guardar todos los valores, con el error relativo indicado.": {
+  "en": "Correct. It estimates the distinct values without storing all the values, with the stated relative error.",
+  "ro": "Corect. Estimează valorile distincte fără a stoca toate valorile, cu eroarea relativă indicată."
+ },
+ "count(DISTINCT user_id) with spark.sql.shuffle.partitions raised to 4000 for more parallelism.": {
+  "es": "count(DISTINCT user_id) con spark.sql.shuffle.partitions subido a 4000 para más paralelismo.",
+  "ro": "count(DISTINCT user_id) cu spark.sql.shuffle.partitions mărit la 4000 pentru mai mult paralelism."
+ },
+ "Sigue siendo un conteo exacto con un shuffle muy costoso.": {
+  "en": "It is still an exact count with a very expensive shuffle.",
+  "ro": "Rămâne o numărare exactă, cu un shuffle foarte costisitor."
+ },
+ "size(collect_set(user_id)) to avoid the shuffle that a distinct aggregation needs.": {
+  "es": "size(collect_set(user_id)) para evitar el shuffle que necesita una agregación distinct.",
+  "ro": "size(collect_set(user_id)) pentru a evita shuffle-ul de care are nevoie o agregare distinct."
+ },
+ "collect_set reúne todos los valores en memoria y puede agotarla.": {
+  "en": "collect_set gathers all the values in memory and can exhaust it.",
+  "ro": "collect_set adună toate valorile în memorie și o poate epuiza."
+ },
+ "count(user_id) over a subquery that groups by user_id, cached with CACHE TABLE.": {
+  "es": "count(user_id) sobre una subconsulta que agrupa por user_id, cacheada con CACHE TABLE.",
+  "ro": "count(user_id) peste o subinterogare care grupează după user_id, memorată în cache cu CACHE TABLE."
+ },
+ "Sigue siendo exacto y cachear 80.000 millones de filas no es viable.": {
+  "en": "It is still exact, and caching 80 billion rows is not feasible.",
+  "ro": "Rămâne exactă, iar memorarea în cache a 80 de miliarde de rânduri nu este fezabilă."
+ },
+ "approx_count_distinct para conteos aproximados": {
+  "en": "approx_count_distinct for approximate counts",
+  "ro": "approx_count_distinct pentru numărători aproximative"
+ },
+ "The table sales has the rows (region, product, amt) = ('EU','A',10), ('EU','B',5) and ('US','A',7). How many rows does this query return?": {
+  "es": "La tabla sales tiene las filas (region, product, amt) = ('EU','A',10), ('EU','B',5) y ('US','A',7). ¿Cuántas filas devuelve esta consulta?",
+  "ro": "Tabelul sales are rândurile (region, product, amt) = ('EU','A',10), ('EU','B',5) și ('US','A',7). Câte rânduri returnează această interogare?"
+ },
+ "6 rows: 3 detail rows, 2 region subtotals and 1 grand total.": {
+  "es": "6 filas: 3 filas de detalle, 2 subtotales por región y 1 total general.",
+  "ro": "6 rânduri: 3 rânduri de detaliu, 2 subtotaluri pe regiune și 1 total general."
+ },
+ "Correcta. ROLLUP genera los niveles (region, product), (region) y el total general: 3 + 2 + 1.": {
+  "en": "Correct. ROLLUP generates the levels (region, product), (region) and the grand total: 3 + 2 + 1.",
+  "ro": "Corect. ROLLUP generează nivelurile (region, product), (region) și totalul general: 3 + 2 + 1."
+ },
+ "8 rows: the detail rows, 2 region subtotals, 2 product subtotals and the grand total.": {
+  "es": "8 filas: las filas de detalle, 2 subtotales por región, 2 subtotales por producto y el total general.",
+  "ro": "8 rânduri: rândurile de detaliu, 2 subtotaluri pe regiune, 2 subtotaluri pe produs și totalul general."
+ },
+ "Eso es CUBE, que añade también los subtotales por product.": {
+  "en": "That is CUBE, which also adds the subtotals by product.",
+  "ro": "Aceasta este CUBE, care adaugă și subtotalurile pe product."
+ },
+ "5 rows: the detail rows and the region subtotals, without the grand total.": {
+  "es": "5 filas: las filas de detalle y los subtotales por región, sin el total general.",
+  "ro": "5 rânduri: rândurile de detaliu și subtotalurile pe regiune, fără totalul general."
+ },
+ "ROLLUP incluye siempre el total general (ambas columnas a NULL).": {
+  "en": "ROLLUP always includes the grand total (both columns as NULL).",
+  "ro": "ROLLUP include întotdeauna totalul general (ambele coloane NULL)."
+ },
+ "4 rows: the detail rows and the grand total, without the region subtotals.": {
+  "es": "4 filas: las filas de detalle y el total general, sin los subtotales por región.",
+  "ro": "4 rânduri: rândurile de detaliu și totalul general, fără subtotalurile pe regiune."
+ },
+ "ROLLUP produce también un subtotal por cada región.": {
+  "en": "ROLLUP also produces a subtotal for each region.",
+  "ro": "ROLLUP produce și un subtotal pentru fiecare regiune."
+ },
+ "ROLLUP: subtotales y total general": {
+  "en": "ROLLUP: subtotals and grand total",
+  "ro": "ROLLUP: subtotaluri și total general"
+ },
+ "A VARIANT column payload holds {'items': [{'sku': 'A'}, {'sku': 'B'}]}. What does this query return?": {
+  "es": "Una columna VARIANT payload contiene {'items': [{'sku': 'A'}, {'sku': 'B'}]}. ¿Qué devuelve esta consulta?",
+  "ro": "O coloană VARIANT payload conține {'items': [{'sku': 'A'}, {'sku': 'B'}]}. Ce returnează această interogare?"
+ },
+ "a = B, b = NULL, c = NULL": {
+  "es": "a = B, b = NULL, c = NULL",
+  "ro": "a = B, b = NULL, c = NULL"
+ },
+ "Correcta. Los índices empiezan en 0 y un índice fuera de rango o una ruta inexistente devuelven NULL sin error.": {
+  "en": "Correct. Indexes start at 0 and an out-of-range index or a nonexistent path returns NULL without an error.",
+  "ro": "Corect. Indecșii încep de la 0, iar un index în afara intervalului sau o cale inexistentă returnează NULL fără eroare."
+ },
+ "a = A, b = B, c = NULL": {
+  "es": "a = A, b = B, c = NULL",
+  "ro": "a = A, b = B, c = NULL"
+ },
+ "Los índices de array empiezan en 0, no en 1.": {
+  "en": "Array indexes start at 0, not at 1.",
+  "ro": "Indecșii array-urilor încep de la 0, nu de la 1."
+ },
+ "a = B, b = NULL, and the query fails for c because ship does not exist": {
+  "es": "a = B, b = NULL, y la consulta falla en c porque ship no existe",
+  "ro": "a = B, b = NULL, iar interogarea eșuează la c deoarece ship nu există"
+ },
+ "Una ruta inexistente en VARIANT devuelve NULL; no es un error.": {
+  "en": "A nonexistent path in VARIANT returns NULL; it is not an error.",
+  "ro": "O cale inexistentă în VARIANT returnează NULL; nu este o eroare."
+ },
+ "The query fails at b because index 2 is outside the array": {
+  "es": "La consulta falla en b porque el índice 2 está fuera del array",
+  "ro": "Interogarea eșuează la b deoarece indexul 2 este în afara array-ului"
+ },
+ "Un índice fuera de rango devuelve NULL.": {
+  "en": "An out-of-range index returns NULL.",
+  "ro": "Un index în afara intervalului returnează NULL."
+ },
+ "VARIANT: índices desde 0 y rutas inexistentes dan NULL": {
+  "en": "VARIANT: indexes start at 0 and nonexistent paths give NULL",
+  "ro": "VARIANT: indecșii încep de la 0, iar căile inexistente dau NULL"
+ },
+ "A pipeline calls ai_query with failOnError => false and stores the result in a column named result. Some calls fail. How should a downstream query keep only the successful responses?": {
+  "es": "Un pipeline llama a ai_query con failOnError => false y guarda el resultado en una columna llamada result. Algunas llamadas fallan. ¿Cómo debe una consulta posterior quedarse solo con las respuestas correctas?",
+  "ro": "Un pipeline apelează ai_query cu failOnError => false și stochează rezultatul într-o coloană numită result. Unele apeluri eșuează. Cum ar trebui o interogare ulterioară să păstreze doar răspunsurile reușite?"
+ },
+ "Filter on result.errorMessage IS NULL and read the answer from result.response.": {
+  "es": "Filtrar por result.errorMessage IS NULL y leer la respuesta de result.response.",
+  "ro": "Filtrează după result.errorMessage IS NULL și citește răspunsul din result.response."
+ },
+ "Correcta. Con failOnError => false el resultado es un STRUCT con response y errorMessage.": {
+  "en": "Correct. With failOnError => false the result is a STRUCT with response and errorMessage.",
+  "ro": "Corect. Cu failOnError => false rezultatul este un STRUCT cu response și errorMessage."
+ },
+ "Filter on result IS NOT NULL, because failed calls return a NULL result.": {
+  "es": "Filtrar por result IS NOT NULL, porque las llamadas fallidas devuelven un result NULL.",
+  "ro": "Filtrează după result IS NOT NULL, deoarece apelurile eșuate returnează un result NULL."
+ },
+ "El struct nunca es NULL: el fallo va en el campo errorMessage.": {
+  "en": "The struct is never NULL: the failure goes in the errorMessage field.",
+  "ro": "Struct-ul nu este niciodată NULL: eșecul se află în câmpul errorMessage."
+ },
+ "Wrap the call in try_cast(result AS STRING) and drop the rows that return NULL.": {
+  "es": "Envolver la llamada en try_cast(result AS STRING) y descartar las filas que devuelven NULL.",
+  "ro": "Încadrează apelul în try_cast(result AS STRING) și elimină rândurile care returnează NULL."
+ },
+ "No es la forma de leer el STRUCT; los campos se leen por nombre.": {
+  "en": "That is not how to read the STRUCT; fields are read by name.",
+  "ro": "Nu așa se citește STRUCT-ul; câmpurile se citesc după nume."
+ },
+ "Query the event log of the endpoint for the failed requests and anti-join them.": {
+  "es": "Consultar el event log del endpoint para las solicitudes fallidas y hacer un anti-join con ellas.",
+  "ro": "Interoghează event log-ul endpoint-ului pentru solicitările eșuate și fă un anti-join cu ele."
+ },
+ "Es innecesario: cada fila ya lleva su propio errorMessage.": {
+  "en": "It is unnecessary: each row already carries its own errorMessage.",
+  "ro": "Este inutil: fiecare rând poartă deja propriul errorMessage."
+ },
+ "ai_query con failOnError: filtrar por errorMessage": {
+  "en": "ai_query with failOnError: filter by errorMessage",
+  "ro": "ai_query cu failOnError: filtrează după errorMessage"
+ },
+ "The pipeline below has two expectations with ON VIOLATION DROP ROW. The source contains the rows (id, amount) = (1, 10), (NULL, 5), (2, -3) and (NULL, -1). How many rows are written to the table?": {
+  "es": "El pipeline siguiente tiene dos expectativas con ON VIOLATION DROP ROW. La fuente contiene las filas (id, amount) = (1, 10), (NULL, 5), (2, -3) y (NULL, -1). ¿Cuántas filas se escriben en la tabla?",
+  "ro": "Pipeline-ul de mai jos are două expectations cu ON VIOLATION DROP ROW. Sursa conține rândurile (id, amount) = (1, 10), (NULL, 5), (2, -3) și (NULL, -1). Câte rânduri sunt scrise în tabel?"
+ },
+ "1 row, (1, 10): a row that violates any expectation is dropped.": {
+  "es": "1 fila, (1, 10): se descarta la fila que incumple cualquier expectativa.",
+  "ro": "1 rând, (1, 10): un rând care încalcă oricare expectation este eliminat."
+ },
+ "Correcta. Se descarta la fila que incumple cualquiera de las expectativas; la última incumple las dos y cuenta en ambas métricas.": {
+  "en": "Correct. The row that violates any of the expectations is dropped; the last one violates both and counts in both metrics.",
+  "ro": "Corect. Rândul care încalcă oricare dintre expectations este eliminat; ultimul le încalcă pe amândouă și contează în ambele metrici."
+ },
+ "2 rows: only a row that violates both of the expectations is dropped.": {
+  "es": "2 filas: solo se descarta la fila que incumple las dos expectativas.",
+  "ro": "2 rânduri: este eliminat doar rândul care încalcă ambele expectations."
+ },
+ "Basta con incumplir una para que se descarte.": {
+  "en": "Violating just one is enough for it to be dropped.",
+  "ro": "Este suficient să încalce una singură pentru a fi eliminat."
+ },
+ "3 rows: DROP ROW only applies to the first expectation that fails for a row.": {
+  "es": "3 filas: DROP ROW solo se aplica a la primera expectativa que falla en una fila.",
+  "ro": "3 rânduri: DROP ROW se aplică doar primei expectation care eșuează pentru un rând."
+ },
+ "Se evalúan todas las expectativas.": {
+  "en": "All the expectations are evaluated.",
+  "ro": "Toate expectations sunt evaluate."
+ },
+ "0 rows: the whole update fails because some rows violate the constraints.": {
+  "es": "0 filas: toda la actualización falla porque algunas filas incumplen las restricciones.",
+  "ro": "0 rânduri: întreaga actualizare eșuează deoarece unele rânduri încalcă constrângerile."
+ },
+ "Eso ocurriría con FAIL UPDATE, no con DROP ROW.": {
+  "en": "That would happen with FAIL UPDATE, not with DROP ROW.",
+  "ro": "Asta s-ar întâmpla cu FAIL UPDATE, nu cu DROP ROW."
+ },
+ "Varias expectativas DROP ROW: se descarta si incumple alguna": {
+  "en": "Several DROP ROW expectations: a row is dropped if it violates any",
+  "ro": "Mai multe expectations DROP ROW: un rând este eliminat dacă încalcă oricare"
+ },
+ "A team adds the constraint below to a Delta table that is not part of a pipeline, and the statement fails. What is the most likely reason?": {
+  "es": "Un equipo añade la restricción siguiente a una tabla Delta que no forma parte de un pipeline y la sentencia falla. ¿Cuál es la razón más probable?",
+  "ro": "O echipă adaugă constrângerea de mai jos unui tabel Delta care nu face parte dintr-un pipeline, iar instrucțiunea eșuează. Care este cel mai probabil motiv?"
+ },
+ "Some existing rows already violate the condition, and adding a CHECK validates the current data.": {
+  "es": "Algunas filas existentes ya incumplen la condición, y añadir un CHECK valida los datos actuales.",
+  "ro": "Unele rânduri existente încalcă deja condiția, iar adăugarea unui CHECK validează datele curente."
+ },
+ "Correcta. Al añadir un CHECK se valida la tabla existente y falla si alguna fila lo incumple.": {
+  "en": "Correct. Adding a CHECK validates the existing table and fails if any row violates it.",
+  "ro": "Corect. Adăugarea unui CHECK validează tabelul existent și eșuează dacă vreun rând îl încalcă."
+ },
+ "CHECK constraints only exist in pipelines, where they are named EXPECT and enforced per update.": {
+  "es": "Las restricciones CHECK solo existen en pipelines, donde se llaman EXPECT y se aplican en cada actualización.",
+  "ro": "Constrângerile CHECK există doar în pipeline-uri, unde se numesc EXPECT și se aplică la fiecare actualizare."
+ },
+ "Delta admite restricciones CHECK en tablas normales.": {
+  "en": "Delta supports CHECK constraints on regular tables.",
+  "ro": "Delta acceptă constrângeri CHECK pe tabele obișnuite."
+ },
+ "Constraints can only be added in the CREATE TABLE statement, never with ALTER TABLE.": {
+  "es": "Las restricciones solo se pueden añadir en la sentencia CREATE TABLE, nunca con ALTER TABLE.",
+  "ro": "Constrângerile pot fi adăugate doar în instrucțiunea CREATE TABLE, niciodată cu ALTER TABLE."
+ },
+ "ALTER TABLE ... ADD CONSTRAINT es la sintaxis válida.": {
+  "en": "ALTER TABLE ... ADD CONSTRAINT is the valid syntax.",
+  "ro": "ALTER TABLE ... ADD CONSTRAINT este sintaxa validă."
+ },
+ "The constraint needs ON VIOLATION FAIL UPDATE after it to choose the failure behavior.": {
+  "es": "La restricción necesita ON VIOLATION FAIL UPDATE a continuación para elegir el comportamiento de fallo.",
+  "ro": "Constrângerea necesită ON VIOLATION FAIL UPDATE după ea pentru a alege comportamentul la eșec."
+ },
+ "Esa cláusula es de las expectativas de pipelines; un CHECK siempre rechaza las escrituras.": {
+  "en": "That clause belongs to pipeline expectations; a CHECK always rejects the writes.",
+  "ro": "Acea clauză aparține expectations din pipeline-uri; un CHECK respinge întotdeauna scrierile."
+ },
+ "CHECK en Delta: valida los datos existentes": {
+  "en": "CHECK in Delta: validates existing data",
+  "ro": "CHECK în Delta: validează datele existente"
+ },
+ "A team suspects that a new rule, amount < 10000, would flag about 3% of the rows of a production streaming table. They want to measure the real impact before enforcing anything, without losing rows. What should they do first?": {
+  "es": "Un equipo sospecha que una regla nueva, amount < 10000, marcaría alrededor del 3% de las filas de una streaming table de producción. Quieren medir el impacto real antes de aplicar nada, sin perder filas. ¿Qué deben hacer primero?",
+  "ro": "O echipă bănuiește că o regulă nouă, amount < 10000, ar marca aproximativ 3% din rândurile unui streaming table de producție. Vor să măsoare impactul real înainte de a aplica ceva, fără a pierde rânduri. Ce ar trebui să facă mai întâi?"
+ },
+ "Add the rule as a plain EXPECT, which keeps all rows and reports pass and fail counts in the event log.": {
+  "es": "Añadir la regla como un EXPECT simple, que conserva todas las filas y registra los conteos de aprobadas y fallidas en el event log.",
+  "ro": "Adaugă regula ca un EXPECT simplu, care păstrează toate rândurile și înregistrează în event log numărul de rânduri care trec și al celor care eșuează."
+ },
+ "Correcta. Sin acción, EXPECT solo registra métricas (warn) y conserva todas las filas.": {
+  "en": "Correct. Without an action, EXPECT only records metrics (warn) and keeps all the rows.",
+  "ro": "Corect. Fără acțiune, EXPECT doar înregistrează metrici (warn) și păstrează toate rândurile."
+ },
+ "Add the rule with ON VIOLATION DROP ROW and compare the row counts before and after the change.": {
+  "es": "Añadir la regla con ON VIOLATION DROP ROW y comparar los conteos de filas antes y después del cambio.",
+  "ro": "Adaugă regula cu ON VIOLATION DROP ROW și compară numărul de rânduri înainte și după modificare."
+ },
+ "Descarta filas y se pierden datos que luego habría que reprocesar.": {
+  "en": "It drops rows, and data is lost that would then have to be reprocessed.",
+  "ro": "Elimină rânduri, iar se pierd date care ar trebui apoi reprocesate."
+ },
+ "Add the rule with ON VIOLATION FAIL UPDATE and watch whether the pipeline update stops.": {
+  "es": "Añadir la regla con ON VIOLATION FAIL UPDATE y observar si la actualización del pipeline se detiene.",
+  "ro": "Adaugă regula cu ON VIOLATION FAIL UPDATE și urmărește dacă actualizarea pipeline-ului se oprește."
+ },
+ "Detiene la actualización en la primera violación y no mide cuántas filas hay.": {
+  "en": "It stops the update at the first violation and does not measure how many rows there are.",
+  "ro": "Oprește actualizarea la prima încălcare și nu măsoară câte rânduri sunt."
+ },
+ "Add a CHECK constraint to the target table and read the rejected writes from the logs afterwards.": {
+  "es": "Añadir una restricción CHECK a la tabla destino y leer después las escrituras rechazadas en los logs.",
+  "ro": "Adaugă o constrângere CHECK tabelului țintă și citește apoi din loguri scrierile respinse."
+ },
+ "Un CHECK rechaza la escritura completa, y no devuelve un porcentaje de filas.": {
+  "en": "A CHECK rejects the entire write, and does not return a percentage of rows.",
+  "ro": "Un CHECK respinge întreaga scriere și nu returnează un procent de rânduri."
+ },
+ "Desplegar una regla nueva con EXPECT (warn) antes de forzarla": {
+  "en": "Deploy a new rule with EXPECT (warn) before enforcing it",
+  "ro": "Implementează o regulă nouă cu EXPECT (warn) înainte de a o impune"
+ },
+ "En PySpark, el writer también admite clustering: `df.write.clusterBy(\"c1\", \"c2\").saveAsTable(\"t\")` crea la tabla con Liquid Clustering sin DDL. En un pipeline se usa `cluster_by=[...]` en el decorador de la tabla.": {
+  "en": "In PySpark, the writer also supports clustering: `df.write.clusterBy(\"c1\", \"c2\").saveAsTable(\"t\")` creates the table with Liquid Clustering without DDL. In a pipeline, `cluster_by=[...]` is used in the table decorator.",
+  "ro": "În PySpark, writer-ul acceptă și clustering: `df.write.clusterBy(\"c1\", \"c2\").saveAsTable(\"t\")` creează tabelul cu Liquid Clustering fără DDL. Într-un pipeline se folosește `cluster_by=[...]` în decoratorul tabelului."
+ },
+ "En Liquid Clustering las claves se pueden definir en cualquier orden: `CLUSTER BY (a, b)` y `CLUSTER BY (b, a)` dan el mismo beneficio. No es una ordenación lineal ni un índice compuesto.": {
+  "en": "In Liquid Clustering the keys can be defined in any order: `CLUSTER BY (a, b)` and `CLUSTER BY (b, a)` give the same benefit. It is not a linear sort or a composite index.",
+  "ro": "În Liquid Clustering cheile pot fi definite în orice ordine: `CLUSTER BY (a, b)` și `CLUSTER BY (b, a)` oferă același beneficiu. Nu este o ordonare liniară și nici un index compus."
+ },
+ "Predictive Optimization ejecuta OPTIMIZE automáticamente en las tablas gestionadas, también con clustering, solo donde hace falta. Con ella se recomienda eliminar los OPTIMIZE programados a mano.": {
+  "en": "Predictive Optimization runs OPTIMIZE automatically on managed tables, also with clustering, only where needed. With it, it is recommended to remove manually scheduled OPTIMIZE jobs.",
+  "ro": "Predictive Optimization rulează OPTIMIZE automat pe tabelele gestionate, inclusiv cele cu clustering, doar acolo unde este nevoie. Odată activat, se recomandă eliminarea operațiunilor OPTIMIZE programate manual."
+ },
+ "Predictive Optimization se controla por niveles: `ALTER CATALOG c` y `ALTER SCHEMA s` admiten `ENABLE`, `DISABLE` o `INHERIT` `PREDICTIVE OPTIMIZATION`. El valor del esquema prevalece sobre el del catálogo, y `INHERIT` vuelve a heredar.": {
+  "en": "Predictive Optimization is controlled by levels: `ALTER CATALOG c` and `ALTER SCHEMA s` support `ENABLE`, `DISABLE` or `INHERIT` `PREDICTIVE OPTIMIZATION`. The schema value takes precedence over the catalog value, and `INHERIT` goes back to inheriting.",
+  "ro": "Predictive Optimization se controlează pe niveluri: `ALTER CATALOG c` și `ALTER SCHEMA s` acceptă `ENABLE`, `DISABLE` sau `INHERIT` `PREDICTIVE OPTIMIZATION`. Valoarea din schema are prioritate față de cea din catalog, iar `INHERIT` revine la moștenire."
+ },
+ "VACUUM (también el de Predictive Optimization) respeta `delta.deletedFileRetentionDuration`, 7 días por defecto. Para hacer time travel a 30 días hay que subir esa propiedad, por ejemplo `'interval 30 days'`. El log (`delta.logRetentionDuration`) ya dura 30 días.": {
+  "en": "VACUUM (also the one from Predictive Optimization) respects `delta.deletedFileRetentionDuration`, 7 days by default. To do time travel to 30 days ago, that property must be raised, for example `'interval 30 days'`. The log (`delta.logRetentionDuration`) already lasts 30 days.",
+  "ro": "VACUUM (inclusiv cel din Predictive Optimization) respectă `delta.deletedFileRetentionDuration`, 7 zile implicit. Pentru a face time travel la 30 de zile, trebuie mărită această proprietate, de exemplu `'interval 30 days'`. Log-ul (`delta.logRetentionDuration`) durează deja 30 de zile."
+ },
+ "OPTIMIZE no libera almacenamiento: escribe ficheros nuevos y los antiguos siguen referenciados por versiones previas hasta que VACUUM los borra tras la retención.": {
+  "en": "OPTIMIZE does not free storage: it writes new files and the old ones remain referenced by previous versions until VACUUM deletes them after the retention period.",
+  "ro": "OPTIMIZE nu eliberează spațiu de stocare: scrie fișiere noi, iar cele vechi rămân referite de versiunile anterioare până când VACUUM le șterge după perioada de retenție."
+ },
+ "`UNDROP TABLE main.sales.orders` recupera una tabla de Unity Catalog borrada, dentro del periodo de recuperación (7 días por defecto, configurable en el catálogo o el esquema).": {
+  "en": "`UNDROP TABLE main.sales.orders` recovers a dropped Unity Catalog table, within the recovery period (7 days by default, configurable on the catalog or the schema).",
+  "ro": "`UNDROP TABLE main.sales.orders` recuperează un tabel Unity Catalog șters, în cadrul perioadei de recuperare (7 zile implicit, configurabilă la nivel de catalog sau de schema)."
+ },
+ "Auto compaction (`delta.autoOptimize.autoCompact`) combina ficheros pequeños ya escritos justo después de cada escritura, de forma síncrona en el clúster que escribe. Optimized writes (`delta.autoOptimize.optimizeWrite`) solo mejora el tamaño de lo que se escribe en ese momento.": {
+  "en": "Auto compaction (`delta.autoOptimize.autoCompact`) combines small files already written right after each write, synchronously on the cluster that writes. Optimized writes (`delta.autoOptimize.optimizeWrite`) only improves the size of what is written at that moment.",
+  "ro": "Auto compaction (`delta.autoOptimize.autoCompact`) combină fișierele mici deja scrise imediat după fiecare scriere, sincron, pe clusterul care scrie. Optimized writes (`delta.autoOptimize.optimizeWrite`) îmbunătățește doar dimensiunea a ceea ce se scrie în acel moment."
+ },
+ "Una lectura batch del feed exige `startingVersion` o `startingTimestamp`: `spark.read.option(\"readChangeFeed\", \"true\").option(\"startingVersion\", 5).table(\"t\")`. En streaming no es obligatorio.": {
+  "en": "A batch read of the feed requires `startingVersion` or `startingTimestamp`: `spark.read.option(\"readChangeFeed\", \"true\").option(\"startingVersion\", 5).table(\"t\")`. In streaming it is not mandatory.",
+  "ro": "O citire batch a feed-ului necesită `startingVersion` sau `startingTimestamp`: `spark.read.option(\"readChangeFeed\", \"true\").option(\"startingVersion\", 5).table(\"t\")`. În streaming nu este obligatoriu."
+ },
+ "Un stream sobre una tabla Delta falla si la tabla origen sufre UPDATE, DELETE o MERGE. `skipChangeCommits` hace que el stream ignore esos commits (los cambios no se propagan). Para propagarlos hay que leer el change feed con `readChangeFeed` y aplicarlos al destino.": {
+  "en": "A stream on a Delta table fails if the source table undergoes UPDATE, DELETE or MERGE. `skipChangeCommits` makes the stream ignore those commits (the changes are not propagated). To propagate them, you must read the change feed with `readChangeFeed` and apply them to the target.",
+  "ro": "Un stream pe un tabel Delta eșuează dacă tabelul sursă suferă UPDATE, DELETE sau MERGE. `skipChangeCommits` face ca stream-ul să ignore acele commit-uri (modificările nu se propagă). Pentru a le propaga, trebuie citit change feed-ul cu `readChangeFeed` și aplicate în destinație."
+ },
+ "La disk cache solo cachea ficheros de datos Parquet, incluidas las tablas Delta. CSV, JSON y otros formatos no se benefician: conviene ingerirlos en Delta.": {
+  "en": "The disk cache only caches Parquet data files, including Delta tables. CSV, JSON and other formats do not benefit: it is advisable to ingest them into Delta.",
+  "ro": "Disk cache memorează în cache doar fișierele de date Parquet, inclusiv tabelele Delta. CSV, JSON și alte formate nu beneficiază: este recomandat să fie ingerate în Delta."
+ },
+ "Al leer el change feed en streaming, `maxFilesPerTrigger` y `maxBytesPerTrigger` se aplican a commits completos: las filas `update_preimage` y `update_postimage` de un mismo commit van en el mismo micro-lote.": {
+  "en": "When reading the change feed in streaming, `maxFilesPerTrigger` and `maxBytesPerTrigger` apply to whole commits: the `update_preimage` and `update_postimage` rows of the same commit go in the same micro-batch.",
+  "ro": "La citirea change feed-ului în streaming, `maxFilesPerTrigger` și `maxBytesPerTrigger` se aplică commit-urilor complete: rândurile `update_preimage` și `update_postimage` ale aceluiași commit ajung în același micro-batch."
+ },
+ "Las UDF de Python se ejecutan fila a fila fuera del motor, lo que las hace lentas. Si existe una función nativa equivalente (`regexp_replace`, `when`, etc.), úsala: se ejecuta en el motor y en Photon.": {
+  "en": "Python UDFs run row by row outside the engine, which makes them slow. If an equivalent native function exists (`regexp_replace`, `when`, etc.), use it: it runs in the engine and in Photon.",
+  "ro": "UDF-urile Python se execută rând cu rând în afara motorului, ceea ce le face lente. Dacă există o funcție nativă echivalentă (`regexp_replace`, `when` etc.), folosește-o: se execută în motor și în Photon."
+ },
+ "Databricks SQL tiene caché de resultados: una consulta idéntica devuelve el resultado guardado mientras las tablas no cambien (hasta 24 horas), sin escanear ficheros. No es la disk cache.": {
+  "en": "Databricks SQL has a result cache: an identical query returns the stored result as long as the tables do not change (up to 24 hours), without scanning files. It is not the disk cache.",
+  "ro": "Databricks SQL are un cache de rezultate: o interogare identică returnează rezultatul stocat atât timp cât tabelele nu se modifică (până la 24 de ore), fără a scana fișiere. Nu este disk cache."
+ },
+ "`Trigger.AvailableNow` respeta `maxFilesPerTrigger` y `maxBytesPerTrigger` y divide un gran atraso en varios micro-lotes. `Trigger.Once` procesa todo en un único lote e ignora esos límites.": {
+  "en": "`Trigger.AvailableNow` respects `maxFilesPerTrigger` and `maxBytesPerTrigger` and splits a large backlog into several micro-batches. `Trigger.Once` processes everything in a single batch and ignores those limits.",
+  "ro": "`Trigger.AvailableNow` respectă `maxFilesPerTrigger` și `maxBytesPerTrigger` și împarte un backlog mare în mai multe micro-batch-uri. `Trigger.Once` procesează totul într-un singur batch și ignoră aceste limite."
+ },
+ "Si un join multiplica las filas, mira si la clave se repite en alguno de los lados (explosión de filas): se deduplica por clave antes del join. Cambiar la estrategia de join no modifica el número de filas del resultado.": {
+  "en": "If a join multiplies rows, check whether the key repeats on either side (row explosion): deduplicate by key before the join. Changing the join strategy does not change the number of rows in the result.",
+  "ro": "Dacă un join multiplică rândurile, verifică dacă cheia se repetă pe vreuna dintre părți (explozie de rânduri): se deduplică după cheie înainte de join. Schimbarea strategiei de join nu modifică numărul de rânduri din rezultat."
+ },
+ "Con AQE activo, `spark.sql.shuffle.partitions` es un máximo inicial: AQE fusiona en ejecución las particiones de shuffle pequeñas, por lo que la etapa puede mostrar menos tareas.": {
+  "en": "With AQE enabled, `spark.sql.shuffle.partitions` is an initial maximum: AQE coalesces small shuffle partitions at runtime, so the stage may show fewer tasks.",
+  "ro": "Cu AQE activ, `spark.sql.shuffle.partitions` este un maxim inițial: AQE îmbină în timpul execuției partițiile de shuffle mici, deci etapa poate afișa mai puține task-uri."
+ },
+ "Para ahorrar coste en clústeres clásicos, los workers pueden ir en spot con fallback a on-demand. El driver debe ser siempre on-demand: si se pierde, se pierde el job.": {
+  "en": "To save cost on classic clusters, workers can run on spot with fallback to on-demand. The driver must always be on-demand: if it is lost, the job is lost.",
+  "ro": "Pentru a reduce costurile pe clustere clasice, workerii pot rula pe spot cu fallback la on-demand. Driverul trebuie să fie întotdeauna on-demand: dacă se pierde, se pierde job-ul."
+ },
+ "Las estadísticas de data skipping cubren por defecto las primeras 32 columnas. `delta.dataSkippingStatsColumns` fija las columnas, pero solo afecta a escrituras futuras: para los ficheros existentes se ejecuta `ANALYZE TABLE t COMPUTE DELTA STATISTICS`.": {
+  "en": "Data skipping statistics cover the first 32 columns by default. `delta.dataSkippingStatsColumns` sets the columns, but only affects future writes: for existing files, run `ANALYZE TABLE t COMPUTE DELTA STATISTICS`.",
+  "ro": "Statisticile de data skipping acoperă implicit primele 32 de coloane. `delta.dataSkippingStatsColumns` stabilește coloanele, dar afectează doar scrierile viitoare: pentru fișierele existente se rulează `ANALYZE TABLE t COMPUTE DELTA STATISTICS`."
+ },
+ "El broadcast automático ocurre cuando la tabla pequeña es menor que `spark.sql.autoBroadcastJoinThreshold` (10 MB por defecto). Subir el umbral por encima del tamaño de la dimensión evita cambiar cada consulta.": {
+  "en": "Automatic broadcast happens when the small table is smaller than `spark.sql.autoBroadcastJoinThreshold` (10 MB by default). Raising the threshold above the size of the dimension avoids changing each query.",
+  "ro": "Broadcast-ul automat are loc când tabelul mic este mai mic decât `spark.sql.autoBroadcastJoinThreshold` (10 MB implicit). Creșterea pragului peste dimensiunea dimensiunii evită modificarea fiecărei interogări."
+ },
+ "`cloudFiles.schemaHints` fija el tipo de columnas concretas, por ejemplo `'zip_code STRING'`, y el resto se sigue infiriendo. Sirve cuando la inferencia convierte en entero un código con ceros iniciales.": {
+  "en": "`cloudFiles.schemaHints` sets the type of specific columns, for example `'zip_code STRING'`, and the rest is still inferred. It is useful when inference turns a code with leading zeros into an integer.",
+  "ro": "`cloudFiles.schemaHints` fixează tipul unor coloane concrete, de exemplu `'zip_code STRING'`, iar restul se infera în continuare. Este util când inferența transformă într-un întreg un cod cu zerouri la început."
+ },
+ "Por defecto Auto Loader ingiere cada fichero una sola vez por ruta. Si un sistema sobrescribe ficheros con el mismo nombre, hay que poner `cloudFiles.allowOverwrites = true`, asumiendo que se reprocesan y pueden duplicar filas.": {
+  "en": "By default Auto Loader ingests each file only once per path. If a system overwrites files with the same name, `cloudFiles.allowOverwrites = true` must be set, accepting that they are reprocessed and may duplicate rows.",
+  "ro": "Implicit, Auto Loader ingeră fiecare fișier o singură dată per cale. Dacă un sistem suprascrie fișiere cu același nume, trebuie setat `cloudFiles.allowOverwrites = true`, asumând că sunt reprocesate și pot duplica rânduri."
+ },
+ "En SQL de pipelines se usa `CREATE OR REFRESH STREAMING TABLE t AS SELECT * FROM STREAM read_files('/Volumes/...', format => 'json')`: la palabra `STREAM` activa la ingesta incremental con Auto Loader. Sin `STREAM`, `read_files` es una lectura batch.": {
+  "en": "In pipeline SQL you use `CREATE OR REFRESH STREAMING TABLE t AS SELECT * FROM STREAM read_files('/Volumes/...', format => 'json')`: the word `STREAM` enables incremental ingestion with Auto Loader. Without `STREAM`, `read_files` is a batch read.",
+  "ro": "În SQL-ul pipeline-urilor se folosește `CREATE OR REFRESH STREAMING TABLE t AS SELECT * FROM STREAM read_files('/Volumes/...', format => 'json')`: cuvântul `STREAM` activează ingestia incrementală cu Auto Loader. Fără `STREAM`, `read_files` este o citire batch."
+ },
+ "En modo de notificación de ficheros, un evento perdido puede dejar ficheros sin procesar. `cloudFiles.backfillInterval` (por ejemplo `1 day`) lanza backfills asíncronos periódicos que listan el directorio para garantizar la completitud.": {
+  "en": "In file notification mode, a lost event can leave files unprocessed. `cloudFiles.backfillInterval` (for example `1 day`) triggers periodic asynchronous backfills that list the directory to guarantee completeness.",
+  "ro": "În modul de notificare a fișierelor, un eveniment pierdut poate lăsa fișiere neprocesate. `cloudFiles.backfillInterval` (de exemplu `1 day`) declanșează backfill-uri asincrone periodice care listează directorul pentru a garanta completitudinea."
+ },
+ "Azure Event Hubs expone un endpoint compatible con Kafka: se lee con `format(\"kafka\")`, bootstrap en el puerto 9093 y autenticación `SASL_SSL`. No hay un formato `eventhubs` integrado en el runtime.": {
+  "en": "Azure Event Hubs exposes a Kafka-compatible endpoint: it is read with `format(\"kafka\")`, bootstrap on port 9093 and `SASL_SSL` authentication. There is no built-in `eventhubs` format in the runtime.",
+  "ro": "Azure Event Hubs expune un endpoint compatibil cu Kafka: se citește cu `format(\"kafka\")`, bootstrap pe portul 9093 și autentificare `SASL_SSL`. Nu există un format `eventhubs` integrat în runtime."
+ },
+ "En Kafka, `key` y `value` son binarios: `from_json(col(\"value\"), schema)` falla por tipo. Hay que usar `from_json(col(\"value\").cast(\"string\"), schema)`.": {
+  "en": "In Kafka, `key` and `value` are binary: `from_json(col(\"value\"), schema)` fails due to type. You must use `from_json(col(\"value\").cast(\"string\"), schema)`.",
+  "ro": "În Kafka, `key` și `value` sunt binare: `from_json(col(\"value\"), schema)` eșuează din cauza tipului. Trebuie folosit `from_json(col(\"value\").cast(\"string\"), schema)`."
+ },
+ "Mínimo privilegio en Lakeflow Connect: un administrador crea la conexión una vez (`CREATE CONNECTION`) y los ingenieros reciben `USE CONNECTION` sobre ella, más permisos para crear tablas en el catálogo y esquema destino. No necesitan `CREATE CONNECTION` ni `MANAGE`.": {
+  "en": "Least privilege in Lakeflow Connect: an administrator creates the connection once (`CREATE CONNECTION`) and the engineers receive `USE CONNECTION` on it, plus permissions to create tables in the target catalog and schema. They do not need `CREATE CONNECTION` or `MANAGE`.",
+  "ro": "Privilegiul minim în Lakeflow Connect: un administrator creează conexiunea o singură dată (`CREATE CONNECTION`), iar inginerii primesc `USE CONNECTION` pe ea, plus permisiuni de a crea tabele în catalogul și schema țintă. Nu au nevoie de `CREATE CONNECTION` sau `MANAGE`."
+ },
+ "Un recipient abierto (Databricks-to-Open) puede tener una lista de IP permitidas: un token filtrado solo funciona desde esas direcciones. Es independiente de las listas de acceso del workspace del proveedor.": {
+  "en": "An open recipient (Databricks-to-Open) can have an IP allow list: a leaked token only works from those addresses. It is independent of the provider workspace's access lists.",
+  "ro": "Un recipient deschis (Databricks-to-Open) poate avea o listă de IP-uri permise: un token scurs funcționează doar de la acele adrese. Este independentă de listele de acces ale workspace-ului furnizorului."
+ },
+ "Compartición por partición: `ALTER SHARE s ADD TABLE t PARTITION (country = CURRENT_RECIPIENT().country)`. Cada recipient tiene una propiedad `country` y ve solo esa partición, con un único share y sin copias.": {
+  "en": "Sharing by partition: `ALTER SHARE s ADD TABLE t PARTITION (country = CURRENT_RECIPIENT().country)`. Each recipient has a `country` property and sees only that partition, with a single share and no copies.",
+  "ro": "Partajare pe partiții: `ALTER SHARE s ADD TABLE t PARTITION (country = CURRENT_RECIPIENT().country)`. Fiecare recipient are o proprietate `country` și vede doar acea partiție, cu un singur share și fără copii."
+ },
+ "`MERGE` falla con `DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE` si varias filas del origen coinciden con la misma fila del destino. Se deduplica el origen (por ejemplo con `ROW_NUMBER` o `QUALIFY`) antes del MERGE.": {
+  "en": "`MERGE` fails with `DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE` if several source rows match the same target row. The source is deduplicated (for example with `ROW_NUMBER` or `QUALIFY`) before the MERGE.",
+  "ro": "`MERGE` eșuează cu `DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE` dacă mai multe rânduri din sursă corespund aceluiași rând din destinație. Sursa se deduplică (de exemplu cu `ROW_NUMBER` sau `QUALIFY`) înainte de MERGE."
+ },
+ "`WHEN NOT MATCHED BY SOURCE` actúa sobre las filas del destino sin pareja en el origen, con `DELETE` o `UPDATE SET`: sirve para marcar como inactivas las filas que desaparecen de una instantánea completa. `WHEN NOT MATCHED` (BY TARGET) son filas del origen que faltan en el destino.": {
+  "en": "`WHEN NOT MATCHED BY SOURCE` acts on target rows with no match in the source, with `DELETE` or `UPDATE SET`: it is useful to mark as inactive the rows that disappear from a full snapshot. `WHEN NOT MATCHED` (BY TARGET) are source rows missing from the target.",
+  "ro": "`WHEN NOT MATCHED BY SOURCE` acționează asupra rândurilor din destinație fără corespondent în sursă, cu `DELETE` sau `UPDATE SET`: este util pentru a marca drept inactive rândurile care dispar dintr-un snapshot complet. `WHEN NOT MATCHED` (BY TARGET) sunt rândurile din sursă care lipsesc din destinație."
+ },
+ "Relleno hacia delante: `last_value(col, true) OVER (PARTITION BY k ORDER BY ts)`. El segundo argumento `true` ignora los NULL y el frame por defecto llega hasta la fila actual.": {
+  "en": "Forward fill: `last_value(col, true) OVER (PARTITION BY k ORDER BY ts)`. The second argument `true` ignores NULLs and the default frame extends up to the current row.",
+  "ro": "Forward fill: `last_value(col, true) OVER (PARTITION BY k ORDER BY ts)`. Al doilea argument `true` ignoră valorile NULL, iar frame-ul implicit ajunge până la rândul curent."
+ },
+ "`approx_count_distinct(col, rsd)` estima los valores distintos con HyperLogLog++ y error relativo `rsd`; es mucho más barato que `count(DISTINCT col)` en tablas enormes.": {
+  "en": "`approx_count_distinct(col, rsd)` estimates the distinct values with HyperLogLog++ and relative error `rsd`; it is much cheaper than `count(DISTINCT col)` on huge tables.",
+  "ro": "`approx_count_distinct(col, rsd)` estimează valorile distincte cu HyperLogLog++ și eroare relativă `rsd`; este mult mai ieftin decât `count(DISTINCT col)` pe tabele uriașe."
+ },
+ "`GROUP BY ROLLUP (a, b)` genera los niveles (a, b), (a) y el total general; `CUBE (a, b)` añade además el nivel (b). Las columnas agregadas aparecen como NULL.": {
+  "en": "`GROUP BY ROLLUP (a, b)` generates the levels (a, b), (a) and the grand total; `CUBE (a, b)` also adds the level (b). The aggregated columns appear as NULL.",
+  "ro": "`GROUP BY ROLLUP (a, b)` generează nivelurile (a, b), (a) și totalul general; `CUBE (a, b)` adaugă în plus nivelul (b). Coloanele agregate apar ca NULL."
+ },
+ "En rutas de VARIANT los índices de array empiezan en 0, y un índice fuera de rango o un campo inexistente devuelve NULL en lugar de error: `payload:items[1].sku::string`.": {
+  "en": "In VARIANT paths, array indexes start at 0, and an out-of-range index or a nonexistent field returns NULL instead of an error: `payload:items[1].sku::string`.",
+  "ro": "În căile VARIANT, indecșii array-urilor încep de la 0, iar un index în afara intervalului sau un câmp inexistent returnează NULL în loc de eroare: `payload:items[1].sku::string`."
+ },
+ "Con varias expectativas `ON VIOLATION DROP ROW` en una tabla, se descarta la fila que incumpla cualquiera de ellas; una fila que incumple varias cuenta en las métricas de cada expectativa.": {
+  "en": "With several `ON VIOLATION DROP ROW` expectations on a table, the row that violates any of them is dropped; a row that violates several counts in the metrics of each expectation.",
+  "ro": "Cu mai multe expectations `ON VIOLATION DROP ROW` pe un tabel, este eliminat rândul care încalcă oricare dintre ele; un rând care încalcă mai multe contează în metricile fiecărei expectation."
+ },
+ "En una tabla Delta normal, `ALTER TABLE t ADD CONSTRAINT c CHECK (cond)` valida los datos existentes y falla si alguna fila lo incumple; después, las escrituras que lo incumplen se rechazan. Es distinto de las expectativas de un pipeline.": {
+  "en": "On a regular Delta table, `ALTER TABLE t ADD CONSTRAINT c CHECK (cond)` validates the existing data and fails if any row violates it; afterwards, writes that violate it are rejected. It is different from pipeline expectations.",
+  "ro": "Pe un tabel Delta obișnuit, `ALTER TABLE t ADD CONSTRAINT c CHECK (cond)` validează datele existente și eșuează dacă vreun rând îl încalcă; ulterior, scrierile care îl încalcă sunt respinse. Este diferit de expectations din pipeline-uri."
+ },
+ "Para introducir una regla nueva sin perder filas, empieza con `EXPECT (cond)` sin acción (warn): conserva todas las filas y registra en el event log cuántas pasan y cuántas fallan. Después se endurece a `DROP ROW` o `FAIL UPDATE`.": {
+  "en": "To introduce a new rule without losing rows, start with `EXPECT (cond)` without an action (warn): it keeps all rows and records in the event log how many pass and how many fail. Later it is tightened to `DROP ROW` or `FAIL UPDATE`.",
+  "ro": "Pentru a introduce o regulă nouă fără a pierde rânduri, începe cu `EXPECT (cond)` fără acțiune (warn): păstrează toate rândurile și înregistrează în event log câte trec și câte eșuează. Ulterior se înăsprește la `DROP ROW` sau `FAIL UPDATE`."
+ }
+}

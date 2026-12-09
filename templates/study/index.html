@@ -4,7 +4,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
     <title>Data Engineer Professional · simulador</title>
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
@@ -13,8 +13,11 @@
     <meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-title" content="DE Pro">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="{% url 'study_manifest' %}">
     <link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/study/apple-touch-icon.png' %}">
     <link rel="preload" href="{% static 'fonts/stix-var-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
     {% vite_entry 'src/study/main.tsx' %}
   </head>

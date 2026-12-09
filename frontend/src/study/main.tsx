@@ -270,6 +270,32 @@ function Header({ view }: { view: string }) {
   );
 }
 
+/** Icons of the bottom tab bar (phone only), drawn with the page's ink. */
+const TAB_ICON: Record<string, ReactNode> = {
+  "": <><circle cx="12" cy="13" r="7.5" /><path d="M12 13V9.5M10 2.5h4M18.5 6.5l1.5-1.5" /></>,
+  estudiar: <><path d="M3 5.5C6 4.5 9 4.5 12 6.5c3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z" /><path d="M12 6.5V20" /></>,
+  recursos: <><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>,
+  plan: <><rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>,
+  logros: <><circle cx="12" cy="9" r="5.5" /><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" /></>,
+};
+
+/** The sections as an app's tab bar, at the bottom where the thumb is (phones; the header has them on wider screens). */
+function TabBar({ view }: { view: string }) {
+  const current = view.startsWith("estudiar") ? "estudiar" : view;
+  return (
+    <nav className="st-tabbar" aria-label="Secciones">
+      {TABS.map(([hash, label]) => (
+        <a key={hash} href={"#" + (hash || "inicio")} aria-current={current === hash ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {TAB_ICON[hash]}
+          </svg>
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 function Home({ onStart }: { onStart: (mode: Mode, dom?: number) => void }) {
   const [dom, setDom] = useState(1);
   return (
@@ -533,7 +559,7 @@ function Exam({ s, set, finish }: { s: Session; set: (s: Session) => void; finis
             </span>
           </p>
           <p className="st-q__stem" id="q-stem" lang="en">
-            {q.q}
+            <Rich text={q.q} />
           </p>
           {q.code && (
             <pre className="st-code">
@@ -543,11 +569,11 @@ function Exam({ s, set, finish }: { s: Session; set: (s: Session) => void; finis
           {translated && (
             <>
               <p className="st-q__es" lang="es">
-                {q.es}
+                <Rich text={q.es} />
               </p>
               {dict?.[q.q]?.ro && (
                 <p className="st-q__es" lang="ro">
-                  {dict[q.q].ro}
+                  <Rich text={dict[q.q].ro ?? ""} />
                 </p>
               )}
             </>
@@ -562,10 +588,10 @@ function Exam({ s, set, finish }: { s: Session; set: (s: Session) => void; finis
                   <button className={"st-opt" + (state ? " is-" + state : "")} aria-pressed={selected} onClick={() => pick(pos)}>
                     <span className="st-opt__l">{LETTERS[pos]}</span>
                     <span className="st-opt__t">
-                      <span className="st-opt__text">{q.o[orig][0]}</span>
+                      <span className="st-opt__text"><Rich text={q.o[orig][0]} /></span>
                       {shown && (
                         <span className="st-opt__why" lang="es">
-                          {q.o[orig][1]}
+                          <Rich text={q.o[orig][1]} />
                         </span>
                       )}
                     </span>
@@ -576,7 +602,7 @@ function Exam({ s, set, finish }: { s: Session; set: (s: Session) => void; finis
           </ol>
           {shown && (
             <p className="st-concept">
-              <b>Qué evalúa:</b> {q.k}
+              <b>Qué evalúa:</b> <Rich text={q.k} />
             </p>
           )}
 
@@ -681,7 +707,7 @@ function Review({ s, k }: { s: Session; k: number }) {
         </span>
       </p>
       <p className="st-q__stem" lang="en">
-        {q.q}
+        <Rich text={q.q} />
       </p>
       {q.code && (
         <pre className="st-code">
@@ -690,7 +716,7 @@ function Review({ s, k }: { s: Session; k: number }) {
       )}
       <details className="st-details">
         <summary>Traducción</summary>
-        <p className="st-q__es">{q.es}</p>
+        <p className="st-q__es"><Rich text={q.es} /></p>
       </details>
       <ol className="st-opts">
         {item.p.map((orig, pos) => (
@@ -699,17 +725,17 @@ function Review({ s, k }: { s: Session; k: number }) {
               <span className="st-opt__l">{LETTERS[pos]}</span>
               <span className="st-opt__t">
                 <span className="st-opt__text" lang="en">
-                  {q.o[orig][0]}
+                  <Rich text={q.o[orig][0]} />
                 </span>
                 {chosen === pos && <b className="st-opt__mine"> (tu respuesta)</b>}
-                <span className="st-opt__why">{q.o[orig][1]}</span>
+                <span className="st-opt__why"><Rich text={q.o[orig][1]} /></span>
               </span>
             </div>
           </li>
         ))}
       </ol>
       <p className="st-concept">
-        <b>Qué evalúa:</b> {q.k}
+        <b>Qué evalúa:</b> <Rich text={q.k} />
       </p>
     </article>
   );
@@ -859,7 +885,7 @@ function Hud({ g }: { g: Game }) {
     <div className="st-hud">
       <div className="st-wrap st-hud__in">
         <a className="st-hud__lvl" href="#logros" title="Ver logros">
-          <span className="st-num">Nv {l.n}</span> {l.name}
+          <span className="st-num">Nv {l.n}</span> <span className="st-hud__name">{l.name}</span>
         </a>
         <span className="st-hud__xp" title={l.to == null ? "Nivel máximo" : `${l.to - g.xp} XP para el siguiente nivel`}>
           <span className="st-hud__bar" style={{ "--w": l.frac } as CSSProperties} aria-hidden />
@@ -871,7 +897,7 @@ function Hud({ g }: { g: Game }) {
         <span className={"st-hud__chip" + (g.streak >= 3 ? " is-hot" : "")} title="Aciertos seguidos">
           🔥 <span className="st-num">{g.streak}</span>
         </span>
-        <span className="st-hud__chip" title="Días seguidos estudiando">
+        <span className="st-hud__chip st-hud__days" title="Días seguidos estudiando">
           📅 <span className="st-num">{g.days}</span>
         </span>
         <a className="st-hud__chip" href="#logros" title="Medallas">
@@ -2102,8 +2128,8 @@ function Plan({ st, setSt }: { st: Progress; setSt: (p: Progress) => void }) {
   const toggle = (group: "p" | "l", i: number) => setSt({ ...st, [group]: { ...st[group], [i]: !st[group][i] } });
   return (
     <main className="st-wrap st-main">
-      <h1 className="st-title st-title--sm">Plan de estudio de 21 días</h1>
-      <p className="st-lead">Marca cada bloque y cada laboratorio al terminarlo. El progreso se guarda en este navegador.</p>
+      <h1 className="st-title st-title--sm">Plan hasta el examen</h1>
+      <p className="st-lead">Del 10 de diciembre al examen, hacia el 9 de enero: primero la fase 0, después los dominios por su peso en el examen y la última semana y media, simulacros. Marca cada bloque al terminarlo.</p>
 
       <section className="st-block" aria-labelledby="blocks-title">
         <div className="st-block__head">
@@ -2122,7 +2148,7 @@ function Plan({ st, setSt }: { st: Progress; setSt: (p: Progress) => void }) {
                   {text}
                 </span>
               </label>
-              <a href={n ? "#estudiar-s" + n : "#inicio"}>{n ? `Ir a S${n}` : "Simulador"}</a>
+              <a href={n >= 0 ? "#estudiar-s" + n : "#inicio"}>{n >= 0 ? `Ir a S${n}` : "Simulador"}</a>
             </li>
           ))}
         </ol>
@@ -2255,6 +2281,7 @@ function App() {
       <Header view={view} />
       <Hud g={st.g} />
       {body}
+      <TabBar view={view} />
       <Toasts list={toasts} />
       <footer className="st-wrap st-foot">
         <p>Práctica no oficial. El progreso se guarda solo en este navegador.</p>
@@ -2262,6 +2289,11 @@ function App() {
       </PlayContext.Provider>
     </LangContext.Provider>
   );
+}
+
+// Installed on the home screen it works offline too (the worker caches the page and its files).
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => void navigator.serviceWorker.register("/estudio/databricks/sw.js").catch(() => {}));
 }
 
 const root = document.getElementById("study-root");

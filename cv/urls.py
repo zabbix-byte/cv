@@ -17,6 +17,8 @@ from .views import (
     track_visit,
     statistics,
     study,
+    study_manifest,
+    study_sw,
 )
 
 # The CV pages, in every language (settings/urls.py puts them under /es/ and /ro/ as well).
@@ -41,6 +43,8 @@ documents = [
 urlpatterns = [
     path("statistics/", statistics, name="statistics"),
     path("estudio/databricks/", study, name="study"),
+    path("estudio/databricks/manifest.webmanifest", study_manifest, name="study_manifest"),
+    path("estudio/databricks/sw.js", study_sw, name="study_sw"),
     path("github/", github_widget, name="github_widget"),
     path("github.svg", github_card_svg, name="github_card_svg"),
     path("api/github-data/", github_data_api, name="github_data_api"),

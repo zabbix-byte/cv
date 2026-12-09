@@ -11,5 +11,8 @@ import { BANK_S3 } from "./s3";
 import { BANK_S5 } from "./s5";
 import { BANK_S679 } from "./s679";
 import { BANK_S4S8 } from "./s4s8";
+import { BANK_S1C } from "./s1c";
+import { BANK_S235 } from "./s235";
+import { BANK_S4678 } from "./s4678";
 
-export const BANK: BankFile[] = [BANK_S1A, BANK_S1B, BANK_S2, BANK_S3, BANK_S5, BANK_S679, BANK_S4S8, BANK_S0A, BANK_S0B];
+export const BANK: BankFile[] = [BANK_S1A, BANK_S1B, BANK_S2, BANK_S3, BANK_S5, BANK_S679, BANK_S4S8, BANK_S0A, BANK_S0B, BANK_S1C, BANK_S235, BANK_S4678];

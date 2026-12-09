@@ -938,15 +938,18 @@ l:[["Metric views","uc-semantics/metric-views"],["Materialized views","sql/mv-st
 
 export const RENAMES: [string, string][] = [["Databricks Asset Bundles (DABs)","Declarative Automation Bundles"],["Delta Live Tables (DLT)","Lakeflow Pipelines / Spark Declarative Pipelines"],["APPLY CHANGES INTO / apply_changes()","AUTO CDC APIs (AUTO CDC INTO / create_auto_cdc_flow)"],["Databricks Workflows","Lakeflow Jobs"],["Databricks Repos","Databricks Git folders"],["Delta Sharing","OpenSharing (D2D y Databricks-to-Open)"],["Community Edition","Databricks Free Edition"]];
 
-export const PLAN: [string, string, number][] = [["Días 1–3","S1 parte A: Lakeflow Pipelines, ST vs. MV, AUTO CDC (SCD1/SCD2), streaming stateful. Labs 1 y 2.",1],
-["Días 4–5","S1 parte B: databricks.yml, wheels en serverless, Pandas UDFs, testing, If/else y For each. Lab 3.",1],
-["Días 6–7","S5: Liquid Clustering, CLUSTER BY AUTO, deletion vectors, Predictive Optimization, CDF, disk cache, Query Profile. Lab 4.",5],
-["Días 8–9","S2: Auto Loader, Kafka, Lakeflow Connect, OpenSharing, Clean Rooms, Federation. Lab 5.",2],
-["Días 10–11","S3: VARIANT, ai_query, expectativas y cuarentena, ventanas. Lab 6.",3],
-["Días 12–13","S4 y S8: system tables, event log, alertas, Job Repair, CI/CD y Git folders. Lab 7.",4],
-["Día 14","S6, S7 y S9: ABAC, herencia UC, GDPR, metric views + MVs. Lab 8.",6],
-["Días 15–19","3 simulacros completos de 60 preguntas en 120 minutos. Anota cada fallo y repasa su dominio.",0],
-["Días 20–21","Repaso ligero de sintaxis y de la tabla de nombres. Comprobación técnica del examen online 1 hora antes.",0]];
+/** The calendar to the exam (around 2027-01-09): [days, what to do, domain to open; -1 = the simulator]. */
+export const PLAN: [string, string, number][] = [["10–13 dic","S0 fundamentos: las 8 lecciones (2 al día) y su jefe. Es la base que el Professional da por sabida.",0],
+["14–17 dic","S1 completo (23% del examen): pipelines, AUTO CDC, streaming stateful, bundles, dependencias, UDFs, testing y Jobs. Jefe de S1.",1],
+["18–19 dic","S5 (15%): Liquid Clustering, deletion vectors, Predictive Optimization, CDF, cachés y Query Profile. Jefe de S5.",5],
+["20–21 dic","S2 y S3 (12% cada uno): Auto Loader, Kafka, Lakeflow Connect, Sharing; ventanas, MERGE, VARIANT y expectativas.",2],
+["22–23 dic","S4 y S8 (10% cada uno): system tables, event log, alertas; Spark UI, Job Repair, CI/CD con bundles.",4],
+["24–26 dic","S6, S7 y S9, más ligero por las fiestas: mínimo privilegio, ABAC, GDPR, herencia UC, modelado.",6],
+["27 dic","Simulacro 1: 60 preguntas en 120 minutos. Repasa cada fallo con su explicación.",-1],
+["28–30 dic","Refuerza los dominios por debajo del 70% del simulacro: lecciones, modo apuntes con narración y sus jefes.",-1],
+["31 dic–2 ene","Simulacros 2 y 3. El 2 de enero, revisa con Claude la guía oficial por si ha cambiado algo.",-1],
+["3–6 ene","Simulacros 4 y 5, y los jefes de cada dominio hasta 3 estrellas. Objetivo: más del 80% estable.",-1],
+["7–8 ene","Repaso ligero: trampas de cada tema en modo apuntes. Comprobación técnica del examen online. Descansa.",-1]];
 
 export const LABS: string[] = ["Pipeline declarativo con AUTO CDC SCD2 (verifica __START_AT / __END_AT) y una MV agregada aguas abajo.",
 "Structured Streaming con withWatermark, ventana de 10 minutos y foreachBatch idempotente (txnAppId / txnVersion).",

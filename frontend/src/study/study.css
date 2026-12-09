@@ -2600,3 +2600,132 @@ body.ls-open {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* ---------- Like an app on a phone (iPhone first) ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button,
+select,
+label,
+summary {
+  touch-action: manipulation;
+}
+button,
+.st-btn,
+.st-opt,
+.st-tabbar a {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* A press feels like a press. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .st-btn:active,
+  .st-opt:active,
+  .st-mode:active,
+  .lm-node:active {
+    transform: scale(0.97);
+    transition: transform 0.08s ease;
+  }
+}
+/* The lesson's top bar stays clear of the Dynamic Island in landscape and in the installed app. */
+.ls-top {
+  padding-top: max(0.6rem, env(safe-area-inset-top));
+}
+.ls {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.st-head {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Bottom tab bar: phones only; wider screens keep the tabs in the header. */
+.st-tabbar {
+  display: none;
+}
+@media (max-width: 759px) {
+  /* The tabs live at the bottom; the level bar stays on top, clear of the Dynamic Island. */
+  .st-head {
+    display: none;
+  }
+  .st-hud {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-top: env(safe-area-inset-top);
+    background: color-mix(in srgb, var(--color-bg-raised) 90%, transparent);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+  }
+  .st-hud__in {
+    padding-block: 0.6rem;
+  }
+  .st-hud__in {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+  .st-hud__name,
+  .st-hud__days {
+    display: none;
+  }
+  .st-hud__xp {
+    min-width: 0;
+  }
+  body {
+    padding-bottom: calc(3.9rem + env(safe-area-inset-bottom));
+  }
+  .st-toasts {
+    bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+  .st-tabbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0.3rem max(0.25rem, env(safe-area-inset-left)) calc(0.3rem + env(safe-area-inset-bottom))
+      max(0.25rem, env(safe-area-inset-right));
+    border-top: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-bg) 95%, transparent);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+  }
+  .st-tabbar a {
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    min-height: 3.1rem;
+    padding-top: 0.3rem;
+    color: var(--color-ink-2);
+    font: 500 0.7rem / 1.2 var(--font-text);
+    text-decoration: none;
+  }
+  .st-tabbar svg {
+    width: 1.55rem;
+    height: 1.55rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .st-tabbar a[aria-current] {
+    color: var(--color-ink);
+  }
+  .st-tabbar a[aria-current] svg {
+    stroke-width: 2.1;
+    background: radial-gradient(circle at 50% 60%, var(--color-marker) 0 55%, transparent 56%);
+  }
+}
+/* No rubber-band bounce behind the app's fixed bars when installed. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+/* The exam's top bar too. */
+.st-bar {
+  padding-top: env(safe-area-inset-top);
+}

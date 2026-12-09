@@ -2,6 +2,7 @@
 says, visitors land in their language, and the PDF stays on two pages. Run with
 `python manage.py test cv` (uses in-memory SQLite)."""
 import html
+import json
 import re
 from unittest.mock import patch
 from xml.etree import ElementTree
@@ -225,6 +226,30 @@ class StudyPageTest(TestCase):
                 response = self.client.get(page)
                 body = b"".join(response.streaming_content) if response.streaming else response.content
                 self.assertNotIn(path.encode(), body)
+
+
+class StudyAppTest(TestCase):
+    """The study page installs as an app: a manifest scoped to the page and a service worker served
+    from the page's own path (so it may control it), never cached, and neither indexed."""
+
+    def test_manifest(self):
+        response = self.client.get(reverse("study_manifest"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/manifest+json")
+        data = json.loads(response.content)
+        self.assertEqual(data["scope"], reverse("study"))
+        self.assertEqual(data["display"], "standalone")
+        self.assertTrue(any(i.get("purpose") == "maskable" for i in data["icons"]))
+
+    def test_service_worker(self):
+        response = self.client.get(reverse("study_sw"))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("javascript", response["Content-Type"])
+        self.assertEqual(response["Cache-Control"], "no-cache")
+        self.assertIn("noindex", response["X-Robots-Tag"])
+
+    def test_page_links_the_manifest(self):
+        self.assertContains(self.client.get(reverse("study")), reverse("study_manifest"))
 
 
 class PdfTest(TestCase):

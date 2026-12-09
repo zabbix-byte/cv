@@ -101,7 +101,7 @@ export function speak(lines: Line[], rate: number, onEnd?: () => void) {
     if (me !== run) return;
     const l = lines[i++];
     if (!l) return onEnd?.();
-    const id = l.lang === "en" ? fnv(l.text) : "";
+    const id = l.lang === "en" ? fnv(l.text) : l.lang === "es" ? fnv("es|" + l.text) : "";
     if (recorded?.has(id)) {
       audio = new Audio(AUDIO + id + ".mp3");
       audio.playbackRate = rate;

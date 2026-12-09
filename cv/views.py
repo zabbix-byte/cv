@@ -60,6 +60,22 @@ def study(request):
     return response
 
 
+def study_manifest(request):
+    """The study page as an installable app (Add to Home Screen): standalone, its own icon."""
+    response = render(request, "study/manifest.webmanifest", content_type="application/manifest+json")
+    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+    return response
+
+
+def study_sw(request):
+    """The study app's service worker. Served from the page's own path so its scope is the page,
+    and never cached, so a deploy reaches the phone on the next visit."""
+    response = render(request, "study/sw.js", content_type="text/javascript")
+    response["Cache-Control"] = "no-cache"
+    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+    return response
+
+
 def research(request):
     return render(request, "pages/research.html")
 

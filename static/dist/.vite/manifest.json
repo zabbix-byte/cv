@@ -69,7 +69,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-BVvYYVY2.js",
+    "file": "assets/main-Ds6RLq-P.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -85,7 +85,7 @@
       "src/islands/scroll-art.ts"
     ],
     "css": [
-      "assets/main-DQD9WD1c.css"
+      "assets/main-DLB0W2RZ.css"
     ]
   },
   "src/pages/home.ts": {
@@ -202,16 +202,34 @@
     "src": "src/study/i18n/sb-s1b.json",
     "isDynamicEntry": true
   },
+  "src/study/i18n/sb-s1c.json": {
+    "file": "assets/sb-s1c-DtQYzsy5.js",
+    "name": "sb-s1c",
+    "src": "src/study/i18n/sb-s1c.json",
+    "isDynamicEntry": true
+  },
   "src/study/i18n/sb-s2.json": {
     "file": "assets/sb-s2-Dr9KoGiB.js",
     "name": "sb-s2",
     "src": "src/study/i18n/sb-s2.json",
     "isDynamicEntry": true
   },
+  "src/study/i18n/sb-s235.json": {
+    "file": "assets/sb-s235-BaUeNgqw.js",
+    "name": "sb-s235",
+    "src": "src/study/i18n/sb-s235.json",
+    "isDynamicEntry": true
+  },
   "src/study/i18n/sb-s3.json": {
     "file": "assets/sb-s3-B6tgPo52.js",
     "name": "sb-s3",
     "src": "src/study/i18n/sb-s3.json",
+    "isDynamicEntry": true
+  },
+  "src/study/i18n/sb-s4678.json": {
+    "file": "assets/sb-s4678-U_ox5qyE.js",
+    "name": "sb-s4678",
+    "src": "src/study/i18n/sb-s4678.json",
     "isDynamicEntry": true
   },
   "src/study/i18n/sb-s4s8.json": {
@@ -263,7 +281,7 @@
     "isDynamicEntry": true
   },
   "src/study/main.tsx": {
-    "file": "assets/study-Dn9wxuhx.js",
+    "file": "assets/study-Cc4bjXGb.js",
     "name": "study",
     "src": "src/study/main.tsx",
     "isEntry": true,
@@ -285,8 +303,11 @@
       "src/study/i18n/sb-s0b.json",
       "src/study/i18n/sb-s1a.json",
       "src/study/i18n/sb-s1b.json",
+      "src/study/i18n/sb-s1c.json",
       "src/study/i18n/sb-s2.json",
+      "src/study/i18n/sb-s235.json",
       "src/study/i18n/sb-s3.json",
+      "src/study/i18n/sb-s4678.json",
       "src/study/i18n/sb-s4s8.json",
       "src/study/i18n/sb-s5.json",
       "src/study/i18n/sb-s679.json",
@@ -297,7 +318,7 @@
       "src/study/i18n/sx4b.json"
     ],
     "css": [
-      "assets/study-Yb9nD_7b.css"
+      "assets/study-_68HSD2K.css"
     ]
   }
 }
