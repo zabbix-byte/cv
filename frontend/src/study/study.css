@@ -919,6 +919,249 @@ button.st-opt:hover {
   margin-top: 0.4rem;
   font-size: var(--primitive-size-sm);
 }
+
+/* Diagrams under a topic's notes: plain markup, so they reflow on a phone and follow the theme. */
+.st-fig {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+}
+.st-fig figcaption {
+  font-family: var(--font-machine);
+  font-size: var(--primitive-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+}
+.st-fig__note {
+  margin-top: 0.75rem;
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+.st-fig b {
+  font-weight: 600;
+}
+.st-fig span,
+.st-compare li {
+  font-size: var(--primitive-size-sm);
+  color: var(--color-ink-2);
+}
+
+/* flow: boxes joined by arrows, a column on a phone and a row when there is room. */
+.st-flow {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.st-flow li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-ink-2);
+  border-radius: 2px;
+}
+.st-flow li:first-child {
+  background-image: linear-gradient(var(--color-marker), var(--color-marker));
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+}
+.st-flow li + li::before {
+  content: "↓";
+  position: absolute;
+  top: -1.35rem;
+  left: 1rem;
+  font-family: var(--font-machine);
+  color: var(--color-ink-2);
+}
+@media (min-width: 760px) {
+  .st-flow {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .st-flow li + li::before {
+    content: "→";
+    top: 50%;
+    left: -1.2rem;
+    transform: translateY(-50%);
+  }
+}
+
+/* tree: indentation by depth, with a rule to the parent. */
+.st-tree {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.st-tree li {
+  display: grid;
+  gap: 0.1rem;
+  margin-left: calc(var(--depth, 0) * 1.25rem);
+  padding: 0.3rem 0 0.3rem 0.7rem;
+  border-left: 2px solid var(--color-rule);
+}
+.st-tree li.is-root {
+  border-left-color: var(--color-marker);
+}
+
+/* bars: relative sizes, drawn with the highlighter. */
+.st-bars {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.st-bars li {
+  display: grid;
+  gap: 0.2rem;
+}
+.st-bars__label {
+  font-size: var(--primitive-size-base) !important;
+  color: var(--color-ink) !important;
+}
+.st-bars__bar {
+  height: 0.6rem;
+  border-radius: 1px 3px 2px 4px;
+  background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 0 / calc(var(--w, 0) * 100%) 100%,
+    var(--color-bg-sunk);
+}
+
+/* table: sample rows; the highlighted ones are the point of the example. */
+.st-figtable {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+.st-figtable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--primitive-size-xs);
+}
+.st-figtable th,
+.st-figtable td {
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  white-space: nowrap;
+}
+.st-figtable th {
+  font-family: var(--font-machine);
+  color: var(--color-ink-2);
+}
+.st-figtable tr.is-hl td {
+  background: color-mix(in srgb, var(--color-marker) 45%, transparent);
+}
+
+/* compare: side-by-side columns, stacked on a phone. */
+.st-compare {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+@media (min-width: 640px) {
+  .st-compare {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+.st-compare > div {
+  padding: 0.6rem 0.75rem;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-rule);
+  border-top: 3px solid var(--color-marker);
+  border-radius: 2px;
+}
+.st-compare h4 {
+  font-size: var(--primitive-size-sm);
+}
+.st-compare ul {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+}
+
+/* Practice inside a topic: checks, challenges and the experiment to copy. */
+.st-try {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid var(--color-rule);
+  border-left: 3px solid var(--color-marker-green);
+  border-radius: 2px;
+  background: var(--color-bg-raised);
+}
+.st-try h3 {
+  margin-top: 1.25rem;
+  font-size: var(--primitive-size-sm);
+}
+.st-try > .st-note:first-child,
+.st-try > h3:first-child {
+  margin-top: 0;
+}
+.st-try__q {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-rule);
+}
+.st-try h3 + .st-try__q {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0.5rem;
+}
+.st-try__stem {
+  line-height: 1.5;
+}
+.st-try .st-opt {
+  background: var(--color-bg);
+}
+.st-try__verdict {
+  align-self: center;
+  margin-right: 0.25rem;
+}
+.st-try__verdict,
+.st-try__result b {
+  padding: 0 0.2em;
+  border-radius: 1px 3px 2px 4px;
+  background-image: linear-gradient(var(--mk), var(--mk));
+  background-repeat: no-repeat;
+  background-position: 0 62%;
+  background-size: 100% 78%;
+  color: var(--color-ink);
+}
+.st-try__verdict.is-ok,
+.st-try__result.is-ok {
+  --mk: var(--color-marker-green);
+}
+.st-try__verdict.is-bad,
+.st-try__result.is-bad {
+  --mk: var(--color-marker-pink);
+}
+.st-try__result {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-rule);
+}
+.st-copywrap {
+  position: relative;
+}
+.st-copy {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 1;
+}
+.st-copywrap .st-code {
+  padding-top: 2.6rem;
+}
 .st-links {
   display: flex;
   flex-wrap: wrap;

@@ -11,7 +11,8 @@ export type Domain = { n: number; en: string; es: string; w: number; q: number }
 export type Question = { d: number; q: string; es: string; code?: string; o: [string, string][]; k: string };
 
 /** t: title; s: docs search term; b: key points (`code` between backticks); c: a snippet;
- * x: exam traps; l: links as [label, docs path or URL]. */
+ * x: exam traps; l: links as [label, docs path or URL]. Practice for each topic (checks,
+ * challenges, an experiment, diagrams) lives in ./practice, keyed by the title. */
 export type Topic = { t: string; s: string; b: string[]; c?: string; x?: string[]; l: [string, string][] };
 
 export const DOM: Domain[] = [
@@ -243,7 +244,7 @@ k:"VARIANT: variant_get vs. try_variant_get, y parse_json vs. try_parse_json."},
 
 {d:3,q:"A pipeline classifies 5 million support tickets with ai_query() against a model serving endpoint. A few malformed tickets cause the whole query to fail. The team wants the batch to complete and to inspect the failed rows later. What should they do?",
 es:"Un pipeline clasifica 5 millones de tickets de soporte con ai_query() contra un endpoint de model serving. Unos pocos tickets malformados hacen fallar toda la consulta. El equipo quiere que el lote termine e inspeccionar luego las filas fallidas. ¿Qué deben hacer?",
-o:[["Call ai_query(endpoint, prompt, failOnError => false), which returns a struct with result and errorMessage, and route rows with a non-null errorMessage to a review table.","Correcta. Con failOnError => false la función no aborta la consulta y devuelve el error por fila para tratarlo aparte."],
+o:[["Call ai_query(endpoint, prompt, failOnError => false), which returns a struct with response and errorMessage, and route rows with a non-null errorMessage to a review table.","Correcta. Con failOnError => false la función no aborta la consulta y devuelve el error por fila para tratarlo aparte."],
 ["Rewrite the classification as a Python loop that calls the REST endpoint row by row.","Pierde la paralelización de la inferencia batch integrada en SQL y es mucho más lento."],
 ["Wrap the query in a Lakeflow Job with 10 retries.","Los registros malformados fallarían de forma determinista en cada reintento."],
 ["Lower the batch size of the SQL warehouse.","El tamaño de lote no evita los errores de los registros malformados."]],
@@ -748,7 +749,7 @@ FROM bronze.events;`,
 l:[["VARIANT","semi-structured/variant"],["Consultar VARIANT","semi-structured/variant-json-diff"]]},
 {t:"Funciones de IA (ai_query)",s:"ai_query function",
 b:["`ai_query(endpoint, request)` invoca un endpoint de model serving desde SQL o pipelines (inferencia batch o streaming).",
-"`failOnError => false` devuelve un STRUCT con `result` y `errorMessage`, de modo que los errores no abortan la consulta.",
+"`failOnError => false` devuelve un STRUCT con `response` y `errorMessage`, de modo que los errores no abortan la consulta.",
 "`responseFormat` fuerza una salida estructurada (JSON schema).",
 "Hay funciones de tarea específicas: `ai_classify`, `ai_extract`, `ai_summarize`, `ai_mask`…"],
 c:`SELECT ticket_id,
@@ -859,7 +860,7 @@ CREATE POLICY mask_pii_email ON CATALOG main
   COLUMN MASK sec.mask_email
   TO \`account users\` EXCEPT \`privacy_officers\`
   FOR TABLES
-  MATCH COLUMNS hasTagValue('pii', 'email') AS c ON COLUMN c;`,
+  MATCH COLUMNS has_tag_value('pii', 'email') AS c ON COLUMN c;`,
 l:[["ABAC","data-governance/unity-catalog/abac/"],["Row filters y column masks","data-governance/unity-catalog/filters-and-masks/"],["Governed tags","admin/governed-tags/"]]},
 {t:"Anonimización, pseudonimización y pipelines PII",s:"data privacy anonymization pseudonymization",
 b:["Hashing con salt secreto (`sha2(concat(x, secret(...)), 256)`): determinista, permite joins y es pseudonimización (sigue siendo dato personal).",

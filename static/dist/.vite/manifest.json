@@ -69,7 +69,7 @@
     ]
   },
   "src/main.ts": {
-    "file": "assets/main-BfuyaAgx.js",
+    "file": "assets/main-MGVREY7n.js",
     "name": "main",
     "src": "src/main.ts",
     "isEntry": true,
@@ -85,7 +85,7 @@
       "src/islands/scroll-art.ts"
     ],
     "css": [
-      "assets/main-DMIF9zUz.css"
+      "assets/main-Btmk3bdB.css"
     ]
   },
   "src/pages/home.ts": {
@@ -125,7 +125,7 @@
     ]
   },
   "src/study/main.tsx": {
-    "file": "assets/study-CBzsM6wU.js",
+    "file": "assets/study-CMLjqebm.js",
     "name": "study",
     "src": "src/study/main.tsx",
     "isEntry": true,
@@ -133,7 +133,7 @@
       "_jsx-runtime-mofp_ORY.js"
     ],
     "css": [
-      "assets/study-BPiq1G4k.css"
+      "assets/study-Czaxk_Zh.css"
     ]
   }
 }

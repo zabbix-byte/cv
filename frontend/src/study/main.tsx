@@ -10,12 +10,16 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type Dispatch,
   type ReactNode,
+  type SetStateAction,
   type RefObject,
   type TouchEvent,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY } from "./data";
+import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY, type Topic } from "./data";
+import { PRACTICE } from "./practice";
+import type { Diagram, Experiment, Practice } from "./practice/types";
 import "./study.css";
 
 const LETTERS = "ABCD";
@@ -41,8 +45,14 @@ type Session = {
   done: boolean;
   finishedAt: number | null;
 };
-/** t: topics mastered ("domain-index"), p: plan blocks done, l: labs done. */
-type Progress = { t: Record<string, boolean>; p: Record<number, boolean>; l: Record<number, boolean> };
+/** t: topics mastered ("domain-index"), p: plan blocks done, l: labs done; r: last answer to each
+ * check while studying, right or wrong ("q-<bank index>" or "c-<domain>-<topic>-<challenge>"). */
+type Progress = {
+  t: Record<string, boolean>;
+  p: Record<number, boolean>;
+  l: Record<number, boolean>;
+  r: Record<string, boolean>;
+};
 
 const MODE_NAME: Record<Mode, string> = { exam: "Examen", quick: "Práctica rápida", dom: "Práctica por dominio" };
 
@@ -719,11 +729,406 @@ function Results({ s, home, again }: { s: Session; home: () => void; again: () =
   );
 }
 
-function Study({ view, st, setSt, practice }: { view: string; st: Progress; setSt: (p: Progress) => void; practice: (n: number) => void }) {
+type FullTopic = Topic & Practice;
+
+/** The topics of a domain with their practice merged in. */
+const topicsOf = (n: number): FullTopic[] => (STUDY[n] ?? []).map((tp) => ({ ...tp, ...PRACTICE[n]?.[tp.t] }));
+
+/** Indexes in Q of the bank questions that check a topic, found by their concept. */
+const checksOf = (tp: FullTopic) => (tp.q ?? []).flatMap((k) => Q.flatMap((q, i) => (q.k === k ? [i] : [])));
+
+/** One multiple-choice check answered in place: options shuffled, every reason shown on answering. */
+function Choice({
+  stem,
+  es,
+  code,
+  o,
+  lang,
+  onAnswer,
+  again = true,
+}: {
+  stem: string;
+  es?: string;
+  code?: string;
+  o: [string, string][];
+  lang?: string;
+  onAnswer?: (ok: boolean) => void;
+  again?: boolean;
+}) {
+  const [order, setOrder] = useState(() => shuffle(o.map((_, k) => k)));
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [translated, setTranslated] = useState(false);
+  const pick = (pos: number) => {
+    if (chosen != null) return;
+    setChosen(pos);
+    onAnswer?.(order[pos] === 0);
+  };
+  const ok = chosen != null && order[chosen] === 0;
+
+  return (
+    <div className="st-try__q">
+      <p className="st-try__stem" lang={lang}>
+        {stem}
+      </p>
+      {code && (
+        <pre className="st-code">
+          <code>{code}</code>
+        </pre>
+      )}
+      {translated && es && <p className="st-q__es">{es}</p>}
+      <ol className="st-opts" lang={lang}>
+        {order.map((orig, pos) => {
+          const state = chosen == null ? "" : orig === 0 ? " is-ok" : chosen === pos ? " is-bad" : "";
+          return (
+            <li key={pos}>
+              <button className={"st-opt" + state} aria-pressed={chosen === pos} onClick={() => pick(pos)}>
+                <span className="st-opt__l">{LETTERS[pos]}</span>
+                <span className="st-opt__t">
+                  <span className="st-opt__text">{o[orig][0]}</span>
+                  {chosen != null && (
+                    <span className="st-opt__why" lang="es">
+                      {o[orig][1]}
+                    </span>
+                  )}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="st-q__tools">
+        {chosen != null && <span className={"st-try__verdict " + (ok ? "is-ok" : "is-bad")}>{ok ? "Acertaste" : "Fallaste"}</span>}
+        {es && (
+          <button className={"st-btn st-btn--sm" + (translated ? " is-on" : "")} aria-pressed={translated} onClick={() => setTranslated(!translated)}>
+            {translated ? "Ocultar traducción" : "Ver en español"}
+          </button>
+        )}
+        {chosen != null && again && (
+          <button
+            className="st-btn st-btn--sm"
+            onClick={() => {
+              setOrder(shuffle(o.map((_, k) => k)));
+              setChosen(null);
+            }}
+          >
+            Otra vez
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** A notebook cell to copy into Databricks, and the steps to break it. */
+function Lab({ e }: { e: Experiment }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(e.code).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      },
+      () => setCopied(false),
+    );
+  };
+  return (
+    <>
+      <div className="st-copywrap">
+        <button className="st-btn st-btn--sm st-copy" onClick={copy}>
+          {copied ? "Copiado" : "Copiar"}
+        </button>
+        <pre className="st-code">
+          <code>{e.code}</code>
+        </pre>
+      </div>
+      <ol className="st-list">
+        {e.steps.map((s, j) => (
+          <li key={j}>
+            <Rich text={s} />
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+type SetProgress = Dispatch<SetStateAction<Progress>>;
+
+/** A diagram drawn with plain markup, so it reflows on a phone and follows the theme. */
+function Figure({ g }: { g: Diagram }) {
+  let body: ReactNode;
+  if (g.k === "flow")
+    body = (
+      <ol className="st-flow">
+        {g.n.map(([label, more], j) => (
+          <li key={j}>
+            <b>
+              <Rich text={label} />
+            </b>
+            {more && (
+              <span>
+                <Rich text={more} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    );
+  else if (g.k === "tree")
+    body = (
+      <ul className="st-tree">
+        {g.n.map(([depth, label, more], j) => (
+          <li key={j} className={depth ? undefined : "is-root"} style={{ "--depth": depth } as CSSProperties}>
+            <b>
+              <Rich text={label} />
+            </b>
+            {more && (
+              <span>
+                <Rich text={more} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    );
+  else if (g.k === "bars")
+    body = (
+      <ul className="st-bars">
+        {g.n.map(([label, v, more], j) => (
+          <li key={j}>
+            <span className="st-bars__label">
+              <Rich text={label} />
+            </span>
+            <span className="st-bars__bar" style={{ "--w": Math.max(0, Math.min(100, v)) / 100 } as CSSProperties} />
+            {more && (
+              <span className="st-bars__more">
+                <Rich text={more} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    );
+  else if (g.k === "table")
+    body = (
+      <div className="st-figtable">
+        <table>
+          <thead>
+            <tr>
+              {g.cols.map((c, j) => (
+                <th key={j}>
+                  <Rich text={c} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {g.rows.map((r, j) => (
+              <tr key={j} className={g.hl?.includes(j) ? "is-hl" : undefined}>
+                {r.map((c, m) => (
+                  <td key={m}>
+                    <Rich text={c} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  else
+    body = (
+      <div className="st-compare">
+        {g.cols.map(([head, points], j) => (
+          <div key={j}>
+            <h4>
+              <Rich text={head} />
+            </h4>
+            <ul>
+              {points.map((x, m) => (
+                <li key={m}>
+                  <Rich text={x} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    );
+  return (
+    <figure className="st-fig">
+      <figcaption>
+        <Rich text={g.t} />
+      </figcaption>
+      {body}
+      {g.note && (
+        <p className="st-fig__note">
+          <Rich text={g.note} />
+        </p>
+      )}
+    </figure>
+  );
+}
+
+/** Checks, challenges and the experiment of a topic, below its notes. */
+function TopicPractice({ dn, i, tp, st, setSt }: { dn: number; i: number; tp: FullTopic; st: Progress; setSt: SetProgress }) {
+  const [missed, setMissed] = useState(false);
+  const checks = checksOf(tp);
+  const keys = [...checks.map((qi) => "q-" + qi), ...(tp.r ?? []).map((_, j) => `c-${dn}-${i}-${j}`)];
+  if (!keys.length && !tp.e) return null;
+  const right = keys.filter((k) => st.r[k]).length;
+  const record = (key: string) => (ok: boolean) => {
+    setSt((p) => ({ ...p, r: { ...p.r, [key]: ok } }));
+    if (!ok) setMissed(true);
+  };
+  const review = () => document.getElementById(`t-${dn}-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  return (
+    <div className="st-try">
+      {keys.length > 0 && (
+        <p className="st-note">
+          Comprobado: {right} de {keys.length} acertadas
+        </p>
+      )}
+      {checks.length > 0 && (
+        <>
+          <h3>Comprueba: preguntas tipo examen</h3>
+          {checks.map((qi) => (
+            <Choice key={qi} stem={Q[qi].q} es={Q[qi].es} code={Q[qi].code} o={Q[qi].o} lang="en" onAnswer={record("q-" + qi)} />
+          ))}
+        </>
+      )}
+      {tp.r && (
+        <>
+          <h3>Predice qué pasa</h3>
+          {tp.r.map((c, j) => (
+            <Choice key={j} stem={c.q} code={c.code} o={c.o} onAnswer={record(`c-${dn}-${i}-${j}`)} />
+          ))}
+        </>
+      )}
+      {missed && (
+        <p className="st-row">
+          <button className="st-btn st-btn--sm" onClick={review}>
+            Repasa los apuntes de este tema
+          </button>
+        </p>
+      )}
+      {tp.e && (
+        <>
+          <h3>Experimento en Databricks Free Edition</h3>
+          <p className="st-note">Cópialo en un notebook, predice cada resultado antes de ejecutar y luego rómpelo.</p>
+          <Lab e={tp.e} />
+        </>
+      )}
+    </div>
+  );
+}
+
+type QuizItem = { tp: number; stem: string; es?: string; code?: string; o: [string, string][]; lang?: string; key: string };
+
+/** A short test over the topics of a domain marked as mastered. A topic under the pass mark loses the mark. */
+function DomainQuiz({ dn, st, setSt }: { dn: number; st: Progress; setSt: SetProgress }) {
+  const topics = topicsOf(dn);
+  const pool = (): QuizItem[] =>
+    shuffle(
+      topics.flatMap((tp, i) =>
+        st.t[`${dn}-${i}`]
+          ? [
+              ...checksOf(tp).map((qi) => ({ tp: i, stem: Q[qi].q, es: Q[qi].es, code: Q[qi].code, o: Q[qi].o, lang: "en", key: "q-" + qi })),
+              ...(tp.r ?? []).map((c, j) => ({ tp: i, stem: c.q, code: c.code, o: c.o, key: `c-${dn}-${i}-${j}` })),
+            ]
+          : [],
+      ),
+    );
+  const available = topics.some((tp, i) => st.t[`${dn}-${i}`] && (checksOf(tp).length || tp.r?.length));
+  const [items, setItems] = useState<QuizItem[] | null>(null);
+  const [round, setRound] = useState(0);
+  const [ans, setAns] = useState<Record<number, boolean>>({});
+  const [failed, setFailed] = useState<number[]>([]);
+
+  const begin = () => {
+    setItems(pool());
+    setAns({});
+    setFailed([]);
+    setRound((r) => r + 1);
+  };
+  const answer = (k: number) => (ok: boolean) => {
+    if (!items) return;
+    const next = { ...ans, [k]: ok };
+    setAns(next);
+    if (Object.keys(next).length < items.length) return;
+    const low = [...new Set(items.map((x) => x.tp))].filter((t) => {
+      const mine = items.flatMap((x, j) => (x.tp === t ? [next[j]] : []));
+      return mine.filter(Boolean).length / mine.length < PASS;
+    });
+    setFailed(low);
+    setSt((p) => {
+      const t = { ...p.t };
+      low.forEach((i) => (t[`${dn}-${i}`] = false));
+      const r = { ...p.r };
+      items.forEach((x, j) => (r[x.key] = next[j]));
+      return { ...p, t, r };
+    });
+  };
+
+  const done = items != null && Object.keys(ans).length === items.length;
+  const score = Object.values(ans).filter(Boolean).length;
+
+  return (
+    <section className="st-topic st-quiz" aria-labelledby={"quiz-" + dn}>
+      <h2 id={"quiz-" + dn}>Examen rápido de lo que has estudiado</h2>
+      {!available ? (
+        <p className="st-note">
+          Marca como «Dominado» los temas con preguntas o retos y aquí te examino de ellos. Si un tema baja del{" "}
+          {Math.round(PASS * 100)}%, le quito la marca.
+        </p>
+      ) : !items ? (
+        <p className="st-row">
+          <button className="st-btn st-btn--ink" onClick={begin}>
+            Empezar examen rápido
+          </button>
+        </p>
+      ) : (
+        <>
+          <p className="st-note">
+            {Object.keys(ans).length} de {items.length} respondidas
+          </p>
+          {items.map((x, j) => (
+            <Choice key={`${round}-${j}`} stem={x.stem} es={x.es} code={x.code} o={x.o} lang={x.lang} again={false} onAnswer={answer(j)} />
+          ))}
+          {done && (
+            <div className={"st-try__result" + (score / items.length >= PASS ? " is-ok" : " is-bad")}>
+              <p>
+                <b>
+                  Nota: {score} de {items.length} ({Math.round((score / items.length) * 100)}%)
+                </b>
+              </p>
+              {failed.length > 0 ? (
+                <p>
+                  Les he quitado la marca de «Dominado» a: {failed.map((i) => topics[i].t).join(", ")}. Repasa y vuelve a
+                  intentarlo.
+                </p>
+              ) : (
+                <p>Todos los temas siguen como dominados.</p>
+              )}
+              <p className="st-row">
+                <button className="st-btn" onClick={begin}>
+                  Repetir con otro orden
+                </button>
+              </p>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function Study({ view, st, setSt, practice }: { view: string; st: Progress; setSt: SetProgress; practice: (n: number) => void }) {
   const match = /^estudiar-s(\d+)$/.exec(view);
   const n = match ? Number(match[1]) : 1;
   const d = domain(n);
-  const topics = STUDY[d.n] ?? [];
+  const topics = topicsOf(d.n);
   const toggle = (key: string) => setSt({ ...st, t: { ...st.t, [key]: !st.t[key] } });
   const pct = (m: number) => {
     const list = STUDY[m] ?? [];
@@ -802,6 +1207,7 @@ function Study({ view, st, setSt, practice }: { view: string; st: Progress; setS
                   <code>{tp.c}</code>
                 </pre>
               )}
+              {tp.g?.map((g, j) => <Figure key={j} g={g} />)}
               {tp.x && (
                 <div className="st-trap">
                   <h3>Trampas de examen</h3>
@@ -824,9 +1230,11 @@ function Study({ view, st, setSt, practice }: { view: string; st: Progress; setS
                   Buscar en la documentación
                 </a>
               </p>
+              <TopicPractice dn={d.n} i={i} tp={tp} st={st} setSt={setSt} />
             </section>
           );
         })}
+        <DomainQuiz key={d.n} dn={d.n} st={st} setSt={setSt} />
         <p className="st-note">
           Los enlaces van a docs.databricks.com, versión AWS (las rutas de Azure y GCP son equivalentes). Si una página se
           ha movido, usa «Buscar en la documentación».
@@ -971,7 +1379,7 @@ function App() {
     return saved?.items?.every((it) => Q[it.i] && it.p.length === Q[it.i].o.length) ? saved : null;
   });
   const [view, setView] = useState(readView);
-  const [st, setSt] = useState<Progress>(() => ({ t: {}, p: {}, l: {}, ...load<Partial<Progress>>(PROGRESS_KEY) }));
+  const [st, setSt] = useState<Progress>(() => ({ t: {}, p: {}, l: {}, r: {}, ...load<Partial<Progress>>(PROGRESS_KEY) }));
 
   useEffect(() => store(SESSION_KEY, s), [s]);
   useEffect(() => store(PROGRESS_KEY, st), [st]);
