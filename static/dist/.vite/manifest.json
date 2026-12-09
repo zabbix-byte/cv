@@ -178,8 +178,26 @@
     "src": "src/study/i18n/s9.json",
     "isDynamicEntry": true
   },
+  "src/study/i18n/sx1.json": {
+    "file": "assets/sx1-Dgm_u_8A.js",
+    "name": "sx1",
+    "src": "src/study/i18n/sx1.json",
+    "isDynamicEntry": true
+  },
+  "src/study/i18n/sx2.json": {
+    "file": "assets/sx2-laLxp5ct.js",
+    "name": "sx2",
+    "src": "src/study/i18n/sx2.json",
+    "isDynamicEntry": true
+  },
+  "src/study/i18n/sx3.json": {
+    "file": "assets/sx3-CnalZaKd.js",
+    "name": "sx3",
+    "src": "src/study/i18n/sx3.json",
+    "isDynamicEntry": true
+  },
   "src/study/main.tsx": {
-    "file": "assets/study-D4Mhl2ek.js",
+    "file": "assets/study-Bulk7vYP.js",
     "name": "study",
     "src": "src/study/main.tsx",
     "isEntry": true,
@@ -196,10 +214,13 @@
       "src/study/i18n/s6.json",
       "src/study/i18n/s7.json",
       "src/study/i18n/s8.json",
-      "src/study/i18n/s9.json"
+      "src/study/i18n/s9.json",
+      "src/study/i18n/sx1.json",
+      "src/study/i18n/sx2.json",
+      "src/study/i18n/sx3.json"
     ],
     "css": [
-      "assets/study-CEw8ge86.css"
+      "assets/study-Yb9nD_7b.css"
     ]
   }
 }

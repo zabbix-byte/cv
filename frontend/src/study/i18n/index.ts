@@ -28,3 +28,11 @@ export function useTr(s: string): { en: string; es?: string; ro?: string; show: 
   if (d.en != null) return { en: d.en, es: s, ro: d.ro, show };
   return { en: s, es: d.es, ro: d.ro, show };
 }
+
+/** The three versions of a source string, outside React (for narration). */
+export function trOf(dict: Dict | null, s: string): { en: string; es?: string; ro?: string } {
+  const d = dict?.[s];
+  if (!d) return { en: s };
+  if (d.en != null) return { en: d.en, es: s, ro: d.ro };
+  return { en: s, es: d.es, ro: d.ro };
+}

@@ -1,0 +1,1330 @@
+{
+ "`include` es una lista de rutas o globs de ficheros YAML adicionales: el `databricks.yml` raíz se queda corto (`bundle`, `include`, `targets`) y cada job o pipeline vive en su fichero en `resources/` (por ejemplo `include: - resources/*.yml`). Las claves de cada tipo de recurso (`jobs`, `pipelines`, `schemas`, `volumes`...) tienen nombre único.": {
+  "en": "`include` is a list of paths or globs of additional YAML files: the root `databricks.yml` stays small (`bundle`, `include`, `targets`) and each job or pipeline lives in its own file under `resources/` (for example `include: - resources/*.yml`). The keys of each resource type (`jobs`, `pipelines`, `schemas`, `volumes`...) have unique names.",
+  "ro": "`include` este o listă de căi sau glob-uri către fișiere YAML suplimentare: `databricks.yml` din rădăcină rămâne mic (`bundle`, `include`, `targets`), iar fiecare job sau pipeline trăiește în propriul fișier din `resources/` (de exemplu `include: - resources/*.yml`). Cheile fiecărui tip de resursă (`jobs`, `pipelines`, `schemas`, `volumes`...) au nume unice."
+ },
+ "Estructura escalable: `src/<paquete>/` (código Python importable, con `pyproject.toml`), `resources/` (un YAML por job o pipeline), `tests/` (pytest unitarios del paquete), `databricks.yml` y, si usas Python para los recursos, un `resources/__init__.py` con `load_resources`.": {
+  "en": "Scalable structure: `src/<paquete>/` (importable Python code, with `pyproject.toml`), `resources/` (one YAML per job or pipeline), `tests/` (package unit tests with pytest), `databricks.yml` and, if you use Python for resources, a `resources/__init__.py` with `load_resources`.",
+  "ro": "Structură scalabilă: `src/<paquete>/` (cod Python importabil, cu `pyproject.toml`), `resources/` (un YAML per job sau pipeline), `tests/` (teste unitare pytest ale pachetului), `databricks.yml` și, dacă folosești Python pentru resurse, un `resources/__init__.py` cu `load_resources`."
+ },
+ "Código modular: empaqueta la lógica en un wheel (`artifacts` con `type: whl` y `build: uv build --wheel`) y las tareas la usan con `python_wheel_task`; los notebooks y los ficheros de job quedan finos. Así los tests de CI importan el mismo paquete que se despliega.": {
+  "en": "Modular code: package the logic in a wheel (`artifacts` with `type: whl` and `build: uv build --wheel`) and have tasks use it with `python_wheel_task`; notebooks and job files stay thin. This way CI tests import the same package that gets deployed.",
+  "ro": "Cod modular: împachetează logica într-un wheel (`artifacts` cu `type: whl` și `build: uv build --wheel`), iar task-urile îl folosesc prin `python_wheel_task`; notebook-urile și fișierele de job rămân subțiri. Astfel, testele din CI importă același pachet care este desfășurat (deployed)."
+ },
+ "Los targets sobrescriben ajustes de nivel superior (`workspace`, `resources`, `sync`, `variables`, `run_as`); solo uno puede tener `default: true`. Lo que no se sobrescribe cae al valor global.": {
+  "en": "Targets override top-level settings (`workspace`, `resources`, `sync`, `variables`, `run_as`); only one can have `default: true`. Anything not overridden falls back to the global value.",
+  "ro": "Target-urile suprascriu setările de nivel superior (`workspace`, `resources`, `sync`, `variables`, `run_as`); doar unul poate avea `default: true`. Ce nu este suprascris revine la valoarea globală."
+ },
+ "`sync` (`include`, `exclude`, `paths`) controla qué ficheros se suben al workspace; útil para no subir `tests/` ni cachés, o para sincronizar carpetas fuera de la raíz del bundle.": {
+  "en": "`sync` (`include`, `exclude`, `paths`) controls which files are uploaded to the workspace; useful to avoid uploading `tests/` or caches, or to sync folders outside the bundle root.",
+  "ro": "`sync` (`include`, `exclude`, `paths`) controlează ce fișiere sunt încărcate în workspace; util pentru a nu încărca `tests/` sau cache-uri, sau pentru a sincroniza foldere din afara rădăcinii bundle-ului."
+ },
+ "Resources en Python (soporte Python, CLI 0.275.0 o superior, `databricks bundle init pydabs`): la sección `python` define `venv_path`, `resources` (`modulo:funcion`) y `mutators`. `load_resources` carga los ficheros del paquete `resources` y permite generar recursos en un bucle (un job por país). Los mutators (`@job_mutator`) modifican recursos YAML o Python y abortan el despliegue si lanzan una excepción.": {
+  "en": "Python resources (Python support, CLI 0.275.0 or above, `databricks bundle init pydabs`): the `python` section defines `venv_path`, `resources` (`modulo:funcion`) and `mutators`. `load_resources` loads the files of the `resources` package and lets you generate resources in a loop (one job per country). Mutators (`@job_mutator`) modify YAML or Python resources and abort the deployment if they raise an exception.",
+  "ro": "Resurse în Python (suport Python, CLI 0.275.0 sau mai nou, `databricks bundle init pydabs`): secțiunea `python` definește `venv_path`, `resources` (`modulo:funcion`) și `mutators`. `load_resources` încarcă fișierele pachetului `resources` și permite generarea de resurse într-o buclă (un job per țară). Mutators (`@job_mutator`) modifică resurse YAML sau Python și anulează deployment-ul dacă aruncă o excepție."
+ },
+ "Patrón CI/CD: en el pipeline de CI ejecuta `pytest`, `databricks bundle validate -t <target>`, `databricks bundle deploy -t <target>` y, si procede, `databricks bundle run`. Usa un service principal en el target de producción con `mode: production`.": {
+  "en": "CI/CD pattern: in the CI pipeline run `pytest`, `databricks bundle validate -t <target>`, `databricks bundle deploy -t <target>` and, if needed, `databricks bundle run`. Use a service principal in the production target with `mode: production`.",
+  "ro": "Tipar CI/CD: în pipeline-ul de CI rulează `pytest`, `databricks bundle validate -t <target>`, `databricks bundle deploy -t <target>` și, dacă e cazul, `databricks bundle run`. Folosește un service principal în target-ul de producție cu `mode: production`."
+ },
+ "Un fichero YAML en `resources/` solo cuenta si lo cubre `include`; si no, el recurso no se despliega.": {
+  "en": "A YAML file in `resources/` only counts if `include` covers it; otherwise the resource is not deployed.",
+  "ro": "Un fișier YAML din `resources/` contează doar dacă este acoperit de `include`; altfel, resursa nu este desfășurată."
+ },
+ "Los resources en Python conviven con los de YAML; los mutators pueden cambiar ambos.": {
+  "en": "Python resources coexist with YAML ones; mutators can change both.",
+  "ro": "Resursele Python coexistă cu cele YAML; mutators le pot modifica pe ambele."
+ },
+ "`tests/` se ejecuta en CI, no en el workspace: usa `sync.exclude` si no quieres subirlo.": {
+  "en": "`tests/` runs in CI, not in the workspace: use `sync.exclude` if you do not want to upload it.",
+  "ro": "`tests/` rulează în CI, nu în workspace: folosește `sync.exclude` dacă nu vrei să îl încarci."
+ },
+ "Proyecto de bundle escalable": {
+  "en": "Scalable bundle project",
+  "ro": "Proiect bundle scalabil"
+ },
+ "`include: - resources/*.yml` conecta resources/ con el bundle.": {
+  "en": "`include: - resources/*.yml` connects resources/ to the bundle.",
+  "ro": "`include: - resources/*.yml` conectează resources/ la bundle."
+ },
+ "mi_proyecto/": {
+  "en": "my_project/",
+  "ro": "proiectul_meu/"
+ },
+ "bundle, include, variables, targets": {
+  "en": "bundle, include, variables, targets",
+  "ro": "bundle, include, variables, targets"
+ },
+ "pyproject.toml": {
+  "en": "pyproject.toml",
+  "ro": "pyproject.toml"
+ },
+ "metadatos del paquete y dependencias": {
+  "en": "package metadata and dependencies",
+  "ro": "metadatele pachetului și dependențele"
+ },
+ "src/mi_paquete/": {
+  "en": "src/my_package/",
+  "ro": "src/pachetul_meu/"
+ },
+ "código Python modular": {
+  "en": "modular Python code",
+  "ro": "cod Python modular"
+ },
+ "resources/": {
+  "en": "resources/",
+  "ro": "resources/"
+ },
+ "un YAML (o .py) por job o pipeline": {
+  "en": "one YAML (or .py) per job or pipeline",
+  "ro": "un YAML (sau .py) per job sau pipeline"
+ },
+ "pytest en CI": {
+  "en": "pytest in CI",
+  "ro": "pytest în CI"
+ },
+ "Creaste `resources/etl_job.yml` con un job nuevo, pero `bundle deploy` no lo despliega. El `databricks.yml` raíz solo tiene `bundle`, `targets` y `variables`. ¿Cuál es la causa más probable?": {
+  "en": "You created `resources/etl_job.yml` with a new job, but `bundle deploy` does not deploy it. The root `databricks.yml` only has `bundle`, `targets` and `variables`. What is the most likely cause?",
+  "ro": "Ai creat `resources/etl_job.yml` cu un job nou, dar `bundle deploy` nu îl desfășoară. `databricks.yml` din rădăcină conține doar `bundle`, `targets` și `variables`. Care este cauza cea mai probabilă?"
+ },
+ "Falta un `include` que cubra `resources/*.yml`": {
+  "en": "An `include` covering `resources/*.yml` is missing",
+  "ro": "Lipsește un `include` care să acopere `resources/*.yml`"
+ },
+ "Correcta. Los YAML adicionales se cargan solo si `include` los referencia.": {
+  "en": "Correct. Additional YAML files are loaded only if `include` references them.",
+  "ro": "Corect. Fișierele YAML suplimentare se încarcă doar dacă `include` le referențiază."
+ },
+ "Los jobs solo se definen en el `databricks.yml` raíz": {
+  "en": "Jobs can only be defined in the root `databricks.yml`",
+  "ro": "Jobs se definesc doar în `databricks.yml` din rădăcină"
+ },
+ "Se pueden repartir en ficheros adicionales con `include`.": {
+  "en": "They can be split across additional files with `include`.",
+  "ro": "Pot fi împărțite în fișiere suplimentare cu `include`."
+ },
+ "Hay que ejecutar `bundle init` otra vez": {
+  "en": "You have to run `bundle init` again",
+  "ro": "Trebuie rulat din nou `bundle init`"
+ },
+ "`init` crea la plantilla; no registra ficheros.": {
+  "en": "`init` creates the template; it does not register files.",
+  "ro": "`init` creează șablonul; nu înregistrează fișiere."
+ },
+ "Falta `mode: production`": {
+  "en": "`mode: production` is missing",
+  "ro": "Lipsește `mode: production`"
+ },
+ "El modo no afecta a qué ficheros se cargan.": {
+  "en": "The mode does not affect which files are loaded.",
+  "ro": "Modul nu influențează ce fișiere sunt încărcate."
+ },
+ "Quieres que el equipo reutilice la lógica ETL en varios jobs y la pruebe en CI con pytest. ¿Cómo estructuras el bundle?": {
+  "en": "You want the team to reuse the ETL logic across several jobs and test it in CI with pytest. How do you structure the bundle?",
+  "ro": "Vrei ca echipa să reutilizeze logica ETL în mai multe jobs și să o testeze în CI cu pytest. Cum structurezi bundle-ul?"
+ },
+ "Paquete en `src/` con `pyproject.toml`, wheel en `artifacts` (`uv build --wheel`), tareas `python_wheel_task` y `tests/` con pytest": {
+  "en": "Package in `src/` with `pyproject.toml`, wheel in `artifacts` (`uv build --wheel`), `python_wheel_task` tasks and `tests/` with pytest",
+  "ro": "Pachet în `src/` cu `pyproject.toml`, wheel în `artifacts` (`uv build --wheel`), task-uri `python_wheel_task` și `tests/` cu pytest"
+ },
+ "Correcta. El mismo paquete se prueba en CI y se despliega.": {
+  "en": "Correct. The same package is tested in CI and deployed.",
+  "ro": "Corect. Același pachet este testat în CI și desfășurat."
+ },
+ "Copiar el código en cada notebook de `resources/`": {
+  "en": "Copy the code into every notebook in `resources/`",
+  "ro": "Copierea codului în fiecare notebook din `resources/`"
+ },
+ "Duplica lógica y no se puede testear como paquete.": {
+  "en": "It duplicates logic and cannot be tested as a package.",
+  "ro": "Duplică logica și nu poate fi testat ca pachet."
+ },
+ "Un único notebook enorme con todas las funciones": {
+  "en": "A single huge notebook with all the functions",
+  "ro": "Un singur notebook uriaș cu toate funcțiile"
+ },
+ "No es modular ni testeable.": {
+  "en": "It is neither modular nor testable.",
+  "ro": "Nu este nici modular, nici testabil."
+ },
+ "Subir el código como librería de clúster": {
+  "en": "Upload the code as a cluster library",
+  "ro": "Încărcarea codului ca bibliotecă de cluster"
+ },
+ "En serverless no hay librerías de clúster.": {
+  "en": "Serverless has no cluster libraries.",
+  "ro": "Serverless nu are biblioteci de cluster."
+ },
+ "Necesitas generar un job por cada país de una lista, sin repetir YAML. ¿Qué ofrece el soporte Python de bundles?": {
+  "en": "You need to generate one job for each country in a list, without repeating YAML. What does bundle Python support offer?",
+  "ro": "Trebuie să generezi câte un job pentru fiecare țară dintr-o listă, fără a repeta YAML. Ce oferă suportul Python pentru bundles?"
+ },
+ "`load_resources` con `resources.add_resource(...)` en un bucle, declarado en la sección `python`": {
+  "en": "`load_resources` with `resources.add_resource(...)` in a loop, declared in the `python` section",
+  "ro": "`load_resources` cu `resources.add_resource(...)` într-o buclă, declarat în secțiunea `python`"
+ },
+ "Correcta. Los recursos Python conviven con los YAML.": {
+  "en": "Correct. Python resources coexist with YAML ones.",
+  "ro": "Corect. Resursele Python coexistă cu cele YAML."
+ },
+ "Una variable de tipo lista en `targets`": {
+  "en": "A list-type variable in `targets`",
+  "ro": "O variabilă de tip listă în `targets`"
+ },
+ "Las variables no generan recursos.": {
+  "en": "Variables do not generate resources.",
+  "ro": "Variabilele nu generează resurse."
+ },
+ "Repetir el `include` por país": {
+  "en": "Repeating `include` per country",
+  "ro": "Repetarea `include` pentru fiecare țară"
+ },
+ "`include` carga ficheros, no genera recursos.": {
+  "en": "`include` loads files, it does not generate resources.",
+  "ro": "`include` încarcă fișiere, nu generează resurse."
+ },
+ "Un mutator que borre jobs": {
+  "en": "A mutator that deletes jobs",
+  "ro": "Un mutator care șterge jobs"
+ },
+ "Los mutators modifican recursos existentes.": {
+  "en": "Mutators modify existing resources.",
+  "ro": "Mutators modifică resursele existente."
+ },
+ "Formatos que acepta el entorno serverless de notebook: cualquier línea válida de `requirements.txt` (PyPI con versión), wheels y proyectos Python (carpeta con `pyproject.toml` o `setup.py`) en `/Workspace/...` o en volúmenes `/Volumes/<catalog>/<schema>/<volume>/...`. Un archivo fuente comprimido (sdist `.tar.gz`) no figura explícitamente en la documentación de serverless: la vía documentada es el wheel o el directorio de proyecto; verifica un sdist antes de depender de él.": {
+  "en": "Formats accepted by the serverless notebook environment: any valid `requirements.txt` line (PyPI with version), wheels and Python projects (folder with `pyproject.toml` or `setup.py`) in `/Workspace/...` or in volumes `/Volumes/<catalog>/<schema>/<volume>/...`. A compressed source archive (sdist `.tar.gz`) is not explicitly listed in the serverless documentation: the documented route is the wheel or the project directory; verify an sdist before relying on it.",
+  "ro": "Formate acceptate de mediul serverless pentru notebook: orice linie validă din `requirements.txt` (PyPI cu versiune), wheels și proiecte Python (folder cu `pyproject.toml` sau `setup.py`) în `/Workspace/...` sau în volume `/Volumes/<catalog>/<schema>/<volume>/...`. O arhivă sursă comprimată (sdist `.tar.gz`) nu apare explicit în documentația serverless: calea documentată este wheel-ul sau directorul proiectului; verifică un sdist înainte de a depinde de el."
+ },
+ "Pipelines: las dependencias van en `Settings` > `Pipeline environment` > `Edit environment` > `Add dependency` (por ejemplo `simplejson==3.19.*`) o una ruta a un wheel en un volumen, por ejemplo `/Volumes/mi_catalogo/mi_schema/mi_volumen/paquete-1.0-py3-none-any.whl`. Esto sirve a TODOS los ficheros fuente del pipeline y permite reutilizar librerías en caché entre ejecuciones.": {
+  "en": "Pipelines: dependencies go in `Settings` > `Pipeline environment` > `Edit environment` > `Add dependency` (for example `simplejson==3.19.*`) or a path to a wheel in a volume, for example `/Volumes/mi_catalogo/mi_schema/mi_volumen/paquete-1.0-py3-none-any.whl`. This serves ALL source files of the pipeline and lets you reuse cached libraries across runs.",
+  "ro": "Pipelines: dependențele se declară în `Settings` > `Pipeline environment` > `Edit environment` > `Add dependency` (de exemplu `simplejson==3.19.*`) sau printr-o cale către un wheel dintr-un volum, de exemplu `/Volumes/mi_catalogo/mi_schema/mi_volumen/paquete-1.0-py3-none-any.whl`. Aceasta servește TOATE fișierele sursă ale pipeline-ului și permite reutilizarea bibliotecilor din cache între rulări."
+ },
+ "Pipelines no soportan `dbutils.library.restartPython()`; no se instalan librerías JVM (comportamiento impredecible); en pipelines serverless no hay init scripts. El entorno del pipeline puede fijar una versión (Beta) para que Python y las librerías preinstaladas no cambien con las actualizaciones del runtime.": {
+  "en": "Pipelines do not support `dbutils.library.restartPython()`; JVM libraries are not installed (unpredictable behavior); serverless pipelines have no init scripts. The pipeline environment can pin a version (Beta) so that Python and the preinstalled libraries do not change with runtime updates.",
+  "ro": "Pipelines nu suportă `dbutils.library.restartPython()`; bibliotecile JVM nu se instalează (comportament imprevizibil); în pipelines serverless nu există init scripts. Mediul pipeline-ului poate fixa o versiune (Beta) astfel încât Python și bibliotecile preinstalate să nu se schimbe odată cu actualizările runtime-ului."
+ },
+ "Bundles: en `libraries` de una tarea clásica caben `whl`, `jar`, `pypi` (`package`, y `repo` opcional), `maven` y `requirements`. Para un pipeline con `pyproject.toml`, añade `environment.dependencies` con `--editable ${workspace.file_path}`. Para construir el wheel con uv: `artifacts` con `type: whl` y `build: uv build --wheel`.": {
+  "en": "Bundles: the `libraries` of a classic task accept `whl`, `jar`, `pypi` (`package`, and optional `repo`), `maven` and `requirements`. For a pipeline with `pyproject.toml`, add `environment.dependencies` with `--editable ${workspace.file_path}`. To build the wheel with uv: `artifacts` with `type: whl` and `build: uv build --wheel`.",
+  "ro": "Bundles: în `libraries` ale unui task clasic încap `whl`, `jar`, `pypi` (`package` și `repo` opțional), `maven` și `requirements`. Pentru un pipeline cu `pyproject.toml`, adaugă `environment.dependencies` cu `--editable ${workspace.file_path}`. Pentru a construi wheel-ul cu uv: `artifacts` cu `type: whl` și `build: uv build --wheel`."
+ },
+ "Síntoma: `ModuleNotFoundError` en una tarea serverless con `libraries:` → la dependencia no se declaró en un `environment` con `environment_key`. Arreglo: moverla a `environments[].spec.dependencies`.": {
+  "en": "Symptom: `ModuleNotFoundError` in a serverless task with `libraries:` → the dependency was not declared in an `environment` with `environment_key`. Fix: move it to `environments[].spec.dependencies`.",
+  "ro": "Simptom: `ModuleNotFoundError` într-un task serverless cu `libraries:` → dependența nu a fost declarată într-un `environment` cu `environment_key`. Remediere: mut-o în `environments[].spec.dependencies`."
+ },
+ "Síntoma: error de sesión al aplicar el entorno tras añadir una librería → instalaste PySpark (o algo que lo arrastra). Quítala y haz `Reset to defaults` (flecha junto a Apply). No instales PySpark en serverless.": {
+  "en": "Symptom: session error when applying the environment after adding a library → you installed PySpark (or something that pulls it in). Remove it and run `Reset to defaults` (arrow next to Apply). Do not install PySpark on serverless.",
+  "ro": "Simptom: eroare de sesiune la aplicarea mediului după adăugarea unei biblioteci → ai instalat PySpark (sau ceva care îl aduce). Elimină-l și rulează `Reset to defaults` (săgeata de lângă Apply). Nu instala PySpark pe serverless."
+ },
+ "Síntoma: el wheel nativo funciona en una ejecución y falla en otra → cambió la arquitectura (`aarch64` o `x86_64`). Usa wheels puros (`py3-none-any`) o ambas variantes con marcador `platform_machine`.": {
+  "en": "Symptom: the native wheel works in one run and fails in another → the architecture changed (`aarch64` or `x86_64`). Use pure wheels (`py3-none-any`) or both variants with a `platform_machine` marker.",
+  "ro": "Simptom: wheel-ul nativ funcționează într-o rulare și eșuează în alta → s-a schimbat arhitectura (`aarch64` sau `x86_64`). Folosește wheels pure (`py3-none-any`) sau ambele variante cu marker `platform_machine`."
+ },
+ "Síntoma: no se descarga un paquete de un repositorio privado → las dependencias se resuelven ANTES de ejecutar código y serverless ignora los ajustes de proxy del runtime. Usa `index-url` o `extra-index-url` en el spec, o pide al admin un repositorio de paquetes por defecto.": {
+  "en": "Symptom: a package from a private repository does not download → dependencies are resolved BEFORE any code runs and serverless ignores the runtime proxy settings. Use `index-url` or `extra-index-url` in the spec, or ask the admin for a default package repository.",
+  "ro": "Simptom: un pachet dintr-un repository privat nu se descarcă → dependențele se rezolvă ÎNAINTE de execuția codului, iar serverless ignoră setările de proxy ale runtime-ului. Folosește `index-url` sau `extra-index-url` în spec sau cere adminului un repository de pachete implicit."
+ },
+ "Síntoma: cambias el código de tu paquete propio y el job sigue con el anterior → el entorno está en caché. Sube la versión del paquete; para reinstalar todo usa `Reset to defaults` (empezar una sesión nueva no limpia la caché).": {
+  "en": "Symptom: you change the code of your own package and the job keeps running the old one → the environment is cached. Bump the package version; to reinstall everything use `Reset to defaults` (starting a new session does not clear the cache).",
+  "ro": "Simptom: modifici codul propriului pachet, iar job-ul continuă cu varianta veche → mediul este în cache. Crește versiunea pachetului; pentru a reinstala totul folosește `Reset to defaults` (pornirea unei sesiuni noi nu golește cache-ul)."
+ },
+ "Conflictos de versiones: fija versiones exactas, revisa el log en `pip logs` (panel Environment, abajo) y la pestaña `Installed`. Un entorno a nivel de job anula el de los notebooks que llame `dbutils.notebook.run()`. Un error de dependencias con la API no falla al crear el job, falla en tiempo de ejecución.": {
+  "en": "Version conflicts: pin exact versions, check the log in `pip logs` (Environment panel, bottom) and the `Installed` tab. A job-level environment overrides that of notebooks called by `dbutils.notebook.run()`. A dependency error with the API does not fail when creating the job, it fails at run time.",
+  "ro": "Conflicte de versiuni: fixează versiuni exacte, verifică log-ul din `pip logs` (panoul Environment, jos) și fila `Installed`. Un mediu la nivel de job îl suprascrie pe cel al notebook-urilor apelate cu `dbutils.notebook.run()`. O eroare de dependențe în API nu eșuează la crearea job-ului, ci la runtime."
+ },
+ "Compatibilidad: el entorno debe coincidir con el tipo de cómputo (CPU o GPU); un acelerador a nivel de job exige un entorno base a nivel de job.": {
+  "en": "Compatibility: the environment must match the compute type (CPU or GPU); a job-level accelerator requires a job-level base environment.",
+  "ro": "Compatibilitate: mediul trebuie să corespundă tipului de compute (CPU sau GPU); un accelerator la nivel de job cere un mediu de bază la nivel de job."
+ },
+ "En pipelines las dependencias se declaran en el `Pipeline environment`, no con `dbutils.library.restartPython()` ni con init scripts (serverless).": {
+  "en": "In pipelines, dependencies are declared in the `Pipeline environment`, not with `dbutils.library.restartPython()` or init scripts (serverless).",
+  "ro": "În pipelines, dependențele se declară în `Pipeline environment`, nu cu `dbutils.library.restartPython()` și nici cu init scripts (serverless)."
+ },
+ "Instalar PySpark en serverless rompe la sesión: es un error clásico de conflicto de dependencias.": {
+  "en": "Installing PySpark on serverless breaks the session: it is a classic dependency conflict error.",
+  "ro": "Instalarea PySpark pe serverless strică sesiunea: este o eroare clasică de conflict de dependențe."
+ },
+ "Un `wheel` con código nativo de una sola arquitectura puede fallar de forma intermitente en serverless.": {
+  "en": "A `wheel` with native code for a single architecture can fail intermittently on serverless.",
+  "ro": "Un `wheel` cu cod nativ pentru o singură arhitectură poate eșua intermitent pe serverless."
+ },
+ "Las dependencias se resuelven antes de ejecutar tu código: no puedes arreglar un `index-url` desde una celda.": {
+  "en": "Dependencies are resolved before your code runs: you cannot fix an `index-url` from a cell.",
+  "ro": "Dependențele se rezolvă înainte de execuția codului: nu poți remedia un `index-url` dintr-o celulă."
+ },
+ "Síntoma y arreglo": {
+  "en": "Symptom and fix",
+  "ro": "Simptom și remediere"
+ },
+ "Arreglo": {
+  "en": "Fix",
+  "ro": "Remediere"
+ },
+ "`ModuleNotFoundError` en serverless": {
+  "en": "`ModuleNotFoundError` on serverless",
+  "ro": "`ModuleNotFoundError` pe serverless"
+ },
+ "Declarado en `libraries`": {
+  "en": "Declared in `libraries`",
+  "ro": "Declarat în `libraries`"
+ },
+ "`environments` + `environment_key`": {
+  "en": "`environments` + `environment_key`",
+  "ro": "`environments` + `environment_key`"
+ },
+ "Sesión no arranca tras añadir paquete": {
+  "en": "Session does not start after adding a package",
+  "ro": "Sesiunea nu pornește după adăugarea unui pachet"
+ },
+ "PySpark instalado": {
+  "en": "PySpark installed",
+  "ro": "PySpark instalat"
+ },
+ "Quitarlo y Reset to defaults": {
+  "en": "Remove it and Reset to defaults",
+  "ro": "Eliminare și Reset to defaults"
+ },
+ "Falla a ratos con wheel nativo": {
+  "en": "Fails intermittently with a native wheel",
+  "ro": "Eșuează uneori cu wheel nativ"
+ },
+ "Arquitectura distinta": {
+  "en": "Different architecture",
+  "ro": "Arhitectură diferită"
+ },
+ "Wheel puro o ambas variantes": {
+  "en": "Pure wheel or both variants",
+  "ro": "Wheel pur sau ambele variante"
+ },
+ "No descarga de repo privado": {
+  "en": "Does not download from a private repo",
+  "ro": "Nu se descarcă din repo privat"
+ },
+ "Proxy ignorado": {
+  "en": "Proxy ignored",
+  "ro": "Proxy ignorat"
+ },
+ "`index-url` o repo por defecto": {
+  "en": "`index-url` or default repo",
+  "ro": "`index-url` sau repo implicit"
+ },
+ "Código antiguo tras cambiar el paquete": {
+  "en": "Old code after changing the package",
+  "ro": "Cod vechi după schimbarea pachetului"
+ },
+ "Entorno en caché": {
+  "en": "Cached environment",
+  "ro": "Mediu în cache"
+ },
+ "Subir versión o Reset": {
+  "en": "Bump version or Reset",
+  "ro": "Crești versiunea sau Reset"
+ },
+ "Tu pipeline serverless de Lakeflow necesita un wheel interno guardado en un volumen. ¿Dónde y cómo lo declaras?": {
+  "en": "Your serverless Lakeflow pipeline needs an internal wheel stored in a volume. Where and how do you declare it?",
+  "ro": "Pipeline-ul tău serverless Lakeflow are nevoie de un wheel intern stocat într-un volum. Unde și cum îl declari?"
+ },
+ "En Settings > Pipeline environment > Edit environment > Add dependency con la ruta `/Volumes/...whl`": {
+  "en": "In Settings > Pipeline environment > Edit environment > Add dependency with the path `/Volumes/...whl`",
+  "ro": "În Settings > Pipeline environment > Edit environment > Add dependency cu calea `/Volumes/...whl`"
+ },
+ "Correcta. Aplica a todos los ficheros del pipeline y se cachea entre ejecuciones.": {
+  "en": "Correct. It applies to all pipeline files and is cached across runs.",
+  "ro": "Corect. Se aplică tuturor fișierelor pipeline-ului și este pus în cache între rulări."
+ },
+ "Con `%pip install` y `dbutils.library.restartPython()` al inicio del notebook": {
+  "en": "With `%pip install` and `dbutils.library.restartPython()` at the top of the notebook",
+  "ro": "Cu `%pip install` și `dbutils.library.restartPython()` la începutul notebook-ului"
+ },
+ "Los pipelines no soportan `restartPython()`; se declara en el environment.": {
+  "en": "Pipelines do not support `restartPython()`; it is declared in the environment.",
+  "ro": "Pipelines nu suportă `restartPython()`; se declară în environment."
+ },
+ "Con un init script en el pipeline": {
+  "en": "With an init script in the pipeline",
+  "ro": "Cu un init script în pipeline"
+ },
+ "En la compute policy del pipeline": {
+  "en": "In the pipeline compute policy",
+  "ro": "În compute policy a pipeline-ului"
+ },
+ "No es la vía para dependencias.": {
+  "en": "It is not the route for dependencies.",
+  "ro": "Nu este calea pentru dependențe."
+ },
+ "Añadiste `pyspark==3.5.0` a tu entorno serverless y el notebook ya no arranca la sesión. ¿Qué haces?": {
+  "en": "You added `pyspark==3.5.0` to your serverless environment and the notebook no longer starts the session. What do you do?",
+  "ro": "Ai adăugat `pyspark==3.5.0` în mediul tău serverless, iar notebook-ul nu mai pornește sesiunea. Ce faci?"
+ },
+ "Quitar la dependencia y hacer Reset to defaults del entorno": {
+  "en": "Remove the dependency and Reset to defaults the environment",
+  "ro": "Elimini dependența și faci Reset to defaults al mediului"
+ },
+ "Correcta. No debe instalarse PySpark ni librerías que lo arrastren.": {
+  "en": "Correct. PySpark, or libraries that pull it in, must not be installed.",
+  "ro": "Corect. Nu trebuie instalat PySpark și nici biblioteci care îl aduc."
+ },
+ "Fijar `pyspark==3.5.1`": {
+  "en": "Pin `pyspark==3.5.1`",
+  "ro": "Fixarea `pyspark==3.5.1`"
+ },
+ "El problema no es la versión: es instalarlo.": {
+  "en": "The problem is not the version: it is installing it.",
+  "ro": "Problema nu este versiunea: este instalarea lui."
+ },
+ "Reiniciar el clúster": {
+  "en": "Restart the cluster",
+  "ro": "Repornirea cluster-ului"
+ },
+ "Serverless no tiene clúster del usuario que reiniciar.": {
+  "en": "Serverless has no user cluster to restart.",
+  "ro": "Serverless nu are un cluster al utilizatorului care să fie repornit."
+ },
+ "Cambiar a x86": {
+  "en": "Switch to x86",
+  "ro": "Trecerea la x86"
+ },
+ "La arquitectura no es la causa.": {
+  "en": "The architecture is not the cause.",
+  "ro": "Arhitectura nu este cauza."
+ },
+ "Un job de bundle usa un paquete propio y tras desplegar una corrección sigue ejecutándose el comportamiento antiguo. Compilaste el wheel con la misma versión. ¿Por qué?": {
+  "en": "A bundle job uses its own package and after deploying a fix the old behavior still runs. You built the wheel with the same version. Why?",
+  "ro": "Un job de bundle folosește un pachet propriu, iar după desfășurarea unei corecții rulează în continuare comportamentul vechi. Ai construit wheel-ul cu aceeași versiune. De ce?"
+ },
+ "El entorno está en caché y la versión no cambió: sube la versión del paquete (o Reset to defaults)": {
+  "en": "The environment is cached and the version did not change: bump the package version (or Reset to defaults)",
+  "ro": "Mediul este în cache și versiunea nu s-a schimbat: crește versiunea pachetului (sau Reset to defaults)"
+ },
+ "Correcta. Si cambias la implementación de un paquete propio, cambia su versión.": {
+  "en": "Correct. If you change the implementation of your own package, change its version.",
+  "ro": "Corect. Dacă modifici implementarea unui pachet propriu, schimbă-i versiunea."
+ },
+ "Los wheels de bundles no se pueden actualizar": {
+  "en": "Bundle wheels cannot be updated",
+  "ro": "Wheels din bundles nu pot fi actualizate"
+ },
+ "Se pueden; el problema es la caché.": {
+  "en": "They can; the problem is the cache.",
+  "ro": "Pot; problema este cache-ul."
+ },
+ "`bundle deploy` no sube artefactos": {
+  "en": "`bundle deploy` does not upload artifacts",
+  "ro": "`bundle deploy` nu încarcă artefacte"
+ },
+ "Sí los sube.": {
+  "en": "It does upload them.",
+  "ro": "Le încarcă."
+ },
+ "Falta `bundle run --refresh`": {
+  "en": "`bundle run --refresh` is missing",
+  "ro": "Lipsește `bundle run --refresh`"
+ },
+ "Esa opción no existe en este contexto.": {
+  "en": "That option does not exist in this context.",
+  "ro": "Opțiunea aceea nu există în acest context."
+ },
+ "Tu job serverless no consigue descargar un paquete de un repositorio PyPI privado, aunque funciona en tu portátil con un proxy. ¿Qué haces?": {
+  "en": "Your serverless job cannot download a package from a private PyPI repository, although it works on your laptop with a proxy. What do you do?",
+  "ro": "Job-ul tău serverless nu reușește să descarce un pachet dintr-un repository PyPI privat, deși funcționează pe laptopul tău cu un proxy. Ce faci?"
+ },
+ "Declarar `index-url` o `extra-index-url` en las dependencias, o pedir al admin un repositorio por defecto": {
+  "en": "Declare `index-url` or `extra-index-url` in the dependencies, or ask the admin for a default repository",
+  "ro": "Declari `index-url` sau `extra-index-url` în dependențe sau ceri adminului un repository implicit"
+ },
+ "Correcta. Se resuelve antes de ejecutar código y serverless ignora los ajustes de proxy.": {
+  "en": "Correct. Resolution happens before any code runs and serverless ignores proxy settings.",
+  "ro": "Corect. Se rezolvă înainte de execuția codului, iar serverless ignoră setările de proxy."
+ },
+ "Configurar el proxy con `os.environ` en la primera celda": {
+  "en": "Configure the proxy with `os.environ` in the first cell",
+  "ro": "Configurarea proxy-ului cu `os.environ` în prima celulă"
+ },
+ "El código no puede cambiar cómo se resuelven las dependencias.": {
+  "en": "Code cannot change how dependencies are resolved.",
+  "ro": "Codul nu poate schimba modul în care se rezolvă dependențele."
+ },
+ "Usar un init script que configure pip": {
+  "en": "Use an init script that configures pip",
+  "ro": "Folosirea unui init script care configurează pip"
+ },
+ "Cambiar a `libraries` con `pypi`": {
+  "en": "Switch to `libraries` with `pypi`",
+  "ro": "Trecerea la `libraries` cu `pypi`"
+ },
+ "`libraries` no es para serverless.": {
+  "en": "`libraries` is not for serverless.",
+  "ro": "`libraries` nu este pentru serverless."
+ },
+ "Añade en Dependencies `pyspark` y pulsa Apply. Observa el error de sesión y mira `pip logs`; luego quítala y haz Reset to defaults. (Es una prueba de conflicto controlado.)": {
+  "en": "Add `pyspark` under Dependencies and click Apply. Observe the session error and check `pip logs`; then remove it and Reset to defaults. (This is a controlled conflict test.)",
+  "ro": "Adaugă `pyspark` la Dependencies și apasă Apply. Observă eroarea de sesiune și verifică `pip logs`; apoi elimină-l și fă Reset to defaults. (Este un test de conflict controlat.)"
+ },
+ "Structured Streaming vs. Spark Declarative Pipelines": {
+  "en": "Structured Streaming vs. Spark Declarative Pipelines",
+  "ro": "Structured Streaming vs. Spark Declarative Pipelines"
+ },
+ "Structured Streaming es el motor de Spark: tú escribes `readStream` / `writeStream`, eliges el `checkpointLocation`, el trigger, la lógica de estado y cómo se orquesta y reintenta. Control total, responsabilidad total.": {
+  "en": "Structured Streaming is the Spark engine: you write `readStream` / `writeStream`, choose the `checkpointLocation`, the trigger, the state logic, and how it is orchestrated and retried. Total control, total responsibility.",
+  "ro": "Structured Streaming este motorul Spark: tu scrii `readStream` / `writeStream`, alegi `checkpointLocation`, trigger-ul, logica de stare și modul în care este orchestrat și reîncercat. Control total, responsabilitate totală."
+ },
+ "Lakeflow Spark Declarative Pipelines (SDP) es un framework DECLARATIVO en SQL y Python: defines datasets (streaming tables, materialized views, views) y flujos (flows); la plataforma resuelve el orden de ejecución, el paralelismo, los checkpoints, los reintentos y la infraestructura.": {
+  "en": "Lakeflow Spark Declarative Pipelines (SDP) is a DECLARATIVE framework in SQL and Python: you define datasets (streaming tables, materialized views, views) and flows; the platform handles execution order, parallelism, checkpoints, retries and infrastructure.",
+  "ro": "Lakeflow Spark Declarative Pipelines (SDP) este un framework DECLARATIV în SQL și Python: definești dataset-uri (streaming tables, materialized views, views) și fluxuri (flows); platforma rezolvă ordinea de execuție, paralelismul, checkpoint-urile, reîncercările și infrastructura."
+ },
+ "Orquestación: un pipeline ejecuta los flujos en orden de dependencia con el máximo paralelismo. Con Structured Streaming puro, encadenar varias etapas lo orquestas tú (normalmente con tareas de Lakeflow Jobs).": {
+  "en": "Orchestration: a pipeline runs flows in dependency order with maximum parallelism. With plain Structured Streaming, chaining several stages is up to you (usually with Lakeflow Jobs tasks).",
+  "ro": "Orchestrare: un pipeline rulează fluxurile în ordinea dependențelor, cu paralelism maxim. Cu Structured Streaming simplu, înlănțuirea mai multor etape o orchestrezi tu (de obicei cu task-uri Lakeflow Jobs)."
+ },
+ "Reintentos: el pipeline reintenta fallos transitorios a nivel de tarea Spark, de flujo y de pipeline. En Structured Streaming debes configurar el reinicio automático (Lakeflow Jobs: reintentos, o job continuo, que arranca una nueva ejecución tras un fallo con backoff exponencial).": {
+  "en": "Retries: the pipeline retries transient failures at the Spark task, flow and pipeline level. In Structured Streaming you must configure automatic restart (Lakeflow Jobs: retries, or a continuous job, which starts a new run after a failure with exponential backoff).",
+  "ro": "Reîncercări (retries): pipeline-ul reîncearcă erorile tranzitorii la nivel de task Spark, de flux și de pipeline. În Structured Streaming trebuie să configurezi repornirea automată (Lakeflow Jobs: retries sau job continuu, care pornește o nouă rulare după un eșec, cu exponential backoff)."
+ },
+ "Calidad de datos: las expectations de SDP (`EXPECT`) validan registros y pueden avisar (warn), descartar (drop) o fallar el update. En Structured Streaming lo programas a mano (filtros, cuarentena, asserts).": {
+  "en": "Data quality: SDP expectations (`EXPECT`) validate records and can warn, drop, or fail the update. In Structured Streaming you code it by hand (filters, quarantine, asserts).",
+  "ro": "Calitatea datelor: expectations din SDP (`EXPECT`) validează înregistrările și pot avertiza (warn), elimina (drop) sau face update-ul să eșueze. În Structured Streaming o programezi manual (filtre, carantină, asserts)."
+ },
+ "CDC: `AUTO CDC` (antes APPLY CHANGES) gestiona eventos fuera de orden y SCD tipo 1 y 2 sin código manual de watermark. Con Structured Streaming lo haces con `foreachBatch` + `MERGE`.": {
+  "en": "CDC: `AUTO CDC` (formerly APPLY CHANGES) handles out-of-order events and SCD type 1 and 2 without manual watermark code. With Structured Streaming you do it with `foreachBatch` + `MERGE`.",
+  "ro": "CDC: `AUTO CDC` (înainte APPLY CHANGES) gestionează evenimentele în afara ordinii și SCD tip 1 și 2, fără cod manual de watermark. Cu Structured Streaming o faci cu `foreachBatch` + `MERGE`."
+ },
+ "Streaming table: procesa cada registro una sola vez (fuente append-only); ideal para ingesta. Materialized view: se recalcula para reflejar el estado actual de la fuente (incremental cuando es posible; el refresco incremental requiere serverless); ideal para agregaciones y joins. View: se evalúa a demanda y no se persiste.": {
+  "en": "Streaming table: processes each record only once (append-only source); ideal for ingestion. Materialized view: recomputed to reflect the current state of the source (incrementally when possible; incremental refresh requires serverless); ideal for aggregations and joins. View: evaluated on demand and not persisted.",
+  "ro": "Streaming table: procesează fiecare înregistrare o singură dată (sursă append-only); ideal pentru ingestie. Materialized view: se recalculează pentru a reflecta starea curentă a sursei (incremental când este posibil; refresh-ul incremental necesită serverless); ideal pentru agregări și joins. View: se evaluează la cerere și nu este persistat."
+ },
+ "Modos de ejecución del pipeline: triggered (refresca los datos disponibles y se detiene) o continuous (mantiene las tablas frescas conforme llegan datos). El tipo de update por defecto es Refresh; Full refresh borra datos y checkpoints de las streaming tables y reprocesa todo; `pipelines.reset.allowed = false` lo bloquea en una tabla.": {
+  "en": "Pipeline execution modes: triggered (refreshes the available data and stops) or continuous (keeps tables fresh as data arrives). The default update type is Refresh; Full refresh deletes data and checkpoints of the streaming tables and reprocesses everything; `pipelines.reset.allowed = false` blocks it on a table.",
+  "ro": "Moduri de execuție ale pipeline-ului: triggered (reîmprospătează datele disponibile și se oprește) sau continuous (menține tabelele proaspete pe măsură ce sosesc date). Tipul de update implicit este Refresh; Full refresh șterge datele și checkpoint-urile streaming tables și reprocesează tot; `pipelines.reset.allowed = false` îl blochează pe un tabel."
+ },
+ "Cuándo elegir SDP: ETL por capas (bronze/silver/gold), muchas tablas dependientes, necesidad de expectations, CDC, poco código de operación y mantenimiento automático (predictive optimization en tablas gestionadas por el pipeline).": {
+  "en": "When to choose SDP: layered ETL (bronze/silver/gold), many dependent tables, need for expectations, CDC, little operational code and automatic maintenance (predictive optimization on tables managed by the pipeline).",
+  "ro": "Când alegi SDP: ETL pe straturi (bronze/silver/gold), multe tabele dependente, nevoie de expectations, CDC, puțin cod operațional și mentenanță automată (predictive optimization pe tabele gestionate de pipeline)."
+ },
+ "Cuándo elegir Structured Streaming: lógica de bajo nivel que no encaja en lo declarativo (por ejemplo `foreachBatch` arbitrario, escribir a sinks propios, estado personalizado como `transformWithState`, latencia operativa muy baja con trigger `processingTime` de 0) o un streaming suelto dentro de un job existente.": {
+  "en": "When to choose Structured Streaming: low-level logic that does not fit the declarative model (for example arbitrary `foreachBatch`, writing to custom sinks, custom state such as `transformWithState`, very low operational latency with a `processingTime` trigger of 0) or a standalone stream inside an existing job.",
+  "ro": "Când alegi Structured Streaming: logică de nivel scăzut care nu se potrivește în modelul declarativ (de exemplu `foreachBatch` arbitrar, scriere în sink-uri proprii, stare personalizată precum `transformWithState`, latență operațională foarte mică cu trigger `processingTime` de 0) sau un stream izolat într-un job existent."
+ },
+ "Restricciones de SDP a recordar: un dataset solo puede ser destino de UNA operación en todos los pipelines (excepción: streaming tables con varios append flows); la función `pivot()` no está soportada; un pipeline solo admite SQL y Python; hasta 1.000 datasets por pipeline.": {
+  "en": "SDP restrictions to remember: a dataset can be the target of only ONE operation across all pipelines (exception: streaming tables with several append flows); the `pivot()` function is not supported; a pipeline only accepts SQL and Python; up to 1,000 datasets per pipeline.",
+  "ro": "Restricții SDP de ținut minte: un dataset poate fi destinația unei SINGURE operații în toate pipelines (excepție: streaming tables cu mai multe append flows); funcția `pivot()` nu este suportată; un pipeline acceptă doar SQL și Python; până la 1.000 de dataset-uri per pipeline."
+ },
+ "En producción, un stream de Structured Streaming debe correr como Lakeflow Job o pipeline (no en all-purpose), con un checkpoint por consulta en almacenamiento cloud duradero, sin `awaitTermination()` dentro del job. En serverless solo se admiten los triggers `AvailableNow` y `Once` (se recomienda `AvailableNow`); para streaming continuo en serverless se usa un pipeline en modo continuous.": {
+  "en": "In production, a Structured Streaming stream must run as a Lakeflow Job or pipeline (not on all-purpose compute), with one checkpoint per query in durable cloud storage, and without `awaitTermination()` inside the job. On serverless only the `AvailableNow` and `Once` triggers are supported (`AvailableNow` is recommended); for continuous streaming on serverless, use a pipeline in continuous mode.",
+  "ro": "În producție, un stream Structured Streaming trebuie să ruleze ca Lakeflow Job sau pipeline (nu pe all-purpose), cu un checkpoint per interogare în stocare cloud durabilă, fără `awaitTermination()` în job. Pe serverless sunt acceptate doar trigger-ele `AvailableNow` și `Once` (se recomandă `AvailableNow`); pentru streaming continuu pe serverless se folosește un pipeline în modul continuous."
+ },
+ "SDP no sustituye a Structured Streaming: está construido sobre él. La pregunta suele ser quién gestiona checkpoints, reintentos y orden de ejecución.": {
+  "en": "SDP does not replace Structured Streaming: it is built on top of it. The question is usually who manages checkpoints, retries and execution order.",
+  "ro": "SDP nu înlocuiește Structured Streaming: este construit peste el. Întrebarea este de obicei cine gestionează checkpoint-urile, reîncercările și ordinea de execuție."
+ },
+ "Streaming table = fuente append-only y procesamiento una vez por registro; si la fuente se actualiza o borra filas, usa un materialized view o la opción adecuada, no una streaming table sin más.": {
+  "en": "Streaming table = append-only source and once-per-record processing; if the source updates or deletes rows, use a materialized view or the appropriate option, not a plain streaming table.",
+  "ro": "Streaming table = sursă append-only și procesare o singură dată per înregistrare; dacă sursa actualizează sau șterge rânduri, folosește un materialized view sau opțiunea potrivită, nu o streaming table simplă."
+ },
+ "Full refresh borra datos y checkpoints y reprocesa: si la fuente ya expiró (retención de Kafka, ficheros borrados), esos datos desaparecen del destino. Hay que bloquearlo con `pipelines.reset.allowed = false` en tablas críticas.": {
+  "en": "Full refresh deletes data and checkpoints and reprocesses: if the source has already expired (Kafka retention, deleted files), that data disappears from the target. Block it with `pipelines.reset.allowed = false` on critical tables.",
+  "ro": "Full refresh șterge datele și checkpoint-urile și reprocesează: dacă sursa a expirat deja (retenție Kafka, fișiere șterse), acele date dispar din destinație. Trebuie blocat cu `pipelines.reset.allowed = false` pe tabelele critice."
+ },
+ "En un job con streaming, `awaitTermination()` impide que Jobs rastree la consulta (métricas de backlog y notificaciones). Úsalo en notebooks interactivos.": {
+  "en": "In a streaming job, `awaitTermination()` prevents Jobs from tracking the query (backlog metrics and notifications). Use it in interactive notebooks.",
+  "ro": "Într-un job cu streaming, `awaitTermination()` împiedică Jobs să urmărească interogarea (metrici de backlog și notificări). Folosește-l în notebook-uri interactive."
+ },
+ "Serverless solo admite `Trigger.AvailableNow` y `Trigger.Once` en Structured Streaming; `processingTime` o `continuous` no son para serverless.": {
+  "en": "Serverless only supports `Trigger.AvailableNow` and `Trigger.Once` in Structured Streaming; `processingTime` or `continuous` are not for serverless.",
+  "ro": "Serverless acceptă doar `Trigger.AvailableNow` și `Trigger.Once` în Structured Streaming; `processingTime` sau `continuous` nu sunt pentru serverless."
+ },
+ "Un mismo dataset no puede ser escrito por dos pipelines distintos (salvo append flows a una streaming table).": {
+  "en": "The same dataset cannot be written by two different pipelines (except append flows to a streaming table).",
+  "ro": "Același dataset nu poate fi scris de două pipelines diferite (cu excepția append flows către o streaming table)."
+ },
+ "Conceptos de Lakeflow Spark Declarative Pipelines": {
+  "en": "Lakeflow Spark Declarative Pipelines concepts",
+  "ro": "Concepte Lakeflow Spark Declarative Pipelines"
+ },
+ "Limitaciones de pipelines": {
+  "en": "Pipeline limitations",
+  "ro": "Limitări ale pipelines"
+ },
+ "Updates de un pipeline": {
+  "en": "Pipeline updates",
+  "ro": "Update-urile unui pipeline"
+ },
+ "Structured Streaming en producción": {
+  "en": "Structured Streaming in production",
+  "ro": "Structured Streaming în producție"
+ },
+ "Quién se encarga de qué": {
+  "en": "Who is responsible for what",
+  "ro": "Cine se ocupă de ce"
+ },
+ "Las dos corren sobre el mismo motor de streaming; cambia cuánto operas tú.": {
+  "en": "Both run on the same streaming engine; what changes is how much you operate yourself.",
+  "ro": "Ambele rulează pe același motor de streaming; se schimbă cât de mult operezi tu."
+ },
+ "Structured Streaming": {
+  "en": "Structured Streaming",
+  "ro": "Structured Streaming"
+ },
+ "Tú: `checkpointLocation` por consulta": {
+  "en": "You: `checkpointLocation` per query",
+  "ro": "Tu: `checkpointLocation` per interogare"
+ },
+ "Tú: orden entre etapas (Lakeflow Jobs)": {
+  "en": "You: ordering between stages (Lakeflow Jobs)",
+  "ro": "Tu: ordinea între etape (Lakeflow Jobs)"
+ },
+ "Tú: reintentos y reinicio automático": {
+  "en": "You: retries and automatic restart",
+  "ro": "Tu: reîncercări și repornire automată"
+ },
+ "Tú: calidad de datos y CDC con `foreachBatch` + `MERGE`": {
+  "en": "You: data quality and CDC with `foreachBatch` + `MERGE`",
+  "ro": "Tu: calitatea datelor și CDC cu `foreachBatch` + `MERGE`"
+ },
+ "Máximo control del código": {
+  "en": "Maximum code control",
+  "ro": "Control maxim asupra codului"
+ },
+ "Spark Declarative Pipelines": {
+  "en": "Spark Declarative Pipelines",
+  "ro": "Spark Declarative Pipelines"
+ },
+ "Plataforma: checkpoints de cada flujo": {
+  "en": "Platform: checkpoints for each flow",
+  "ro": "Platforma: checkpoint-urile fiecărui flux"
+ },
+ "Plataforma: orden y paralelismo por dependencias": {
+  "en": "Platform: ordering and parallelism by dependencies",
+  "ro": "Platforma: ordine și paralelism pe baza dependențelor"
+ },
+ "Plataforma: reintentos en tarea, flujo y pipeline": {
+  "en": "Platform: retries at task, flow and pipeline level",
+  "ro": "Platforma: reîncercări la nivel de task, flux și pipeline"
+ },
+ "Expectations y `AUTO CDC` integrados": {
+  "en": "Built-in expectations and `AUTO CDC`",
+  "ro": "Expectations și `AUTO CDC` integrate"
+ },
+ "Solo SQL y Python, sin DML arbitrario": {
+  "en": "SQL and Python only, no arbitrary DML",
+  "ro": "Doar SQL și Python, fără DML arbitrar"
+ },
+ "Tipo de dataset según el caso": {
+  "en": "Dataset type by use case",
+  "ro": "Tipul de dataset în funcție de caz"
+ },
+ "Dataset": {
+  "en": "Dataset",
+  "ro": "Dataset"
+ },
+ "Se calcula": {
+  "en": "Computed",
+  "ro": "Se calculează"
+ },
+ "Úsalo para": {
+  "en": "Use it for",
+  "ro": "Folosește-l pentru"
+ },
+ "Cada registro una vez (append-only)": {
+  "en": "Each record once (append-only)",
+  "ro": "Fiecare înregistrare o dată (append-only)"
+ },
+ "Ingesta de datos que solo crecen": {
+  "en": "Ingesting data that only grows",
+  "ro": "Ingestia datelor care doar cresc"
+ },
+ "Se recalcula para reflejar la fuente (incremental si se puede)": {
+  "en": "Recomputed to reflect the source (incrementally if possible)",
+  "ro": "Se recalculează pentru a reflecta sursa (incremental dacă se poate)"
+ },
+ "Agregaciones, joins, resultados reutilizados": {
+  "en": "Aggregations, joins, reused results",
+  "ro": "Agregări, joins, rezultate reutilizate"
+ },
+ "View": {
+  "en": "View",
+  "ro": "View"
+ },
+ "A demanda, sin persistir": {
+  "en": "On demand, not persisted",
+  "ro": "La cerere, fără persistare"
+ },
+ "Pasos intermedios": {
+  "en": "Intermediate steps",
+  "ro": "Pași intermediari"
+ },
+ "Tipos de update de un pipeline": {
+  "en": "Pipeline update types",
+  "ro": "Tipuri de update ale unui pipeline"
+ },
+ "Full refresh pierde lo que la fuente ya no conserve.": {
+  "en": "Full refresh loses whatever the source no longer retains.",
+  "ro": "Full refresh pierde ceea ce sursa nu mai păstrează."
+ },
+ "Refresh (por defecto)": {
+  "en": "Refresh (default)",
+  "ro": "Refresh (implicit)"
+ },
+ "procesa lo nuevo": {
+  "en": "processes new data",
+  "ro": "procesează datele noi"
+ },
+ "Full refresh": {
+  "en": "Full refresh",
+  "ro": "Full refresh"
+ },
+ "borra datos y checkpoints y reprocesa todo": {
+  "en": "deletes data and checkpoints and reprocesses everything",
+  "ro": "șterge datele și checkpoint-urile și reprocesează tot"
+ },
+ "Reset checkpoints": {
+  "en": "Reset checkpoints",
+  "ro": "Reset checkpoints"
+ },
+ "conserva datos, reprocesa la fuente": {
+  "en": "keeps data, reprocesses the source",
+  "ro": "păstrează datele, reprocesează sursa"
+ },
+ "Dry run (Preview)": {
+  "en": "Dry run (Preview)",
+  "ro": "Dry run (Preview)"
+ },
+ "valida sin materializar": {
+  "en": "validates without materializing",
+  "ro": "validează fără a materializa"
+ },
+ "Tu equipo mantiene 25 tablas bronze/silver/gold con dependencias, quiere validaciones de calidad con descarte de filas y CDC SCD2, y el mínimo de operación. ¿Qué eliges?": {
+  "en": "Your team maintains 25 bronze/silver/gold tables with dependencies, wants quality checks that drop rows and SCD2 CDC, with minimal operations. What do you choose?",
+  "ro": "Echipa ta întreține 25 de tabele bronze/silver/gold cu dependențe, vrea validări de calitate cu eliminarea rândurilor și CDC SCD2, cu efort operațional minim. Ce alegi?"
+ },
+ "Spark Declarative Pipelines: orden por dependencias, expectations y `AUTO CDC` integrados": {
+  "en": "Spark Declarative Pipelines: dependency ordering, built-in expectations and `AUTO CDC`",
+  "ro": "Spark Declarative Pipelines: ordine pe baza dependențelor, expectations și `AUTO CDC` integrate"
+ },
+ "Correcta. Es el caso para el que está pensado SDP.": {
+  "en": "Correct. This is the case SDP was designed for.",
+  "ro": "Corect. Acesta este cazul pentru care a fost gândit SDP."
+ },
+ "Structured Streaming con un notebook por tabla y orquestación manual": {
+  "en": "Structured Streaming with one notebook per table and manual orchestration",
+  "ro": "Structured Streaming cu un notebook per tabel și orchestrare manuală"
+ },
+ "Funciona, pero asumes checkpoints, orden, reintentos y CDC a mano.": {
+  "en": "It works, but you take on checkpoints, ordering, retries and CDC by hand.",
+  "ro": "Funcționează, dar îți asumi manual checkpoint-urile, ordinea, reîncercările și CDC."
+ },
+ "Un job batch que reescribe todas las tablas cada hora": {
+  "en": "A batch job that rewrites all the tables every hour",
+  "ro": "Un job batch care rescrie toate tabelele în fiecare oră"
+ },
+ "No aprovecha procesamiento incremental ni expectations declarativas.": {
+  "en": "It does not take advantage of incremental processing or declarative expectations.",
+  "ro": "Nu profită de procesarea incrementală și nici de expectations declarative."
+ },
+ "Structured Streaming con `foreachBatch` en cada tabla": {
+  "en": "Structured Streaming with `foreachBatch` on each table",
+  "ro": "Structured Streaming cu `foreachBatch` pe fiecare tabel"
+ },
+ "Es justo lo que SDP evita escribiendo `AUTO CDC`.": {
+  "en": "That is exactly what SDP avoids by writing `AUTO CDC`.",
+  "ro": "Exact asta evită SDP prin `AUTO CDC`."
+ },
+ "Necesitas escribir cada micro-batch con lógica arbitraria hacia un sistema externo propio mediante `foreachBatch`. ¿Qué enfoque encaja mejor?": {
+  "en": "You need to write each micro-batch with arbitrary logic to your own external system using `foreachBatch`. Which approach fits best?",
+  "ro": "Trebuie să scrii fiecare micro-batch cu logică arbitrară către un sistem extern propriu prin `foreachBatch`. Ce abordare se potrivește cel mai bine?"
+ },
+ "Structured Streaming: da control de bajo nivel sobre cada micro-batch": {
+  "en": "Structured Streaming: it gives low-level control over each micro-batch",
+  "ro": "Structured Streaming: oferă control de nivel scăzut asupra fiecărui micro-batch"
+ },
+ "Correcta. Lógica arbitraria por batch no es el modelo declarativo.": {
+  "en": "Correct. Arbitrary per-batch logic is not the declarative model.",
+  "ro": "Corect. Logica arbitrară per batch nu face parte din modelul declarativ."
+ },
+ "Una materialized view": {
+  "en": "A materialized view",
+  "ro": "Un materialized view"
+ },
+ "Una MV define una consulta, no ejecuta código arbitrario por batch.": {
+  "en": "An MV defines a query, it does not run arbitrary code per batch.",
+  "ro": "Un MV definește o interogare, nu rulează cod arbitrar per batch."
+ },
+ "Una view de pipeline": {
+  "en": "A pipeline view",
+  "ro": "Un view de pipeline"
+ },
+ "Las views no se persisten ni escriben a sistemas externos.": {
+  "en": "Views are not persisted and do not write to external systems.",
+  "ro": "View-urile nu sunt persistate și nu scriu în sisteme externe."
+ },
+ "Spark Declarative Pipelines con `pivot()`": {
+  "en": "Spark Declarative Pipelines with `pivot()`",
+  "ro": "Spark Declarative Pipelines cu `pivot()`"
+ },
+ "`pivot()` ni siquiera está soportado en pipelines.": {
+  "en": "`pivot()` is not even supported in pipelines.",
+  "ro": "`pivot()` nici măcar nu este suportat în pipelines."
+ },
+ "Un job serverless ejecuta un stream con este trigger y falla al arrancar. ¿Cuál es la causa más probable?": {
+  "en": "A serverless job runs a stream with this trigger and fails at startup. What is the most likely cause?",
+  "ro": "Un job serverless rulează un stream cu acest trigger și eșuează la pornire. Care este cauza cea mai probabilă?"
+ },
+ "En serverless solo se admiten `AvailableNow` y `Once`": {
+  "en": "On serverless only `AvailableNow` and `Once` are supported",
+  "ro": "Pe serverless sunt acceptate doar `AvailableNow` și `Once`"
+ },
+ "Correcta. Para streaming continuo en serverless se recomienda un pipeline en modo continuous.": {
+  "en": "Correct. For continuous streaming on serverless, a pipeline in continuous mode is recommended.",
+  "ro": "Corect. Pentru streaming continuu pe serverless se recomandă un pipeline în modul continuous."
+ },
+ "Falta `checkpointLocation`, que es obligatorio solo en serverless": {
+  "en": "`checkpointLocation` is missing, which is required only on serverless",
+  "ro": "Lipsește `checkpointLocation`, obligatoriu doar pe serverless"
+ },
+ "El checkpoint es una buena práctica general; la limitación aquí es el tipo de trigger.": {
+  "en": "The checkpoint is a general best practice; the limitation here is the trigger type.",
+  "ro": "Checkpoint-ul este o bună practică generală; limitarea de aici este tipul de trigger."
+ },
+ "`toTable` no existe en serverless": {
+  "en": "`toTable` does not exist on serverless",
+  "ro": "`toTable` nu există pe serverless"
+ },
+ "`toTable` funciona; lo que no funciona es el trigger.": {
+  "en": "`toTable` works; what does not work is the trigger.",
+  "ro": "`toTable` funcționează; ceea ce nu funcționează este trigger-ul."
+ },
+ "`processingTime` exige un clúster con Photon desactivado": {
+  "en": "`processingTime` requires a cluster with Photon disabled",
+  "ro": "`processingTime` cere un cluster cu Photon dezactivat"
+ },
+ "No es la restricción documentada.": {
+  "en": "That is not the documented restriction.",
+  "ro": "Aceasta nu este restricția documentată."
+ },
+ "Lanzas un Full refresh sobre una streaming table que ingiere de Kafka con retención de 7 días y la tabla acumulaba 6 meses. ¿Qué ocurre?": {
+  "en": "You launch a Full refresh on a streaming table that ingests from Kafka with 7-day retention, and the table had accumulated 6 months. What happens?",
+  "ro": "Lansezi un Full refresh pe o streaming table care ingerează din Kafka cu retenție de 7 zile, iar tabelul acumulase 6 luni. Ce se întâmplă?"
+ },
+ "Se borran datos y checkpoints y solo se reprocesa lo que Kafka aún conserva: pierdes el resto": {
+  "en": "Data and checkpoints are deleted and only what Kafka still retains is reprocessed: you lose the rest",
+  "ro": "Datele și checkpoint-urile sunt șterse și se reprocesează doar ce mai păstrează Kafka: pierzi restul"
+ },
+ "Correcta. Por eso se recomienda `pipelines.reset.allowed = false` en tablas críticas.": {
+  "en": "Correct. That is why `pipelines.reset.allowed = false` is recommended on critical tables.",
+  "ro": "Corect. De aceea se recomandă `pipelines.reset.allowed = false` pe tabelele critice."
+ },
+ "Solo se reprocesa el último día": {
+  "en": "Only the last day is reprocessed",
+  "ro": "Se reprocesează doar ultima zi"
+ },
+ "Se reprocesa todo lo disponible en la fuente, no solo un día.": {
+  "en": "Everything available in the source is reprocessed, not just one day.",
+  "ro": "Se reprocesează tot ce este disponibil în sursă, nu doar o zi."
+ },
+ "Nada cambia porque las streaming tables no admiten full refresh": {
+  "en": "Nothing changes because streaming tables do not support full refresh",
+  "ro": "Nu se întâmplă nimic pentru că streaming tables nu acceptă full refresh"
+ },
+ "Sí lo admiten; de ahí el peligro.": {
+  "en": "They do support it; that is the danger.",
+  "ro": "Îl acceptă; de aici pericolul."
+ },
+ "Se conservan los datos y solo se reinician los checkpoints": {
+  "en": "Data is kept and only the checkpoints are reset",
+  "ro": "Datele se păstrează și se resetează doar checkpoint-urile"
+ },
+ "Eso es la opción Reset streaming flow checkpoints, no Full refresh.": {
+  "en": "That is the Reset streaming flow checkpoints option, not Full refresh.",
+  "ro": "Aceea este opțiunea Reset streaming flow checkpoints, nu Full refresh."
+ },
+ "Dos pipelines distintos definen una materialized view con el mismo nombre en el mismo schema. ¿Qué ocurre?": {
+  "en": "Two different pipelines define a materialized view with the same name in the same schema. What happens?",
+  "ro": "Două pipelines diferite definesc un materialized view cu același nume în același schema. Ce se întâmplă?"
+ },
+ "No se permite: un dataset solo puede ser destino de una operación en todos los pipelines": {
+  "en": "It is not allowed: a dataset can be the target of only one operation across all pipelines",
+  "ro": "Nu este permis: un dataset poate fi destinația unei singure operații în toate pipelines"
+ },
+ "Correcta. La excepción son las streaming tables con varios append flows.": {
+  "en": "Correct. The exception is streaming tables with several append flows.",
+  "ro": "Corect. Excepția sunt streaming tables cu mai multe append flows."
+ },
+ "Los dos pipelines la actualizan por turnos": {
+  "en": "The two pipelines update it in turns",
+  "ro": "Cele două pipelines îl actualizează pe rând"
+ },
+ "No hay turnos: es una limitación.": {
+  "en": "There are no turns: it is a limitation.",
+  "ro": "Nu există rânduri: este o limitare."
+ },
+ "Gana el pipeline con el update más reciente": {
+  "en": "The pipeline with the most recent update wins",
+  "ro": "Câștigă pipeline-ul cu cel mai recent update"
+ },
+ "No hay lógica de último gana.": {
+  "en": "There is no last-writer-wins logic.",
+  "ro": "Nu există logică de tip ultimul câștigă."
+ },
+ "Se crea una versión por pipeline automáticamente": {
+  "en": "A version per pipeline is created automatically",
+  "ro": "Se creează automat câte o versiune per pipeline"
+ },
+ "No se crean versiones paralelas.": {
+  "en": "No parallel versions are created.",
+  "ro": "Nu se creează versiuni paralele."
+ },
+ "PREDICE: tras ejecutar, ¿cuántas filas tendrá `dst_ev`? Ejecuta y compruébalo.": {
+  "en": "PREDICT: after running, how many rows will `dst_ev` have? Run it and check.",
+  "ro": "PREZICE: după rulare, câte rânduri va avea `dst_ev`? Rulează și verifică."
+ },
+ "Inserta 2 filas más en `src_ev` y llama otra vez a `correr()`. ¿Cuántas filas hay? El checkpoint recuerda lo ya procesado.": {
+  "en": "Insert 2 more rows into `src_ev` and call `correr()` again. How many rows are there? The checkpoint remembers what was already processed.",
+  "ro": "Inserează încă 2 rânduri în `src_ev` și apelează din nou `correr()`. Câte rânduri sunt? Checkpoint-ul ține minte ce a fost deja procesat."
+ },
+ "Rómpelo: ejecuta `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ev\", True)` y llama a `correr()`. Observa que reprocesa todo (duplicados): esto es lo que borra un Full refresh en un pipeline.": {
+  "en": "Break it: run `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ev\", True)` and call `correr()`. Notice that it reprocesses everything (duplicates): this is what a Full refresh deletes in a pipeline.",
+  "ro": "Strică-l: rulează `dbutils.fs.rm(\"/Volumes/workspace/default/chk/dst_ev\", True)` și apelează `correr()`. Observă că reprocesează tot (duplicate): asta șterge un Full refresh într-un pipeline."
+ },
+ "Rómpelo otra vez: cambia `availableNow=True` por `processingTime=\"5 seconds\"`. En serverless debería fallar con un error de trigger no soportado; léelo.": {
+  "en": "Break it again: change `availableNow=True` to `processingTime=\"5 seconds\"`. On serverless it should fail with an unsupported trigger error; read it.",
+  "ro": "Strică-l din nou: schimbă `availableNow=True` în `processingTime=\"5 seconds\"`. Pe serverless ar trebui să eșueze cu o eroare de trigger nesuportat; citește-o."
+ },
+ "Un pipeline no se puede crear con este notebook; si tu Free Edition permite crear uno (una pipeline activa por tipo), prueba el mismo flujo con `@dp.table`.": {
+  "en": "A pipeline cannot be created with this notebook; if your Free Edition lets you create one (one active pipeline per type), try the same flow with `@dp.table`.",
+  "ro": "Un pipeline nu poate fi creat cu acest notebook; dacă Free Edition îți permite să creezi unul (un pipeline activ per tip), încearcă același flux cu `@dp.table`."
+ },
+ "Limpia: `DROP TABLE workspace.default.src_ev; DROP TABLE workspace.default.dst_ev; DROP VOLUME workspace.default.chk;`": {
+  "en": "Clean up: `DROP TABLE workspace.default.src_ev; DROP TABLE workspace.default.dst_ev; DROP VOLUME workspace.default.chk;`",
+  "ro": "Curăță: `DROP TABLE workspace.default.src_ev; DROP TABLE workspace.default.dst_ev; DROP VOLUME workspace.default.chk;`"
+ },
+ "Lakeflow Jobs: crear y automatizar (UI, API, CLI) y elegir el cómputo": {
+  "en": "Lakeflow Jobs: create and automate (UI, API, CLI) and choose compute",
+  "ro": "Lakeflow Jobs: creare și automatizare (UI, API, CLI) și alegerea compute-ului"
+ },
+ "Un job es el recurso principal para coordinar, programar y ejecutar trabajo. Sus tareas y dependencias forman un DAG (vista Graph). Una tarea es una unidad de trabajo (notebook, Python script, Python wheel, pipeline, dbt, JAR, SQL, etc.). Un trigger inicia una ejecución.": {
+  "en": "A job is the main resource for coordinating, scheduling and running work. Its tasks and dependencies form a DAG (Graph view). A task is a unit of work (notebook, Python script, Python wheel, pipeline, dbt, JAR, SQL, etc.). A trigger starts a run.",
+  "ro": "Un job este resursa principală pentru coordonarea, programarea și rularea muncii. Task-urile și dependențele sale formează un DAG (vizualizarea Graph). Un task este o unitate de lucru (notebook, Python script, Python wheel, pipeline, dbt, JAR, SQL etc.). Un trigger pornește o rulare."
+ },
+ "Tres vías para crear y gestionar jobs: UI (Jobs & Pipelines), CLI/SDKs/REST API y, para CI/CD, Declarative Automation Bundles o el provider de Terraform. La CLI envuelve la REST API: `databricks jobs get` equivale a `GET /api/2.2/jobs/get`.": {
+  "en": "Three ways to create and manage jobs: UI (Jobs & Pipelines), CLI/SDKs/REST API and, for CI/CD, Declarative Automation Bundles or the Terraform provider. The CLI wraps the REST API: `databricks jobs get` is equivalent to `GET /api/2.2/jobs/get`.",
+  "ro": "Trei căi pentru a crea și gestiona jobs: UI (Jobs & Pipelines), CLI/SDK-uri/REST API și, pentru CI/CD, Declarative Automation Bundles sau provider-ul Terraform. CLI încapsulează REST API: `databricks jobs get` este echivalent cu `GET /api/2.2/jobs/get`."
+ },
+ "CLI: `databricks jobs create --json @job.json` crea un job guardado; `databricks jobs run-now` ejecuta un job guardado; `databricks jobs submit` lanza una ejecución puntual que NO se guarda y no aparece en la UI.": {
+  "en": "CLI: `databricks jobs create --json @job.json` creates a saved job; `databricks jobs run-now` runs a saved job; `databricks jobs submit` launches a one-time run that is NOT saved and does not appear in the UI.",
+  "ro": "CLI: `databricks jobs create --json @job.json` creează un job salvat; `databricks jobs run-now` rulează un job salvat; `databricks jobs submit` lansează o rulare unică care NU este salvată și nu apare în UI."
+ },
+ "Como un `submit` no está guardado, no puede auto-optimizarse en serverless tras un fallo (sin reintentos automáticos). Para trabajo recurrente usa un job guardado.": {
+  "en": "Because a `submit` is not saved, it cannot auto-optimize on serverless after a failure (no automatic retries). For recurring work use a saved job.",
+  "ro": "Fiindcă un `submit` nu este salvat, nu se poate auto-optimiza pe serverless după un eșec (fără reîncercări automate). Pentru muncă recurentă folosește un job salvat."
+ },
+ "Triggers: scheduled (cron Quartz con `quartz_cron_expression`, `timezone_id`, `pause_status`), table update, file arrival (ubicación de almacenamiento de Unity Catalog), continuous (nueva ejecución cuando acaba o falla la anterior), manual y, en Beta, model update y job completion. Un trigger continuo no se combina con otros; los triggers se pausan por separado.": {
+  "en": "Triggers: scheduled (Quartz cron with `quartz_cron_expression`, `timezone_id`, `pause_status`), table update, file arrival (Unity Catalog storage location), continuous (a new run when the previous one finishes or fails), manual and, in Beta, model update and job completion. A continuous trigger cannot be combined with others; triggers are paused separately.",
+  "ro": "Triggers: scheduled (cron Quartz cu `quartz_cron_expression`, `timezone_id`, `pause_status`), table update, file arrival (locație de stocare Unity Catalog), continuous (o nouă rulare când se termină sau eșuează cea anterioară), manual și, în Beta, model update și job completion. Un trigger continuu nu se combină cu altele; trigger-ele se pun pe pauză separat."
+ },
+ "Concurrencia: por defecto solo una ejecución activa por job (`max_concurrent_runs`, ampliable en Advanced settings). Sin cola (queueing) las ejecuciones que superan el límite se saltan.": {
+  "en": "Concurrency: by default only one active run per job (`max_concurrent_runs`, can be increased in Advanced settings). Without queueing, runs that exceed the limit are skipped.",
+  "ro": "Concurență: implicit doar o rulare activă per job (`max_concurrent_runs`, se poate mări în Advanced settings). Fără queueing, rulările care depășesc limita sunt sărite."
+ },
+ "Límites del workspace: 2.000 ejecuciones de tareas concurrentes (si no, `429 Too Many Requests`), 10.000 jobs creados por hora, 12.000 jobs guardados, 1.000 tareas por job.": {
+  "en": "Workspace limits: 2,000 concurrent task runs (otherwise `429 Too Many Requests`), 10,000 jobs created per hour, 12,000 saved jobs, 1,000 tasks per job.",
+  "ro": "Limite ale workspace-ului: 2.000 de rulări de task-uri concurente (altfel, `429 Too Many Requests`), 10.000 de jobs create pe oră, 12.000 de jobs salvate, 1.000 de task-uri per job."
+ },
+ "Cómputo: serverless es el predeterminado para tareas de notebook, Python script, dbt, Python wheel y JAR, y Databricks lo recomienda para todas las tareas; puedes fijar otro tipo de cómputo por tarea si un tipo de tarea no lo soporta. Autoscaling y Photon van activados automáticamente. Requiere Unity Catalog y standard access mode.": {
+  "en": "Compute: serverless is the default for notebook, Python script, dbt, Python wheel and JAR tasks, and Databricks recommends it for all tasks; you can set another compute type per task if a task type does not support it. Autoscaling and Photon are enabled automatically. Requires Unity Catalog and standard access mode.",
+  "ro": "Compute: serverless este implicit pentru task-urile de notebook, Python script, dbt, Python wheel și JAR, iar Databricks îl recomandă pentru toate task-urile; poți fixa alt tip de compute per task dacă un tip de task nu îl suportă. Autoscaling și Photon sunt activate automat. Necesită Unity Catalog și standard access mode."
+ },
+ "Performance mode (jobs serverless): por defecto está activado `Performance optimized` (arranque rápido, pensado para cargas interactivas y sensibles al tiempo). Si lo desactivas (panel Job details) pasas al modo estándar: arranque típico de 4 a 6 minutos pero menos DBUs, es decir, más barato. Solo se puede cambiar si el job tiene al menos una tarea serverless.": {
+  "en": "Performance mode (serverless jobs): `Performance optimized` is enabled by default (fast startup, intended for interactive and time-sensitive workloads). If you turn it off (Job details panel) you switch to standard mode: typical startup of 4 to 6 minutes but fewer DBUs, that is, cheaper. It can only be changed if the job has at least one serverless task.",
+  "ro": "Performance mode (jobs serverless): `Performance optimized` este activat implicit (pornire rapidă, gândit pentru sarcini interactive și sensibile la timp). Dacă îl dezactivezi (panoul Job details) treci în modul standard: pornire tipică de 4 până la 6 minute, dar mai puține DBU, adică mai ieftin. Poate fi schimbat doar dacă job-ul are cel puțin un task serverless."
+ },
+ "Auto-optimization serverless: activada por defecto, optimiza el cómputo y reintenta tareas fallidas. Para desactivarla (por ejemplo en jobs que deben ejecutarse como máximo una vez, no idempotentes) se desmarca `Enable serverless auto-optimization (may include additional retries)` en el diálogo Retry Policy. Databricks aconseja dejarla activa en cargas críticas.": {
+  "en": "Serverless auto-optimization: enabled by default, it optimizes compute and retries failed tasks. To turn it off (for example in jobs that must run at most once, non-idempotent) clear `Enable serverless auto-optimization (may include additional retries)` in the Retry Policy dialog. Databricks advises keeping it on for critical workloads.",
+  "ro": "Auto-optimization serverless: activată implicit, optimizează compute-ul și reîncearcă task-urile eșuate. Pentru a o dezactiva (de exemplu în jobs care trebuie să ruleze cel mult o dată, non-idempotente) debifezi `Enable serverless auto-optimization (may include additional retries)` în dialogul Retry Policy. Databricks recomandă păstrarea ei activă pentru sarcinile critice."
+ },
+ "Retry policy manual: en los ajustes avanzados de la tarea, el icono + junto a Retries. El intervalo se mide en milisegundos desde el INICIO de la ejecución fallida hasta el inicio del reintento. En la API: `max_retries`, `min_retry_interval_millis`, `retry_on_timeout`. Si defines Timeout y Retries, el timeout se aplica a cada reintento. Por defecto, en la mayoría de configuraciones las tareas fallidas no se reintentan.": {
+  "en": "Manual retry policy: in the task advanced settings, the + icon next to Retries. The interval is measured in milliseconds from the START of the failed run to the start of the retry. In the API: `max_retries`, `min_retry_interval_millis`, `retry_on_timeout`. If you define both Timeout and Retries, the timeout applies to each retry. By default, in most configurations failed tasks are not retried.",
+  "ro": "Retry policy manual: în setările avansate ale task-ului, iconița + de lângă Retries. Intervalul se măsoară în milisecunde de la ÎNCEPUTUL rulării eșuate până la începutul reîncercării. În API: `max_retries`, `min_retry_interval_millis`, `retry_on_timeout`. Dacă definești și Timeout, și Retries, timeout-ul se aplică fiecărei reîncercări. Implicit, în majoritatea configurațiilor task-urile eșuate nu sunt reîncercate."
+ },
+ "Entornos y dependencias en serverless: se configuran con environments; para ejecuciones repetibles fija `environment_version`. Sin fijarla, un job usa la versión disponible al crearlo y la conserva. Notebook tasks pueden usar `Notebook Environment` o un entorno a nivel de job (que también anula el de notebooks llamados con `dbutils.notebook.run()`); las tareas Python script y Python wheel requieren un entorno.": {
+  "en": "Environments and dependencies on serverless: configured with environments; for repeatable runs pin `environment_version`. If you do not pin it, a job uses the version available when it was created and keeps it. Notebook tasks can use `Notebook Environment` or a job-level environment (which also overrides that of notebooks called with `dbutils.notebook.run()`); Python script and Python wheel tasks require an environment.",
+  "ro": "Medii și dependențe pe serverless: se configurează cu environments; pentru rulări repetabile fixează `environment_version`. Dacă nu o fixezi, un job folosește versiunea disponibilă la crearea lui și o păstrează. Task-urile de notebook pot folosi `Notebook Environment` sau un mediu la nivel de job (care îl suprascrie și pe cel al notebook-urilor apelate cu `dbutils.notebook.run()`); task-urile Python script și Python wheel cer un mediu."
+ },
+ "High memory (Public Preview): solo para tareas de notebook, con el ajuste `Memory` en el panel Environment del notebook. Standard son 16 GB y High 32 GB de memoria del REPL (no de la sesión Spark) y High consume más DBUs.": {
+  "en": "High memory (Public Preview): only for notebook tasks, with the `Memory` setting in the notebook Environment panel. Standard is 16 GB and High is 32 GB of REPL memory (not of the Spark session), and High consumes more DBUs.",
+  "ro": "High memory (Public Preview): doar pentru task-uri de notebook, cu setarea `Memory` în panoul Environment al notebook-ului. Standard înseamnă 16 GB, iar High 32 GB de memorie REPL (nu a sesiunii Spark), iar High consumă mai multe DBU."
+ },
+ "`jobs submit` NO guarda el job: no aparece en la UI y no se auto-optimiza. `jobs create` + `run-now` sí.": {
+  "en": "`jobs submit` does NOT save the job: it does not appear in the UI and does not auto-optimize. `jobs create` + `run-now` do.",
+  "ro": "`jobs submit` NU salvează job-ul: nu apare în UI și nu se auto-optimizează. `jobs create` + `run-now` da."
+ },
+ "Performance optimized está activado por defecto; desactivarlo ahorra DBUs pero el arranque pasa a unos 4 a 6 minutos.": {
+  "en": "Performance optimized is enabled by default; turning it off saves DBUs but startup goes to about 4 to 6 minutes.",
+  "ro": "Performance optimized este activat implicit; dezactivarea lui economisește DBU, dar pornirea durează în jur de 4 până la 6 minute."
+ },
+ "Para un job no idempotente que no debe repetirse, desactiva la auto-optimization serverless (reintentos adicionales) en el Retry Policy.": {
+  "en": "For a non-idempotent job that must not be repeated, turn off serverless auto-optimization (additional retries) in the Retry Policy.",
+  "ro": "Pentru un job non-idempotent care nu trebuie repetat, dezactivează auto-optimization serverless (reîncercări suplimentare) în Retry Policy."
+ },
+ "El intervalo de reintento se cuenta desde el inicio de la ejecución fallida, no desde su final.": {
+  "en": "The retry interval is counted from the start of the failed run, not from its end.",
+  "ro": "Intervalul de reîncercare se numără de la începutul rulării eșuate, nu de la sfârșitul ei."
+ },
+ "`libraries` en una tarea serverless no sirve: las tareas Python script y wheel necesitan un `environment_key`. Fija `environment_version` para repetibilidad.": {
+  "en": "`libraries` on a serverless task does not work: Python script and wheel tasks need an `environment_key`. Pin `environment_version` for repeatability.",
+  "ro": "`libraries` într-un task serverless nu funcționează: task-urile Python script și wheel au nevoie de un `environment_key`. Fixează `environment_version` pentru repetabilitate."
+ },
+ "High memory afecta a la memoria del REPL (16 GB a 32 GB), no a la sesión de Spark, y solo aplica a notebooks.": {
+  "en": "High memory affects REPL memory (16 GB to 32 GB), not the Spark session, and only applies to notebooks.",
+  "ro": "High memory afectează memoria REPL (de la 16 GB la 32 GB), nu sesiunea Spark, și se aplică doar notebook-urilor."
+ },
+ "Un trigger continuo no se puede combinar con otro trigger. Para CI/CD usa bundles o Terraform, no scripts sueltos de la UI.": {
+  "en": "A continuous trigger cannot be combined with another trigger. For CI/CD use bundles or Terraform, not ad hoc UI scripts.",
+  "ro": "Un trigger continuu nu se poate combina cu alt trigger. Pentru CI/CD folosește bundles sau Terraform, nu scripturi ad hoc din UI."
+ },
+ "Automatizar jobs (API, CLI)": {
+  "en": "Automating jobs (API, CLI)",
+  "ro": "Automatizarea jobs (API, CLI)"
+ },
+ "Jobs serverless": {
+  "en": "Serverless jobs",
+  "ro": "Jobs serverless"
+ },
+ "Triggers": {
+  "en": "Triggers",
+  "ro": "Triggers"
+ },
+ "Dependencias serverless": {
+  "en": "Serverless dependencies",
+  "ro": "Dependențe serverless"
+ },
+ "Del JSON a una ejecución": {
+  "en": "From JSON to a run",
+  "ro": "De la JSON la o rulare"
+ },
+ "`jobs submit` se salta el guardado: ejecución puntual, sin UI ni auto-optimization.": {
+  "en": "`jobs submit` skips saving: one-time run, no UI, no auto-optimization.",
+  "ro": "`jobs submit` sare peste salvare: rulare unică, fără UI și fără auto-optimization."
+ },
+ "jobs create --json": {
+  "en": "jobs create --json",
+  "ro": "jobs create --json"
+ },
+ "crea el job guardado": {
+  "en": "creates the saved job",
+  "ro": "creează job-ul salvat"
+ },
+ "Trigger": {
+  "en": "Trigger",
+  "ro": "Trigger"
+ },
+ "schedule, file arrival, table update...": {
+  "en": "schedule, file arrival, table update...",
+  "ro": "schedule, file arrival, table update..."
+ },
+ "Run": {
+  "en": "Run",
+  "ro": "Run"
+ },
+ "arranca el DAG": {
+  "en": "starts the DAG",
+  "ro": "pornește DAG-ul"
+ },
+ "Task + retry policy": {
+  "en": "Task + retry policy",
+  "ro": "Task + retry policy"
+ },
+ "reintenta si falla": {
+  "en": "retries on failure",
+  "ro": "reîncearcă dacă eșuează"
+ },
+ "visible en la UI": {
+  "en": "visible in the UI",
+  "ro": "vizibil în UI"
+ },
+ "Performance mode en jobs serverless": {
+  "en": "Performance mode in serverless jobs",
+  "ro": "Performance mode în jobs serverless"
+ },
+ "Solo editable si el job tiene al menos una tarea serverless.": {
+  "en": "Only editable if the job has at least one serverless task.",
+  "ro": "Se poate edita doar dacă job-ul are cel puțin un task serverless."
+ },
+ "Performance optimized (por defecto)": {
+  "en": "Performance optimized (default)",
+  "ro": "Performance optimized (implicit)"
+ },
+ "Arranque rápido": {
+  "en": "Fast startup",
+  "ro": "Pornire rapidă"
+ },
+ "Para cargas interactivas o sensibles al tiempo": {
+  "en": "For interactive or time-sensitive workloads",
+  "ro": "Pentru sarcini interactive sau sensibile la timp"
+ },
+ "Más DBUs": {
+  "en": "More DBUs",
+  "ro": "Mai multe DBU"
+ },
+ "Estándar (lo desmarcas en Job details)": {
+  "en": "Standard (clear it in Job details)",
+  "ro": "Standard (îl debifezi în Job details)"
+ },
+ "Arranque típico de 4 a 6 minutos": {
+  "en": "Typical startup of 4 to 6 minutes",
+  "ro": "Pornire tipică de 4 până la 6 minute"
+ },
+ "Menos DBUs, más barato": {
+  "en": "Fewer DBUs, cheaper",
+  "ro": "Mai puține DBU, mai ieftin"
+ },
+ "Para cargas programadas sin prisa": {
+  "en": "For scheduled workloads with no urgency",
+  "ro": "Pentru sarcini programate fără urgență"
+ },
+ "Reintentos: qué decide cada ajuste": {
+  "en": "Retries: what each setting decides",
+  "ro": "Reîncercări (retries): ce decide fiecare setare"
+ },
+ "Ajuste": {
+  "en": "Setting",
+  "ro": "Setare"
+ },
+ "Efecto": {
+  "en": "Effect",
+  "ro": "Efect"
+ },
+ "`max_retries`": {
+  "en": "`max_retries`",
+  "ro": "`max_retries`"
+ },
+ "Número de reintentos de la tarea": {
+  "en": "Number of task retries",
+  "ro": "Numărul de reîncercări ale task-ului"
+ },
+ "`min_retry_interval_millis`": {
+  "en": "`min_retry_interval_millis`",
+  "ro": "`min_retry_interval_millis`"
+ },
+ "Espera desde el inicio del intento fallido": {
+  "en": "Wait measured from the start of the failed attempt",
+  "ro": "Așteptare măsurată de la începutul încercării eșuate"
+ },
+ "`retry_on_timeout`": {
+  "en": "`retry_on_timeout`",
+  "ro": "`retry_on_timeout`"
+ },
+ "Si un timeout cuenta como fallo reintentable": {
+  "en": "Whether a timeout counts as a retryable failure",
+  "ro": "Dacă un timeout contează ca eșec reîncercabil"
+ },
+ "Serverless auto-optimization": {
+  "en": "Serverless auto-optimization",
+  "ro": "Serverless auto-optimization"
+ },
+ "Reintentos adicionales automáticos; desactivable": {
+  "en": "Automatic additional retries; can be turned off",
+  "ro": "Reîncercări suplimentare automate; poate fi dezactivată"
+ },
+ "Un job serverless inserta pagos en una tabla y NO es idempotente: una segunda ejecución duplicaría cobros. ¿Qué haces con los reintentos?": {
+  "en": "A serverless job inserts payments into a table and is NOT idempotent: a second run would duplicate charges. What do you do about retries?",
+  "ro": "Un job serverless inserează plăți într-un tabel și NU este idempotent: o a doua rulare ar duplica încasările. Ce faci cu reîncercările?"
+ },
+ "Desactivar la serverless auto-optimization (reintentos adicionales) en el Retry Policy de la tarea": {
+  "en": "Turn off serverless auto-optimization (additional retries) in the task Retry Policy",
+  "ro": "Dezactivezi serverless auto-optimization (reîncercări suplimentare) în Retry Policy a task-ului"
+ },
+ "Correcta. Está activada por defecto y puede reintentar tareas fallidas.": {
+  "en": "Correct. It is enabled by default and can retry failed tasks.",
+  "ro": "Corect. Este activată implicit și poate reîncerca task-urile eșuate."
+ },
+ "Subir `max_retries` a 5 para asegurar que termina": {
+  "en": "Raise `max_retries` to 5 to make sure it finishes",
+  "ro": "Mărești `max_retries` la 5 ca să te asiguri că se termină"
+ },
+ "Más reintentos aumentan el riesgo de duplicados.": {
+  "en": "More retries increase the risk of duplicates.",
+  "ro": "Mai multe reîncercări cresc riscul de duplicate."
+ },
+ "Cambiar a performance optimized": {
+  "en": "Switch to performance optimized",
+  "ro": "Treci la performance optimized"
+ },
+ "El modo de rendimiento no controla los reintentos.": {
+  "en": "The performance mode does not control retries.",
+  "ro": "Modul de performanță nu controlează reîncercările."
+ },
+ "Usar `jobs submit` para que reintente mejor": {
+  "en": "Use `jobs submit` so it retries better",
+  "ro": "Folosești `jobs submit` ca să reîncerce mai bine"
+ },
+ "Un submit no se auto-optimiza, pero no es el mecanismo correcto de control.": {
+  "en": "A submit is not auto-optimized, but it is not the right control mechanism.",
+  "ro": "Un submit nu se auto-optimizează, dar nu este mecanismul corect de control."
+ },
+ "Un job nocturno no es urgente y quieres reducir su coste en serverless. ¿Qué ajustas?": {
+  "en": "A nightly job is not urgent and you want to reduce its cost on serverless. What do you adjust?",
+  "ro": "Un job de noapte nu este urgent și vrei să îi reduci costul pe serverless. Ce ajustezi?"
+ },
+ "Desmarcar `Performance optimized` en Job details (modo estándar, menos DBUs)": {
+  "en": "Clear `Performance optimized` in Job details (standard mode, fewer DBUs)",
+  "ro": "Debifezi `Performance optimized` în Job details (mod standard, mai puține DBU)"
+ },
+ "Correcta. A cambio el arranque tarda típicamente 4 a 6 minutos.": {
+  "en": "Correct. In exchange, startup typically takes 4 to 6 minutes.",
+  "ro": "Corect. În schimb, pornirea durează de obicei 4 până la 6 minute."
+ },
+ "Activar High memory en el notebook": {
+  "en": "Enable High memory in the notebook",
+  "ro": "Activezi High memory în notebook"
+ },
+ "High memory consume más DBUs.": {
+  "en": "High memory consumes more DBUs.",
+  "ro": "High memory consumă mai multe DBU."
+ },
+ "Activar Photon manualmente": {
+  "en": "Enable Photon manually",
+  "ro": "Activezi Photon manual"
+ },
+ "Photon ya se activa de forma automática en serverless.": {
+  "en": "Photon is already enabled automatically on serverless.",
+  "ro": "Photon se activează deja automat pe serverless."
+ },
+ "Aumentar `max_concurrent_runs`": {
+  "en": "Increase `max_concurrent_runs`",
+  "ro": "Măreși `max_concurrent_runs`"
+ },
+ "Eso afecta a concurrencia, no al coste por ejecución.": {
+  "en": "That affects concurrency, not the cost per run.",
+  "ro": "Aceasta afectează concurența, nu costul per rulare."
+ },
+ "Desde CI ejecutas `databricks jobs submit --json @run.json` cada noche y notas que no ves el job en la UI ni se reintenta tras fallos. ¿Por qué?": {
+  "en": "From CI you run `databricks jobs submit --json @run.json` every night and notice that you do not see the job in the UI and it is not retried after failures. Why?",
+  "ro": "Din CI rulezi `databricks jobs submit --json @run.json` în fiecare noapte și observi că nu vezi job-ul în UI și nici nu este reîncercat după eșecuri. De ce?"
+ },
+ "`submit` es una ejecución puntual que no se guarda ni se auto-optimiza": {
+  "en": "`submit` is a one-time run that is neither saved nor auto-optimized",
+  "ro": "`submit` este o rulare unică, care nu se salvează și nu se auto-optimizează"
+ },
+ "Correcta. Para trabajo recurrente usa `jobs create` y `run-now` (o un bundle).": {
+  "en": "Correct. For recurring work use `jobs create` and `run-now` (or a bundle).",
+  "ro": "Corect. Pentru muncă recurentă folosește `jobs create` și `run-now` (sau un bundle)."
+ },
+ "Falta permiso de CAN VIEW en el job": {
+  "en": "CAN VIEW permission on the job is missing",
+  "ro": "Lipsește permisiunea CAN VIEW pe job"
+ },
+ "No hay job guardado sobre el que dar permisos.": {
+  "en": "There is no saved job to grant permissions on.",
+  "ro": "Nu există un job salvat pe care să se acorde permisiuni."
+ },
+ "La CLI oculta los jobs de CI": {
+  "en": "The CLI hides CI jobs",
+  "ro": "CLI ascunde job-urile din CI"
+ },
+ "No existe ese comportamiento.": {
+  "en": "That behavior does not exist.",
+  "ro": "Un asemenea comportament nu există."
+ },
+ "Hay que usar la API 1.2": {
+  "en": "You have to use API 1.2",
+  "ro": "Trebuie folosit API 1.2"
+ },
+ "Las versiones de la API no explican esto.": {
+  "en": "API versions do not explain this.",
+  "ro": "Versiunile API nu explică acest lucru."
+ },
+ "Una tarea de notebook falla por falta de memoria al cargar un dataset grande en el REPL de Python. ¿Qué opción es la adecuada en serverless?": {
+  "en": "A notebook task fails with an out-of-memory error when loading a large dataset in the Python REPL. Which option is appropriate on serverless?",
+  "ro": "Un task de notebook eșuează din lipsă de memorie la încărcarea unui dataset mare în REPL-ul Python. Ce opțiune este potrivită pe serverless?"
+ },
+ "Ajustar `Memory` a High en el panel Environment del notebook (32 GB de REPL; Preview)": {
+  "en": "Set `Memory` to High in the notebook Environment panel (32 GB of REPL; Preview)",
+  "ro": "Setezi `Memory` la High în panoul Environment al notebook-ului (32 GB de REPL; Preview)"
+ },
+ "Correcta. Solo aplica a tareas de notebook y consume más DBUs.": {
+  "en": "Correct. It only applies to notebook tasks and consumes more DBUs.",
+  "ro": "Corect. Se aplică doar task-urilor de notebook și consumă mai multe DBU."
+ },
+ "Añadir workers en la compute policy": {
+  "en": "Add workers in the compute policy",
+  "ro": "Adăugarea de workers în compute policy"
+ },
+ "Serverless no usa compute policies ni clústeres configurables.": {
+  "en": "Serverless does not use compute policies or configurable clusters.",
+  "ro": "Serverless nu folosește compute policies sau clustere configurabile."
+ },
+ "Subir `spark.driver.memory` en un init script": {
+  "en": "Raise `spark.driver.memory` in an init script",
+  "ro": "Mărirea `spark.driver.memory` într-un init script"
+ },
+ "Activar Performance optimized": {
+  "en": "Enable Performance optimized",
+  "ro": "Activarea Performance optimized"
+ },
+ "No cambia la memoria disponible.": {
+  "en": "It does not change the available memory.",
+  "ro": "Nu schimbă memoria disponibilă."
+ },
+ "Quieres que un job se dispare cuando lleguen ficheros nuevos a una ubicación de almacenamiento y también cada noche. Además has marcado un trigger continuo. ¿Qué problema hay?": {
+  "en": "You want a job to trigger when new files arrive in a storage location and also every night. You have also set a continuous trigger. What is the problem?",
+  "ro": "Vrei ca un job să pornească atunci când sosesc fișiere noi într-o locație de stocare și, de asemenea, în fiecare noapte. În plus, ai bifat un trigger continuu. Care este problema?"
+ },
+ "Un trigger continuo no puede combinarse con otros triggers; además varios triggers son Beta": {
+  "en": "A continuous trigger cannot be combined with other triggers; also, multiple triggers are Beta",
+  "ro": "Un trigger continuu nu poate fi combinat cu alte trigger-e; în plus, trigger-ele multiple sunt Beta"
+ },
+ "Correcta. Se permiten hasta cinco triggers (Beta) pero el continuo va solo.": {
+  "en": "Correct. Up to five triggers are allowed (Beta) but the continuous one must stand alone.",
+  "ro": "Corect. Sunt permise până la cinci trigger-e (Beta), dar cel continuu trebuie să fie singur."
+ },
+ "Los triggers de file arrival no existen": {
+  "en": "File arrival triggers do not exist",
+  "ro": "Trigger-ele file arrival nu există"
+ },
+ "Sí existen (ubicaciones de almacenamiento de Unity Catalog).": {
+  "en": "They do exist (Unity Catalog storage locations).",
+  "ro": "Există (locații de stocare Unity Catalog)."
+ },
+ "Solo se admite un cron por workspace": {
+  "en": "Only one cron per workspace is supported",
+  "ro": "Se acceptă un singur cron per workspace"
+ },
+ "El trigger continuo ignora `max_concurrent_runs`, pero eso es todo": {
+  "en": "The continuous trigger ignores `max_concurrent_runs`, but that is all",
+  "ro": "Trigger-ul continuu ignoră `max_concurrent_runs`, dar atât"
+ },
+ "El problema es la combinación no permitida.": {
+  "en": "The problem is the disallowed combination.",
+  "ro": "Problema este combinația nepermisă."
+ },
+ "Guarda este código como notebook en tu workspace de Free Edition (solo hay serverless).": {
+  "en": "Save this code as a notebook in your Free Edition workspace (only serverless is available).",
+  "ro": "Salvează acest cod ca notebook în workspace-ul tău Free Edition (există doar serverless)."
+ },
+ "Jobs & Pipelines > Create > Job. Añade una tarea de notebook con este notebook. PREDICE: ¿cuántos intentos verás si no tocas los reintentos?": {
+  "en": "Jobs & Pipelines > Create > Job. Add a notebook task with this notebook. PREDICT: how many attempts will you see if you do not touch the retries?",
+  "ro": "Jobs & Pipelines > Create > Job. Adaugă un task de notebook cu acest notebook. PREZICE: câte încercări vei vedea dacă nu modifici reîncercările?"
+ },
+ "Ejecuta con Run now y mira la vista de la ejecución. Compara con tu predicción.": {
+  "en": "Run with Run now and look at the run view. Compare it with your prediction.",
+  "ro": "Rulează cu Run now și privește vizualizarea rulării. Compară cu predicția ta."
+ },
+ "En la tarea, abre Retries (+) y pon 2 reintentos con un intervalo corto. Ejecuta y observa los intentos y la hora de cada uno (el intervalo cuenta desde el inicio del fallo).": {
+  "en": "In the task, open Retries (+) and set 2 retries with a short interval. Run and observe the attempts and the time of each one (the interval counts from the start of the failure).",
+  "ro": "În task, deschide Retries (+) și setează 2 reîncercări cu un interval scurt. Rulează și observă încercările și ora fiecăreia (intervalul se numără de la începutul eșecului)."
+ },
+ "Abre el Retry Policy y desmarca `Enable serverless auto-optimization (may include additional retries)`. Ejecuta otra vez y observa si cambia el número de intentos.": {
+  "en": "Open the Retry Policy and clear `Enable serverless auto-optimization (may include additional retries)`. Run again and observe whether the number of attempts changes.",
+  "ro": "Deschide Retry Policy și debifează `Enable serverless auto-optimization (may include additional retries)`. Rulează din nou și observă dacă se schimbă numărul de încercări."
+ },
+ "En Job details desmarca `Performance optimized`, ejecuta y compara el tiempo de arranque con el modo anterior.": {
+  "en": "In Job details clear `Performance optimized`, run, and compare the startup time with the previous mode.",
+  "ro": "În Job details debifează `Performance optimized`, rulează și compară timpul de pornire cu modul anterior."
+ },
+ "Si tienes la CLI configurada contra tu workspace, corre `databricks jobs list` y `databricks jobs run-now <id>`; si no, omite este paso (no está verificado que Free Edition dé acceso a CLI o API).": {
+  "en": "If you have the CLI configured against your workspace, run `databricks jobs list` and `databricks jobs run-now <id>`; if not, skip this step (it is not verified that Free Edition gives CLI or API access).",
+  "ro": "Dacă ai CLI configurat pentru workspace-ul tău, rulează `databricks jobs list` și `databricks jobs run-now <id>`; dacă nu, omite acest pas (nu este verificat că Free Edition oferă acces la CLI sau API)."
+ },
+ "Limpia: borra el job y el notebook.": {
+  "en": "Clean up: delete the job and the notebook.",
+  "ro": "Curăță: șterge job-ul și notebook-ul."
+ }
+}

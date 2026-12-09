@@ -552,6 +552,10 @@ export const SCENE_OF: Record<string, string> = {
   "CI/CD con bundles y Databricks Git folders": "cicd",
   "Diseño físico Delta / Iceberg y compactación": "files",
   "Materialized Views + Unity Catalog Metric Views": "metrics",
+  "Structured Streaming vs. Spark Declarative Pipelines": "stream",
+  "Lakeflow Jobs: crear y automatizar (UI, API, CLI) y elegir el cómputo": "dag",
+  "Detección de PII y pipelines conformes (batch y streaming)": "anon",
+  "Modelado dimensional: estrella, hechos y dimensiones": "metrics",
 };
 
 /** A drawing. `play` restarts its print-in each time it becomes true (a card coming into view). */

@@ -20,7 +20,9 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { DOM, LABS, OFFICIAL, PLAN, Q, RENAMES, STUDY, type Topic } from "./data";
-import { LangContext, loadDict, useTr, type Dict, type Langs } from "./i18n";
+import { LangContext, loadDict, trOf, useTr, type Dict, type Langs } from "./i18n";
+import { MOCKS, MOCKS_OF, MockScreen } from "./mocks";
+import { RATES, VOICE_LANGS, canSpeak, linesOf, speak, stop, useMissingVoices, useVoice, type VoiceLang } from "./voice";
 import { PRACTICE } from "./practice";
 import { SCENE_OF, Scene } from "./scenes";
 import {
@@ -1368,6 +1370,7 @@ type Card =
   | { k: "point"; text: string; n: number; of: number }
   | { k: "code" }
   | { k: "fig"; g: Diagram }
+  | { k: "ui"; name: string }
   | { k: "trap" }
   | { k: "quiz"; key: string; stem: string; code?: string; o: [string, string][]; bank: boolean }
   | { k: "lab" }
@@ -1379,6 +1382,7 @@ function cardsOf(dn: number, i: number, tp: FullTopic): Card[] {
     ...tp.b.map((text, n) => ({ k: "point" as const, text, n: n + 1, of: tp.b.length })),
     ...(tp.c ? [{ k: "code" as const }] : []),
     ...(tp.g ?? []).map((g) => ({ k: "fig" as const, g })),
+    ...(MOCKS_OF[tp.t] ?? []).map((name) => ({ k: "ui" as const, name })),
     ...(tp.x?.length ? [{ k: "trap" as const }] : []),
   ];
   const quiz: Card[] = [
@@ -1413,6 +1417,103 @@ function FigCard({ g }: { g: Diagram }) {
   );
 }
 
+/** A recreated Databricks screen with its numbered notes. */
+function MockCard({ name }: { name: string }) {
+  const m = MOCKS[name];
+  if (!m) return null;
+  return (
+    <figure className="st-ui">
+      <figcaption className="st-ui__cap">
+        <span>
+          Así se ve en Databricks · <En s={m.t} />
+        </span>
+        <span className="st-ui__warn">Recreación simplificada; la interfaz real puede variar</span>
+      </figcaption>
+      <MockScreen name={name} />
+      <ol>
+        {m.notes.map((x, j) => (
+          <li key={j}>
+            <span>
+              <T s={x} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
+/** What the narrator says for a card: source strings, translated when spoken. */
+function sayOf(c: Card, tp: FullTopic): string[] {
+  switch (c.k) {
+    case "intro":
+      return [tp.t];
+    case "point":
+      return [c.text];
+    case "fig": {
+      const g = c.g;
+      const parts =
+        g.k === "flow" ? g.n.flatMap(([a, b]) => [a, b ?? ""]) :
+        g.k === "tree" ? g.n.flatMap(([, a, b]) => [a, b ?? ""]) :
+        g.k === "bars" ? g.n.flatMap(([a, , b]) => [a, b ?? ""]) :
+        g.k === "compare" ? g.cols.flatMap(([h, pts]) => [h, ...pts]) : [];
+      return [g.t, ...parts, g.note ?? ""].filter(Boolean);
+    }
+    case "ui":
+      return MOCKS[c.name] ? [MOCKS[c.name].t, ...MOCKS[c.name].notes] : [];
+    case "trap":
+      return tp.x ?? [];
+    case "quiz":
+      return [c.stem];
+    case "lab":
+      return tp.e?.steps ?? [];
+    default:
+      return [];
+  }
+}
+
+/** The narrator's switch, languages and speed. `onSay` replays the current text. */
+function Narrator({ onSay }: { onSay?: () => void }) {
+  const [v, setV] = useVoice();
+  const missing = useMissingVoices(v.lang);
+  if (!canSpeak()) return null;
+  return (
+    <div className="st-row ls-voice" role="group" aria-label="Narración">
+      <button className={"st-btn st-btn--sm" + (v.on ? " is-on" : "")} aria-pressed={v.on} onClick={() => setV({ on: !v.on })} title="Leer en voz alta cada tarjeta">
+        {v.on ? "🔊" : "🔈"}
+      </button>
+      {v.on && (
+        <>
+          <select className="st-sel" value={v.lang} onChange={(e) => setV({ lang: e.target.value as VoiceLang })} aria-label="Idioma de la voz">
+            {VOICE_LANGS.map(([k, l]) => (
+              <option key={k} value={k}>
+                {l}
+              </option>
+            ))}
+          </select>
+          <select className="st-sel" value={v.rate} onChange={(e) => setV({ rate: Number(e.target.value) })} aria-label="Velocidad">
+            {RATES.map((r) => (
+              <option key={r} value={r}>
+                {r}×
+              </option>
+            ))}
+          </select>
+          {missing.length > 0 && (
+            <span className="ls-voice__warn" title={`Tu navegador no tiene voz en ${missing.join(" y ")}. Usa Edge (voces Natural) o instala el idioma en Windows: Configuración > Hora e idioma > Voz.`}>
+              ⚠ sin voz {missing.join("/")}
+            </span>
+          )}
+          {onSay && (
+            <button className="st-btn st-btn--sm" onClick={onSay} aria-label="Repetir" title="Repetir">
+              ↻
+            </button>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 const CONFETTI = Array.from({ length: 28 }, (_, k) => k);
 
 function Lesson({ dn, i, st, setSt, onClose }: { dn: number; i: number; st: Progress; setSt: SetProgress; onClose: () => void }) {
@@ -1430,6 +1531,17 @@ function Lesson({ dn, i, st, setSt, onClose }: { dn: number; i: number; st: Prog
   const right = quizzes.filter((k) => answered[k]).length;
   const key = `${dn}-${i}`;
   const scene = SCENE_OF[tp.t] ?? "pipeline";
+  const { dict } = useContext(LangContext);
+  const [voice] = useVoice();
+  const say = useCallback(() => {
+    const items = sayOf(cards[at], tp).map((x) => trOf(dict, x));
+    if (items.length) speak(linesOf(items, voice.lang), voice.rate);
+    else stop();
+  }, [at, cards, tp, dict, voice.lang, voice.rate]);
+  useEffect(() => {
+    if (voice.on) say();
+  }, [voice.on, say]);
+  useEffect(() => () => stop(), []);
 
   const go = useCallback(
     (to: number) => {
@@ -1515,6 +1627,12 @@ function Lesson({ dn, i, st, setSt, onClose }: { dn: number; i: number; st: Prog
         );
       case "fig":
         return <FigCard g={c.g} />;
+      case "ui":
+        return (
+          <div className="ls-fig">
+            <MockCard name={c.name} />
+          </div>
+        );
       case "trap":
         return (
           <div className="ls-trap">
@@ -1616,6 +1734,7 @@ function Lesson({ dn, i, st, setSt, onClose }: { dn: number; i: number; st: Prog
             <li key={k} className={(k < at ? "is-done" : k === at ? "is-at" : "") + (c.k === "quiz" ? " is-q" : "") + (answered[k] === false ? " is-bad" : "")} />
           ))}
         </ol>
+        <Narrator onSay={say} />
         <span className="st-num ls-count">
           {at + 1}/{cards.length}
         </span>
@@ -1682,6 +1801,26 @@ function LessonMap({ dn, st }: { dn: number; st: Progress }) {
         </span>
       </a>
     </div>
+  );
+}
+
+/** Reads a whole topic of the notes aloud: title, key points and traps. */
+function ListenTopic({ tp }: { tp: FullTopic }) {
+  const { dict } = useContext(LangContext);
+  const [v] = useVoice();
+  const [on, setOn] = useState(false);
+  useEffect(() => () => void (on && stop()), [on]);
+  if (!canSpeak()) return null;
+  const play = () => {
+    if (on) return (stop(), setOn(false));
+    const items = [tp.t, ...tp.b, ...(tp.x ?? [])].map((x) => trOf(dict, x));
+    setOn(true);
+    speak(linesOf(items, v.lang), v.rate, () => setOn(false));
+  };
+  return (
+    <button className={"st-btn st-btn--sm" + (on ? " is-on" : "")} aria-pressed={on} onClick={play}>
+      {on ? "■ Parar" : "▶ Escuchar"}
+    </button>
   );
 }
 
@@ -1790,6 +1929,7 @@ function Study({
                 <h2 id={"t-" + key}>
                   <T s={tp.t} />
                 </h2>
+                <ListenTopic tp={tp} />
                 <label className="st-check">
                   <input type="checkbox" checked={!!st.t[key]} onChange={() => toggle(key)} />
                   Dominado
@@ -1808,6 +1948,9 @@ function Study({
                 </pre>
               )}
               {tp.g?.map((g, j) => <Figure key={j} g={g} />)}
+              {(MOCKS_OF[tp.t] ?? []).map((m) => (
+                <MockCard key={m} name={m} />
+              ))}
               {tp.x && (
                 <div className="st-trap">
                   <h3>Trampas de examen</h3>

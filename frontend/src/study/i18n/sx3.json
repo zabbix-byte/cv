@@ -1,0 +1,1110 @@
+{
+ "Definición de una alerta SQL (se crea en Alerts > Create Alert): la alerta posee su propia consulta (no reutiliza consultas guardadas), se ejecuta en un SQL warehouse que eliges en el selector de compute, y tiene condición, notificaciones y programación.": {
+  "en": "Defining a SQL alert (created in Alerts > Create Alert): the alert has its own query (it does not reuse saved queries), runs on a SQL warehouse that you choose in the compute selector, and has a condition, notifications, and a schedule.",
+  "ro": "Definirea unei alerte SQL (se creează din Alerts > Create Alert): alerta are propria interogare (nu refolosește interogări salvate), rulează pe un SQL warehouse ales din selectorul de compute și are condiție, notificări și programare."
+ },
+ "Condición: `Value to check` (una agregación como Sum o Average sobre todas las filas de una columna, o el primer valor de la columna), `Column`, `Operator` (por ejemplo `>`) y `Threshold` (por defecto `Static value`). El botón `Test condition` prueba si dispararía con los datos actuales. La condición se evalúa sobre el resultado de la consulta, así que la consulta debe devolver ya el indicador que quieres vigilar (un ratio, un conteo, un porcentaje).": {
+  "en": "Condition: `Value to check` (an aggregation such as Sum or Average over all rows of a column, or the first value of the column), `Column`, `Operator` (for example `>`), and `Threshold` (`Static value` by default). The `Test condition` button checks whether the alert would trigger with the current data. The condition is evaluated on the query result, so the query must already return the indicator you want to monitor (a ratio, a count, a percentage).",
+  "ro": "Condiție: `Value to check` (o agregare precum Sum sau Average peste toate rândurile unei coloane, sau prima valoare din coloană), `Column`, `Operator` (de exemplu `>`) și `Threshold` (implicit `Static value`). Butonul `Test condition` verifică dacă alerta s-ar declanșa cu datele curente. Condiția se evaluează pe rezultatul interogării, deci interogarea trebuie să returneze deja indicatorul pe care vrei să îl monitorizezi (un raport, un count, un procent)."
+ },
+ "Estados de las alertas nuevas: `OK`, `TRIGGERED` y `ERROR`. `UNKNOWN` solo existía en las alertas legacy. Un resultado sin filas se configura en Advanced settings con `Empty result state`.": {
+  "en": "States of new alerts: `OK`, `TRIGGERED`, and `ERROR`. `UNKNOWN` only existed in legacy alerts. A result with no rows is configured in Advanced settings with `Empty result state`.",
+  "ro": "Stările alertelor noi: `OK`, `TRIGGERED` și `ERROR`. `UNKNOWN` exista doar la alertele legacy. Un rezultat fără rânduri se configurează în Advanced settings cu `Empty result state`."
+ },
+ "Notificaciones: eliges usuarios o destinos de notificación. Se puede fijar una frecuencia de repetición (sigue avisando hasta que vuelve a `OK`) y activar `Notify on OK` en Advanced settings. El asunto y el cuerpo se personalizan con plantillas con variables como `{{ALERT_NAME}}`, `{{ALERT_STATUS}}`, `{{ALERT_THRESHOLD}}` y `{{QUERY_RESULT_TABLE}}` (el HTML solo se renderiza en destinos de email).": {
+  "en": "Notifications: you choose users or notification destinations. You can set a repeat frequency (it keeps notifying until the alert returns to `OK`) and turn on `Notify on OK` in Advanced settings. The subject and body are customized with templates using variables such as `{{ALERT_NAME}}`, `{{ALERT_STATUS}}`, `{{ALERT_THRESHOLD}}`, and `{{QUERY_RESULT_TABLE}}` (HTML is only rendered in email destinations).",
+  "ro": "Notificări: alegi utilizatori sau destinații de notificare (notification destinations). Se poate seta o frecvență de repetare (continuă să notifice până revine la `OK`) și se poate activa `Notify on OK` în Advanced settings. Subiectul și corpul mesajului se personalizează cu șabloane ce folosesc variabile precum `{{ALERT_NAME}}`, `{{ALERT_STATUS}}`, `{{ALERT_THRESHOLD}}` și `{{QUERY_RESULT_TABLE}}` (HTML-ul se randează doar în destinațiile de email)."
+ },
+ "Programación: `Edit schedule` (intervalo y minuto de inicio) o sintaxis cron Quartz con `Show cron syntax`. Cada workspace admite 250 ejecuciones de alertas activas a la vez y, si se alcanza el límite, las ejecuciones programadas se omiten: escalona las programaciones.": {
+  "en": "Schedule: `Edit schedule` (interval and start minute) or Quartz cron syntax with `Show cron syntax`. Each workspace supports 250 active alert runs at a time, and if the limit is reached, scheduled runs are skipped: stagger the schedules.",
+  "ro": "Programare: `Edit schedule` (interval și minutul de start) sau sintaxă cron Quartz cu `Show cron syntax`. Fiecare workspace admite 250 de rulări de alerte active simultan și, dacă se atinge limita, rulările programate sunt omise: eșalonează programările."
+ },
+ "Qué vigilar y de dónde sale cada señal: coste y uso en `system.billing.usage` (con `list_prices`); salud de jobs en `system.lakeflow.job_run_timeline`; salud de consultas y warehouses en `system.query.history`; auditoría y seguridad en `system.access.audit`; anomalías de calidad de datos en `system.data_quality_monitoring.table_results` (anomaly detection de Data Quality Monitoring: frescura y completitud por tabla; por defecto solo los account admins acceden a esta tabla y pueden dar permisos); calidad con expectativas en el event log del pipeline; KPIs de negocio consultando una metric view con `MEASURE(...)`. En todos los casos el patrón es el mismo: una consulta que devuelve un número y una condición sobre él.": {
+  "en": "What to monitor and where each signal comes from: cost and usage in `system.billing.usage` (with `list_prices`); job health in `system.lakeflow.job_run_timeline`; query and warehouse health in `system.query.history`; auditing and security in `system.access.audit`; data quality anomalies in `system.data_quality_monitoring.table_results` (anomaly detection of data quality monitoring: freshness and completeness per table; by default only account admins can access this table and grant permissions); quality with expectations in the pipeline event log; business KPIs by querying a metric view with `MEASURE(...)`. In every case the pattern is the same: a query that returns a number and a condition on it.",
+  "ro": "Ce să monitorizezi și de unde provine fiecare semnal: cost și utilizare în `system.billing.usage` (cu `list_prices`); sănătatea joburilor în `system.lakeflow.job_run_timeline`; sănătatea interogărilor și a warehouse-urilor în `system.query.history`; audit și securitate în `system.access.audit`; anomalii de calitate a datelor în `system.data_quality_monitoring.table_results` (anomaly detection din Data Quality Monitoring: freshness și completeness per tabel; implicit doar account admins au acces la acest tabel și pot acorda permisiuni); calitate cu expectations în event log-ul pipeline-ului; KPI-uri de business interogând o metric view cu `MEASURE(...)`. În toate cazurile tiparul este același: o interogare care returnează un număr și o condiție asupra lui."
+ },
+ "Anomaly detection tiene sus propias alertas: se activan en el diálogo `Data Quality Monitoring` del esquema (opción `Alerts`) o desde la UI de resultados, sin escribir consulta. Estados de salud: `Healthy`, `Unhealthy`, `Training`, `Error`, `Excluded` y `Not enabled`. Si prefieres control total, consulta `table_results` desde una alerta SQL.": {
+  "en": "Anomaly detection has its own alerts: they are enabled in the schema's `Data Quality Monitoring` dialog (`Alerts` option) or from the results UI, without writing a query. Health states: `Healthy`, `Unhealthy`, `Training`, `Error`, `Excluded`, and `Not enabled`. If you prefer full control, query `table_results` from a SQL alert.",
+  "ro": "Anomaly detection are propriile alerte: se activează în dialogul `Data Quality Monitoring` al schemei (opțiunea `Alerts`) sau din UI-ul de rezultate, fără a scrie o interogare. Stări de sănătate: `Healthy`, `Unhealthy`, `Training`, `Error`, `Excluded` și `Not enabled`. Dacă preferi control complet, interoghează `table_results` dintr-o alertă SQL."
+ },
+ "Ramificación en Lakeflow Jobs: una tarea de tipo `SQL` con `SQL task` = `Alert` evalúa una alerta existente dentro del job (requiere al menos CAN RUN sobre la alerta y un warehouse serverless o pro; las alertas legacy no valen). Su estado como tarea es `Succeeded` si la evaluación terminó, se haya disparado la condición o no, y `Failed` si hubo un error (warehouse inaccesible, error de SQL). Por eso `Run if` por sí solo no distingue OK de TRIGGERED.": {
+  "en": "Branching in Lakeflow Jobs: a `SQL` task with `SQL task` = `Alert` evaluates an existing alert inside the job (requires at least CAN RUN on the alert and a serverless or pro warehouse; legacy alerts are not supported). Its status as a task is `Succeeded` if the evaluation completed, whether or not the condition triggered, and `Failed` if there was an error (inaccessible warehouse, SQL error). That is why `Run if` alone does not distinguish OK from TRIGGERED.",
+  "ro": "Ramificare în Lakeflow Jobs: un task de tip `SQL` cu `SQL task` = `Alert` evaluează o alertă existentă în cadrul jobului (necesită cel puțin CAN RUN pe alertă și un warehouse serverless sau pro; alertele legacy nu sunt acceptate). Starea sa ca task este `Succeeded` dacă evaluarea s-a încheiat, indiferent dacă condiția s-a declanșat sau nu, și `Failed` dacă a apărut o eroare (warehouse inaccesibil, eroare SQL). De aceea `Run if` singur nu face diferența între OK și TRIGGERED."
+ },
+ "Ramificar con una alerta: la tarea de alerta expone su estado como dynamic value reference `{{tasks.<tarea_alerta>.output.alert_state}}`, con valor `UNKNOWN`, `OK` o `TRIGGERED`. Una If/else lo compara (por ejemplo `== TRIGGERED`) y solo corre la rama true o la false. Otras referencias de salida de tareas SQL: `{{tasks.<tarea>.output.first_row.<columna>}}` y `output.rows` (máximo 1.000 filas y 48 KB; `rows` puede ser la entrada de un For each). Para tareas de notebook se usa un task value: `{{tasks.<tarea>.values.<clave>}}`.": {
+  "en": "Branching with an alert: the alert task exposes its state as the dynamic value reference `{{tasks.<tarea_alerta>.output.alert_state}}`, with value `UNKNOWN`, `OK`, or `TRIGGERED`. An If/else condition task compares it (for example `== TRIGGERED`) and runs only the true or the false branch. Other output references of SQL tasks: `{{tasks.<tarea>.output.first_row.<columna>}}` and `output.rows` (maximum 1,000 rows and 48 KB; `rows` can be the input of a For each). For notebook tasks, use a task value: `{{tasks.<tarea>.values.<clave>}}`.",
+  "ro": "Ramificare cu o alertă: task-ul de alertă expune starea ca dynamic value reference `{{tasks.<tarea_alerta>.output.alert_state}}`, cu valoarea `UNKNOWN`, `OK` sau `TRIGGERED`. Un If/else condition task o compară (de exemplu `== TRIGGERED`) și rulează doar ramura true sau false. Alte referințe de ieșire ale task-urilor SQL: `{{tasks.<tarea>.output.first_row.<columna>}}` și `output.rows` (maximum 1.000 de rânduri și 48 KB; `rows` poate fi intrarea unui For each). Pentru task-urile de notebook se folosește un task value: `{{tasks.<tarea>.values.<clave>}}`."
+ },
+ "La tarea de alerta admite `parameters` (pares clave-valor que sustituyen los parámetros de la alerta antes de ejecutar la consulta; valores escalares, pueden ser `{{job.parameters.<nombre>}}`), se evalúa con independencia de la programación propia de la alerta y admite sus propios reintentos, umbral de duración y notificaciones (inicio, fin, fallo).": {
+  "en": "The alert task supports `parameters` (key-value pairs that replace the alert's parameters before running the query; scalar values, can be `{{job.parameters.<nombre>}}`), is evaluated independently of the alert's own schedule, and supports its own retries, duration threshold, and notifications (start, end, failure).",
+  "ro": "Task-ul de alertă acceptă `parameters` (perechi cheie-valoare care înlocuiesc parametrii alertei înainte de rularea interogării; valori scalare, pot fi `{{job.parameters.<nombre>}}`), se evaluează independent de programarea proprie a alertei și acceptă propriile retry-uri, prag de durată și notificări (start, final, eșec)."
+ },
+ "Monitorización de jobs en la UI: la pestaña Runs global lista ejecuciones recientes (incluidas las lanzadas por orquestadores externos) con duración, estado y código de error, y muestra los gráficos `Finished runs count` y `Top 5 error types`. La pestaña Runs de un job tiene vista de matriz (fila `Run total duration` y fila `Tasks` coloreadas por resultado) y de lista. El detalle de una ejecución ofrece vistas Graph, Timeline y List, y por tarea: código, cluster, query history, logs y métricas. Si una ejecución supera el tiempo esperado configurado se muestra un aviso. El historial de ejecuciones se conserva 60 días: para más tiempo usa las system tables.": {
+  "en": "Job monitoring in the UI: the global Runs tab lists recent job runs (including those launched by external orchestrators) with duration, status, and error code, and shows the `Finished runs count` and `Top 5 error types` charts. A job's Runs tab has a matrix view (`Run total duration` row and `Tasks` row colored by result) and a list view. A job run's details offer Graph, Timeline, and List views, and per task: code, cluster, query history, logs, and metrics. If a run exceeds the configured expected duration, a warning is shown. Job run history is kept for 60 days: for longer retention use system tables.",
+  "ro": "Monitorizarea joburilor în UI: tab-ul Runs global listează rulările recente (inclusiv cele lansate de orchestratori externi) cu durată, stare și cod de eroare, și afișează graficele `Finished runs count` și `Top 5 error types`. Tab-ul Runs al unui job are vizualizare matrice (rândul `Run total duration` și rândul `Tasks`, colorate după rezultat) și listă. Detaliile unei rulări oferă vizualizări Graph, Timeline și List, iar pentru fiecare task: cod, cluster, query history, loguri și metrici. Dacă o rulare depășește durata așteptată configurată, apare un avertisment. Istoricul rulărilor se păstrează 60 de zile: pentru mai mult timp folosește system tables."
+ },
+ "Estados que ves en la UI: Queued, Pending, Running, Skipped, Succeeded, Succeeded with failures, Failed, Timed Out, Canceling y Canceled. En la API cada ejecución tiene `life_cycle_state` (PENDING, RUNNING, TERMINATING, TERMINATED, SKIPPED, INTERNAL_ERROR, BLOCKED, WAITING_FOR_RETRY, QUEUED) y `result_state`, que solo se informa cuando el ciclo de vida es terminal (SUCCESS, FAILED, TIMEDOUT, CANCELED, UPSTREAM_FAILED, UPSTREAM_CANCELED, EXCLUDED, SUCCESS_WITH_FAILURES, DISABLED, MAXIMUM_CONCURRENT_RUNS_REACHED). `termination_details` (`type` y `code`) explica por qué terminó.": {
+  "en": "Statuses you see in the UI: Queued, Pending, Running, Skipped, Succeeded, Succeeded with failures, Failed, Timed Out, Canceling, and Canceled. In the API, each run has `life_cycle_state` (PENDING, RUNNING, TERMINATING, TERMINATED, SKIPPED, INTERNAL_ERROR, BLOCKED, WAITING_FOR_RETRY, QUEUED) and `result_state`, which is only reported when the life cycle state is terminal (SUCCESS, FAILED, TIMEDOUT, CANCELED, UPSTREAM_FAILED, UPSTREAM_CANCELED, EXCLUDED, SUCCESS_WITH_FAILURES, DISABLED, MAXIMUM_CONCURRENT_RUNS_REACHED). `termination_details` (`type` and `code`) explains why it ended.",
+  "ro": "Stările pe care le vezi în UI: Queued, Pending, Running, Skipped, Succeeded, Succeeded with failures, Failed, Timed Out, Canceling și Canceled. În API fiecare rulare are `life_cycle_state` (PENDING, RUNNING, TERMINATING, TERMINATED, SKIPPED, INTERNAL_ERROR, BLOCKED, WAITING_FOR_RETRY, QUEUED) și `result_state`, care este raportat doar când ciclul de viață este terminal (SUCCESS, FAILED, TIMEDOUT, CANCELED, UPSTREAM_FAILED, UPSTREAM_CANCELED, EXCLUDED, SUCCESS_WITH_FAILURES, DISABLED, MAXIMUM_CONCURRENT_RUNS_REACHED). `termination_details` (`type` și `code`) explică de ce s-a încheiat."
+ },
+ "API de Jobs: `GET /api/2.2/jobs/runs/list` filtra por `job_id`, `active_only` (QUEUED, PENDING, RUNNING, TERMINATING), `completed_only` (no se puede combinar con active_only), `start_time_from` y `start_time_to` (milisegundos UTC), `run_type` y `expand_tasks` (incluye tareas y cluster; en la 2.2 solo los primeros 100 elementos). Pagina con `next_page_token`. `GET /api/2.2/jobs/runs/get` devuelve una ejecución: `include_history` añade el historial de reparaciones e `include_resolved_values` los parámetros ya resueltos. El campo `state` está obsoleto a favor de `status`.": {
+  "en": "Jobs API: `GET /api/2.2/jobs/runs/list` filters by `job_id`, `active_only` (QUEUED, PENDING, RUNNING, TERMINATING), `completed_only` (cannot be combined with active_only), `start_time_from` and `start_time_to` (UTC milliseconds), `run_type`, and `expand_tasks` (includes tasks and cluster; in 2.2 only the first 100 elements). Paginate with `next_page_token`. `GET /api/2.2/jobs/runs/get` returns one run: `include_history` adds the repair history and `include_resolved_values` adds the already resolved parameters. The `state` field is deprecated in favor of `status`.",
+  "ro": "API Jobs: `GET /api/2.2/jobs/runs/list` filtrează după `job_id`, `active_only` (QUEUED, PENDING, RUNNING, TERMINATING), `completed_only` (nu poate fi combinat cu active_only), `start_time_from` și `start_time_to` (milisecunde UTC), `run_type` și `expand_tasks` (include task-urile și clusterul; în 2.2 doar primele 100 de elemente). Paginarea se face cu `next_page_token`. `GET /api/2.2/jobs/runs/get` returnează o rulare: `include_history` adaugă istoricul reparațiilor, iar `include_resolved_values` parametrii deja rezolvați. Câmpul `state` este depreciat în favoarea lui `status`."
+ },
+ "Duración y rendimiento por API: el objeto Run trae marcas de inicio y fin y duraciones en milisegundos (preparación del cluster, ejecución, limpieza y total). Para tendencias de muchas ejecuciones es mejor `system.lakeflow.job_run_timeline` (ya visto) que recorrer la API.": {
+  "en": "Duration and performance via API: the Run object includes start and end timestamps and durations in milliseconds (cluster setup, execution, cleanup, and total). For trends across many runs, `system.lakeflow.job_run_timeline` (covered earlier) is better than iterating through the API.",
+  "ro": "Durată și performanță prin API: obiectul Run conține marcaje de început și sfârșit și durate în milisecunde (pregătirea clusterului, execuție, curățare și total). Pentru tendințe pe multe rulări este mai bine `system.lakeflow.job_run_timeline` (văzut deja) decât parcurgerea API-ului."
+ },
+ "Pipelines por API: `GET /api/2.0/pipelines/{pipeline_id}/updates` lista las actualizaciones, `.../updates/{update_id}` obtiene una y `GET /api/2.0/pipelines/{pipeline_id}/events` devuelve los eventos del pipeline. En la CLI son `databricks pipelines list-updates`, `get-update` y `list-pipeline-events`; para jobs, `databricks jobs list-runs`, `get-run` y `get-run-output`. El SDK de Python los expone en `w.jobs` y `w.pipelines`.": {
+  "en": "Pipelines via API: `GET /api/2.0/pipelines/{pipeline_id}/updates` lists the updates, `.../updates/{update_id}` gets one, and `GET /api/2.0/pipelines/{pipeline_id}/events` returns the pipeline events. In the CLI these are `databricks pipelines list-updates`, `get-update`, and `list-pipeline-events`; for jobs, `databricks jobs list-runs`, `get-run`, and `get-run-output`. The Python SDK exposes them in `w.jobs` and `w.pipelines`.",
+  "ro": "Pipelines prin API: `GET /api/2.0/pipelines/{pipeline_id}/updates` listează update-urile, `.../updates/{update_id}` obține unul, iar `GET /api/2.0/pipelines/{pipeline_id}/events` returnează evenimentele pipeline-ului. În CLI sunt `databricks pipelines list-updates`, `get-update` și `list-pipeline-events`; pentru joburi, `databricks jobs list-runs`, `get-run` și `get-run-output`. SDK-ul Python le expune în `w.jobs` și `w.pipelines`."
+ },
+ "Confundir el estado de la tarea de alerta con el de la alerta: la tarea sale `Succeeded` aunque la alerta esté en TRIGGERED. Solo `Failed` indica error de evaluación.": {
+  "en": "Confusing the alert task status with the alert state: the task ends `Succeeded` even if the alert is TRIGGERED. Only `Failed` indicates an evaluation error.",
+  "ro": "Confuzia dintre starea task-ului de alertă și starea alertei: task-ul se încheie `Succeeded` chiar dacă alerta este TRIGGERED. Doar `Failed` indică o eroare de evaluare."
+ },
+ "Una alerta nueva no reutiliza una consulta guardada: tiene su propia consulta. `UNKNOWN` ya no existe en las nuevas (solo OK, TRIGGERED, ERROR).": {
+  "en": "A new alert does not reuse a saved query: it has its own query. `UNKNOWN` no longer exists in new alerts (only OK, TRIGGERED, ERROR).",
+  "ro": "O alertă nouă nu refolosește o interogare salvată: are propria interogare. `UNKNOWN` nu mai există la alertele noi (doar OK, TRIGGERED, ERROR)."
+ },
+ "Una alerta compara un valor de la consulta con un umbral: si la consulta devuelve miles de filas sin agregar, la condición mira la primera o una agregación (Sum, Average...), no 'alguna fila'.": {
+  "en": "An alert compares a value from the query with a threshold: if the query returns thousands of unaggregated rows, the condition looks at the first one or at an aggregation (Sum, Average...), not at 'any row'.",
+  "ro": "O alertă compară o valoare din interogare cu un prag: dacă interogarea returnează mii de rânduri neagregate, condiția se uită la primul rând sau la o agregare (Sum, Average...), nu la „orice rând\"."
+ },
+ "`result_state` es NULL/ausente mientras la ejecución no ha terminado: filtra por `life_cycle_state = TERMINATED` antes de interpretarlo.": {
+  "en": "`result_state` is NULL/absent while the run has not finished: filter by `life_cycle_state = TERMINATED` before interpreting it.",
+  "ro": "`result_state` este NULL/absent cât timp rularea nu s-a încheiat: filtrează după `life_cycle_state = TERMINATED` înainte de a-l interpreta."
+ },
+ "`active_only` y `completed_only` no se pueden activar a la vez.": {
+  "en": "`active_only` and `completed_only` cannot be enabled at the same time.",
+  "ro": "`active_only` și `completed_only` nu pot fi activate simultan."
+ },
+ "La tabla de resultados de anomaly detection es `system.data_quality_monitoring.table_results` y por defecto solo la ven los account admins: sin permiso, la alerta SQL falla con error de acceso.": {
+  "en": "The anomaly detection results table is `system.data_quality_monitoring.table_results` and by default only account admins can see it: without permission, the SQL alert fails with an access error.",
+  "ro": "Tabelul cu rezultatele anomaly detection este `system.data_quality_monitoring.table_results` și implicit doar account admins îl pot vedea: fără permisiune, alerta SQL eșuează cu eroare de acces."
+ },
+ "El historial de ejecuciones de la UI dura 60 días: un análisis anual necesita system tables.": {
+  "en": "The UI job run history lasts 60 days: an annual analysis needs system tables.",
+  "ro": "Istoricul rulărilor din UI durează 60 de zile: o analiză anuală necesită system tables."
+ },
+ "Ramificar un job según una alerta": {
+  "en": "Branching a job based on an alert",
+  "ro": "Ramificarea unui job în funcție de o alertă"
+ },
+ "Patrón alternativo siempre válido: una tarea calcula el indicador, lo publica como task value y el If/else lo compara con `{{tasks.<tarea>.values.<clave>}}`.": {
+  "en": "Always-valid alternative pattern: a task computes the indicator, publishes it as a task value, and the If/else condition task compares it using `{{tasks.<tarea>.values.<clave>}}`.",
+  "ro": "Tipar alternativ întotdeauna valid: un task calculează indicatorul, îl publică ca task value, iar If/else condition task îl compară cu `{{tasks.<tarea>.values.<clave>}}`."
+ },
+ "Tarea SQL: Alert": {
+  "en": "SQL task: Alert",
+  "ro": "Task SQL: Alert"
+ },
+ "evalúa la alerta; estado Succeeded o Failed": {
+  "en": "evaluates the alert; status Succeeded or Failed",
+  "ro": "evaluează alerta; stare Succeeded sau Failed"
+ },
+ "Estado de la alerta": {
+  "en": "Alert state",
+  "ro": "Starea alertei"
+ },
+ "OK, TRIGGERED o ERROR (valor de salida, verifícalo en una prueba)": {
+  "en": "OK, TRIGGERED, or ERROR (output value, verify it in a test)",
+  "ro": "OK, TRIGGERED sau ERROR (valoare de ieșire, verific-o într-un test)"
+ },
+ "compara el valor con `\"TRIGGERED\"`": {
+  "en": "compares the value with `\"TRIGGERED\"`",
+  "ro": "compară valoarea cu `\"TRIGGERED\"`"
+ },
+ "Rama true": {
+  "en": "True branch",
+  "ro": "Ramura true"
+ },
+ "notebook de diagnóstico y aviso": {
+  "en": "diagnostic and notification notebook",
+  "ro": "notebook de diagnosticare și notificare"
+ },
+ "Rama false": {
+  "en": "False branch",
+  "ro": "Ramura false"
+ },
+ "continúa con el reporting normal": {
+  "en": "continues with normal reporting",
+  "ro": "continuă cu raportarea normală"
+ },
+ "¿De dónde sale cada señal de alerta?": {
+  "en": "Where does each alert signal come from?",
+  "ro": "De unde provine fiecare semnal de alertă?"
+ },
+ "Todas acaban igual: consulta que devuelve un número, condición, programación y destino.": {
+  "en": "They all end the same way: a query that returns a number, a condition, a schedule, and a destination.",
+  "ro": "Toate se încheie la fel: o interogare care returnează un număr, o condiție, o programare și o destinație."
+ },
+ "Gobierno y coste": {
+  "en": "Governance and cost",
+  "ro": "Guvernanță și cost"
+ },
+ "Consulta que devuelve un ratio o un conteo": {
+  "en": "Query that returns a ratio or a count",
+  "ro": "Interogare care returnează un raport sau un count"
+ },
+ "Calidad y anomalías": {
+  "en": "Quality and anomalies",
+  "ro": "Calitate și anomalii"
+ },
+ "`system.data_quality_monitoring.table_results`": {
+  "en": "`system.data_quality_monitoring.table_results`",
+  "ro": "`system.data_quality_monitoring.table_results`"
+ },
+ "Frescura y completitud de tablas": {
+  "en": "Table freshness and completeness",
+  "ro": "Freshness și completeness ale tabelelor"
+ },
+ "Event log del pipeline (expectativas)": {
+  "en": "Pipeline event log (expectations)",
+  "ro": "Event log-ul pipeline-ului (expectations)"
+ },
+ "Operación y negocio": {
+  "en": "Operations and business",
+  "ro": "Operațiuni și business"
+ },
+ "`system.query.history`": {
+  "en": "`system.query.history`",
+  "ro": "`system.query.history`"
+ },
+ "Metric view con `MEASURE(...)`": {
+  "en": "Metric view with `MEASURE(...)`",
+  "ro": "Metric view cu `MEASURE(...)`"
+ },
+ "life_cycle_state frente a result_state": {
+  "en": "life_cycle_state vs. result_state",
+  "ro": "life_cycle_state versus result_state"
+ },
+ "result_state solo se informa en estados terminales.": {
+  "en": "result_state is only reported in terminal states.",
+  "ro": "result_state este raportat doar în stările terminale."
+ },
+ "life_cycle_state": {
+  "en": "life_cycle_state",
+  "ro": "life_cycle_state"
+ },
+ "Lectura": {
+  "en": "Interpretation",
+  "ro": "Interpretare"
+ },
+ "RUNNING": {
+  "en": "RUNNING",
+  "ro": "RUNNING"
+ },
+ "(vacío)": {
+  "en": "(empty)",
+  "ro": "(gol)"
+ },
+ "Aún en curso: no interpretes el resultado": {
+  "en": "Still in progress: do not interpret the result",
+  "ro": "Încă în desfășurare: nu interpreta rezultatul"
+ },
+ "TERMINATED": {
+  "en": "TERMINATED",
+  "ro": "TERMINATED"
+ },
+ "SUCCESS": {
+  "en": "SUCCESS",
+  "ro": "SUCCESS"
+ },
+ "Terminó bien": {
+  "en": "Finished successfully",
+  "ro": "S-a încheiat cu succes"
+ },
+ "FAILED": {
+  "en": "FAILED",
+  "ro": "FAILED"
+ },
+ "Terminó con error: mira termination_details": {
+  "en": "Finished with an error: check termination_details",
+  "ro": "S-a încheiat cu eroare: verifică termination_details"
+ },
+ "UPSTREAM_FAILED": {
+  "en": "UPSTREAM_FAILED",
+  "ro": "UPSTREAM_FAILED"
+ },
+ "No llegó a ejecutarse por una dependencia fallida": {
+  "en": "Never ran because of a failed dependency",
+  "ro": "Nu a ajuns să ruleze din cauza unei dependențe eșuate"
+ },
+ "Un job ejecuta una tarea SQL de tipo Alert y después una tarea If/else configurada para continuar solo si la alerta NO se disparó. En una ejecución de prueba la alerta pasa a TRIGGERED, pero la tarea de alerta aparece como Succeeded y el flujo sigue como si nada. ¿Por qué?": {
+  "en": "A job runs a SQL task of type Alert and then an If/else condition task configured to continue only if the alert did NOT trigger. In a test run the alert changes to TRIGGERED, but the alert task shows as Succeeded and the flow continues as if nothing happened. Why?",
+  "ro": "Un job rulează un task SQL de tip Alert și apoi un If/else condition task configurat să continue doar dacă alerta NU s-a declanșat. Într-o rulare de test alerta trece în TRIGGERED, dar task-ul de alertă apare ca Succeeded, iar fluxul continuă ca și cum nimic nu s-ar fi întâmplat. De ce?"
+ },
+ "Porque la tarea de alerta termina en `Succeeded` siempre que la evaluación se complete, se dispare o no la condición. Hay que ramificar con el valor de estado de la alerta o con un task value, no con el estado de la tarea": {
+  "en": "Because the alert task ends as `Succeeded` whenever the evaluation completes, whether or not the condition triggers. You have to branch on the alert state value or on a task value, not on the task status",
+  "ro": "Pentru că task-ul de alertă se încheie cu `Succeeded` ori de câte ori evaluarea se finalizează, indiferent dacă condiția se declanșează sau nu. Trebuie să ramifici după valoarea stării alertei sau după un task value, nu după starea task-ului"
+ },
+ "Correcta. Solo `Failed` indica error de evaluación, y Run if no distingue OK de TRIGGERED.": {
+  "en": "Correct. Only `Failed` indicates an evaluation error, and Run if does not distinguish OK from TRIGGERED.",
+  "ro": "Corect. Doar `Failed` indică o eroare de evaluare, iar Run if nu face diferența între OK și TRIGGERED."
+ },
+ "Porque las alertas TRIGGERED no se pueden usar en jobs": {
+  "en": "Because TRIGGERED alerts cannot be used in jobs",
+  "ro": "Pentru că alertele TRIGGERED nu pot fi folosite în joburi"
+ },
+ "Sí se pueden: la tarea de alerta existe precisamente para eso.": {
+  "en": "They can: the alert task exists precisely for that.",
+  "ro": "Pot fi folosite: task-ul de alertă există tocmai pentru asta."
+ },
+ "Porque hay que usar una alerta legacy para que falle la tarea": {
+  "en": "Because a legacy alert must be used for the task to fail",
+  "ro": "Pentru că trebuie folosită o alertă legacy ca task-ul să eșueze"
+ },
+ "Las alertas legacy no son compatibles con la tarea de alerta.": {
+  "en": "Legacy alerts are not supported by the alert task.",
+  "ro": "Alertele legacy nu sunt compatibile cu task-ul de alertă."
+ },
+ "Porque `Run if: At least one failed` convierte TRIGGERED en fallo": {
+  "en": "Because `Run if: At least one failed` turns TRIGGERED into a failure",
+  "ro": "Pentru că `Run if: At least one failed` transformă TRIGGERED într-un eșec"
+ },
+ "Run if mira el estado de las tareas, no el de las alertas, y la tarea no falla.": {
+  "en": "Run if looks at task status, not alert state, and the task does not fail.",
+  "ro": "Run if se uită la starea task-urilor, nu a alertelor, iar task-ul nu eșuează."
+ },
+ "El equipo quiere avisar cuando alguna tabla de un esquema llegue tarde o reciba muchas menos filas de lo habitual, sin definir umbrales manuales por tabla. ¿Qué es lo más adecuado?": {
+  "en": "The team wants to be notified when any table in a schema arrives late or receives far fewer rows than usual, without defining manual thresholds per table. What is the most appropriate option?",
+  "ro": "Echipa vrea să fie notificată când un tabel dintr-o schemă întârzie sau primește mult mai puține rânduri decât de obicei, fără a defini praguri manuale pentru fiecare tabel. Ce este cel mai potrivit?"
+ },
+ "Activar anomaly detection (Data Quality Monitoring) en el esquema, que vigila frescura y completitud, y habilitar sus alertas": {
+  "en": "Enable anomaly detection (data quality monitoring) on the schema, which monitors freshness and completeness, and enable its alerts",
+  "ro": "Activarea anomaly detection (Data Quality Monitoring) pe schemă, care monitorizează freshness și completeness, și activarea alertelor sale"
+ },
+ "Correcta. Usa modelos por tabla, sin umbrales manuales, y registra los problemas en `system.data_quality_monitoring.table_results`.": {
+  "en": "Correct. It uses per-table models, with no manual thresholds, and logs issues in `system.data_quality_monitoring.table_results`.",
+  "ro": "Corect. Folosește modele per tabel, fără praguri manuale, și înregistrează problemele în `system.data_quality_monitoring.table_results`."
+ },
+ "Una alerta SQL con un umbral fijo de filas escrito a mano por tabla": {
+  "en": "A SQL alert with a hand-written fixed row threshold per table",
+  "ro": "O alertă SQL cu un prag fix de rânduri scris manual pentru fiecare tabel"
+ },
+ "Funciona, pero es justo el umbral manual que se quiere evitar.": {
+  "en": "It works, but it is exactly the manual threshold you want to avoid.",
+  "ro": "Funcționează, dar este exact pragul manual pe care vrei să îl eviți."
+ },
+ "Revisar `DESCRIBE HISTORY` cada mañana": {
+  "en": "Check `DESCRIBE HISTORY` every morning",
+  "ro": "Verificarea `DESCRIBE HISTORY` în fiecare dimineață"
+ },
+ "No es automático.": {
+  "en": "It is not automatic.",
+  "ro": "Nu este automat."
+ },
+ "Una expectativa `EXPECT` en cada tabla bronze": {
+  "en": "An `EXPECT` expectation on every bronze table",
+  "ro": "O expectation `EXPECT` pe fiecare tabel bronze"
+ },
+ "Las expectativas validan reglas de fila en pipelines, no detectan retrasos ni caídas de volumen.": {
+  "en": "Expectations validate row-level rules in pipelines; they do not detect delays or volume drops.",
+  "ro": "Expectations validează reguli la nivel de rând în pipelines, nu detectează întârzieri sau scăderi de volum."
+ },
+ "Un script recorre `jobs/runs/list` para medir cuántas ejecuciones del último mes fallaron y siempre cuenta ejecuciones en curso como fallidas. ¿Qué error comete?": {
+  "en": "A script iterates over `jobs/runs/list` to measure how many runs failed in the last month and always counts in-progress runs as failed. What mistake does it make?",
+  "ro": "Un script parcurge `jobs/runs/list` pentru a măsura câte rulări au eșuat în ultima lună și numără mereu rulările în curs ca eșuate. Ce greșeală face?"
+ },
+ "No filtra por estado terminal: `result_state` solo se informa cuando `life_cycle_state` es terminal, así que las ejecuciones en curso (resultado vacío) entran como fallidas": {
+  "en": "It does not filter by terminal state: `result_state` is only reported when `life_cycle_state` is terminal, so in-progress runs (empty result) are counted as failed",
+  "ro": "Nu filtrează după starea terminală: `result_state` este raportat doar când `life_cycle_state` este terminal, deci rulările în curs (rezultat gol) sunt numărate ca eșuate"
+ },
+ "Correcta. Usa `completed_only=True` o comprueba que life_cycle_state sea TERMINATED y compara con FAILED.": {
+  "en": "Correct. Use `completed_only=True` or check that life_cycle_state is TERMINATED and compare with FAILED.",
+  "ro": "Corect. Folosește `completed_only=True` sau verifică dacă life_cycle_state este TERMINATED și compară cu FAILED."
+ },
+ "`list_runs` solo devuelve ejecuciones fallidas": {
+  "en": "`list_runs` only returns failed runs",
+  "ro": "`list_runs` returnează doar rulările eșuate"
+ },
+ "Devuelve activas y completadas, salvo que filtres.": {
+  "en": "It returns active and completed runs unless you filter.",
+  "ro": "Returnează rulări active și finalizate, cu excepția cazului în care filtrezi."
+ },
+ "`SUCCESS` debería ser `SUCCEEDED`": {
+  "en": "`SUCCESS` should be `SUCCEEDED`",
+  "ro": "`SUCCESS` ar trebui să fie `SUCCEEDED`"
+ },
+ "SUCCEEDED es el valor de las system tables. El SDK y la API usan SUCCESS.": {
+  "en": "SUCCEEDED is the value in system tables. The SDK and API use SUCCESS.",
+  "ro": "SUCCEEDED este valoarea din system tables. SDK-ul și API-ul folosesc SUCCESS."
+ },
+ "Hay que usar `expand_tasks` para ver el resultado": {
+  "en": "You have to use `expand_tasks` to see the result",
+  "ro": "Trebuie folosit `expand_tasks` pentru a vedea rezultatul"
+ },
+ "expand_tasks añade detalle de tareas, no corrige el filtro.": {
+  "en": "expand_tasks adds task detail; it does not fix the filter.",
+  "ro": "expand_tasks adaugă detalii despre task-uri, nu corectează filtrul."
+ },
+ "Quieres saber, con una sola consulta, si en 180 días hubo más fallos de un job. La UI de Jobs solo te enseña los últimos 60 días. ¿Qué usas?": {
+  "en": "You want to know, with a single query, whether a job had more failures over 180 days. The Jobs UI only shows the last 60 days. What do you use?",
+  "ro": "Vrei să știi, cu o singură interogare, dacă un job a avut mai multe eșecuri în 180 de zile. UI-ul Jobs arată doar ultimele 60 de zile. Ce folosești?"
+ },
+ "`system.lakeflow.job_run_timeline`, que conserva histórico más largo, agregando por job_id y run_id": {
+  "en": "`system.lakeflow.job_run_timeline`, which keeps a longer history, aggregating by job_id and run_id",
+  "ro": "`system.lakeflow.job_run_timeline`, care păstrează un istoric mai lung, agregând după job_id și run_id"
+ },
+ "Correcta. La UI conserva 60 días de historial de ejecuciones.": {
+  "en": "Correct. The UI keeps 60 days of job run history.",
+  "ro": "Corect. UI-ul păstrează 60 de zile de istoric al rulărilor."
+ },
+ "Exportar manualmente cada ejecución a HTML": {
+  "en": "Manually exporting each run to HTML",
+  "ro": "Exportarea manuală a fiecărei rulări în HTML"
+ },
+ "El export de notebooks no sirve para analizar tendencias.": {
+  "en": "Notebook export is not suitable for analyzing trends.",
+  "ro": "Exportul notebook-urilor nu este potrivit pentru analiza tendințelor."
+ },
+ "`GET /jobs/runs/list` con `expand_tasks=true`": {
+  "en": "`GET /jobs/runs/list` with `expand_tasks=true`",
+  "ro": "`GET /jobs/runs/list` cu `expand_tasks=true`"
+ },
+ "Devuelve el historial disponible en el servicio y recorrerlo a mano no escala.": {
+  "en": "It returns the history available in the service, and iterating through it by hand does not scale.",
+  "ro": "Returnează istoricul disponibil în serviciu, iar parcurgerea lui manuală nu scalează."
+ },
+ "Un `DESCRIBE HISTORY` del job": {
+  "en": "A `DESCRIBE HISTORY` on the job",
+  "ro": "Un `DESCRIBE HISTORY` pe job"
+ },
+ "DESCRIBE HISTORY es de tablas Delta.": {
+  "en": "DESCRIBE HISTORY applies to Delta tables.",
+  "ro": "DESCRIBE HISTORY se aplică tabelelor Delta."
+ },
+ "Debes comprobar desde un script de CI qué ha pasado con la última actualización de un pipeline (si terminó bien o falló) usando la CLI o la API. ¿Qué haces?": {
+  "en": "From a CI script, you must check what happened with the latest update of a pipeline (whether it finished successfully or failed) using the CLI or the API. What do you do?",
+  "ro": "Dintr-un script CI trebuie să verifici ce s-a întâmplat cu ultimul update al unui pipeline (dacă s-a încheiat cu succes sau a eșuat) folosind CLI-ul sau API-ul. Ce faci?"
+ },
+ "Listar las actualizaciones del pipeline (`databricks pipelines list-updates` o `GET /api/2.0/pipelines/{id}/updates`), leer el estado de la última y, si hace falta, sus eventos con `list-pipeline-events`": {
+  "en": "List the pipeline updates (`databricks pipelines list-updates` or `GET /api/2.0/pipelines/{id}/updates`), read the state of the latest one and, if needed, its events with `list-pipeline-events`",
+  "ro": "Listezi update-urile pipeline-ului (`databricks pipelines list-updates` sau `GET /api/2.0/pipelines/{id}/updates`), citești starea ultimului și, dacă e nevoie, evenimentele lui cu `list-pipeline-events`"
+ },
+ "Correcta. Los endpoints de updates y events están pensados para esto.": {
+  "en": "Correct. The updates and events endpoints are designed for this.",
+  "ro": "Corect. Endpoint-urile de updates și events sunt concepute pentru asta."
+ },
+ "Usar `jobs list-runs` pasando el pipeline_id": {
+  "en": "Use `jobs list-runs` passing the pipeline_id",
+  "ro": "Folosești `jobs list-runs` cu pipeline_id"
+ },
+ "Los pipelines tienen su propia API de updates.": {
+  "en": "Pipelines have their own updates API.",
+  "ro": "Pipelines au propriul API de updates."
+ },
+ "Leer `system.billing.usage`": {
+  "en": "Read `system.billing.usage`",
+  "ro": "Citești `system.billing.usage`"
+ },
+ "Solo contiene consumo.": {
+  "en": "It only contains consumption.",
+  "ro": "Conține doar consumul."
+ },
+ "Consultar `information_schema.tables`": {
+  "en": "Query `information_schema.tables`",
+  "ro": "Interoghezi `information_schema.tables`"
+ },
+ "No guarda estado de ejecución.": {
+  "en": "It does not store run status.",
+  "ro": "Nu stochează starea rulărilor."
+ },
+ "Ampliación de alertas: crea la alerta (Alerts > Create Alert) con una consulta que devuelva un número, prueba la condición con `Test condition`, activa `Notify on OK` en Advanced settings y observa cuándo cambia a TRIGGERED y de vuelta a OK al modificar los datos de la tabla.": {
+  "en": "Alerts extension: create the alert (Alerts > Create Alert) with a query that returns a number, test the condition with `Test condition`, enable `Notify on OK` in Advanced settings, and observe when it changes to TRIGGERED and back to OK as you modify the table data.",
+  "ro": "Extindere pentru alerte: creează alerta (Alerts > Create Alert) cu o interogare care returnează un număr, testează condiția cu `Test condition`, activează `Notify on OK` în Advanced settings și observă când trece în TRIGGERED și înapoi în OK pe măsură ce modifici datele din tabel."
+ },
+ "Si tu workspace permite una tarea SQL de tipo Alert en un job, ejecútalo con la alerta en TRIGGERED y observa que la tarea sale Succeeded. Mira en los detalles de la ejecución si aparece un valor de salida con el estado de la alerta. Si tu workspace no ofrece alertas o tareas de alerta, apúntalo (no está verificado para Free Edition).": {
+  "en": "If your workspace allows a SQL task of type Alert in a job, run it with the alert in TRIGGERED and observe that the task ends as Succeeded. Check in the run details whether an output value with the alert state appears. If your workspace does not offer alerts or alert tasks, note it down (not verified for Free Edition).",
+  "ro": "Dacă workspace-ul tău permite un task SQL de tip Alert într-un job, rulează-l cu alerta în TRIGGERED și observă că task-ul se încheie cu Succeeded. Verifică în detaliile rulării dacă apare o valoare de ieșire cu starea alertei. Dacă workspace-ul tău nu oferă alerte sau task-uri de alertă, notează acest lucru (nu este verificat pentru Free Edition)."
+ },
+ "Con el SDK, imprime también `r.state.life_cycle_state` y comprueba que `result_state` es vacío mientras una ejecución está en curso.": {
+  "en": "With the SDK, also print `r.state.life_cycle_state` and check that `result_state` is empty while a run is in progress.",
+  "ro": "Cu SDK-ul, afișează și `r.state.life_cycle_state` și verifică faptul că `result_state` este gol cât timp o rulare este în curs."
+ },
+ "Modelado dimensional: estrella, hechos y dimensiones": {
+  "en": "Dimensional modeling: star schema, facts, and dimensions",
+  "ro": "Modelare dimensională: star schema, facts și dimensions"
+ },
+ "Un modelo dimensional organiza los datos para analítica: tablas de hechos (eventos medibles: ventas, clics, pedidos) rodeadas de tablas de dimensiones (el contexto: cliente, producto, fecha, tienda). Dibujado, la hecho está en el centro y las dimensiones alrededor: esquema en estrella.": {
+  "en": "A dimensional model organizes data for analytics: fact tables (measurable events: sales, clicks, orders) surrounded by dimension tables (the context: customer, product, date, store). When drawn, the fact table sits in the center and the dimensions around it: a star schema.",
+  "ro": "Un model dimensional organizează datele pentru analitică: fact tables (evenimente măsurabile: vânzări, click-uri, comenzi) înconjurate de dimension tables (contextul: client, produs, dată, magazin). Desenat, fact table se află în centru și dimensiunile în jur: star schema."
+ },
+ "Tabla de hechos: una fila por evento al nivel de detalle elegido; contiene claves foráneas hacia las dimensiones y medidas numéricas (importe, cantidad). Suele ser grande y solo crece. Tabla de dimensión: una fila por entidad, con atributos descriptivos para filtrar y agrupar; suele ser pequeña y cambia despacio.": {
+  "en": "Fact table: one row per event at the chosen level of detail; it contains foreign keys to the dimensions and numeric measures (amount, quantity). It is usually large and only grows. Dimension table: one row per entity, with descriptive attributes for filtering and grouping; it is usually small and changes slowly.",
+  "ro": "Fact table: un rând per eveniment la nivelul de detaliu ales; conține chei străine (foreign keys) către dimensiuni și măsuri numerice (sumă, cantitate). De obicei este mare și doar crește. Dimension table: un rând per entitate, cu atribute descriptive pentru filtrare și grupare; de obicei este mică și se schimbă lent."
+ },
+ "El grano (grain) es lo primero que se decide: qué representa exactamente una fila de la hecho (una línea de pedido, un pedido, una venta diaria por tienda). Todas las medidas y claves deben ser coherentes con ese grano. Mezclar granos en una tabla duplica o infla las sumas.": {
+  "en": "The grain is the first thing to decide: what exactly one row of the fact table represents (an order line, an order, a daily sale per store). All measures and keys must be consistent with that grain. Mixing grains in one table duplicates or inflates the sums.",
+  "ro": "Grain-ul (granularitatea) este primul lucru care se decide: ce reprezintă exact un rând din fact table (o linie de comandă, o comandă, o vânzare zilnică per magazin). Toate măsurile și cheile trebuie să fie coerente cu acest grain. Amestecarea granularităților într-un tabel duplică sau umflă sumele."
+ },
+ "Esquema en copo de nieve: las dimensiones se normalizan en varias tablas (producto > categoría). Ahorra algo de duplicación pero añade joins. En lakehouse se prefiere la estrella: menos joins, más fácil de entender y de optimizar.": {
+  "en": "Snowflake schema: dimensions are normalized into several tables (product > category). It saves some duplication but adds joins. In the lakehouse the star schema is preferred: fewer joins, easier to understand and to optimize.",
+  "ro": "Snowflake schema: dimensiunile sunt normalizate în mai multe tabele (produs > categorie). Economisește puțină duplicare, dar adaugă join-uri. În lakehouse se preferă star schema: mai puține join-uri, mai ușor de înțeles și de optimizat."
+ },
+ "Claves sustitutas (surrogate keys): una clave artificial para cada fila de dimensión, independiente de la clave del sistema origen (la clave de negocio). En Databricks se pueden generar con una columna identity: `GENERATED ALWAYS AS IDENTITY` o `GENERATED BY DEFAULT AS IDENTITY`. Solo `BIGINT`, valores únicos pero no necesariamente contiguos, no se pueden actualizar, no se puede particionar por ellas y no se pueden definir en un CTAS (se crea la tabla y luego se hace INSERT). Declararla en Delta desactiva por defecto las transacciones concurrentes sobre la tabla.": {
+  "en": "Surrogate keys: an artificial key for each dimension row, independent of the source system key (the business key). In Databricks they can be generated with an identity column: `GENERATED ALWAYS AS IDENTITY` or `GENERATED BY DEFAULT AS IDENTITY`. Only `BIGINT`, values are unique but not necessarily contiguous, they cannot be updated, you cannot partition by them, and they cannot be defined in a CTAS (create the table and then INSERT). Declaring one on Delta disables concurrent transactions on the table by default.",
+  "ro": "Surrogate keys: o cheie artificială pentru fiecare rând de dimensiune, independentă de cheia sistemului sursă (business key). În Databricks pot fi generate cu o coloană identity: `GENERATED ALWAYS AS IDENTITY` sau `GENERATED BY DEFAULT AS IDENTITY`. Doar `BIGINT`, valori unice dar nu neapărat contigue, nu pot fi actualizate, nu se poate partiționa după ele și nu pot fi definite într-un CTAS (se creează tabelul și apoi se face INSERT). Declararea lor în Delta dezactivează implicit tranzacțiile concurente pe tabel."
+ },
+ "Dimensiones de variación lenta (SCD): tipo 1 sobrescribe el atributo (no guarda historia) y tipo 2 conserva el historial con una fila nueva por cambio y un intervalo de vigencia. En Lakeflow Pipelines se implementan con las APIs AUTO CDC (`stored_as_scd_type` 1 o 2; en el tipo 2 se añaden `__START_AT` y `__END_AT`). En la hecho se enlaza con la fila de dimensión vigente en el momento del evento.": {
+  "en": "Slowly changing dimensions (SCD): type 1 overwrites the attribute (keeps no history) and type 2 preserves history with a new row per change and a validity interval. In Lakeflow Pipelines they are implemented with the AUTO CDC APIs (`stored_as_scd_type` 1 or 2; type 2 adds `__START_AT` and `__END_AT`). In the fact table, you link to the dimension row that was current at the time of the event.",
+  "ro": "Slowly changing dimensions (SCD): tipul 1 suprascrie atributul (nu păstrează istoric), iar tipul 2 păstrează istoricul cu un rând nou per modificare și un interval de valabilitate. În Lakeflow Pipelines se implementează cu API-urile AUTO CDC (`stored_as_scd_type` 1 sau 2; la tipul 2 se adaugă `__START_AT` și `__END_AT`). În fact table se face legătura cu rândul de dimensiune valabil la momentul evenimentului."
+ },
+ "Dimensiones conformadas: una misma dimensión (por ejemplo dim_date o dim_customer) compartida por varias tablas de hechos, con las mismas claves y definiciones. Permiten cruzar hechos distintos (ventas y devoluciones por cliente) con resultados comparables.": {
+  "en": "Conformed dimensions: the same dimension (for example dim_date or dim_customer) shared by several fact tables, with the same keys and definitions. They allow you to combine different facts (sales and returns per customer) with comparable results.",
+  "ro": "Conformed dimensions: aceeași dimensiune (de exemplu dim_date sau dim_customer) partajată de mai multe fact tables, cu aceleași chei și definiții. Permit combinarea unor fapte diferite (vânzări și retururi per client) cu rezultate comparabile."
+ },
+ "Restricciones en Unity Catalog: `PRIMARY KEY` y `FOREIGN KEY` son informativas: describen relaciones pero Databricks no las hace cumplir. Solo `NOT NULL` y `CHECK` se aplican y hacen fallar la transacción. Las columnas de una clave primaria son `NOT NULL` implícitamente. La clave foránea debe referenciar una clave primaria (o unique) con el mismo número de columnas y tipos de datos compatibles. No se pueden declarar en un CTAS: usa CREATE TABLE o `ALTER TABLE ... ADD CONSTRAINT`.": {
+  "en": "Constraints in Unity Catalog: `PRIMARY KEY` and `FOREIGN KEY` are informational: they describe relationships but Databricks does not enforce them. Only `NOT NULL` and `CHECK` are enforced and make the transaction fail. The columns of a primary key are implicitly `NOT NULL`. The foreign key must reference a primary key (or unique) with the same number of columns and compatible data types. They cannot be declared in a CTAS: use CREATE TABLE or `ALTER TABLE ... ADD CONSTRAINT`.",
+  "ro": "Constrângeri în Unity Catalog: `PRIMARY KEY` și `FOREIGN KEY` sunt informative: descriu relații, dar Databricks nu le impune. Doar `NOT NULL` și `CHECK` sunt impuse și fac tranzacția să eșueze. Coloanele unei chei primare sunt implicit `NOT NULL`. Cheia străină trebuie să facă referire la o cheie primară (sau unică) cu același număr de coloane și tipuri de date compatibile. Nu pot fi declarate într-un CTAS: folosește CREATE TABLE sau `ALTER TABLE ... ADD CONSTRAINT`."
+ },
+ "`RELY`: `PRIMARY KEY ... RELY` (el valor por defecto es `NORELY`) permite al optimizador aprovechar la restricción para reescribir consultas, bajo tu responsabilidad: si no se cumple, el resultado puede ser incorrecto. Esas optimizaciones requieren warehouses pro o serverless, o cómputo serverless. Además las claves documentan el modelo y las usan herramientas de BI y el Catalog Explorer.": {
+  "en": "`RELY`: `PRIMARY KEY ... RELY` (the default is `NORELY`) lets the optimizer use the constraint to rewrite queries, at your own responsibility: if it does not hold, the result may be incorrect. These optimizations require pro or serverless warehouses, or serverless compute. In addition, keys document the model and are used by BI tools and Catalog Explorer.",
+  "ro": "`RELY`: `PRIMARY KEY ... RELY` (valoarea implicită este `NORELY`) permite optimizatorului să folosească constrângerea pentru a rescrie interogări, pe răspunderea ta: dacă nu este respectată, rezultatul poate fi incorect. Aceste optimizări necesită warehouse-uri pro sau serverless, sau compute serverless. În plus, cheile documentează modelul și sunt folosite de instrumentele BI și de Catalog Explorer."
+ },
+ "Conexión con Databricks: la capa gold de la arquitectura medallion es el sitio natural del modelo dimensional (bronze: crudo, silver: limpio y conformado, gold: estrellas listas para analítica). Una materialized view precalcula de forma incremental agregaciones y joins de la hecho con sus dimensiones (rendimiento). Una metric view define de forma gobernada dimensiones y medidas sobre esa estrella con joins declarados en YAML (consistencia).": {
+  "en": "Connection with Databricks: the gold layer of the medallion architecture is the natural home of the dimensional model (bronze: raw, silver: cleaned and conformed, gold: stars ready for analytics). A materialized view incrementally precomputes aggregations and joins of the fact table with its dimensions (performance). A metric view defines governed dimensions and measures over that star with joins declared in YAML (consistency).",
+  "ro": "Legătura cu Databricks: stratul gold al arhitecturii medallion este locul natural al modelului dimensional (bronze: date brute, silver: curățate și conformate, gold: star schemas pregătite pentru analitică). O materialized view precalculează incremental agregări și join-uri ale fact table cu dimensiunile ei (performanță). O metric view definește guvernat dimensiuni și măsuri peste acea stea, cu join-uri declarate în YAML (consistență)."
+ },
+ "En una metric view, la fuente es la tabla de hechos y cada dimensión se declara en `joins` con su `source` y una condición `on` (o `using`); los campos usan las columnas de la dimensión (`customer.c_name`). Un join muchos a uno que se rompe (clave duplicada en la dimensión) hace que las medidas devuelvan resultados incorrectos.": {
+  "en": "In a metric view, the source is the fact table and each dimension is declared in `joins` with its `source` and an `on` condition (or `using`); fields use the dimension's columns (`customer.c_name`). A broken many-to-one join (duplicate key in the dimension) makes the measures return incorrect results.",
+  "ro": "Într-o metric view, sursa este fact table și fiecare dimensiune este declarată în `joins` cu `source` și o condiție `on` (sau `using`); câmpurile folosesc coloanele dimensiunii (`customer.c_name`). Un join many-to-one stricat (cheie duplicată în dimensiune) face ca măsurile să returneze rezultate incorecte."
+ },
+ "Pensar que `PRIMARY KEY` o `FOREIGN KEY` impiden duplicados o huérfanos: son informativas. Solo `NOT NULL` y `CHECK` se aplican.": {
+  "en": "Thinking that `PRIMARY KEY` or `FOREIGN KEY` prevent duplicates or orphans: they are informational. Only `NOT NULL` and `CHECK` are enforced.",
+  "ro": "A crede că `PRIMARY KEY` sau `FOREIGN KEY` previn duplicatele sau orfanii: sunt informative. Doar `NOT NULL` și `CHECK` sunt impuse."
+ },
+ "Declarar `RELY` sobre una clave que no es realmente única: el optimizador puede dar resultados incorrectos. La responsabilidad es tuya.": {
+  "en": "Declaring `RELY` on a key that is not really unique: the optimizer may return incorrect results. The responsibility is yours.",
+  "ro": "Declararea `RELY` pe o cheie care nu este cu adevărat unică: optimizatorul poate da rezultate incorecte. Responsabilitatea este a ta."
+ },
+ "Duplicar una fila en la dimensión por cargar dos veces la misma clave de negocio: el join con la hecho multiplica las filas y las sumas se inflan (fan-out).": {
+  "en": "Duplicating a row in the dimension by loading the same business key twice: the join with the fact table multiplies the rows and the sums are inflated (fan-out).",
+  "ro": "Duplicarea unui rând în dimensiune prin încărcarea de două ori a aceleiași business key: join-ul cu fact table multiplică rândurile și sumele se umflă (fan-out)."
+ },
+ "Esperar que una columna identity sea contigua o editable: son únicas pero con huecos, y no se pueden actualizar. Y tampoco se pueden crear en un CTAS.": {
+  "en": "Expecting an identity column to be contiguous or editable: they are unique but with gaps, and cannot be updated. Nor can they be created in a CTAS.",
+  "ro": "A aștepta ca o coloană identity să fie contiguă sau editabilă: sunt unice, dar cu goluri, și nu pot fi actualizate. Nici nu pot fi create într-un CTAS."
+ },
+ "Insertar valores manuales en una columna `GENERATED ALWAYS AS IDENTITY`: solo `BY DEFAULT` lo permite.": {
+  "en": "Inserting manual values into a `GENERATED ALWAYS AS IDENTITY` column: only `BY DEFAULT` allows it.",
+  "ro": "Inserarea de valori manuale într-o coloană `GENERATED ALWAYS AS IDENTITY`: doar `BY DEFAULT` o permite."
+ },
+ "Confundir SCD tipo 1 (sobrescribe, sin historia) con tipo 2 (fila nueva con vigencia, conserva historia).": {
+  "en": "Confusing SCD type 1 (overwrites, no history) with type 2 (new row with validity, preserves history).",
+  "ro": "Confuzia dintre SCD tipul 1 (suprascrie, fără istoric) și tipul 2 (rând nou cu valabilitate, păstrează istoricul)."
+ },
+ "Elegir metric view para velocidad o MV para consistencia de KPI: la MV da rendimiento, la metric view da definiciones gobernadas y reutilizables. Se combinan.": {
+  "en": "Choosing a metric view for speed or a materialized view for KPI consistency: the materialized view gives performance, the metric view gives governed, reusable definitions. They are combined.",
+  "ro": "Alegerea unei metric view pentru viteză sau a unei MV pentru consistența KPI-urilor: MV oferă performanță, metric view oferă definiții guvernate și reutilizabile. Se combină."
+ },
+ "Restricciones PK y FK": {
+  "en": "PK and FK constraints",
+  "ro": "Constrângeri PK și FK"
+ },
+ "Columnas identity": {
+  "en": "Identity columns",
+  "ro": "Coloane identity"
+ },
+ "Arquitectura medallion": {
+  "en": "Medallion architecture",
+  "ro": "Arhitectura medallion"
+ },
+ "Una hecho y una dimensión (grano: línea de pedido)": {
+  "en": "One fact table and one dimension (grain: order line)",
+  "ro": "Un fact table și o dimensiune (grain: linia de comandă)"
+ },
+ "La hecho lleva la clave sustituta (FK) y las medidas; la dimensión, los atributos. El grano es (order_id, line_no): una fila por línea de pedido.": {
+  "en": "The fact table carries the surrogate key (FK) and the measures; the dimension carries the attributes. The grain is (order_id, line_no): one row per order line.",
+  "ro": "Fact table conține surrogate key (FK) și măsurile; dimensiunea conține atributele. Grain-ul este (order_id, line_no): un rând per linie de comandă."
+ },
+ "tabla": {
+  "en": "table",
+  "ro": "tabel"
+ },
+ "customer_sk": {
+  "en": "customer_sk",
+  "ro": "customer_sk"
+ },
+ "customer_id": {
+  "en": "customer_id",
+  "ro": "customer_id"
+ },
+ "segment": {
+  "en": "segment",
+  "ro": "segment"
+ },
+ "line_no": {
+  "en": "line_no",
+  "ro": "line_no"
+ },
+ "amount": {
+  "en": "amount",
+  "ro": "amount"
+ },
+ "dim_customer": {
+  "en": "dim_customer",
+  "ro": "dim_customer"
+ },
+ "RETAIL": {
+  "en": "RETAIL",
+  "ro": "RETAIL"
+ },
+ "fact_sales": {
+  "en": "fact_sales",
+  "ro": "fact_sales"
+ },
+ "Del dato crudo al KPI gobernado": {
+  "en": "From raw data to governed KPI",
+  "ro": "De la date brute la KPI guvernat"
+ },
+ "La MV aporta rendimiento y la metric view consistencia entre dashboards, Genie y SQL.": {
+  "en": "The materialized view provides performance and the metric view provides consistency across dashboards, Genie, and SQL.",
+  "ro": "MV aduce performanță, iar metric view aduce consistență între dashboards, Genie și SQL."
+ },
+ "datos crudos": {
+  "en": "raw data",
+  "ro": "date brute"
+ },
+ "limpio y conformado": {
+  "en": "cleaned and conformed",
+  "ro": "curățate și conformate"
+ },
+ "Gold: estrella": {
+  "en": "Gold: star schema",
+  "ro": "Gold: star schema"
+ },
+ "fact + dimensiones con PK/FK informativas": {
+  "en": "fact + dimensions with informational PK/FK",
+  "ro": "fact + dimensiuni cu PK/FK informative"
+ },
+ "agregados precalculados, incrementales": {
+  "en": "precomputed, incremental aggregates",
+  "ro": "agregări precalculate, incrementale"
+ },
+ "Metric view": {
+  "en": "Metric view",
+  "ro": "Metric view"
+ },
+ "medidas y dimensiones gobernadas (`MEASURE`)": {
+  "en": "governed measures and dimensions (`MEASURE`)",
+  "ro": "măsuri și dimensiuni guvernate (`MEASURE`)"
+ },
+ "Qué se aplica y qué no": {
+  "en": "What is enforced and what is not",
+  "ro": "Ce se impune și ce nu"
+ },
+ "Se aplica": {
+  "en": "Enforced",
+  "ro": "Se impune"
+ },
+ "`NOT NULL`": {
+  "en": "`NOT NULL`",
+  "ro": "`NOT NULL`"
+ },
+ "`CHECK`": {
+  "en": "`CHECK`",
+  "ro": "`CHECK`"
+ },
+ "La transacción falla si se violan": {
+  "en": "The transaction fails if violated",
+  "ro": "Tranzacția eșuează dacă sunt încălcate"
+ },
+ "Informativo": {
+  "en": "Informational",
+  "ro": "Informativ"
+ },
+ "`PRIMARY KEY`": {
+  "en": "`PRIMARY KEY`",
+  "ro": "`PRIMARY KEY`"
+ },
+ "`FOREIGN KEY`": {
+  "en": "`FOREIGN KEY`",
+  "ro": "`FOREIGN KEY`"
+ },
+ "Duplicados y huérfanos entran sin error": {
+  "en": "Duplicates and orphans get in without error",
+  "ro": "Duplicatele și orfanii intră fără eroare"
+ },
+ "Con RELY": {
+  "en": "With RELY",
+  "ro": "Cu RELY"
+ },
+ "El optimizador puede apoyarse en la clave": {
+  "en": "The optimizer can rely on the key",
+  "ro": "Optimizatorul se poate baza pe cheie"
+ },
+ "Si no es cierta: resultados incorrectos": {
+  "en": "If it does not hold: incorrect results",
+  "ro": "Dacă nu este adevărată: rezultate incorecte"
+ },
+ "Pro o serverless": {
+  "en": "Pro or serverless",
+  "ro": "Pro sau serverless"
+ },
+ "Defines `PRIMARY KEY (customer_sk)` en dim_customer y `FOREIGN KEY (customer_sk)` en fact_sales. Inserta una fila en fact_sales con un customer_sk que no existe en la dimensión. ¿Qué ocurre?": {
+  "en": "You define `PRIMARY KEY (customer_sk)` on dim_customer and `FOREIGN KEY (customer_sk)` on fact_sales. You insert a row into fact_sales with a customer_sk that does not exist in the dimension. What happens?",
+  "ro": "Definești `PRIMARY KEY (customer_sk)` pe dim_customer și `FOREIGN KEY (customer_sk)` pe fact_sales. Inserezi un rând în fact_sales cu un customer_sk care nu există în dimensiune. Ce se întâmplă?"
+ },
+ "El INSERT funciona: las claves foráneas son informativas y Databricks no las hace cumplir": {
+  "en": "The INSERT succeeds: foreign keys are informational and Databricks does not enforce them",
+  "ro": "INSERT reușește: cheile străine sunt informative, iar Databricks nu le impune"
+ },
+ "Correcta. Solo NOT NULL y CHECK se aplican.": {
+  "en": "Correct. Only NOT NULL and CHECK are enforced.",
+  "ro": "Corect. Doar NOT NULL și CHECK sunt impuse."
+ },
+ "El INSERT falla por violación de integridad referencial": {
+  "en": "The INSERT fails due to a referential integrity violation",
+  "ro": "INSERT eșuează din cauza încălcării integrității referențiale"
+ },
+ "Eso ocurriría en bases transaccionales, no en Unity Catalog.": {
+  "en": "That would happen in transactional databases, not in Unity Catalog.",
+  "ro": "Asta s-ar întâmpla în bazele de date tranzacționale, nu în Unity Catalog."
+ },
+ "La fila se inserta pero queda en cuarentena": {
+  "en": "The row is inserted but quarantined",
+  "ro": "Rândul se inserează, dar este pus în carantină"
+ },
+ "No existe tal comportamiento.": {
+  "en": "No such behavior exists.",
+  "ro": "Un astfel de comportament nu există."
+ },
+ "El INSERT falla solo si se declaró `RELY`": {
+  "en": "The INSERT fails only if `RELY` was declared",
+  "ro": "INSERT eșuează doar dacă s-a declarat `RELY`"
+ },
+ "RELY no activa la validación: solo permite al optimizador confiar en la clave.": {
+  "en": "RELY does not enable validation: it only lets the optimizer trust the key.",
+  "ro": "RELY nu activează validarea: doar permite optimizatorului să aibă încredere în cheie."
+ },
+ "Tras una carga doble, dim_customer tiene dos filas para el mismo cliente. El total de ventas por segmento sale casi el doble. ¿Qué ha pasado?": {
+  "en": "After a double load, dim_customer has two rows for the same customer. The total sales per segment come out almost doubled. What happened?",
+  "ro": "După o încărcare dublă, dim_customer are două rânduri pentru același client. Totalul vânzărilor pe segment iese aproape dublu. Ce s-a întâmplat?"
+ },
+ "La dimensión ya no cumple su grano (una fila por cliente): el join muchos a uno se convierte en fan-out y duplica las filas de la hecho": {
+  "en": "The dimension no longer respects its grain (one row per customer): the many-to-one join becomes a fan-out and duplicates the fact rows",
+  "ro": "Dimensiunea nu mai respectă grain-ul (un rând per client): join-ul many-to-one devine fan-out și duplică rândurile din fact table"
+ },
+ "Correcta. La PK es informativa y no impidió la duplicación.": {
+  "en": "Correct. The PK is informational and did not prevent the duplication.",
+  "ro": "Corect. PK este informativă și nu a împiedicat duplicarea."
+ },
+ "La clave primaria lo habría impedido si se hubiera declarado `NOT NULL`": {
+  "en": "The primary key would have prevented it if it had been declared `NOT NULL`",
+  "ro": "Cheia primară ar fi împiedicat-o dacă ar fi fost declarată `NOT NULL`"
+ },
+ "NOT NULL no controla duplicados.": {
+  "en": "NOT NULL does not control duplicates.",
+  "ro": "NOT NULL nu controlează duplicatele."
+ },
+ "La metric view recalcula sumas dos veces por diseño": {
+  "en": "The metric view recomputes sums twice by design",
+  "ro": "Metric view recalculează sumele de două ori prin design"
+ },
+ "Es una consecuencia de los datos, no de la metric view.": {
+  "en": "It is a consequence of the data, not of the metric view.",
+  "ro": "Este o consecință a datelor, nu a metric view."
+ },
+ "El esquema en estrella siempre duplica las sumas": {
+  "en": "The star schema always duplicates sums",
+  "ro": "Star schema duplică întotdeauna sumele"
+ },
+ "Con el grano y las claves correctos no duplica.": {
+  "en": "With the correct grain and keys it does not duplicate.",
+  "ro": "Cu grain-ul și cheile corecte nu duplică."
+ },
+ "Necesitas una clave sustituta autogenerada para una dimensión nueva y que nadie pueda fijarla a mano. ¿Qué declaras?": {
+  "en": "You need an auto-generated surrogate key for a new dimension and want nobody to be able to set it by hand. What do you declare?",
+  "ro": "Ai nevoie de o surrogate key autogenerată pentru o dimensiune nouă și vrei ca nimeni să nu o poată seta manual. Ce declari?"
+ },
+ "`BIGINT GENERATED ALWAYS AS IDENTITY`": {
+  "en": "`BIGINT GENERATED ALWAYS AS IDENTITY`",
+  "ro": "`BIGINT GENERATED ALWAYS AS IDENTITY`"
+ },
+ "Correcta. ALWAYS impide asignar valores manualmente. Solo BIGINT es compatible.": {
+  "en": "Correct. ALWAYS prevents assigning values manually. Only BIGINT is supported.",
+  "ro": "Corect. ALWAYS împiedică atribuirea manuală a valorilor. Doar BIGINT este compatibil."
+ },
+ "`INT GENERATED BY DEFAULT AS IDENTITY`": {
+  "en": "`INT GENERATED BY DEFAULT AS IDENTITY`",
+  "ro": "`INT GENERATED BY DEFAULT AS IDENTITY`"
+ },
+ "Solo BIGINT es compatible y BY DEFAULT sí deja insertar valores a mano.": {
+  "en": "Only BIGINT is supported and BY DEFAULT does allow inserting values by hand.",
+  "ro": "Doar BIGINT este compatibil, iar BY DEFAULT permite inserarea manuală de valori."
+ },
+ "`BIGINT PRIMARY KEY AUTO_INCREMENT`": {
+  "en": "`BIGINT PRIMARY KEY AUTO_INCREMENT`",
+  "ro": "`BIGINT PRIMARY KEY AUTO_INCREMENT`"
+ },
+ "AUTO_INCREMENT no es sintaxis de Databricks.": {
+  "en": "AUTO_INCREMENT is not Databricks syntax.",
+  "ro": "AUTO_INCREMENT nu este sintaxă Databricks."
+ },
+ "`STRING DEFAULT uuid()` con `CHECK` de unicidad": {
+  "en": "`STRING DEFAULT uuid()` with a uniqueness `CHECK`",
+  "ro": "`STRING DEFAULT uuid()` cu `CHECK` de unicitate"
+ },
+ "CHECK no valida unicidad y no es una clave sustituta numérica con identity.": {
+  "en": "CHECK does not validate uniqueness and it is not a numeric surrogate key with identity.",
+  "ro": "CHECK nu validează unicitatea și nu este o surrogate key numerică cu identity."
+ },
+ "Un cliente cambia de segmento (RETAIL a B2B) y el informe de ventas del año pasado debe seguir mostrándolo como RETAIL. ¿Qué diseño usas en la dimensión?": {
+  "en": "A customer changes segment (RETAIL to B2B) and last year's sales report must keep showing them as RETAIL. Which design do you use in the dimension?",
+  "ro": "Un client își schimbă segmentul (RETAIL în B2B), iar raportul de vânzări de anul trecut trebuie să îl afișeze în continuare ca RETAIL. Ce design folosești în dimensiune?"
+ },
+ "SCD tipo 2: una fila nueva por cambio con intervalo de vigencia, p. ej. con AUTO CDC `stored_as_scd_type = 2`": {
+  "en": "SCD type 2: a new row per change with a validity interval, e.g. with AUTO CDC `stored_as_scd_type = 2`",
+  "ro": "SCD tipul 2: un rând nou per modificare cu interval de valabilitate, de ex. cu AUTO CDC `stored_as_scd_type = 2`"
+ },
+ "Correcta. Conserva la historia y permite enlazar cada venta con la versión vigente en su fecha.": {
+  "en": "Correct. It preserves history and lets you link each sale to the version that was current on its date.",
+  "ro": "Corect. Păstrează istoricul și permite legarea fiecărei vânzări de versiunea valabilă la data ei."
+ },
+ "SCD tipo 1: sobrescribir el segmento": {
+  "en": "SCD type 1: overwrite the segment",
+  "ro": "SCD tipul 1: suprascrierea segmentului"
+ },
+ "Pierde la historia: las ventas antiguas pasarían a B2B.": {
+  "en": "It loses history: old sales would switch to B2B.",
+  "ro": "Pierde istoricul: vânzările vechi ar trece la B2B."
+ },
+ "Borrar el cliente y recrearlo con la misma clave sustituta": {
+  "en": "Delete the customer and recreate it with the same surrogate key",
+  "ro": "Ștergerea clientului și recrearea lui cu aceeași surrogate key"
+ },
+ "Pierde historia y rompe las claves.": {
+  "en": "It loses history and breaks the keys.",
+  "ro": "Pierde istoricul și strică cheile."
+ },
+ "Añadir una columna `RELY`": {
+  "en": "Add a `RELY` column",
+  "ro": "Adăugarea unei coloane `RELY`"
+ },
+ "RELY es una opción de restricciones, no gestiona historia.": {
+  "en": "RELY is a constraint option; it does not manage history.",
+  "ro": "RELY este o opțiune a constrângerilor, nu gestionează istoricul."
+ },
+ "El equipo quiere que `revenue` por segmento sea idéntico en todos los dashboards y consultas Genie, sobre la estrella ya construida en gold. ¿Qué haces?": {
+  "en": "The team wants `revenue` per segment to be identical across all dashboards and Genie queries, on the star schema already built in gold. What do you do?",
+  "ro": "Echipa vrea ca `revenue` pe segment să fie identic în toate dashboard-urile și interogările Genie, peste star schema deja construită în gold. Ce faci?"
+ },
+ "Definir una metric view con la hecho como fuente, la dimensión en `joins` y la medida `SUM(amount)`; opcionalmente apoyarla en una MV para el rendimiento": {
+  "en": "Define a metric view with the fact table as source, the dimension in `joins`, and the measure `SUM(amount)`; optionally back it with a materialized view for performance",
+  "ro": "Definești o metric view cu fact table ca sursă, dimensiunea în `joins` și măsura `SUM(amount)`; opțional, sprijinită de o MV pentru performanță"
+ },
+ "Correcta. La metric view da definición única y gobernada; la MV, velocidad.": {
+  "en": "Correct. The metric view gives a single governed definition; the materialized view gives speed.",
+  "ro": "Corect. Metric view oferă o definiție unică și guvernată; MV oferă viteză."
+ },
+ "Crear una vista normal con GROUP BY segment": {
+  "en": "Create a regular view with GROUP BY segment",
+  "ro": "Creezi un view obișnuit cu GROUP BY segment"
+ },
+ "Fija agrupaciones y no es reutilizable para otras dimensiones.": {
+  "en": "It fixes the groupings and is not reusable for other dimensions.",
+  "ro": "Fixează grupările și nu este reutilizabil pentru alte dimensiuni."
+ },
+ "Copiar la fórmula en cada dashboard": {
+  "en": "Copy the formula into each dashboard",
+  "ro": "Copiezi formula în fiecare dashboard"
+ },
+ "Es justo lo que produce KPIs inconsistentes.": {
+  "en": "That is exactly what produces inconsistent KPIs.",
+  "ro": "Exact asta produce KPI-uri inconsistente."
+ },
+ "Declarar `RELY` en todas las claves": {
+  "en": "Declare `RELY` on all keys",
+  "ro": "Declari `RELY` pe toate cheile"
+ },
+ "RELY no unifica definiciones de KPIs.": {
+  "en": "RELY does not unify KPI definitions.",
+  "ro": "RELY nu unifică definițiile KPI-urilor."
+ },
+ "PREDICE antes de ejecutar: qué valores toma customer_sk (¿1 y 2?) y cuáles de los tres INSERT de hechos fallan (A-1/A-2, A-3 huérfano, A-4 negativo).": {
+  "en": "PREDICT before running: what values customer_sk takes (1 and 2?) and which of the three fact INSERTs fail (A-1/A-2, A-3 orphan, A-4 negative).",
+  "ro": "PREZICE înainte de rulare: ce valori ia customer_sk (1 și 2?) și care dintre cele trei INSERT-uri în fact table eșuează (A-1/A-2, A-3 orfan, A-4 negativ)."
+ },
+ "Ejecuta paso a paso. Observa que el huérfano (999) entra sin error, porque la FK es informativa, y que el importe negativo falla por el CHECK, que sí se aplica.": {
+  "en": "Run step by step. Notice that the orphan (999) gets in without error, because the FK is informational, and that the negative amount fails because of the CHECK, which is enforced.",
+  "ro": "Rulează pas cu pas. Observă că orfanul (999) intră fără eroare, deoarece FK este informativă, și că suma negativă eșuează din cauza CHECK, care este impus."
+ },
+ "Rómpelo: intenta `INSERT INTO workspace.default.dim_customer (customer_sk, customer_id) VALUES (50, 'X')`. ¿Qué pasa con una columna GENERATED ALWAYS? Luego intenta `UPDATE workspace.default.dim_customer SET customer_sk = 99 WHERE customer_id = 'C-90'`.": {
+  "en": "Break it: try `INSERT INTO workspace.default.dim_customer (customer_sk, customer_id) VALUES (50, 'X')`. What happens with a GENERATED ALWAYS column? Then try `UPDATE workspace.default.dim_customer SET customer_sk = 99 WHERE customer_id = 'C-90'`.",
+  "ro": "Strică-l: încearcă `INSERT INTO workspace.default.dim_customer (customer_sk, customer_id) VALUES (50, 'X')`. Ce se întâmplă cu o coloană GENERATED ALWAYS? Apoi încearcă `UPDATE workspace.default.dim_customer SET customer_sk = 99 WHERE customer_id = 'C-90'`."
+ },
+ "PREDICE el paso 4: C-90 está dos veces en la dimensión (con otra clave sustituta cada vez). Cada fila de la hecho de C-90 se empareja con las dos filas de la segunda unión, así que el total de B2B sale 600 en vez de 300. Ninguna restricción lo impidió (customer_id no tiene unicidad declarada, y aunque la tuviera sería informativa).": {
+  "en": "PREDICT step 4: C-90 appears twice in the dimension (with a different surrogate key each time). Each C-90 fact row is matched with both rows of the second join, so the B2B total comes out as 600 instead of 300. No constraint prevented it (customer_id has no declared uniqueness, and even if it did, it would be informational).",
+  "ro": "PREZICE pasul 4: C-90 apare de două ori în dimensiune (cu altă surrogate key de fiecare dată). Fiecare rând din fact table pentru C-90 se asociază cu ambele rânduri din al doilea join, deci totalul B2B iese 600 în loc de 300. Nicio constrângere nu a împiedicat acest lucru (customer_id nu are unicitate declarată, iar chiar dacă ar avea, ar fi informativă)."
+ },
+ "Comprueba las restricciones declaradas con `DESCRIBE TABLE EXTENDED workspace.default.fact_sales` o `SHOW CREATE TABLE`.": {
+  "en": "Check the declared constraints with `DESCRIBE TABLE EXTENDED workspace.default.fact_sales` or `SHOW CREATE TABLE`.",
+  "ro": "Verifică constrângerile declarate cu `DESCRIBE TABLE EXTENDED workspace.default.fact_sales` sau `SHOW CREATE TABLE`."
+ },
+ "Limpia: DROP TABLE workspace.default.fact_sales; DROP TABLE workspace.default.dim_customer.": {
+  "en": "Clean up: DROP TABLE workspace.default.fact_sales; DROP TABLE workspace.default.dim_customer.",
+  "ro": "Curăță: DROP TABLE workspace.default.fact_sales; DROP TABLE workspace.default.dim_customer."
+ },
+ "Catalog Explorer: pestaña Permissions de una tabla": {
+  "en": "Catalog Explorer: Permissions tab of a table",
+  "ro": "Catalog Explorer: tab-ul Permissions al unui tabel"
+ },
+ "Catalog Explorer: pestaña Lineage (linaje)": {
+  "en": "Catalog Explorer: Lineage tab",
+  "ro": "Catalog Explorer: tab-ul Lineage"
+ },
+ "Lakeflow Jobs: pestaña Tasks con If/else y For each": {
+  "en": "Lakeflow Jobs: Tasks tab with If/else and For each",
+  "ro": "Lakeflow Jobs: tab-ul Tasks cu If/else și For each"
+ },
+ "Lakeflow Jobs: una ejecución fallida y Repair run": {
+  "en": "Lakeflow Jobs: a failed run and Repair run",
+  "ro": "Lakeflow Jobs: o rulare eșuată și Repair run"
+ },
+ "Lakeflow Spark Declarative Pipelines: grafo y calidad de datos": {
+  "en": "Lakeflow Spark Declarative Pipelines: graph and data quality",
+  "ro": "Lakeflow Spark Declarative Pipelines: graf și calitatea datelor"
+ },
+ "Query Profile de una consulta SQL": {
+  "en": "Query Profile of a SQL query",
+  "ro": "Query Profile al unei interogări SQL"
+ },
+ "Spark UI: detalle de un stage con skew y spill": {
+  "en": "Spark UI: stage detail with skew and spill",
+  "ro": "Spark UI: detaliul unui stage cu skew și spill"
+ },
+ "Git folder: rama, cambios y Commit & Push": {
+  "en": "Git folder: branch, changes, and Commit & Push",
+  "ro": "Git folder: branch, modificări și Commit & Push"
+ },
+ "Declarative Automation Bundles: proyecto y despliegue": {
+  "en": "Declarative Automation Bundles: project and deployment",
+  "ro": "Declarative Automation Bundles: proiect și deployment"
+ },
+ "Delta Sharing: un share con sus assets y recipients": {
+  "en": "Delta Sharing: a share with its assets and recipients",
+  "ro": "Delta Sharing: un share cu assets și recipients"
+ },
+ "SQL Editor: consultando system tables": {
+  "en": "SQL Editor: querying system tables",
+  "ro": "SQL Editor: interogarea system tables"
+ },
+ "Lakeflow Jobs: reintentos, auto-optimization y Performance optimized": {
+  "en": "Lakeflow Jobs: retries, auto-optimization, and Performance optimized",
+  "ro": "Lakeflow Jobs: retry-uri, auto-optimization și Performance optimized"
+ },
+ "Notebook serverless: panel Environment": {
+  "en": "Serverless notebook: Environment panel",
+  "ro": "Notebook serverless: panoul Environment"
+ },
+ "Alerta SQL: consulta, condición, programación y notificaciones": {
+  "en": "SQL alert: query, condition, schedule, and notifications",
+  "ro": "Alertă SQL: interogare, condiție, programare și notificări"
+ },
+ "Data Classification: columnas con PII detectadas": {
+  "en": "Data Classification: columns with detected PII",
+  "ro": "Data Classification: coloane cu PII detectat"
+ },
+ "Permisos de un job (workspace ACLs)": {
+  "en": "Job permissions (workspace ACLs)",
+  "ro": "Permisiunile unui job (workspace ACLs)"
+ },
+ "El árbol sigue el espacio de nombres de tres niveles: catálogo, esquema y objeto (tablas, vistas, volúmenes, funciones).": {
+  "en": "The tree follows the three-level namespace: catalog, schema, and object (tables, views, volumes, functions).",
+  "ro": "Arborele urmează spațiul de nume cu trei niveluri: catalog, schemă și obiect (tabele, view-uri, volumes, funcții)."
+ },
+ "`Grant` abre un diálogo donde eliges principal (usuario, grupo o service principal) y privilegios. Es lo mismo que `GRANT ... ON TABLE ... TO ...` en SQL.": {
+  "en": "`Grant` opens a dialog where you choose the principal (user, group, or service principal) and privileges. It is the same as `GRANT ... ON TABLE ... TO ...` in SQL.",
+  "ro": "`Grant` deschide un dialog în care alegi principalul (utilizator, grup sau service principal) și privilegiile. Este echivalent cu `GRANT ... ON TABLE ... TO ...` în SQL."
+ },
+ "Los privilegios concedidos en el esquema o el catálogo aparecen heredados aquí. Para leer la tabla hacen falta `USE CATALOG`, `USE SCHEMA` y `SELECT`.": {
+  "en": "Privileges granted on the schema or catalog appear here as inherited. To read the table you need `USE CATALOG`, `USE SCHEMA`, and `SELECT`.",
+  "ro": "Privilegiile acordate pe schemă sau pe catalog apar aici ca moștenite. Pentru a citi tabelul sunt necesare `USE CATALOG`, `USE SCHEMA` și `SELECT`."
+ },
+ "Unity Catalog captura el linaje automáticamente a partir de las consultas que se ejecutan: no hay que declararlo.": {
+  "en": "Unity Catalog captures lineage automatically from the queries that run: you do not have to declare it.",
+  "ro": "Unity Catalog capturează lineage-ul automat din interogările care se execută: nu trebuie declarat."
+ },
+ "Aguas abajo no solo hay tablas: también notebooks, jobs, pipelines y dashboards que leen la tabla.": {
+  "en": "Downstream there are not only tables: also notebooks, jobs, pipelines, and dashboards that read the table.",
+  "ro": "În aval nu sunt doar tabele: și notebook-uri, joburi, pipelines și dashboard-uri care citesc tabelul."
+ },
+ "Al pulsar una columna ves el linaje a nivel de columna. Sirve para analizar el impacto antes de cambiar o borrar algo.": {
+  "en": "When you click a column you see column-level lineage. It is useful for impact analysis before changing or dropping something.",
+  "ro": "Când faci click pe o coloană vezi lineage-ul la nivel de coloană. Ajută la analiza impactului înainte de a modifica sau șterge ceva."
+ },
+ "Una tarea If/else condition compara valores (por ejemplo un task value de otra tarea) y solo ejecuta la rama true o la false. La otra rama queda como Excluded.": {
+  "en": "An If/else condition task compares values (for example a task value from another task) and runs only the true or the false branch. The other branch is marked Excluded.",
+  "ro": "Un If/else condition task compară valori (de exemplu un task value dintr-un alt task) și rulează doar ramura true sau false. Cealaltă ramură rămâne Excluded."
+ },
+ "For each ejecuta una tarea anidada una vez por cada elemento de una lista, con concurrencia configurable.": {
+  "en": "For each runs a nested task once for each element of a list, with configurable concurrency.",
+  "ro": "For each rulează un task imbricat o dată pentru fiecare element al unei liste, cu concurență configurabilă."
+ },
+ "Cada tarea elige su cómputo: serverless, un job cluster o un SQL warehouse para tareas SQL.": {
+  "en": "Each task chooses its compute: serverless, a job cluster, or a SQL warehouse for SQL tasks.",
+  "ro": "Fiecare task își alege compute-ul: serverless, un job cluster sau un SQL warehouse pentru task-urile SQL."
+ },
+ "Los reintentos y el timeout se configuran por tarea, no por job.": {
+  "en": "Retries and timeout are configured per task, not per job.",
+  "ro": "Retry-urile și timeout-ul se configurează per task, nu per job."
+ },
+ "La matriz de ejecuciones muestra cada tarea en cada run. Rojo es fallida y gris es omitida porque falló una tarea anterior.": {
+  "en": "The run matrix shows each task in each run. Red is failed and gray is skipped because an upstream task failed.",
+  "ro": "Matricea rulărilor arată fiecare task în fiecare run. Roșu înseamnă eșuat, iar gri înseamnă omis deoarece a eșuat un task anterior."
+ },
+ "Repair run vuelve a ejecutar solo las tareas fallidas y las que dependen de ellas. Las que ya terminaron bien no se repiten.": {
+  "en": "Repair run reruns only the failed tasks and those that depend on them. Tasks that already finished successfully are not repeated.",
+  "ro": "Repair run rulează din nou doar task-urile eșuate și pe cele care depind de ele. Cele care s-au încheiat deja cu succes nu se repetă."
+ },
+ "En el diálogo puedes cambiar los parámetros (parameter overrides) antes de reparar, por ejemplo para corregir una fecha.": {
+  "en": "In the dialog you can change the parameters (parameter overrides) before repairing, for example to fix a date.",
+  "ro": "În dialog poți modifica parametrii (parameter overrides) înainte de reparare, de exemplu pentru a corecta o dată."
+ },
+ "Run pipeline hace una actualización. La opción de full refresh reprocesa todo desde cero y vacía las streaming tables.": {
+  "en": "Run pipeline performs an update. The full refresh option reprocesses everything from scratch and empties the streaming tables.",
+  "ro": "Run pipeline execută un update. Opțiunea full refresh reprocesează totul de la zero și golește streaming tables."
+ },
+ "El grafo se deduce del código: cada tabla que lee a otra crea una flecha. Las streaming tables procesan solo lo nuevo y las materialized views recalculan su resultado.": {
+  "en": "The graph is inferred from the code: each table that reads from another creates an arrow. Streaming tables process only what is new and materialized views recompute their result.",
+  "ro": "Graful se deduce din cod: fiecare tabel care citește din altul creează o săgeată. Streaming tables procesează doar datele noi, iar materialized views își recalculează rezultatul."
+ },
+ "Las expectativas muestran cuántos registros fallaron: con drop se descartan, con warn se cuentan pero se escriben, y con fail se para la actualización.": {
+  "en": "Expectations show how many records failed: with drop they are discarded, with warn they are counted but written, and with fail the update stops.",
+  "ro": "Expectations arată câte înregistrări au eșuat: cu drop sunt eliminate, cu warn sunt numărate, dar scrise, iar cu fail update-ul se oprește."
+ },
+ "El árbol se lee de abajo arriba. El operador con más tiempo o más datos es el primero que hay que mirar: aquí un shuffle enorme.": {
+  "en": "The tree is read from the bottom up. The operator with the most time or the most data is the first to look at: here a huge shuffle.",
+  "ro": "Arborele se citește de jos în sus. Operatorul cu cel mai mult timp sau cele mai multe date este primul la care trebuie să te uiți: aici un shuffle enorm."
+ },
+ "Files pruned 0 de 4.800 significa que el filtro no saltó ningún fichero: falta clustering (Liquid Clustering) sobre la columna del filtro.": {
+  "en": "Files pruned 0 of 4,800 means the filter did not skip any file: clustering (Liquid Clustering) on the filter column is missing.",
+  "ro": "Files pruned 0 din 4.800 înseamnă că filtrul nu a sărit niciun fișier: lipsește clustering-ul (Liquid Clustering) pe coloana filtrului."
+ },
+ "Spill a disco indica que la memoria no basta para el shuffle o el join. Se ataca reduciendo datos antes (filtros, pruning) o con más memoria.": {
+  "en": "Spill to disk indicates that memory is not enough for the shuffle or the join. Address it by reducing data earlier (filters, pruning) or with more memory.",
+  "ro": "Spill pe disc indică faptul că memoria nu este suficientă pentru shuffle sau join. Se rezolvă reducând datele mai devreme (filtre, pruning) sau cu mai multă memorie."
+ },
+ "Skew: la mediana es de 1 s pero el máximo es de 9 minutos. Una sola partición tiene muchos más datos que las demás.": {
+  "en": "Skew: the median is 1 s but the maximum is 9 minutes. A single partition has much more data than the others.",
+  "ro": "Skew: mediana este 1 s, dar maximul este 9 minute. O singură partiție are mult mai multe date decât celelalte."
+ },
+ "Esa misma tarea derrama a disco: su partición no cabe en memoria.": {
+  "en": "That same task spills to disk: its partition does not fit in memory.",
+  "ro": "Același task face spill pe disc: partiția lui nu încape în memorie."
+ },
+ "Arreglos típicos: AQE con skew join activado (por defecto en Databricks), salting de la clave, o filtrar o tratar aparte la clave caliente.": {
+  "en": "Typical fixes: AQE with skew join enabled (default in Databricks), salting the key, or filtering or handling the hot key separately.",
+  "ro": "Remedii tipice: AQE cu skew join activat (implicit în Databricks), salting al cheii sau filtrarea ori tratarea separată a cheii fierbinți (hot key)."
+ },
+ "Cada Git folder es un clon del repositorio en el workspace. Trabaja en una rama de feature, nunca directamente en main.": {
+  "en": "Each Git folder is a clone of the repository in the workspace. Work on a feature branch, never directly on main.",
+  "ro": "Fiecare Git folder este o clonă a repository-ului în workspace. Lucrează pe un feature branch, niciodată direct pe main."
+ },
+ "Pull trae los cambios del remoto. Los conflictos se resuelven en el propio diálogo o en tu IDE.": {
+  "en": "Pull brings changes from the remote. Conflicts are resolved in the dialog itself or in your IDE.",
+  "ro": "Pull aduce modificările de la remote. Conflictele se rezolvă în chiar dialog sau în IDE-ul tău."
+ },
+ "Commit & Push sube los cambios. Después, la pull request y el CI/CD (por ejemplo `databricks bundle deploy -t prod`) se hacen fuera, en tu proveedor Git.": {
+  "en": "Commit & Push uploads the changes. After that, the pull request and CI/CD (for example `databricks bundle deploy -t prod`) happen outside, in your Git provider.",
+  "ro": "Commit & Push încarcă modificările. După aceea, pull request-ul și CI/CD (de exemplu `databricks bundle deploy -t prod`) se fac în afară, în provider-ul tău Git."
+ },
+ "`databricks.yml` es la raíz del bundle: nombre, `include` de los YAML de recursos y los targets (dev, prod). Cada job o pipeline vive en su fichero dentro de `resources/`.": {
+  "en": "`databricks.yml` is the bundle root: name, `include` of the resource YAML files, and the targets (dev, prod). Each job or pipeline lives in its own file inside `resources/`.",
+  "ro": "`databricks.yml` este rădăcina bundle-ului: nume, `include` al fișierelor YAML de resurse și targets (dev, prod). Fiecare job sau pipeline se află în propriul fișier din `resources/`."
+ },
+ "`deploy -t dev` sube el código y crea o actualiza los recursos. En `mode: development` los nombres llevan el prefijo `[dev tu_usuario]` y los schedules quedan en pausa.": {
+  "en": "`deploy -t dev` uploads the code and creates or updates the resources. In `mode: development` names get the prefix `[dev tu_usuario]` and schedules are paused.",
+  "ro": "`deploy -t dev` încarcă codul și creează sau actualizează resursele. În `mode: development` numele primesc prefixul `[dev tu_usuario]`, iar schedule-urile rămân în pauză."
+ },
+ "`bundle run` lanza un job o pipeline ya desplegado por su clave de recurso.": {
+  "en": "`bundle run` launches an already deployed job or pipeline by its resource key.",
+  "ro": "`bundle run` pornește un job sau pipeline deja deployat, după cheia sa de resursă."
+ },
+ "Un share agrupa tablas, vistas, volúmenes o modelos de solo lectura. Los datos no se copian: el destinatario lee la versión en vivo.": {
+  "en": "A share groups read-only tables, views, volumes, or models. The data is not copied: the recipient reads the live version.",
+  "ro": "Un share grupează tabele, view-uri, volumes sau modele numai pentru citire. Datele nu se copiază: destinatarul citește versiunea live."
+ },
+ "Databricks-to-Databricks usa el sharing identifier del metastore del destinatario, sin tokens que gestionar.": {
+  "en": "Databricks-to-Databricks uses the sharing identifier of the recipient's metastore, with no tokens to manage.",
+  "ro": "Databricks-to-Databricks folosește sharing identifier al metastore-ului destinatarului, fără token-uri de gestionat."
+ },
+ "Open sharing da al destinatario un fichero de credenciales (token) para leer desde pandas, Spark u otras herramientas fuera de Databricks.": {
+  "en": "Open sharing gives the recipient a credentials file (token) to read from pandas, Spark, or other tools outside Databricks.",
+  "ro": "Open sharing oferă destinatarului un fișier de credențiale (token) pentru a citi din pandas, Spark sau alte instrumente din afara Databricks."
+ },
+ "Las consultas del SQL Editor corren en un SQL warehouse. En Free Edition solo hay uno y es serverless.": {
+  "en": "SQL Editor queries run on a SQL warehouse. In Free Edition there is only one and it is serverless.",
+  "ro": "Interogările din SQL Editor rulează pe un SQL warehouse. În Free Edition există doar unul și este serverless."
+ },
+ "`system.billing.usage` guarda el consumo en DBUs por día, producto y SKU. Para el coste, únelo con `system.billing.list_prices`.": {
+  "en": "`system.billing.usage` stores consumption in DBUs per day, product, and SKU. For cost, join it with `system.billing.list_prices`.",
+  "ro": "`system.billing.usage` stochează consumul în DBU pe zi, produs și SKU. Pentru cost, îmbină-l cu `system.billing.list_prices`."
+ },
+ "Otras system tables útiles: auditoría (`system.access.audit`), jobs y sus ejecuciones (`system.lakeflow`), clústeres (`system.compute`) e historial de consultas (`system.query.history`).": {
+  "en": "Other useful system tables: auditing (`system.access.audit`), jobs and their runs (`system.lakeflow`), clusters (`system.compute`), and query history (`system.query.history`).",
+  "ro": "Alte system tables utile: audit (`system.access.audit`), joburi și rulările lor (`system.lakeflow`), clustere (`system.compute`) și istoricul interogărilor (`system.query.history`)."
+ },
+ "Los reintentos se ponen por tarea con el botón de Retries, que abre el diálogo Retry Policy: número de reintentos y espera entre ellos.": {
+  "en": "Retries are set per task with the Retries button, which opens the Retry Policy dialog: number of retries and wait between them.",
+  "ro": "Retry-urile se setează per task cu butonul Retries, care deschide dialogul Retry Policy: numărul de retry-uri și pauza dintre ele."
+ },
+ "En tareas serverless la auto-optimization viene activada y puede añadir reintentos. Para un job no idempotente (un cobro, un envío de emails) se desmarca para que no se repita.": {
+  "en": "On serverless tasks auto-optimization is enabled by default and may add retries. For a non-idempotent job (a charge, sending emails) it is turned off so that it does not repeat.",
+  "ro": "La task-urile serverless, auto-optimization este activată implicit și poate adăuga retry-uri. Pentru un job non-idempotent (o plată, trimiterea de emailuri) se dezactivează pentru a nu se repeta."
+ },
+ "Performance optimized está activado por defecto (arranque rápido). Apagado pasa al modo estándar: más barato pero con un arranque típico de 4 a 6 minutos.": {
+  "en": "Performance optimized is enabled by default (fast startup). When turned off it switches to standard mode: cheaper but with a typical startup of 4 to 6 minutes.",
+  "ro": "Performance optimized este activat implicit (pornire rapidă). Dezactivat, trece în modul standard: mai ieftin, dar cu o pornire tipică de 4 până la 6 minute."
+ },
+ "La versión del entorno fija la versión de Python y las librerías base. Un job usa la versión que declare en su entorno, no la del notebook.": {
+  "en": "The environment version fixes the Python version and the base libraries. A job uses the version declared in its environment, not the notebook's.",
+  "ro": "Versiunea environment-ului fixează versiunea de Python și bibliotecile de bază. Un job folosește versiunea declarată în environment-ul său, nu pe cea a notebook-ului."
+ },
+ "Memory High (en Preview) sube la memoria del REPL de 16 GB a 32 GB y cuesta más DBUs. Solo afecta a notebooks.": {
+  "en": "Memory High (in Preview) raises the REPL memory from 16 GB to 32 GB and costs more DBUs. It only affects notebooks.",
+  "ro": "Memory High (în Preview) mărește memoria REPL-ului de la 16 GB la 32 GB și costă mai multe DBU. Afectează doar notebook-urile."
+ },
+ "Las dependencias se listan como en un requirements: paquetes PyPI con versión fijada o wheels de un volumen. Si el entorno se rompe (por ejemplo por instalar PySpark), Reset to defaults lo devuelve a su estado limpio.": {
+  "en": "Dependencies are listed as in a requirements file: PyPI packages with a pinned version or wheels from a volume. If the environment breaks (for example by installing PySpark), Reset to defaults returns it to its clean state.",
+  "ro": "Dependențele se listează ca într-un requirements: pachete PyPI cu versiune fixată sau wheels dintr-un volume. Dacă environment-ul se strică (de exemplu prin instalarea PySpark), Reset to defaults îl readuce la starea curată."
+ },
+ "La consulta debe devolver ya el indicador. La condición compara una columna (el primer valor o una agregación) con un umbral. Estados: OK, TRIGGERED y ERROR.": {
+  "en": "The query must already return the indicator. The condition compares a column (the first value or an aggregation) with a threshold. States: OK, TRIGGERED, and ERROR.",
+  "ro": "Interogarea trebuie să returneze deja indicatorul. Condiția compară o coloană (prima valoare sau o agregare) cu un prag. Stări: OK, TRIGGERED și ERROR."
+ },
+ "Cada alerta tiene su propia programación, independiente de cualquier dashboard. Escalónalas: hay un límite de ejecuciones activas a la vez por workspace.": {
+  "en": "Each alert has its own schedule, independent of any dashboard. Stagger them: there is a limit on active runs at a time per workspace.",
+  "ro": "Fiecare alertă are propria programare, independentă de orice dashboard. Eșalonează-le: există o limită de rulări active simultan per workspace."
+ },
+ "Los avisos van a usuarios o a destinos de notificación (email, Slack, webhook...). Con plantillas personalizas asunto y cuerpo usando variables como el nombre y el estado.": {
+  "en": "Notifications go to users or notification destinations (email, Slack, webhook...). With templates you customize the subject and body using variables such as the name and the status.",
+  "ro": "Notificările merg către utilizatori sau notification destinations (email, Slack, webhook...). Cu șabloane personalizezi subiectul și corpul folosind variabile precum numele și starea."
+ },
+ "Se activa por catálogo (pestaña Details del catálogo). Hace falta ser propietario o tener MANAGE. El escaneo es incremental y usa cómputo serverless.": {
+  "en": "It is enabled per catalog (Details tab of the catalog). You must be the owner or have MANAGE. The scan is incremental and uses serverless compute.",
+  "ro": "Se activează per catalog (tab-ul Details al catalogului). Trebuie să fii owner sau să ai MANAGE. Scanarea este incrementală și folosește compute serverless."
+ },
+ "Las columnas detectadas reciben governed tags del sistema `class.*`. Los falsos positivos se excluyen para que no se vuelvan a etiquetar.": {
+  "en": "Detected columns receive system governed tags `class.*`. False positives are excluded so they are not tagged again.",
+  "ro": "Coloanele detectate primesc governed tags de sistem `class.*`. Fals pozitivele se exclud pentru a nu mai fi etichetate din nou."
+ },
+ "New policy abre una política ABAC ya rellenada que enmascara las columnas con esa tag: así lo detectado queda protegido en tablas actuales y futuras.": {
+  "en": "New policy opens a pre-filled ABAC policy that masks the columns with that tag: this way what is detected is protected in current and future tables.",
+  "ro": "New policy deschide o politică ABAC precompletată care maschează coloanele cu acel tag: astfel ce este detectat rămâne protejat în tabelele actuale și viitoare."
+ },
+ "Estos permisos son del workspace, aparte de los de Unity Catalog. Un job tiene un único propietario.": {
+  "en": "These permissions belong to the workspace, separate from those of Unity Catalog. A job has a single owner.",
+  "ro": "Aceste permisiuni țin de workspace, separat de cele din Unity Catalog. Un job are un singur owner."
+ },
+ "Can Manage Run permite lanzar, cancelar y ver ejecuciones sin editar el job: es lo mínimo para quien opera o está de guardia.": {
+  "en": "Can Manage Run allows launching, canceling, and viewing runs without editing the job: it is the minimum for whoever operates it or is on call.",
+  "ro": "Can Manage Run permite lansarea, anularea și vizualizarea rulărilor fără a edita jobul: este minimul pentru cine operează sau este de gardă (on call)."
+ },
+ "El job se ejecuta con la identidad de Run as. Lo recomendable es un service principal con acceso solo a los datos que necesita.": {
+  "en": "The job runs with the identity of Run as. The recommended option is a service principal with access only to the data it needs.",
+  "ro": "Jobul rulează cu identitatea din Run as. Recomandat este un service principal cu acces doar la datele de care are nevoie."
+ }
+}
