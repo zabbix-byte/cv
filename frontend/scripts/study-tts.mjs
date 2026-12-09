@@ -4,8 +4,9 @@
 //
 // Usage (from frontend/):
 //   node scripts/study-tts.mjs --set traps [--budget 35000] [--voice <id>] [--model <id>] [--dry]
-// Sets: traps (exam traps of every topic), points (key points), titles, screens (notes of the recreated
-// screens). Several: --set traps,titles.
+//   node scripts/study-tts.mjs --set all --dump <file.json>   (texts still to record, for study-tts-local.py)
+// Sets: titles, points, traps, figs (diagrams), quiz (challenges and bank questions), labs (experiment
+// steps), screens (notes of the recreated screens); all = every one. Several: --set traps,titles.
 // Output: ../static/audio/study/<id>.mp3 and index.json (the list of ids). id = fnv1a(English text),
 // the same hash the page computes (src/study/voice.ts).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -19,12 +20,14 @@ const arg = (k, d) => {
   const i = process.argv.indexOf(k);
   return i > 0 ? process.argv[i + 1] : d;
 };
-const sets = arg("--set", "traps").split(",");
+const ALL = ["titles", "points", "traps", "figs", "quiz", "labs", "screens"];
+const sets = arg("--set", "traps") === "all" ? ALL : arg("--set", "traps").split(",");
+const dump = arg("--dump", "");
 const budget = Number(arg("--budget", "1000000"));
 // Alice: clear British "educational" voice, a premade voice available on every account.
 const voice = arg("--voice", "Xb7hH8MSUJpSbSDYk0k2");
 const model = arg("--model", "eleven_multilingual_v2");
-const dry = process.argv.includes("--dry");
+const dry = process.argv.includes("--dry") || !!dump;
 // The key: ELEVENLABS_API_KEY from the environment or from frontend/.env.local (git-ignored).
 const envFile = join(here, "..", ".env.local");
 const fromFile = existsSync(envFile) ? /^ELEVENLABS_API_KEY=(.+)$/m.exec(readFileSync(envFile, "utf8"))?.[1]?.trim() : undefined;
@@ -52,27 +55,45 @@ const clean = (s) =>
     .replace(/\s*[|·]\s*/g, ", ")
     .replace(/_/g, " ");
 
-// The content, with the extras merged in, like the app does.
+// The content, with every extra and bank merged in, like the app does (src/study/practice/index.ts).
+// The sources import without extensions (Vite style): resolve those to .ts files.
+import { registerHooks } from "node:module";
+registerHooks({
+  resolve(spec, ctx, next) {
+    if (spec.startsWith(".") && !/\.\w+$/.test(spec)) {
+      for (const ext of [".ts", "/index.ts"]) {
+        const u = new URL(spec + ext, ctx.parentURL);
+        if (existsSync(fileURLToPath(u))) return next(u.href, ctx);
+      }
+    }
+    return next(spec, ctx);
+  },
+});
 const imp = async (p) => import(pathToFileURL(join(study, p)).href);
-const { STUDY, DOM } = await imp("data.ts");
-const PRACTICE = {};
-for (let n = 1; n <= 9; n++) PRACTICE[n] = (await imp(`practice/s${n}.ts`))[`S${n}`];
-const { mergeExtras } = await imp("extra/merge.ts");
-const extras = [];
-for (const [f, name] of [["s1", "EXTRA_S1"], ["s2s6", "EXTRA_S2S6"], ["s4s9", "EXTRA_S4S9"]]) extras.push(...(await imp(`extra/${f}.ts`))[name]);
-mergeExtras(STUDY, PRACTICE, extras);
+const { STUDY, DOM, Q } = await imp("data.ts");
+const { PRACTICE } = await imp("practice/index.ts");
 const dict = {};
 for (const f of readdirSync(join(study, "i18n")).filter((f) => f.endsWith(".json"))) Object.assign(dict, JSON.parse(readFileSync(join(study, "i18n", f), "utf8")));
 const en = (s) => dict[s]?.en ?? s;
 
 const texts = [];
 const add = (s) => s && !texts.includes(en(s)) && texts.push(en(s));
+const figText = (g) => [
+  g.t,
+  ...(g.k === "flow" ? g.n.flatMap(([a, b]) => [a, b]) : g.k === "tree" ? g.n.flatMap(([, a, b]) => [a, b]) : g.k === "bars" ? g.n.flatMap(([a, , b]) => [a, b]) : g.k === "compare" ? g.cols.flatMap(([h, p]) => [h, ...p]) : []),
+  g.note,
+];
 for (const d of DOM)
   for (const tp of STUDY[d.n] ?? []) {
+    const p = PRACTICE[d.n]?.[tp.t] ?? {};
     if (sets.includes("titles")) add(tp.t);
     if (sets.includes("points")) tp.b.forEach(add);
     if (sets.includes("traps")) (tp.x ?? []).forEach(add);
+    if (sets.includes("figs")) (p.g ?? []).flatMap(figText).forEach(add);
+    if (sets.includes("quiz")) (p.r ?? []).forEach((c) => add(c.q));
+    if (sets.includes("labs")) (p.e?.steps ?? []).forEach(add);
   }
+if (sets.includes("quiz")) Q.forEach((q) => add(q.q));
 if (sets.includes("screens")) {
   const src = readFileSync(join(study, "mocks.tsx"), "utf8");
   for (const m of src.matchAll(/notes: \[([\s\S]*?)\n    \]/g)) for (const x of m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"' + x[1] + '"'));
@@ -91,6 +112,10 @@ if (!dry) {
   const acc = s.character_limit - s.character_count;
   console.log(`Cuenta: quedan ${acc} caracteres (se renueva ${new Date(s.next_character_count_reset_unix * 1000).toISOString().slice(0, 10)}).`);
   left = Math.min(budget, acc);
+}
+if (dump) {
+  writeFileSync(dump, JSON.stringify(todo.map((t) => ({ id: fnv(t), say: clean(t) })), null, 1));
+  console.log(`Escrito ${dump}`);
 }
 if (dry) process.exit(0);
 
